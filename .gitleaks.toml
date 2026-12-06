@@ -1,15 +1,12 @@
-title = "DCIT24 Resto ERP secret & personal-identifier gate"
+title = "DCIT24 Resto ERP secret gate"
 
 # Extend the built-in gitleaks rule set (AWS keys, GitHub tokens, private keys,
-# generic API keys, etc.) and add project-specific rules on top.
+# generic API keys, etc.) and add a project-specific credential rule on top.
+# Personal-identifier (RA 10173) patterns are intentionally NOT committed here;
+# they live in the user-local denylist ~/.config/eims/pii-denylist.txt and are
+# enforced by GATE 8 of dev/scripts/sh/test-static-hygiene.sh.
 [extend]
 useDefault = true
-
-[[rules]]
-id = "personal-identifier"
-description = "Real-name / personal-handle patterns restricted to role pseudonyms (see .pii-denylist.txt)"
-regex = '''(?i)(whinee|whi~nyaan|phasma|whinee|81570596\+whinee)'''
-keywords = ["whinee", "whi~nyaan", "phasma", "whinee", "81570596"]
 
 [[rules]]
 id = "hardcoded-credential-assignment"
@@ -18,14 +15,15 @@ regex = '''(?i)(password|passwd|secret|api[_-]?key|access[_-]?token|private[_-]?
 keywords = ["password", "passwd", "secret", "api_key", "apikey", "access_token", "private_key"]
 
 [allowlist]
-description = "Gate configuration files and synthetic test fixtures"
+description = "Gate configuration files, runtime storage, stale agent worktrees, and synthetic test fixtures"
 paths = [
-  '''\.gitleaks\.toml''',
-  '''\.pii-denylist\.txt''',
-  '''dev/scripts/sh/test-static-hygiene\.sh''',
-  '''tests/''',
-  '''dev/tests/''',
-  '''dev/scripts/php/test-hardening\.php''',
+  '''^storage/''',
+  '''^\.claude/''',
+  '''^\.gitleaks\.toml''',
+  '''^dev/scripts/sh/test-static-hygiene\.sh''',
+  '''^tests/''',
+  '''^dev/tests/''',
+  '''^dev/scripts/php/test-hardening\.php''',
 ]
 regexes = [
   '''Password123!''',

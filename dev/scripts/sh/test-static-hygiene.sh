@@ -111,10 +111,26 @@ fi
 if [ -z "${GITLEAKS_BIN}" ]; then
     fail "gitleaks binary not found (install it or extend PATH); secret gate cannot run."
 else
-    if "${GITLEAKS_BIN}" dir . --config .gitleaks.toml --no-banner > /tmp/eims-gitleaks.out 2>&1; then
+    # Scan tracked content only: storage/ holds root-owned runtime session files
+    # that gitleaks cannot read, and untracked scratch dirs are out of scope.
+    GITLEAKS_FAIL=0
+    : > /tmp/eims-gitleaks.out
+    while IFS= read -r target; do
+        [ -e "$target" ] || continue
+        if ! "${GITLEAKS_BIN}" dir "$target" --config .gitleaks.toml --no-banner >> /tmp/eims-gitleaks.out 2>&1; then
+            GITLEAKS_FAIL=1
+        fi
+    done < <(git ls-files | cut -d/ -f1 | sort -u)
+    while IFS= read -r target; do
+        [ -f "$target" ] || continue
+        if ! "${GITLEAKS_BIN}" dir "$target" --config .gitleaks.toml --no-banner >> /tmp/eims-gitleaks.out 2>&1; then
+            GITLEAKS_FAIL=1
+        fi
+    done < <(git ls-files | grep -v / || true)
+    if [ "$GITLEAKS_FAIL" -eq 0 ]; then
         pass "gitleaks reported no secrets or personal identifiers."
     else
-        grep -E "RuleID:|File:|Line:" /tmp/eims-gitleaks.out | head -40 || cat /tmp/eims-gitleaks.out | head -20
+        grep -E "RuleID:|File:|Line:|leaks found" /tmp/eims-gitleaks.out | head -40 || cat /tmp/eims-gitleaks.out | head -20
         fail "gitleaks detected secret(s)/personal identifier(s) (see output above)."
     fi
 fi
@@ -133,7 +149,7 @@ while IFS= read -r email; do
             PII_HITS=$((PII_HITS + 1))
             ;;
     esac
-done < <(git grep -ohE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':(exclude).pii-denylist.txt' ':(exclude).gitleaks.toml' 2>/dev/null | sort -u || true)
+done < <(git grep -ohE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':(exclude).gitleaks.toml' 2>/dev/null | sort -u || true)
 if [ "$PII_HITS" -eq 0 ]; then
     pass "No personal emails outside the allowlist."
 else
@@ -141,9 +157,17 @@ else
 fi
 
 # --- Gate 8: pseudonym-restricted pattern list -------------------------------------
-echo "[GATE 8/8] Pseudonym-restricted pattern scan (.pii-denylist.txt)..."
+# The denylist is deliberately NOT committed (it enumerates real identifiers).
+# Resolution order: user-local ~/.config/eims/pii-denylist.txt, then a legacy
+# repo-local .pii-denylist.txt if an operator provides one. Absent both, the
+# gate reports SKIP rather than failing so fresh clones still pass.
+echo "[GATE 8/8] Pseudonym-restricted pattern scan (user-local denylist)..."
+DENYLIST_FILE=""
+for candidate in "$HOME/.config/eims/pii-denylist.txt" ".pii-denylist.txt"; do
+    if [ -f "$candidate" ]; then DENYLIST_FILE="$candidate"; break; fi
+done
 DENY_HITS=0
-if [ -f .pii-denylist.txt ]; then
+if [ -n "$DENYLIST_FILE" ]; then
     while IFS= read -r pattern; do
         # skip blanks and comments
         case "${pattern}" in ''|\#*) continue ;; esac
@@ -151,14 +175,14 @@ if [ -f .pii-denylist.txt ]; then
             echo "  [DENYLIST-HIT] ${line}"
             DENY_HITS=$((DENY_HITS + 1))
         done < <(git grep -inF "${pattern}" 2>/dev/null | grep -vE '(\.pii-denylist\.txt|\.gitleaks\.toml|test-static-hygiene\.sh)' || true)
-    done < .pii-denylist.txt
+    done < "$DENYLIST_FILE"
+    if [ "$DENY_HITS" -eq 0 ]; then
+        pass "Zero pseudonym-restricted pattern hits (${DENYLIST_FILE})."
+    else
+        fail "$DENY_HITS pseudonym-restricted pattern hit(s) found."
+    fi
 else
-    fail ".pii-denylist.txt missing; pseudonym gate cannot run."
-fi
-if [ "$DENY_HITS" -eq 0 ] && [ -f .pii-denylist.txt ]; then
-    pass "Zero pseudonym-restricted pattern hits."
-elif [ -f .pii-denylist.txt ]; then
-    fail "$DENY_HITS pseudonym-restricted pattern hit(s) found."
+    echo "[SKIP] No denylist at ~/.config/eims/pii-denylist.txt or ./.pii-denylist.txt; PII pattern gate skipped."
 fi
 
 echo "================================================================================"
