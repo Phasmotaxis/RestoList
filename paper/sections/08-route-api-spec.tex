@@ -32,6 +32,91 @@ Table~\ref{tab:route_matrix} enumerates all 131 routes grouped by functional dom
 
 \input{specs/route-matrix}
 
+\section{Representative API Exchanges}
+\label{sec:route_examples}
+To make the matrix concrete, this section walks five representative request/response exchanges drawn verbatim from controller behavior. Response envelopes are reproduced from the emitting controller source; field names are exact.
+
+\subsection*{Exchange 1 --- Customer Booking Creation (\texttt{POST /bookings})}
+A public diner submits a party booking. On success the controller returns HTTP~201 with the reservation payload and confirmation/cancellation URLs (\texttt{BookingFlowController::create()}, lines~233--252):
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /bookings HTTP/1.1
+Host: restaurant.example
+Content-Type: application/x-www-form-urlencoded
+Accept: application/json
+
+org_id=1&party_size=4&start_at=2026-12-20T18:00:00Z&customer_name=...
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id": 4812, "token": "4812", "org_id": 1, "table_ids": [17, 18],
+ "party_size": 4, "customer_email": "...", "customer_name": "...",
+ "start_at_utc": "2026-12-20 18:00:00", "end_at_utc": "2026-12-20 20:30:00",
+ "status": "pending",
+ "confirmation_url": "/bookings/4812/confirm",
+ "cancellation_url": "/bookings/4812/cancel",
+ "view_url": "/bookings/4812"}
+\end{lstlisting}
+
+A slot collision surfaces as HTTP~409 from the \texttt{reservation\_slots} unique-key guard; a past-date or malformed body returns HTTP~422 with a \texttt{fields} error map (\texttt{\{'error': 'Validation failed', 'fields': \{...\}\}}).
+
+\subsection*{Exchange 2 --- Staff Login (\texttt{POST /login})}
+The only public state-changing route pair gated by an explicit CSRF token and dual-window throttling. Failure modes: HTTP~422 on validation, HTTP~429 once five failures accumulate per email or per IP inside fifteen minutes, HTTP~302 to the role-appropriate dashboard on success.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /login HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+Cookie: EIMSSESSID=...; EIMSCSRF=...
+
+csrf_token=...&email=manager@example.com&password=********
+
+HTTP/1.1 302 Found
+Location: /admin/dashboard          # Admin role_mask=2
+Set-Cookie: EIMSSESSID=<regenerated>; SameSite=Strict; HttpOnly
+\end{lstlisting}
+
+\subsection*{Exchange 3 --- Cross-Tenant Probe (\texttt{GET /admin/reservations?org\_id=2})}
+An Admin scoped to organization~1 requests organization~2 data. \texttt{getAuthorizedOrgId()} rejects the foreign identifier before any query executes, returning a uniform denial --- the same 403 a genuinely missing record would produce, so cross-tenant existence is never leaked (PROBE-07 in \S\ref{sec:test_redteam}).
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+GET /admin/reservations?org_id=2 HTTP/1.1
+Cookie: EIMSSESSID=...               # role_mask=2 (Admin, org_id=1)
+
+HTTP/1.1 403 Forbidden               # or styled 403 view for HTML clients
+{"error": "Forbidden"}
+\end{lstlisting}
+
+\subsection*{Exchange 4 --- Feature-Flag Gate (\texttt{POST /deposits/hold})}
+Deposit holds sit behind the \texttt{enable\_deposits} flag. With the flag disabled for the tenant, \texttt{DepositPortalController::isFeatureEnabled()} short-circuits the handler before any ledger write:
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /deposits/hold HTTP/1.1
+Content-Type: application/json
+
+{"org_id": 1, "customer_email": "diner@example.com",
+ "amount_centavos": 5000, "reason": "large-party guarantee"}
+
+HTTP/1.1 403 Forbidden
+{"error": "Feature disabled",
+ "message": "Deposits are not enabled for this restaurant.",
+ "feature": "deposits"}
+\end{lstlisting}
+
+When enabled, the same request returns HTTP~201 with the append-only ledger row: \texttt{id}, \texttt{org\_id}, \texttt{customer\_id}, \texttt{action: "hold"}, \texttt{amount\_centavos}, dual formatted balances, and the audit \texttt{reason} --- all integer centavos, never floats (DepositPortalController lines~204--214).
+
+\subsection*{Exchange 5 --- Booking Cancellation (\texttt{POST /bookings/:token/cancel})}
+Diners cancel with the reservation token (no staff session). Missing tokens return HTTP~400, unknown reservations HTTP~404, and success atomically releases every slot through \texttt{TableAllocator::cancelReservation()} before returning HTTP~200:
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /bookings/4812/cancel HTTP/1.1
+Accept: application/json
+
+HTTP/1.1 200 OK
+{"message": "Reservation cancelled successfully",
+ "id": "4812", "status": "cancelled"}
+\end{lstlisting}
+
 \section{Status Code Contract}
 \label{sec:route_status}
 

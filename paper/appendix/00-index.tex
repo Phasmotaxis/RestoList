@@ -52,7 +52,7 @@ invariants it upholds, followed by the unmodified listing. The index below
 enumerates every reproduced file together with its repository path, detected
 architectural role, and line count.
 
-A total of 119 source files are reproduced across 2 top-level trees.
+A total of 263 source files are reproduced across 17 top-level trees.
 
 \begin{longtable}{p{7.2cm}p{4.6cm}r}
 \toprule
@@ -175,7 +175,7 @@ A total of 119 source files are reproduced across 2 top-level trees.
 \path{dev/scripts/py/benchmark_queries.py} & Python Tooling / Benchmark Script & 242 \\
 \path{dev/scripts/py/check_links.py} & Python Tooling / Benchmark Script & 83 \\
 \path{dev/scripts/py/extract_paper_specs.py} & Python Tooling / Benchmark Script & 636 \\
-\path{dev/scripts/py/generate_paper_appendices.py} & Python Tooling / Benchmark Script & 357 \\
+\path{dev/scripts/py/generate_paper_appendices.py} & Python Tooling / Benchmark Script & 410 \\
 \path{dev/scripts/py/migrate.py} & Python Tooling / Benchmark Script & 218 \\
 \path{dev/scripts/py/screenshot_routes.py} & Python Tooling / Benchmark Script & 311 \\
 \path{dev/scripts/py/seed_stress.py} & Python Tooling / Benchmark Script & 183 \\
@@ -187,6 +187,150 @@ A total of 119 source files are reproduced across 2 top-level trees.
 \path{dev/scripts/sh/pre-cache.sh} & POSIX Shell Operations Script & 38 \\
 \path{dev/scripts/sh/test-failover-chaos.sh} & POSIX Shell Operations Script & 153 \\
 \path{dev/scripts/sh/test-panel-sabotage.sh} & POSIX Shell Operations Script & 179 \\
+\path{dev/values/config/build.test.yaml} & Helm-Style Values Configuration & 5 \\
+\path{dev/values/config/build.yaml} & Helm-Style Values Configuration & 5 \\
+\path{dev/values/config/feature_flags.test.yaml} & Helm-Style Values Configuration & 5 \\
+\path{dev/values/config/feature_flags.yaml} & Helm-Style Values Configuration & 4 \\
+\path{dev/values/constants/cli.yaml} & Helm-Style Values Configuration & 4 \\
+\path{dev/values/constants/main.yaml} & Helm-Style Values Configuration & 35 \\
+\path{dev/values/dependencies/core.libsonnet} & Helm-Style Values Configuration & 5 \\
+\path{dev/values/dependents/service.jsonnet} & Helm-Style Values Configuration & 7 \\
+\path{dev/values/programmatic_variables/main.dev.json} & Helm-Style Values Configuration & 5 \\
+\path{dev/templates/config/app.jsonnet} & Configuration / Documentation Template & 5 \\
+\path{dev/templates/others/autodoc.mustache} & Configuration / Documentation Template & 4 \\
+\path{dev/templates/pdoc3/html.mako} & Configuration / Documentation Template & 4 \\
+\path{tests/integration/RestaurantERP_Test.php} & Integration Test Suite & 451 \\
+\path{tests/runner.php} & Integration Test Suite & 2,081 \\
+\path{docker/nginx/conf.d/default.conf} & Container / Infrastructure Configuration & 34 \\
+\path{docker/nginx/nginx.conf} & Container / Infrastructure Configuration & 27 \\
+\path{docker/php/Dockerfile} & Container / Infrastructure Configuration & 45 \\
+\path{docker/php/conf.d/custom.ini} & Container / Infrastructure Configuration & 15 \\
+\path{docs/CHANGELOG.md} & Project Documentation (Markdown) & 189 \\
+\path{docs/DEMO-RUNBOOK.md} & Project Documentation (Markdown) & 93 \\
+\path{docs/GETTING-STARTED.md} & Project Documentation (Markdown) & 93 \\
+\path{docs/LATEX-DATA-PACK.md} & Project Documentation (Markdown) & 85 \\
+\path{docs/LICENSE.md} & Project Documentation (Markdown) & 11 \\
+\path{docs/NOTICE.md} & Project Documentation (Markdown) & 24 \\
+\path{docs/SPECIFICATION.md} & Project Documentation (Markdown) & 654 \\
+\path{docs/TEAM-ALLOCATION-TASKS.md} & Project Documentation (Markdown) & 561 \\
+\path{docs/TEAM-ALLOCATION.md} & Project Documentation (Markdown) & 601 \\
+\path{docs/TEAM-ONBOARDING-GUIDE.md} & Project Documentation (Markdown) & 558 \\
+\path{docs/TEAM-TASK-QUEUE.md} & Project Documentation (Markdown) & 1,159 \\
+\path{docs/dev/ai/agent-handoff.md} & Project Documentation (Markdown) & 78 \\
+\path{docs/dev/ai/audit/branding-theming-report.md} & Project Documentation (Markdown) & 182 \\
+\path{docs/dev/ai/audit/compliance-rubric-audit.md} & Project Documentation (Markdown) & 239 \\
+\path{docs/dev/ai/audit/compliance-summary.json} & Project Documentation (Markdown) & 108 \\
+\path{docs/dev/ai/audit/dict24-docs-wave.md} & Project Documentation (Markdown) & 367 \\
+\path{docs/dev/ai/audit/dict24-green-r1.md} & Project Documentation (Markdown) & 96 \\
+\path{docs/dev/ai/audit/dict24-green-r2.md} & Project Documentation (Markdown) & 49 \\
+\path{docs/dev/ai/audit/dict24-green-r4.md} & Project Documentation (Markdown) & 77 \\
+\path{docs/dev/ai/audit/dict24-green-r5.md} & Project Documentation (Markdown) & 261 \\
+\path{docs/dev/ai/audit/dict24-green-team-fix-report.md} & Project Documentation (Markdown) & 165 \\
+\path{docs/dev/ai/audit/dict24-phase6.md} & Project Documentation (Markdown) & 213 \\
+\path{docs/dev/ai/audit/dict24-recon.md} & Project Documentation (Markdown) & 159 \\
+\path{docs/dev/ai/audit/dict24-red-r1.md} & Project Documentation (Markdown) & 59 \\
+\path{docs/dev/ai/audit/dict24-red-r2.md} & Project Documentation (Markdown) & 60 \\
+\path{docs/dev/ai/audit/dict24-red-r3.md} & Project Documentation (Markdown) & 76 \\
+\path{docs/dev/ai/audit/dict24-red-r4.md} & Project Documentation (Markdown) & 86 \\
+\path{docs/dev/ai/audit/dict24-red-r5.md} & Project Documentation (Markdown) & 223 \\
+\path{docs/dev/ai/audit/dict24-red-team-final.md} & Project Documentation (Markdown) & 300 \\
+\path{docs/dev/ai/audit/dict24-red-team-layer0-audit.md} & Project Documentation (Markdown) & 243 \\
+\path{docs/dev/ai/audit/dict24-red-team-r2-re-audit.md} & Project Documentation (Markdown) & 163 \\
+\path{docs/dev/ai/audit/iterative-green-r1.md} & Project Documentation (Markdown) & 162 \\
+\path{docs/dev/ai/audit/iterative-red-r1.md} & Project Documentation (Markdown) & 131 \\
+\path{docs/dev/ai/audit/iterative-red-r2.md} & Project Documentation (Markdown) & 123 \\
+\path{docs/dev/ai/audit/justfile-diagnostics-report.md} & Project Documentation (Markdown) & 161 \\
+\path{docs/dev/ai/audit/paper-restructure-report.md} & Project Documentation (Markdown) & 96 \\
+\path{docs/dev/ai/audit/pii-scrub-and-reflections-report.md} & Project Documentation (Markdown) & 165 \\
+\path{docs/dev/ai/audit/rules-reconciliation.md} & Project Documentation (Markdown) & 34 \\
+\path{docs/dev/ai/philosophies-itec50-extracted.md} & Project Documentation (Markdown) & 411 \\
+\path{docs/dev/ai/rubrics/dcit24-project-2.txt} & Evaluation Rubric / Reference Text & 197 \\
+\path{docs/dev/ai/rubrics/php-project-access-and-status.txt} & Evaluation Rubric / Reference Text & 779 \\
+\path{docs/dev/ai/rubrics/restaurant-reservation-system.txt} & Evaluation Rubric / Reference Text & 245 \\
+\path{docs/dev/ai/tasks.md} & Project Documentation (Markdown) & 45 \\
+\path{docs/dev/audit/accessibility-report.md} & Project Documentation (Markdown) & 52 \\
+\path{docs/dev/audit/database-performance.md} & Project Documentation (Markdown) & 90 \\
+\path{docs/dev/ideas.md} & Project Documentation (Markdown) & 1 \\
+\path{docs/dev/specifications/architecture.md} & Project Documentation (Markdown) & 132 \\
+\path{docs/dev/specifications/contracts/database.contract.md} & Project Documentation (Markdown) & 38 \\
+\path{docs/dev/specifications/contracts/rbac.contract.md} & Project Documentation (Markdown) & 42 \\
+\path{docs/dev/testing-runbook.md} & Project Documentation (Markdown) & 86 \\
+\path{docs/dev/theming-guide.md} & Project Documentation (Markdown) & 177 \\
+\path{docs/dev/tooling.md} & Project Documentation (Markdown) & 120 \\
+\path{docs/getting-started/README.md} & Project Documentation (Markdown) & 47 \\
+\path{docs/getting-started/linux/installation.md} & Project Documentation (Markdown) & 90 \\
+\path{docs/getting-started/linux/prerequisites.md} & Project Documentation (Markdown) & 67 \\
+\path{docs/getting-started/linux/verification.md} & Project Documentation (Markdown) & 63 \\
+\path{docs/getting-started/windows/ai-troubleshooting-prompts.md} & Project Documentation (Markdown) & 91 \\
+\path{docs/getting-started/windows/installation.md} & Project Documentation (Markdown) & 87 \\
+\path{docs/getting-started/windows/prerequisites.md} & Project Documentation (Markdown) & 58 \\
+\path{docs/getting-started/windows/troubleshooting.md} & Project Documentation (Markdown) & 94 \\
+\path{docs/getting-started/windows/wsl2-setup.md} & Project Documentation (Markdown) & 62 \\
+\path{docs/licenses/MIT.md} & Project Documentation (Markdown) & 30 \\
+\path{docs/specimens/screenshots/01_public_landing.html} & Visual Specimen Snapshot (HTML) & 98 \\
+\path{docs/specimens/screenshots/02_auth_login.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/04_superadmin_dashboard.html} & Visual Specimen Snapshot (HTML) & 102 \\
+\path{docs/specimens/screenshots/05_superadmin_organizations.html} & Visual Specimen Snapshot (HTML) & 559 \\
+\path{docs/specimens/screenshots/06_superadmin_users.html} & Visual Specimen Snapshot (HTML) & 84 \\
+\path{docs/specimens/screenshots/07_superadmin_audit_logs.html} & Visual Specimen Snapshot (HTML) & 544 \\
+\path{docs/specimens/screenshots/08_admin_dashboard.html} & Visual Specimen Snapshot (HTML) & 156 \\
+\path{docs/specimens/screenshots/09_admin_users.html} & Visual Specimen Snapshot (HTML) & 184 \\
+\path{docs/specimens/screenshots/10_user_dashboard.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/11_user_export.html} & Visual Specimen Snapshot (HTML) & 24 \\
+\path{docs/specimens/screenshots/12_health_probe.html} & Visual Specimen Snapshot (HTML) & 8 \\
+\path{docs/specimens/screenshots/13_diagnostics_sabotage.html} & Visual Specimen Snapshot (HTML) & 145 \\
+\path{docs/specimens/screenshots/html/01_public_landing_desktop.html} & Visual Specimen Snapshot (HTML) & 98 \\
+\path{docs/specimens/screenshots/html/01_public_landing_mobile.html} & Visual Specimen Snapshot (HTML) & 98 \\
+\path{docs/specimens/screenshots/html/01_public_landing_tablet.html} & Visual Specimen Snapshot (HTML) & 98 \\
+\path{docs/specimens/screenshots/html/02_auth_login_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/02_auth_login_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/02_auth_login_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/03_auth_logout_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/03_auth_logout_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/03_auth_logout_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/04_superadmin_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 102 \\
+\path{docs/specimens/screenshots/html/04_superadmin_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 102 \\
+\path{docs/specimens/screenshots/html/04_superadmin_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 102 \\
+\path{docs/specimens/screenshots/html/05_superadmin_organizations_desktop.html} & Visual Specimen Snapshot (HTML) & 559 \\
+\path{docs/specimens/screenshots/html/05_superadmin_organizations_mobile.html} & Visual Specimen Snapshot (HTML) & 559 \\
+\path{docs/specimens/screenshots/html/05_superadmin_organizations_tablet.html} & Visual Specimen Snapshot (HTML) & 559 \\
+\path{docs/specimens/screenshots/html/06_superadmin_users_desktop.html} & Visual Specimen Snapshot (HTML) & 84 \\
+\path{docs/specimens/screenshots/html/06_superadmin_users_mobile.html} & Visual Specimen Snapshot (HTML) & 84 \\
+\path{docs/specimens/screenshots/html/06_superadmin_users_tablet.html} & Visual Specimen Snapshot (HTML) & 84 \\
+\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_desktop.html} & Visual Specimen Snapshot (HTML) & 544 \\
+\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_mobile.html} & Visual Specimen Snapshot (HTML) & 544 \\
+\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_tablet.html} & Visual Specimen Snapshot (HTML) & 544 \\
+\path{docs/specimens/screenshots/html/08_admin_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 156 \\
+\path{docs/specimens/screenshots/html/08_admin_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 156 \\
+\path{docs/specimens/screenshots/html/08_admin_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 156 \\
+\path{docs/specimens/screenshots/html/09_admin_users_desktop.html} & Visual Specimen Snapshot (HTML) & 184 \\
+\path{docs/specimens/screenshots/html/09_admin_users_mobile.html} & Visual Specimen Snapshot (HTML) & 184 \\
+\path{docs/specimens/screenshots/html/09_admin_users_tablet.html} & Visual Specimen Snapshot (HTML) & 184 \\
+\path{docs/specimens/screenshots/html/10_user_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/10_user_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/10_user_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/11_user_export_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/11_user_export_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/11_user_export_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/12_health_probe_desktop.html} & Visual Specimen Snapshot (HTML) & 10 \\
+\path{docs/specimens/screenshots/html/12_health_probe_mobile.html} & Visual Specimen Snapshot (HTML) & 10 \\
+\path{docs/specimens/screenshots/html/12_health_probe_tablet.html} & Visual Specimen Snapshot (HTML) & 10 \\
+\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_desktop.html} & Visual Specimen Snapshot (HTML) & 70 \\
+\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_mobile.html} & Visual Specimen Snapshot (HTML) & 70 \\
+\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_tablet.html} & Visual Specimen Snapshot (HTML) & 70 \\
+\path{.github/ISSUE_TEMPLATE/task_ticket.md} & Repository Governance Template & 54 \\
+\path{.github/PULL_REQUEST_TEMPLATE.md} & Repository Governance Template & 67 \\
+\path{README.md} & Repository Root Configuration / Documentation & 116 \\
+\path{CONTRIBUTING.md} & Repository Root Configuration / Documentation & 124 \\
+\path{AGENTS.md} & Repository Root Configuration / Documentation & 80 \\
+\path{CLAUDE.md} & Repository Root Configuration / Documentation & 11 \\
+\path{justfile} & Repository Root Configuration / Documentation & 217 \\
+\path{docker-compose.yaml} & Repository Root Configuration / Documentation & 66 \\
+\path{docker-compose.example.yaml} & Repository Root Configuration / Documentation & 66 \\
+\path{.env.example} & Repository Root Configuration / Documentation & 16 \\
+\path{.htaccess} & Repository Root Configuration / Documentation & 22 \\
+\path{pyproject.toml} & Repository Root Configuration / Documentation & 13 \\
+\path{.markdownlint.yaml} & Repository Root Configuration / Documentation & 4 \\
 \end{longtable}
 
 % --- Chapter inputs (kept in this file so main.tex needs a single \input) ---
@@ -309,3 +453,147 @@ A total of 119 source files are reproduced across 2 top-level trees.
 \input{appendix/dev__scripts__sh__pre-cache.sh}
 \input{appendix/dev__scripts__sh__test-failover-chaos.sh}
 \input{appendix/dev__scripts__sh__test-panel-sabotage.sh}
+\input{appendix/dev__values__config__build.test.yaml}
+\input{appendix/dev__values__config__build.yaml}
+\input{appendix/dev__values__config__feature_flags.test.yaml}
+\input{appendix/dev__values__config__feature_flags.yaml}
+\input{appendix/dev__values__constants__cli.yaml}
+\input{appendix/dev__values__constants__main.yaml}
+\input{appendix/dev__values__dependencies__core.libsonnet}
+\input{appendix/dev__values__dependents__service.jsonnet}
+\input{appendix/dev__values__programmatic_variables__main.dev.json}
+\input{appendix/dev__templates__config__app.jsonnet}
+\input{appendix/dev__templates__others__autodoc.mustache}
+\input{appendix/dev__templates__pdoc3__html.mako}
+\input{appendix/tests__integration__RestaurantERP_Test.php}
+\input{appendix/tests__runner.php}
+\input{appendix/docker__nginx__conf.d__default.conf}
+\input{appendix/docker__nginx__nginx.conf}
+\input{appendix/docker__php__Dockerfile}
+\input{appendix/docker__php__conf.d__custom.ini}
+\input{appendix/docs__CHANGELOG.md}
+\input{appendix/docs__DEMO-RUNBOOK.md}
+\input{appendix/docs__GETTING-STARTED.md}
+\input{appendix/docs__LATEX-DATA-PACK.md}
+\input{appendix/docs__LICENSE.md}
+\input{appendix/docs__NOTICE.md}
+\input{appendix/docs__SPECIFICATION.md}
+\input{appendix/docs__TEAM-ALLOCATION-TASKS.md}
+\input{appendix/docs__TEAM-ALLOCATION.md}
+\input{appendix/docs__TEAM-ONBOARDING-GUIDE.md}
+\input{appendix/docs__TEAM-TASK-QUEUE.md}
+\input{appendix/docs__dev__ai__agent-handoff.md}
+\input{appendix/docs__dev__ai__audit__branding-theming-report.md}
+\input{appendix/docs__dev__ai__audit__compliance-rubric-audit.md}
+\input{appendix/docs__dev__ai__audit__compliance-summary.json}
+\input{appendix/docs__dev__ai__audit__dict24-docs-wave.md}
+\input{appendix/docs__dev__ai__audit__dict24-green-r1.md}
+\input{appendix/docs__dev__ai__audit__dict24-green-r2.md}
+\input{appendix/docs__dev__ai__audit__dict24-green-r4.md}
+\input{appendix/docs__dev__ai__audit__dict24-green-r5.md}
+\input{appendix/docs__dev__ai__audit__dict24-green-team-fix-report.md}
+\input{appendix/docs__dev__ai__audit__dict24-phase6.md}
+\input{appendix/docs__dev__ai__audit__dict24-recon.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-r1.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-r2.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-r3.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-r4.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-r5.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-team-final.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-team-layer0-audit.md}
+\input{appendix/docs__dev__ai__audit__dict24-red-team-r2-re-audit.md}
+\input{appendix/docs__dev__ai__audit__iterative-green-r1.md}
+\input{appendix/docs__dev__ai__audit__iterative-red-r1.md}
+\input{appendix/docs__dev__ai__audit__iterative-red-r2.md}
+\input{appendix/docs__dev__ai__audit__justfile-diagnostics-report.md}
+\input{appendix/docs__dev__ai__audit__paper-restructure-report.md}
+\input{appendix/docs__dev__ai__audit__pii-scrub-and-reflections-report.md}
+\input{appendix/docs__dev__ai__audit__rules-reconciliation.md}
+\input{appendix/docs__dev__ai__philosophies-itec50-extracted.md}
+\input{appendix/docs__dev__ai__rubrics__dcit24-project-2.txt}
+\input{appendix/docs__dev__ai__rubrics__php-project-access-and-status.txt}
+\input{appendix/docs__dev__ai__rubrics__restaurant-reservation-system.txt}
+\input{appendix/docs__dev__ai__tasks.md}
+\input{appendix/docs__dev__audit__accessibility-report.md}
+\input{appendix/docs__dev__audit__database-performance.md}
+\input{appendix/docs__dev__ideas.md}
+\input{appendix/docs__dev__specifications__architecture.md}
+\input{appendix/docs__dev__specifications__contracts__database.contract.md}
+\input{appendix/docs__dev__specifications__contracts__rbac.contract.md}
+\input{appendix/docs__dev__testing-runbook.md}
+\input{appendix/docs__dev__theming-guide.md}
+\input{appendix/docs__dev__tooling.md}
+\input{appendix/docs__getting-started__README.md}
+\input{appendix/docs__getting-started__linux__installation.md}
+\input{appendix/docs__getting-started__linux__prerequisites.md}
+\input{appendix/docs__getting-started__linux__verification.md}
+\input{appendix/docs__getting-started__windows__ai-troubleshooting-prompts.md}
+\input{appendix/docs__getting-started__windows__installation.md}
+\input{appendix/docs__getting-started__windows__prerequisites.md}
+\input{appendix/docs__getting-started__windows__troubleshooting.md}
+\input{appendix/docs__getting-started__windows__wsl2-setup.md}
+\input{appendix/docs__licenses__MIT.md}
+\input{appendix/docs__specimens__screenshots__01_public_landing.html}
+\input{appendix/docs__specimens__screenshots__02_auth_login.html}
+\input{appendix/docs__specimens__screenshots__04_superadmin_dashboard.html}
+\input{appendix/docs__specimens__screenshots__05_superadmin_organizations.html}
+\input{appendix/docs__specimens__screenshots__06_superadmin_users.html}
+\input{appendix/docs__specimens__screenshots__07_superadmin_audit_logs.html}
+\input{appendix/docs__specimens__screenshots__08_admin_dashboard.html}
+\input{appendix/docs__specimens__screenshots__09_admin_users.html}
+\input{appendix/docs__specimens__screenshots__10_user_dashboard.html}
+\input{appendix/docs__specimens__screenshots__11_user_export.html}
+\input{appendix/docs__specimens__screenshots__12_health_probe.html}
+\input{appendix/docs__specimens__screenshots__13_diagnostics_sabotage.html}
+\input{appendix/docs__specimens__screenshots__html__01_public_landing_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__01_public_landing_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__01_public_landing_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__02_auth_login_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__02_auth_login_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__02_auth_login_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__03_auth_logout_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__03_auth_logout_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__03_auth_logout_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__04_superadmin_dashboard_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__04_superadmin_dashboard_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__04_superadmin_dashboard_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__05_superadmin_organizations_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__05_superadmin_organizations_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__05_superadmin_organizations_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__06_superadmin_users_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__06_superadmin_users_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__06_superadmin_users_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__07_superadmin_audit_logs_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__07_superadmin_audit_logs_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__07_superadmin_audit_logs_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__08_admin_dashboard_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__08_admin_dashboard_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__08_admin_dashboard_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__09_admin_users_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__09_admin_users_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__09_admin_users_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__10_user_dashboard_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__10_user_dashboard_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__10_user_dashboard_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__11_user_export_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__11_user_export_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__11_user_export_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__12_health_probe_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__12_health_probe_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__12_health_probe_tablet.html}
+\input{appendix/docs__specimens__screenshots__html__13_diagnostics_sabotage_desktop.html}
+\input{appendix/docs__specimens__screenshots__html__13_diagnostics_sabotage_mobile.html}
+\input{appendix/docs__specimens__screenshots__html__13_diagnostics_sabotage_tablet.html}
+\input{appendix/github__ISSUE_TEMPLATE__task_ticket.md}
+\input{appendix/github__PULL_REQUEST_TEMPLATE.md}
+\input{appendix/README.md}
+\input{appendix/CONTRIBUTING.md}
+\input{appendix/AGENTS.md}
+\input{appendix/CLAUDE.md}
+\input{appendix/justfile}
+\input{appendix/docker-compose.yaml}
+\input{appendix/docker-compose.example.yaml}
+\input{appendix/env.example}
+\input{appendix/htaccess}
+\input{appendix/pyproject.toml}
+\input{appendix/markdownlint.yaml}

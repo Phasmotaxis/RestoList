@@ -20,14 +20,37 @@ SCAN_ROOTS = [
     REPO_ROOT / "src",
     REPO_ROOT / "dev" / "tests",
     REPO_ROOT / "dev" / "scripts",
+    REPO_ROOT / "dev" / "values",
+    REPO_ROOT / "dev" / "templates",
+    REPO_ROOT / "tests",
+    REPO_ROOT / "docker",
+    REPO_ROOT / "docs",
+    REPO_ROOT / ".github",
+]
+
+# Repository-root files reproduced verbatim (boilerplate like LICENSE/.gitignore excluded).
+EXTRA_FILES = [
+    "README.md",
+    "CONTRIBUTING.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "justfile",
+    "docker-compose.yaml",
+    "docker-compose.example.yaml",
+    ".env.example",
+    ".htaccess",
+    "pyproject.toml",
+    ".markdownlint.yaml",
 ]
 
 # Text extensions safe to embed verbatim inside a listings environment.
 TEXT_EXTENSIONS = {
     ".php", ".sql", ".sh", ".ps1", ".py", ".css", ".js", ".svg",
     ".htaccess", ".xml", ".json", ".yaml", ".yml", ".txt", ".md",
+    ".html", ".htm", ".toml", ".ini", ".conf", ".cfg",
+    ".jsonnet", ".libsonnet", ".mustache", ".mako",
 }
-EXCLUDED_NAMES = {".DS_Store"}
+EXCLUDED_NAMES = {".DS_Store", ".gitkeep", "LICENSE", ".gitignore"}
 
 # Directory fragments that must never be emitted even if they match a text extension.
 EXCLUDED_PARTS = {"node_modules", ".git", "storage", "dist", "_minted"}
@@ -48,8 +71,16 @@ def iter_source_files() -> list[Path]:
                 continue
             ext = path.suffix.lower()
             name = path.name.lower()
-            if ext in TEXT_EXTENSIONS or name in {".htaccess", "dockerfile", "makefile"}:
+            if (
+                ext in TEXT_EXTENSIONS
+                or name
+                in {".htaccess", "dockerfile", "makefile", "justfile", ".env.example"}
+            ):
                 files.append(path)
+    for rel in EXTRA_FILES:
+        path = REPO_ROOT / rel
+        if path.is_file():
+            files.append(path)
     return files
 
 
@@ -127,7 +158,29 @@ def detect_role(rel: str) -> str:
         return "POSIX Shell Operations Script"
     if parts[:3] == ["dev", "scripts", "ps1"]:
         return "PowerShell Operations Script"
+    if parts[:2] == ["dev", "values"]:
+        return "Helm-Style Values Configuration"
+    if parts[:2] == ["dev", "templates"]:
+        return "Configuration / Documentation Template"
+    if parts[0] == "tests":
+        return "Integration Test Suite"
+    if parts[0] == "docker":
+        return "Container / Infrastructure Configuration"
+    if parts[0] == "docs":
+        if "specimens" in parts and path_suffix(rel) in {".html", ".htm"}:
+            return "Visual Specimen Snapshot (HTML)"
+        if parts[-1].endswith(".txt"):
+            return "Evaluation Rubric / Reference Text"
+        return "Project Documentation (Markdown)"
+    if parts[0] == ".github":
+        return "Repository Governance Template"
+    if "/" not in rel:
+        return "Repository Root Configuration / Documentation"
     return "Repository Source File"
+
+
+def path_suffix(rel: str) -> str:
+    return Path(rel).suffix.lower()
 
 
 def detect_language(rel: str) -> str:
@@ -208,7 +261,7 @@ def build_walkthrough(rel: str, path: Path, text: str, nlines: int) -> str:
 def slugify(rel: str) -> str:
     slug = rel.replace("/", "__")
     slug = re.sub(r"[^A-Za-z0-9_.\-]", "-", slug)
-    return slug
+    return slug.lstrip(".") or "root"
 
 
 def chapter_title(rel: str) -> str:

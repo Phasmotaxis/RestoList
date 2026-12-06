@@ -59,6 +59,47 @@ Programmatic comparison of \texttt{dict24\_resto\_erp.sql} against migrations 00
     \item \textbf{Secondary indexes.} Migrations add covering indexes absent from the base dump, including \texttt{idx\_org\_status\_time} on \texttt{reservations(org\_id, status, start\_at, end\_at)}, \texttt{idx\_org\_status\_position} on \texttt{waitlist\_entries}, and per-ledger \texttt{(org\_id, customer\_id, created\_at)} composites that accelerate running-balance aggregation.
 \end{enumerate}
 
+\section{Representative Seed Rows}
+\label{sec:dd_seed}
+The genesis dataset embedded at the foot of \texttt{dict24\_resto\_erp.sql} (lines~280--456) populates two contrasting tenants so that every feature flag, ledger, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative Seed Rows (Verbatim from \texttt{dict24\_resto\_erp.sql})}
+\label{tab:dd_seed_rows}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{2.7cm}X}
+\toprule
+\textbf{Relation} & \textbf{Representative Row} \\
+\midrule
+\texttt{roles} & \texttt{(4, 'FrontOfHouse', 8, 'Host and server managing reservations and tables')} \\
+\texttt{permissions} & \texttt{(5, 'RESERVATION\_MANAGE', 16, 'Full access to floor plan, tables, and reservations')} \\
+\texttt{tenants} & \texttt{('tenant-hiraya-001', 'Hiraya Bistro \& Farm-to-Table', 'hiraya-bistro', 1)} \\
+\texttt{org\_feature\_flags} & \texttt{('ff-hiraya-001', 'tenant-hiraya-001', 'enable\_floor\_plan', 1)}; Katipunan disables \texttt{enable\_inventory\_erp} and \texttt{enable\_deposits} to exercise flag gating \\
+\texttt{users} & \texttt{('usr-hiraya-kitchen', 'tenant-hiraya-001', 'kitchen@cvsu.edu.ph', '<bcrypt>', 'Chef Marco', 'Cruz', 16)} --- role\_mask~16 = Kitchen bit \\
+\texttt{login\_attempts} & \texttt{(1, 'ip', '192.168.1.105', 1763648530)} --- throttle-window evidence rows \\
+\texttt{org\_invites} & \texttt{('inv-001', 'tenant-hiraya-001', 'sommelier@hirayabistro.ph', 8, 'tok\_inv\_...', '2026-12-01 00:00:00', ...)} \\
+\texttt{dining\_zones} & \texttt{('zone-hiraya-patio', 'tenant-hiraya-001', 'Garden Patio', 24)} \\
+\texttt{dining\_tables} & \texttt{('tbl-h-09', 'tenant-hiraya-001', 'zone-hiraya-private', 'VIP-1', 12, 1, 7, 0)} --- 12\,guest non-combinable VIP table at grid (1,7) \\
+\texttt{ingredients} & \texttt{('ing-h-001', 'tenant-hiraya-001', 'Pork Belly (Liempo)', 'kg', 45.50, 15.00)} \\
+\texttt{menu\_items} & \texttt{('menu-h-001', 'tenant-hiraya-001', 'Sinigang na Baboy sa Sampalok', ..., 38000, 1, 'Pork, Gluten-Free', 'None')} --- PHP~380.00 as \texttt{38000} centavos \\
+\texttt{menu\_item\_recipes} & \texttt{('rec-001', 'menu-h-001', 'ing-h-001', 0.35)} --- BOM: 0.35\,kg pork per serving \\
+\texttt{purchase\_orders} & \texttt{('po-h-002', 'tenant-hiraya-001', 'ing-h-002', 30.00, 'pending', '2026-11-22 09:00:00', NULL)} \\
+\texttt{stock\_movements} & \texttt{('mov-h-002', 'tenant-hiraya-001', 'ing-h-001', -4.50, 'Daily kitchen consumption batch 2026-11-20', ...)} --- signed quantity delta \\
+\texttt{reservations} & \texttt{('res-demo-001', 'tenant-hiraya-001', 'usr-customer-001', 4, '2026-11-25 18:00:00', '2026-11-25 19:30:00', 'confirmed', 'Window seating requested; birthday dinner')} \\
+\texttt{reservation\_tables} & \texttt{('res-demo-001', 'tbl-h-01')} --- many-to-many allocation junction \\
+\texttt{reservation\_slots} & \texttt{('tenant-hiraya-001', 'tbl-h-01', '2026-11-25 18:00:00')} through \texttt{19:15:00} --- six 15-minute slots for a 90-minute booking \\
+\texttt{waitlist\_entries} & \texttt{('wl-demo-001', 'tenant-hiraya-001', 'usr-customer-001', 4, 'zone-hiraya-main', 1, 'waiting')} \\
+\texttt{deposit\_ledger} & \texttt{('dep-001', 'tenant-hiraya-001', 'usr-customer-001', 100000, 'hold', 'Deposit hold for VIP reservation res-demo-001')} --- PHP~1{,}000.00 hold \\
+\texttt{loyalty\_ledger} & \texttt{('loy-001', 'tenant-hiraya-001', 'usr-customer-001', 150, 'Points earned for dining reservation res-demo-001')} \\
+\texttt{reviews} & \texttt{('rev-001', 'tenant-hiraya-001', 'res-demo-001', 'usr-customer-001', 5, 'Exquisite Sinigang broth...', 1, 'Thank you Ana! ...', '2026-11-26 10:00:00')} --- pre-moderated 5-star review with owner reply \\
+\texttt{audit\_logs} & \texttt{('log-init-002', 'tenant-hiraya-001', 'usr-hiraya-admin', 'TENANT\_PROVISION', 'tenants', 'tenant-hiraya-001', ...)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three design properties of this dataset merit emphasis. First, the \texttt{reservation\_slots} rows demonstrate the 15-minute discretization invariant concretely: a 18:00--19:30 booking occupies exactly six contiguous slot rows, and the composite uniqueness of \texttt{(org\_id, table\_id, slot\_start\_utc)} is what makes double-booking structurally impossible. Second, the \texttt{deposit\_ledger} and \texttt{loyalty\_ledger} seeds contain only append-only journal entries --- there is no ``balance'' column anywhere in the schema, because balances are always derived by summation. Third, Katipunan Grill's disabled \texttt{enable\_inventory\_erp} and \texttt{enable\_deposits} flags provide the negative test fixture for every feature-gated route in Chapter~8.
+
 \section{Centavo and Integer Accounting Notes}
 \label{sec:dd_money}
 
