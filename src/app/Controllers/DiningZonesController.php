@@ -157,6 +157,7 @@ class DiningZonesController
      */
     public function store(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $body = $request->getBody();
@@ -239,6 +240,7 @@ class DiningZonesController
      */
     public function update(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $zoneId = (string) ($params['zone_id'] ?? $request->getParam('zone_id') ?? '');
@@ -305,6 +307,7 @@ class DiningZonesController
      */
     public function delete(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $zoneId = (string) ($params['zone_id'] ?? $request->getParam('zone_id') ?? '');

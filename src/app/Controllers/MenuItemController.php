@@ -180,6 +180,7 @@ class MenuItemController
      */
     public function toggle86(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_KITCHEN]);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $itemId = (string) ($params['item_id'] ?? $request->getParam('item_id') ?? '');
@@ -228,6 +229,7 @@ class MenuItemController
      */
     public function store(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $body = $request->getBody();
@@ -290,6 +292,7 @@ class MenuItemController
      */
     public function delete(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $itemId = (string) ($params['item_id'] ?? $request->getParam('item_id') ?? '');

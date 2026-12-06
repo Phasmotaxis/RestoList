@@ -126,6 +126,7 @@ class DepositPortalController
      */
     public function hold(Request $request, Response $response): void
     {
+        Session::verifyCsrf();
         $body = $request->getBody();
         $orgId = trim((string) ($body['org_id'] ?? $body['restaurant_id'] ?? ''));
 

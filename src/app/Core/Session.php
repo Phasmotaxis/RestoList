@@ -161,7 +161,8 @@ class Session
     public static function verifyCsrf(): void
     {
         $expected = (string) self::get('_csrf', '');
-        $submitted = (string) ($_POST['_csrf'] ?? '');
+        $submitted = $_POST['_csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+        $submitted = is_string($submitted) ? $submitted : '';
 
         if ($expected === '' || !hash_equals($expected, $submitted)) {
             http_response_code(403);

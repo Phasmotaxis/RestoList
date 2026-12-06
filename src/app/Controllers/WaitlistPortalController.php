@@ -8,6 +8,7 @@ use App\Core\Audit;
 use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
+use App\Core\Session;
 use App\Core\Validator;
 
 /**
@@ -87,6 +88,7 @@ class WaitlistPortalController
      */
     public function join(Request $request, Response $response): void
     {
+        Session::verifyCsrf();
         $orgId = $request->getParam('restaurant_id') ?? $request->getParam('id');
         $body = $request->getBody();
         $pdo = Database::getConnection();
@@ -247,6 +249,7 @@ class WaitlistPortalController
      */
     public function cancel(Request $request, Response $response): void
     {
+        Session::verifyCsrf();
         $token = $request->getParam('token') ?? $request->getParam('id');
         if (!$token) {
             $response->json(['error' => 'Waitlist token is required'], 400);

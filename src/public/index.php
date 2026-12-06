@@ -38,6 +38,7 @@ require_once __DIR__ . '/../app/Core/Validator.php';
 require_once __DIR__ . '/../app/Core/LoginThrottle.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 require_once __DIR__ . '/../app/Middleware/RoleMiddleware.php';
+require_once __DIR__ . '/../app/Middleware/CsrfMiddleware.php';
 require_once __DIR__ . '/../app/Controllers/AuthController.php';
 require_once __DIR__ . '/../app/Controllers/SuperAdminController.php';
 require_once __DIR__ . '/../app/Controllers/AdminController.php';
@@ -102,6 +103,7 @@ use App\Controllers\DepositPortalController;
 use App\Controllers\LoyaltyPortalController;
 use App\Controllers\ConciergeController;
 use App\Controllers\CustomerController;
+use App\Middleware\CsrfMiddleware;
 
 // Initialize Live Panel Sabotage Defense Kernel (global error/exception handler).
 ErrorHandler::register();
@@ -337,9 +339,18 @@ $router->get('/health', function (Request $req, Response $res): void {
 });
 
 // 13. Live Panel Sabotage Fault Trigger (SuperAdmin / Debug Defense Kernel Test).
+// Gated behind APP_DEBUG=true (exact match, ErrorHandler convention): returns 404 in production.
 $router->get('/diagnostics/sabotage', function (Request $req, Response $res): void {
+    if (getenv('APP_DEBUG') !== 'true') {
+        $res->setStatusCode(404);
+        require_once __DIR__ . '/../app/Views/errors/404.php';
+        return;
+    }
     throw new \RuntimeException('Diagnostic Sabotage Test: Deliberate fault triggered to verify EIMS Defense Kernel error shield.');
 });
+
+// Universal CSRF gate: verify session token on every state-changing request before dispatch.
+CsrfMiddleware::handle();
 
 // Resolve request path/method and dispatch to matched handler.
 $router->resolve($request, $response);

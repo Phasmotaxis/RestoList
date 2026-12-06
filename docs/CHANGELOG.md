@@ -15,8 +15,17 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Security
+
+- Added universal `App\Middleware\CsrfMiddleware` (`src/app/Middleware/CsrfMiddleware.php`) enforcing per-session CSRF token validation on every state-changing request (POST/PUT/PATCH/DELETE) before route dispatch, accepting `_csrf` POST fields or the `X-CSRF-Token` header with `hash_equals()` comparison, logging rejections to the audit trail, and rendering HTTP 403 on failure.
+- Extended `Session::verifyCsrf()` to also accept the `X-CSRF-Token` header for JSON/AJAX clients, and added `Session::verifyCsrf()` defense-in-depth calls to all POST handlers across DiningZones, DiningTables, Waitlist, MenuItem, StaffRBAC, Restaurant, ReviewModeration, ReviewSubmission, WaitlistPortal, and DepositPortal controllers.
+- Added `_csrf` hidden fields to all remaining POST forms (customer booking, booking confirmation cancel, restaurant review, waitlist join/cancel) and a `csrf-token` meta tag plus `window.eimsFetch` header-injecting fetch wrapper (`src/public/assets/js/app.js`).
+- Gated `/diagnostics/sabotage` behind `APP_DEBUG === 'true'`; the route now returns HTTP 404 in production builds.
+- Removed the dead duplicate Wave-1 services bundle and unused `AuditLogger` service (audit logging consolidated onto `App\Core\Audit`).
+
 ### Added
 
+- Added `src/database/seeds/002_eval_users.sql` seeding the documented evaluation tenants (Hiraya Bistro, Katipunan Grill) and six role-masked demo users; `dev/scripts/py/migrate.py` now applies every `*.sql` file in `src/database/seeds/` in sorted order for both MySQL and SQLite fallback.
 - Added multi-tenant branding and theming engine (`TASK-022`) featuring modular CSS custom property stylesheets for Personal Platform (`src/public/assets/css/themes/lyra.css`), Filipiniana Heritage (`src/public/assets/css/themes/hiraya.css` for Hiraya Bistro), and Rustic Smokehouse (`src/public/assets/css/themes/katipunan.css` for Katipunan Grill).
 - Implemented dynamic tenant theme resolution cascade in `src/app/Views/layouts/header.php` evaluating user cookie overrides, authenticated session tenant context (`tenant-hiraya-001`, `tenant-katipunan-002`), request URI patterns, and platform defaults.
 - Added accessible zero-dependency live stage theme switcher in global navigation header (`src/public/assets/css/theme-engine.js` and `src/app/Views/layouts/header.php`) with dual persistence in `localStorage` and `theme` cookie (`SameSite=Lax; max-age=31536000`) enabling real-time presentation switching without page reload.

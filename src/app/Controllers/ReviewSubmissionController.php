@@ -113,6 +113,7 @@ class ReviewSubmissionController
      */
     public function create(Request $request, Response $response): void
     {
+        Session::verifyCsrf();
         $body = $request->getBody();
         $pdo = Database::getConnection();
 

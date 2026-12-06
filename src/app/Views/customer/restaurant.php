@@ -106,6 +106,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
     <h4>Leave a Review</h4>
     <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="review-form">
+        <?= \App\Core\Session::csrfField() ?>
         <input type="hidden" name="org_id" value="<?= htmlspecialchars($restaurantData['id'], ENT_QUOTES, 'UTF-8') ?>">
         <div class="grid-form">
             <div class="form-group">

@@ -93,14 +93,15 @@ def seed_mysql(env: dict) -> bool:
     password = env.get("DB_PASS", "eims_password")
     dbname = env.get("DB_NAME", "eims_db")
 
-    seed_file = SEEDS_DIR / "init_seed.sql"
-    if not seed_file.exists():
-        print(f"[WARN] Seed file not found: {seed_file}")
+    seed_files = sorted(SEEDS_DIR.glob("*.sql"))
+    if not seed_files:
+        print(f"[WARN] No seed files found in {SEEDS_DIR}")
         return False
 
-    if not run_mysql_file(seed_file, user, password, dbname):
-        return False
-    print("[SUCCESS] Initial seed data loaded successfully into MySQL.")
+    for seed_file in seed_files:
+        if not run_mysql_file(seed_file, user, password, dbname):
+            return False
+    print("[SUCCESS] All seed data loaded successfully into MySQL.")
     return True
 
 
@@ -149,17 +150,18 @@ def check_sqlite_fallback(env: dict, migrate_sqlite: bool = False, seed_sqlite: 
         table_count = cursor.fetchone()[0]
 
     if seed_sqlite:
-        seed_file = SEEDS_DIR / "init_seed.sql"
-        if seed_file.exists():
+        seed_files = sorted(SEEDS_DIR.glob("*.sql"))
+        if seed_files:
             print(f"[INFO] Ensuring baseline seed data loaded into {target_db.relative_to(REPO_ROOT)}...")
-            with open(seed_file, "r", encoding="utf-8") as f:
-                content = f.read()
-            statements = [s.strip() for s in content.split(";") if s.strip()]
-            for stmt in statements:
-                try:
-                    cursor.execute(stmt)
-                except Exception:
-                    pass
+            for seed_file in seed_files:
+                with open(seed_file, "r", encoding="utf-8") as f:
+                    content = f.read()
+                statements = [s.strip() for s in content.split(";") if s.strip()]
+                for stmt in statements:
+                    try:
+                        cursor.execute(stmt)
+                    except Exception:
+                        pass
             conn.commit()
 
     cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name;")

@@ -2044,6 +2044,13 @@ registerTest(
 // RUN ALL TESTS & REPORT COVERAGE
 // ============================================================================
 
+// Deterministic CSRF token pair for direct controller invocations.
+// The global CsrfMiddleware is bypassed when tests call handlers in-process,
+// so Session::verifyCsrf() inside controllers needs a matching session/POST token.
+require_once SRC_DIR . '/app/Core/Session.php';
+\App\Core\Session::set('_csrf', 'test-runner-csrf-token');
+$_POST['_csrf'] = 'test-runner-csrf-token';
+
 echo "\n";
 echo "================================================================================\n";
 echo "EIMS INTEGRATION TEST SUITE — Restaurant ERP Multi-Tenant Platform\n";
