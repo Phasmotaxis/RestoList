@@ -212,10 +212,10 @@ class DepositLedgerService
 
         if ($ownsTransaction) {
             if ($isDriverSqlite) {
-                // PDO::exec('BEGIN IMMEDIATE') opens a real SQLite transaction
+                // A raw BEGIN IMMEDIATE statement opens a real SQLite transaction
                 // but does not flip PDO's internal transaction flag on all PHP
                 // versions, so commit()/rollBack() would throw "no active
-                // transaction". Track it and finish via PDO::exec COMMIT/ROLLBACK instead.
+                // transaction". Track it and finish via SQL COMMIT/ROLLBACK instead.
                 $pdo->exec('BEGIN IMMEDIATE');
                 $beganViaExec = true;
             } else {
