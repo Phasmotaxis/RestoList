@@ -220,10 +220,7 @@ class TableAllocator
             $pdo->prepare('UPDATE reservations SET status = ?, updated_at = ? WHERE id = ?')
                 ->execute(['cancelled', $nowUtc, $reservationId]);
 
-            // Delete slot bucket entries for this reservation (clean up via join to reservation_tables).
-            $pdo->prepare(
-                'DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN (SELECT rs.org_id, rs.table_id, rs.slot_start_utc FROM reservation_slots rs INNER JOIN reservation_tables rt ON rs.table_id = rt.table_id WHERE rt.reservation_id = ?)'
-            )->execute([$reservationId]);
+            self::deleteReservationSlots($pdo, $reservationId);
 
             if ($ownsTransaction) {
                 $pdo->commit();
@@ -263,10 +260,7 @@ class TableAllocator
             $pdo->prepare('UPDATE reservations SET status = ?, updated_at = ? WHERE id = ?')
                 ->execute(['completed', $nowUtc, $reservationId]);
 
-            // Delete slot bucket entries for this reservation (clean up via join to reservation_tables).
-            $pdo->prepare(
-                'DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN (SELECT rs.org_id, rs.table_id, rs.slot_start_utc FROM reservation_slots rs INNER JOIN reservation_tables rt ON rs.table_id = rt.table_id WHERE rt.reservation_id = ?)'
-            )->execute([$reservationId]);
+            self::deleteReservationSlots($pdo, $reservationId);
 
             if ($ownsTransaction) {
                 $pdo->commit();
@@ -310,6 +304,48 @@ class TableAllocator
         $snapped = clone $time;
         $snapped->setTimestamp($ts);
         return $snapped;
+    }
+
+    /**
+     * Delete the 15-minute slot buckets owned by a reservation.
+     *
+     * Two-step portable delete: MySQL rejects DELETE ... WHERE ... IN (SELECT ...)
+     * against the same target table (error 1093), so slot tuples are selected first
+     * and then deleted by literal key tuples. The reservation time window is applied
+     * so slots belonging to other reservations on the same table are preserved.
+     *
+     * @param \PDO $pdo Active connection inside the caller's transaction.
+     * @param string $reservationId Reservation primary key.
+     *
+     * @return void
+     */
+    private static function deleteReservationSlots(\PDO $pdo, string $reservationId): void
+    {
+        $slotStmt = $pdo->prepare(
+            'SELECT rs.org_id, rs.table_id, rs.slot_start_utc
+             FROM reservation_slots rs
+             INNER JOIN reservation_tables rt ON rs.table_id = rt.table_id
+             INNER JOIN reservations r ON r.id = rt.reservation_id
+             WHERE rt.reservation_id = ? AND rs.org_id = r.org_id AND rs.slot_start_utc >= r.start_at AND rs.slot_start_utc < r.end_at'
+        );
+        $slotStmt->execute([$reservationId]);
+        $tuples = $slotStmt->fetchAll();
+
+        if (empty($tuples)) {
+            return;
+        }
+
+        $placeholders = implode(',', array_fill(0, count($tuples), '(?,?,?)'));
+        $flat = [];
+        foreach ($tuples as $tuple) {
+            $flat[] = $tuple['org_id'];
+            $flat[] = $tuple['table_id'];
+            $flat[] = $tuple['slot_start_utc'];
+        }
+
+        $pdo->prepare(
+            "DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN ({$placeholders})"
+        )->execute($flat);
     }
 
     /**
