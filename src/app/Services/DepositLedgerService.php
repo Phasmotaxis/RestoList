@@ -208,14 +208,35 @@ class DepositLedgerService
         $pdo = Database::getConnection();
         $isDriverSqlite = (Database::getDriverName() === 'sqlite');
         $ownsTransaction = !$pdo->inTransaction();
+        $beganViaExec = false;
 
         if ($ownsTransaction) {
             if ($isDriverSqlite) {
+                // PDO::exec('BEGIN IMMEDIATE') opens a real SQLite transaction
+                // but does not flip PDO's internal transaction flag on all PHP
+                // versions, so commit()/rollBack() would throw "no active
+                // transaction". Track it and finish via PDO::exec COMMIT/ROLLBACK instead.
                 $pdo->exec('BEGIN IMMEDIATE');
+                $beganViaExec = true;
             } else {
                 $pdo->beginTransaction();
             }
         }
+
+        $commitTxn = static function () use ($pdo, $beganViaExec): void {
+            if ($beganViaExec) {
+                $pdo->exec('COMMIT');
+            } else {
+                $pdo->commit();
+            }
+        };
+        $rollbackTxn = static function () use ($pdo, $beganViaExec): void {
+            if ($beganViaExec) {
+                $pdo->exec('ROLLBACK');
+            } else {
+                $pdo->rollBack();
+            }
+        };
 
         try {
             // For MySQL, issue SELECT FOR UPDATE to acquire pessimistic row lock
@@ -228,8 +249,8 @@ class DepositLedgerService
 
             $currentBalance = self::getBalance($orgId, $customerId);
             if ($amountCentavos > $currentBalance) {
-                if ($ownsTransaction && $pdo->inTransaction()) {
-                    $pdo->rollBack();
+                if ($ownsTransaction && ($beganViaExec || $pdo->inTransaction())) {
+                    $rollbackTxn();
                 }
                 throw new InvalidArgumentException(
                     "Deposit deduction ({$amountCentavos} centavos) exceeds current held balance ({$currentBalance} centavos)"
@@ -238,12 +259,12 @@ class DepositLedgerService
 
             $ledgerId = self::recordLedgerEntry($orgId, $customerId, -$amountCentavos, $action, $reason);
             if ($ownsTransaction) {
-                $pdo->commit();
+                $commitTxn();
             }
             return $ledgerId;
         } catch (\Throwable $e) {
-            if ($ownsTransaction && $pdo->inTransaction()) {
-                $pdo->rollBack();
+            if ($ownsTransaction && ($beganViaExec || $pdo->inTransaction())) {
+                $rollbackTxn();
             }
             throw $e;
         }
