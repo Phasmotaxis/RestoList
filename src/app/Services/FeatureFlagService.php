@@ -140,6 +140,20 @@ class FeatureFlagService
     }
 
     /**
+     * Flush the entire in-memory flag cache.
+     *
+     * Used when the underlying database connection is reset (e.g. test isolation
+     * or failover) so stale flag state cannot leak across databases.
+     *
+     * @return void
+     */
+    public static function flushAll(): void
+    {
+        self::$cache = [];
+        self::$cacheTime = [];
+    }
+
+    /**
      * Manually clear cache (test isolation or forced invalidation).
      *
      * Clears all cache entries for $orgId, or a specific flag within the org if $flagName is provided.
