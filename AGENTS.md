@@ -45,6 +45,13 @@ Maintain the documentation triad in lockstep with all architectural and feature 
 
 ---
 
+## 5. Forbidden Tooling, Audio Safety & DPA 2012 Pseudonymity
+1. **Audio Safety Policy**: `orca` / `/usr/bin/orca` is our active multi-agent orchestrator IDE/CLI — NEVER kill, stop, mask, shadow, `chmod`, or disable it or its `~/.local/bin/orca` symlink under any circumstances. ONLY GNOME accessibility speech/TTS daemons are banned: NEVER invoke `speech-dispatcher`, `spd-say`, `sd_espeak-ng`, `espeak`, `espeak-ng`, `festival`, or `flite`, and NEVER enable screen-reader/TTS settings (`org.gnome.desktop.a11y.applications screen-reader-enabled`, `org.gnome.desktop.interface toolkit-accessibility`, `org.gnome.settings-daemon.plugins.media-keys screenreader`). speech-dispatcher is masked via `systemctl --user mask`; TTS binaries are stubbed in `~/.local/bin/`.
+2. **Agent Runtime**: All orchestration and L3 fan-out MUST use Devin agents (managed Devin sessions / parallel Devin subagents in isolated git worktrees). NEVER dispatch `claude` or `codex` agents.
+3. **DPA 2012 Pseudonymity (RA 10173)**: NEVER write or retain any team member's legal/government name or legal-name-derived email anywhere in source, `docs/`, `README.md`, `paper/`, `database/`, seeds, or Git history. Attribution uses strictly: **Lyra Phasma** (`@lyraphasma`, GitHub `whinee`, `whinee@users.noreply.github.com`), **Yani** (`orewayani`), **arezione**, **eyaa_b** (`eyaaab`), **Shiella** (`ella-shiella`), **zylin** (`cesszi`), **xxza** (`xxzaazxx`), **chyi** (`adoboenthusiast`). Local git identity MUST be `Lyra Phasma <whinee@users.noreply.github.com>`.
+
+---
+
 ## Codified Project Philosophies (Adapted from ITEC50 Practical)
 
 The following 10 master engineering invariants are derived from the ITEC50 Practical codebase and govern all development in this repository:
