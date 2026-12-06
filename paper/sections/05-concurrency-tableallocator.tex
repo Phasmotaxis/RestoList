@@ -1,0 +1,263 @@
+\chapter{Concurrency Control and the TableAllocator}
+\label{chap:concurrency}
+
+\section{The Concurrency Problem in Reservation Systems}
+\label{sec:cc_problem}
+
+Reservation allocation is a resource-allocation problem under adversarial timing. Formally, we model the dining room of tenant $o$ as a set of tables $T_o = \{t_1, \ldots, t_n\}$, each a temporal resource that can serve at most one party per instant. A booking request is a tuple $(o, T' \subseteq T_o, [s, e), p)$ where $T'$ is the requested table set, $[s,e)$ is the service interval, and $p$ is party size. Correctness demands two properties:
+
+\begin{enumerate}
+    \item \textbf{No double-booking (safety).} No two \emph{active} reservations may hold overlapping intervals on the same table.
+    \item \textbf{Atomic multi-table allocation (atomicity).} A request for $|T'| > 1$ either secures every table in $T'$ for the whole interval or secures none.
+\end{enumerate}
+
+The naive implementation --- \texttt{SELECT} to check overlap, then \texttt{INSERT} --- fails under concurrency because the check and the write are not atomic. This is the classic check-then-act race, a special case of the serializability anomalies catalogued by \parencite{papadimitriou1979serializability, bernstein1987concurrency}. We reproduce the interleaving that breaks it:
+
+\begin{itemize}
+    \item \textbf{T1} (party of 4, table A, 18:00--19:00): \texttt{SELECT COUNT(*) ... WHERE overlap} $\to 0$. Decides free.
+    \item \textbf{T2} (party of 2, table A, 18:30--19:30): \texttt{SELECT COUNT(*) ...} $\to 0$. Also decides free (T1 has not committed).
+    \item \textbf{T1} commits. \textbf{T2} commits. Table A now hosts two overlapping parties --- a physical impossibility rendered as a data reality.
+\end{itemize}
+
+Under MySQL's default \texttt{REPEATABLE READ}, this anomaly is a write skew variant: both transactions read a consistent snapshot and neither sees the other's uncommitted insert. Application-level locking could fix it, but only if every writer cooperates perfectly --- and only within one process. We therefore move the guarantee into the storage engine, where it cannot be bypassed.
+
+\section{Design: Two Complementary Mechanisms}
+\label{sec:cc_design}
+
+EIMS attacks the problem on two independent layers, each sufficient in principle and mutually reinforcing in practice:
+
+\begin{enumerate}
+    \item \textbf{Temporal discretization.} Reservation intervals are snapped to a lattice of 15-minute buckets; occupancy of a table during a booking is represented as a set of atomic slot rows, each guarded by a composite uniqueness constraint.
+    \item \textbf{Pessimistic serialization.} The allocation transaction acquires driver-appropriate locks before checking conflicts: \texttt{SELECT ... FOR UPDATE} row locks on MySQL, implicit write-serialization via \texttt{BEGIN IMMEDIATE} on SQLite3.
+\end{enumerate}
+
+The combination is deliberate. Discretization alone leaves a residual race (two transactions could still both attempt to insert the same slot row --- the unique index catches it, but the loser must be handled gracefully). Locking alone leaves a semantic gap (locks protect rows, not time intervals). Together, the unique constraint is the \emph{correctness floor} --- it makes double-booking a constraint violation rather than a possibility --- while locking is the \emph{liveness and UX layer} that serializes contenders so the loser receives a clean ``slot conflict'' instead of an opaque deadlock or a retry storm.
+
+\begin{keyidea}
+The deepest design decision is that correctness lives in the schema, not the algorithm. \texttt{TableAllocator} could contain bugs --- it does, we will show the honest edges --- and double-booking would still be impossible because the storage engine refuses the second slot row. The PHP code's job is to make conflicts rare, orderly, and legible; the constraint's job is to make them harmless.
+\end{keyidea}
+
+\section{Time-Slot Discretization}
+\label{sec:cc_discretization}
+
+\subsection{Formal Definition}
+\label{sec:cc_formal}
+
+Let the slot quantum be $\Delta = 15$ minutes and the slot lattice be
+\[
+\mathcal{S} = \{\, k\Delta \;:\; k \in \mathbb{Z}_{\ge 0} \,\} \quad \text{(UTC-aligned)}.
+\]
+
+\begin{definition}[Slot Bucketization]
+For a reservation interval $[s, e)$ with $s, e \in \mathbb{R}_{\ge 0}$ (seconds since epoch, UTC), the occupied slot set is
+\[
+\mathrm{Slots}(s,e) = \{\, \lfloor s/\Delta \rfloor \Delta,\; \lfloor s/\Delta \rfloor \Delta + \Delta,\; \ldots,\; \lfloor (e-\epsilon)/\Delta \rfloor \Delta \,\}
+\]
+i.e., every lattice point $\sigma \in \mathcal{S}$ with $s \le \sigma < e$. In implementation, \texttt{getSlotBuckets()} iterates a \texttt{DateTime} cursor from $s$ while \texttt{current < end}, appending each cursor value and advancing by \texttt{PT15M}.
+\end{definition}
+
+Two properties make this discretization safe rather than lossy:
+
+\begin{enumerate}
+    \item \textbf{Endpoint snapping.} All reservation bounds are snapped to lattice points at input validation, so $s, e \in \mathcal{S}$ and the bucket set is exact: $|\mathrm{Slots}(s,e)| = (e-s)/\Delta$.
+    \item \textbf{Half-open coverage.} The interval $[s,e)$ covers exactly the buckets starting at $s, s{+}\Delta, \ldots, e{-}\Delta$. A reservation ending at 19:00 does not claim the 19:00 bucket, so a 19:00 seating can immediately follow --- matching real restaurant turnover.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.55cm, y=1cm, every node/.style={font=\scriptsize}]
+    % timeline axis
+    \draw[flow] (0,0) -- (14,0) node[right, lbl]{time (UTC)};
+    % lattice ticks every 1.5cm = 15 min
+    \foreach \x/\t in {0/17:00,1.5/17:15,3/17:30,4.5/17:45,6/18:00,7.5/18:15,9/18:30,10.5/18:45,12/19:00,13.5/19:15} {
+        \draw[slateGray] (\x,-0.12) -- (\x,0.12);
+        \node[lbl, below=0.15cm] at (\x,-0.05) {\t};
+    }
+    % reservation A 18:00-19:00 -> slots at 18:00,18:15,18:30,18:45
+    \fill[accentBlue!25] (6,0.25) rectangle (12,0.75);
+    \foreach \x in {6,7.5,9,10.5} { \draw[accentBlue, thick] (\x,0.25) rectangle ++(1.4,0.5); }
+    \node[lbl, above] at (9,0.8) {Reservation A: 18:00--19:00 (4 slots/table)};
+    % reservation B 19:00-20:00
+    \fill[accentTeal!25] (12,1.05) rectangle (15,1.55);
+    \foreach \x in {12,13.5} { \draw[accentTeal, thick] (\x,1.05) rectangle ++(1.4,0.5); }
+    \node[lbl, above] at (13.5,1.6) {Reservation B: 19:00--20:00 --- no overlap, shares boundary};
+    % overlap example C 18:30-19:15
+    \fill[dangerRed!20] (9,-0.85) rectangle (13.5,-0.35);
+    \foreach \x in {9,10.5,12} { \draw[dangerRed, thick] (\x,-0.85) rectangle ++(1.4,0.5); }
+    \node[lbl, below] at (11.25,-0.9) {Reservation C: 18:30--19:15 overlaps A on 18:30, 18:45 buckets};
+\end{tikzpicture}
+\caption{Slot discretization on the 15-minute UTC lattice. Occupancy is a set of atomic buckets; half-open intervals $[s,e)$ share boundaries without conflict (A and B) while genuine overlaps collide on shared buckets (A and C).}
+\label{fig:cc_slots}
+\end{figure}
+
+\subsection{Worked Example}
+\label{sec:cc_example}
+
+Consider a party of 6 booking tables T2+T3 (combinable) from 18:00 to 19:30 UTC on a Friday. Snapped bounds: $s = 18{:}00$, $e = 19{:}30$. The bucket set is
+\[
+\mathrm{Slots} = \{18{:}00,\; 18{:}15,\; 18{:}30,\; 18{:}45,\; 19{:}00,\; 19{:}15\},
+\]
+six buckets $\times$ two tables $= 12$ rows inserted into \texttt{reservation\_slots} inside one transaction. A subsequent party requesting T3 at 19:15--20:00 collides on buckets $\{19{:}15\}$ only for the overlapping portion; a party requesting T3 at 19:30--20:30 finds all buckets free and proceeds. The lattice makes partial overlaps precise: conflicts are detected per-bucket, not per-reservation.
+
+\section{The TableAllocator Algorithm}
+\label{sec:cc_algorithm}
+
+\texttt{App\textbackslash Services\textbackslash TableAllocator::allocateReservation()} implements the allocation as a single database transaction with the following phases, shown in \cref{fig:cc_flow} and listed in \cref{lst:cc_pseudocode}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm, every node/.style={font=\scriptsize}]
+    \node[entroot, text width=3cm] (begin) {BEGIN TRANSACTION};
+    \node[ent, text width=3.4cm, below=of begin] (sort) {1.~Sort table IDs\\(deterministic lock order)};
+    \node[ent, text width=3.4cm, below=of sort] (lock) {2.~Layer 1: acquire locks\\MySQL: \texttt{FOR UPDATE}\\SQLite: \texttt{BEGIN IMMEDIATE}};
+    \node[ent, text width=3.4cm, below=of lock] (check) {3.~Overlap check on\\active reservations};
+    \node[ent, text width=3.4cm, below=of check] (slots) {4.~Layer 2: insert slot rows\\(UNIQUE arbitrates)};
+    \node[ent, text width=3.4cm, below=of slots] (write) {5.~Insert reservation +\\junction rows};
+    \node[ent, text width=3.0cm, below=of write, fill=cvsuGreen!10, draw=cvsuGreen] (commit) {COMMIT};
+    \node[ent, text width=3.0cm, right=2.2cm of check, draw=dangerRed] (fail) {ROLLBACK + throw};
+    \draw[flow] (begin) -- (sort);
+    \draw[flow] (sort) -- (lock);
+    \draw[flow] (lock) -- (check);
+    \draw[flow] (check) -- (slots);
+    \draw[flow] (slots) -- (write);
+    \draw[flow] (write) -- (commit);
+    \draw[flowdanger] (check.east) -- (fail.west);
+    \draw[flowdanger] (slots.east) |- (fail.east);
+    \draw[flowdanger] (lock.east) |- (fail.east);
+\end{tikzpicture}
+\caption{\texttt{allocateReservation()} transaction phases. Any exception triggers rollback; the unique constraint converts races into caught \texttt{PDOException}s rather than corrupt state.}
+\label{fig:cc_flow}
+\end{figure}
+
+\begin{lstlisting}[language=PHPStrict, caption={Pseudocode of the allocation algorithm, faithful to \texttt{TableAllocator.php}.}, label={lst:cc_pseudocode}]
+function allocateReservation(orgId, tableIds, startAt, endAt, partySize, ...):
+    if empty(tableIds): throw
+    pdo.beginTransaction()
+    try:
+        sortedIds = sort(tableIds)               // deterministic order
+        if driver == mysql:
+            SELECT id FROM dining_tables
+             WHERE org_id=? AND id IN (sortedIds) FOR UPDATE
+        // sqlite: BEGIN IMMEDIATE already serialized writers
+        for each tableId in tableIds:
+            if exists active reservation overlapping [startAt,endAt):
+                throw "Double-booking detected"
+        slots = bucketize(startAt, endAt, 15min)
+        for each tableId, for each slot:
+            INSERT INTO reservation_slots (org_id, table_id, slot_start_utc)
+            // UNIQUE(org_id,table_id,slot_start_utc) arbitrates races
+        INSERT INTO reservations (..., status='pending', ...)
+        for each tableId: INSERT INTO reservation_tables (...)
+        pdo.commit()
+    catch:
+        pdo.rollBack(); throw
+\end{lstlisting}
+
+\subsection{Two-Layer Locking}
+\label{sec:cc_two_layer}
+
+\paragraph{Layer 1 --- driver-aware mutual exclusion.} On MySQL/InnoDB, \texttt{SELECT ... FOR UPDATE} acquires exclusive row locks on the candidate \texttt{dining\_tables} rows for the transaction's duration. Concurrent allocators requesting overlapping table sets serialize at this point: the second waits until the first commits or rolls back, then re-reads and proceeds. On SQLite3, the database permits only one writer at a time; \texttt{Database::getConnection()} connections begin transactions that SQLite promotes to \texttt{BEGIN IMMEDIATE} semantics on first write, serializing writers file-wide. The branch is two lines of PHP and the entire driver divergence of the locking layer.
+
+\paragraph{Layer 2 --- constraint arbitrated uniqueness.} Even with Layer~1 locks, the slot inserts are the correctness floor: the composite primary key \texttt{(org\_id, table\_id, slot\_start\_utc)} makes each \texttt{INSERT} an atomic test-and-set. If a race ever slips past Layer~1 (e.g., a code path that forgets to lock, a future refactor, a manual SQL session), the database still refuses the duplicate and the allocator converts the \texttt{UNIQUE} violation into a clean \texttt{Slot conflict} exception with full rollback.
+
+\subsection{Deadlock Prevention by Deterministic Ordering}
+\label{sec:cc_deadlock}
+
+Multi-table allocation introduces a classic deadlock hazard: T1 locks tables \{A,B\}, T2 locks \{B,A\}, each waits for the other. EIMS eliminates the cycle structurally by sorting \texttt{tableIds} lexicographically before locking, so every transaction acquires locks in the same global order. This is the standard ordered-locking discipline: if all transactions acquire shared resources in a consistent total order, circular wait --- one of the four Coffman deadlock conditions \parencite{bernstein1987concurrency} --- cannot arise. We state it as an invariant:
+
+\begin{invariantbox}[title={Invariant CC-1: Consistent Lock Ordering}]
+For any two concurrent \texttt{allocateReservation} calls, the sequence of \texttt{dining\_tables} rows locked by each transaction is a subsequence of the same globally sorted order. Consequently no circular wait exists and deadlock-freedom holds for the locking layer.
+\end{invariantbox}
+
+\section{Formal Correctness Argument}
+\label{sec:cc_proof}
+
+We now state and prove the central guarantee. The proof is deliberately elementary --- the construction was chosen so that correctness is checkable by inspection rather than by heavy machinery --- but it is a proof, not a assurance argument.
+
+\begin{definition}[Active Reservation]
+A reservation $r$ is \emph{active} at time $\tau$ iff $r.\text{status} \in \{\texttt{pending}, \texttt{confirmed}, \texttt{seated}\}$ and $r.\text{start\_at} \le \tau < r.\texttt{end\_at}$. Non-active statuses (\texttt{completed}, \texttt{cancelled}, \texttt{no-show}) release their slots transactionally.
+\end{definition}
+
+\begin{definition}[Coverage]
+A committed reservation $r$ with interval $[s,e)$ \emph{covers} table $t$ at bucket $\sigma \in \mathrm{Slots}(s,e)$ iff a row $(o, t, \sigma) \in \texttt{reservation\_slots}$ exists. Because slot rows are deleted exactly when a reservation leaves the active set (\texttt{cancelReservation}, \texttt{completeReservation}), coverage coincides with active occupancy at bucket granularity.
+\end{definition}
+
+\begin{theorem}[No Double-Booking]
+\label{thm:no_double_booking}
+After any sequence of committed \texttt{allocateReservation}, \texttt{cancelReservation}, and \texttt{completeReservation} operations, no table $t$ of tenant $o$ is covered at the same bucket $\sigma$ by two distinct active reservations.
+\end{theorem}
+
+\begin{proof}
+Proceed by induction on the number of committed allocation transactions.
+
+\emph{Base case.} With zero allocations, \texttt{reservation\_slots} contains no rows for tenant $o$; the property holds vacuously.
+
+\emph{Inductive step.} Assume the property holds before transaction $T$ commits, and consider what $T$ does.
+
+\textbf{Case 1: $T$ is an allocation.} $T$ inserts slot rows only for buckets in $\mathrm{Slots}(s,e)$ across its table set $T'$. Suppose for contradiction that after commit, table $t \in T'$ is covered at bucket $\sigma \in \mathrm{Slots}(s,e)$ by another active reservation $r' \neq r_T$. Then a row $(o,t,\sigma)$ must exist belonging to $r'$. But $T$'s insert of $(o,t,\sigma)$ would violate \texttt{PRIMARY KEY (org\_id, table\_id, slot\_start\_utc)} --- two rows cannot share the key. Since $T$ committed, its inserts succeeded, so no such pre-existing row existed at insert time. Could $r'$ have inserted $(o,t,\sigma)$ \emph{after} $T$'s insert but \emph{before} $T$'s commit? On MySQL, Layer~1 holds exclusive locks on all rows of $T'$ for the transaction duration; $r'$'s own Layer~1 lock attempt on $t$ blocks until $T$ commits, serializing the two transactions. On SQLite, the single-writer model serializes them outright. In either engine, the second inserter observes the first's committed rows and its slot insert fails the unique check, rolling back. Hence no second covering row can exist. \hfill$\square$
+
+\textbf{Case 2: $T$ is a cancellation or completion.} These operations only \emph{delete} slot rows (via the join-delete in \texttt{cancelReservation}/\texttt{completeReservation}) and flip status. Deletion cannot create a second covering row; it can only remove coverage. The property is preserved. \hfill$\square$
+
+\textbf{Case 3: $T$ fails.} Rollback restores the pre-transaction state; the inductive hypothesis applies unchanged. \hfill$\square$
+
+By induction, the property holds after every committed operation sequence. \hfill$\blacksquare$
+\end{proof}
+
+\begin{corollary}[Interval-Level Safety]
+No two active reservations on the same table have overlapping service intervals $[s_1,e_1) \cap [s_2,e_2) \neq \emptyset$.
+\end{corollary}
+
+\begin{proof}
+If the intervals overlapped, there would exist a lattice point $\sigma \in \mathcal{S}$ with $\max(s_1,s_2) \le \sigma < \min(e_1,e_2)$ (since both bounds are lattice-snapped, the overlap has positive length $\ge \Delta$ and contains a bucket start). Both reservations would then cover $t$ at $\sigma$, contradicting \cref{thm:no_double_booking}. \hfill$\blacksquare$
+\end{proof}
+
+\begin{corollary}[Atomic Multi-Table Allocation]
+A committed multi-table reservation either covers every requested table across its full interval or does not exist.
+\end{corollary}
+
+\begin{proof}
+All slot inserts, the reservation row, and the junction rows occur inside one transaction; any failure --- including a unique violation on any single (table, slot) pair --- triggers \texttt{rollBack()}, which atomically undoes every prior insert in $T$. There is no interleaving in which a reservation exists with partial table coverage committed. \hfill$\blacksquare$
+\end{proof}
+
+\begin{remark}[Scope of the Guarantee]
+The theorem guarantees safety (no double-booking), not liveness (a booking might fail under contention) and not fairness (no ordering guarantees among waiters). It also assumes slot rows faithfully mirror active status --- maintained by the transactional delete in cancel/complete paths. A future code path that mutates \texttt{reservations.status} without cleaning slots would violate the coverage invariant; we guard this with the mutation rules of \cref{sec:cc_mutation_guards} and test it adversarially.
+\end{remark}
+
+\section{Mutation Guards: Protecting Temporal Integrity}
+\label{sec:cc_mutation_guards}
+
+The concurrency proof assumes the physical world matches the data world. Floor-plan edits break that assumption: archiving a table or shrinking its capacity while confirmed future reservations reference it produces reservations the restaurant cannot honor. EIMS intercepts these mutations in \texttt{DiningTablesController} before they reach the database:
+
+\begin{itemize}
+    \item \textbf{Archive/delete guard.} If any \texttt{active} reservation (\texttt{pending}/\texttt{confirmed}/\texttt{seated}) references the table via \texttt{reservation\_tables}, the mutation is rejected with \textbf{HTTP 422 Unprocessable Content} and a structured error naming the conflicting reservation count.
+    \item \textbf{Capacity guard.} Reducing \texttt{capacity} below the \texttt{party\_size} of any active future reservation is likewise rejected with 422.
+    \item \textbf{Zone reassignment.} Permitted only when it does not strand active reservations outside their booked zone's service area (validated against zone capacity aggregates).
+\end{itemize}
+
+These guards convert a class of silent data corruption into explicit, testable refusals. They are deliberately pessimistic (INV-5): the system prefers a rejected edit over a plausible-looking lie.
+
+\section{Race Scenario Walkthroughs}
+\label{sec:cc_scenarios}
+
+\subsection{Simultaneous Booking, Same Table and Slot}
+Two customers request table T5, 19:00--20:00, concurrently. On MySQL, both transactions attempt Layer~1 \texttt{FOR UPDATE} on T5's row; one acquires, the other blocks. The winner inserts 4 slot rows (19:00, 19:15, 19:30, 19:45), writes the reservation, commits; the loser's lock releases, its overlap check now sees the committed reservation, and it throws \emph{``Double-booking detected''} $\to$ rollback $\to$ HTTP error surfaced to the user as ``slot unavailable.'' On SQLite, the second \texttt{BEGIN IMMEDIATE} waits or fails fast; same outcome. The unique constraint is the backstop if the overlap check were ever bypassed.
+
+\subsection{Combinable Tables Under Contention}
+A party of 8 requests T2+T3 while another party of 4 requests T3 alone, overlapping intervals. Sorted locking means both transactions lock in order (T2 before T3 for the first, T3 for the second). If the 4-top wins T3 first, the 8-top's Layer~1 blocks on T3, then its overlap check finds T3 occupied and rolls back entirely --- T2 is released, no partial state. Atomicity (Corollary~2) guarantees the restaurant never sees ``half a table combination'' booked.
+
+\subsection{Cancellation Racing a New Booking}
+A cancellation deletes slot rows and flips status inside one transaction. A concurrent booking on the same table either (a)~reads before the delete commits --- sees slots occupied, fails cleanly --- or (b)~reads after --- sees them free and books successfully. There is no interleaving producing a phantom free-then-occupied state, because both operations are single transactions and InnoDB/SQLite serialize the conflicting writes. The waitlist promotion path consumes freed capacity through the same allocator, so backfill inherits the same guarantees.
+
+\section{Complexity and Operational Notes}
+\label{sec:cc_complexity}
+
+\begin{itemize}
+    \item \textbf{Slot insert cost.} A booking of duration $D$ minutes on $k$ tables writes $k \cdot D/15$ rows. A 2-hour, 3-table booking: $3 \times 8 = 24$ inserts --- trivial.
+    \item \textbf{Availability query cost.} \texttt{getAvailableSlots()} issues one indexed \texttt{IN} query over the candidate bucket set; the composite PK's leftmost columns \texttt{(org\_id, table\_id)} make it a tight index range scan.
+    \item \textbf{Cleanup.} Completed/cancelled reservations delete their slot rows; a periodic reconciliation query (slots whose reservation is non-active) detects any drift, and the chaos test suite exercises this path.
+    \item \textbf{Honest limitation.} The overlap pre-check in PHP is technically redundant given the unique constraint --- we keep it because it produces a \emph{better error message} (``Double-booking detected on table X'' vs.\ a raw constraint violation) and short-circuits before attempting doomed inserts. It is an optimization of diagnostics, not of correctness; the proof never relies on it.
+\end{itemize}
+
+\begin{tradeoffbox}
+We rejected optimistic concurrency (version columns + retry) for reservations \parencite{kung1981optimistic}: booking attempts are user-facing and latency-sensitive, retries multiply write load at peak, and optimistic schemes still need a uniqueness backstop for correctness. Pessimistic locking costs a little throughput under extreme contention but yields deterministic, explainable behavior --- the right trade for a floor host watching a live floor plan.
+\end{tradeoffbox}

@@ -3,62 +3,147 @@
 
 \section{Background and Context}
 \label{sec:intro_background}
-Enterprise Information Management Systems (EIMS) in modern commercial hospitality and culinary operations operate at the critical nexus of real-time resource scheduling, transactional financial accounting, relational inventory governance, and multi-tenant organizational management \parencite{fowler2002patterns, chong2006multi}. In contemporary food service enterprises---ranging from independent dining establishments to multi-branch franchise networks and academic campus dining commissaries---information management platforms must reliably reconcile high-concurrency reservation intake with strict physical floor plan constraints, table capacities, kitchen preparation limits, and customer service workflows.
 
-Historically, food and beverage operations relied primarily on manual physical reservation logbooks or isolated, single-tenant desktop databases. While manual logbooks are notoriously vulnerable to transcription errors, catastrophic double-bookings, untracked cancellations, and unmitigated revenue loss from customer no-shows, modern commercial Software-as-a-Service (SaaS) suites introduce distinct architectural drawbacks. Mainstream commercial hospitality software is typically delivered as monolithic, multi-gigabyte cloud subscriptions burdened by deep dependencies on third-party backend frameworks, complex client-side JavaScript runtimes, remote Content Delivery Networks (CDNs), and opaque telemetry services \parencite{stonebraker2007end, bezemer2010multitenant}. In localized, self-hosted, edge-deployed, or air-gapped evaluation environments---such as the rigorous computing testbeds mandated by the Department of Information Technology at Cavite State University (CvSU)---such external dependencies compromise architectural determinism, auditability, operational portability, and information privacy.
+The restaurant industry is, at its core, an information industry that happens to serve food. Every seating decision, every order fired to the kitchen, every peso collected at the counter, and every peso owed back to a loyal regular is a datum that must be captured, reconciled, and trusted. For decades this reconciliation was performed by paper reservation books, wall-mounted order rails, and the remarkable memory of veteran hosts. Those instruments worked --- until they did not. Manual logbooks are vulnerable to transcription errors, catastrophic double-bookings, untracked cancellations, and the silent revenue loss of customer no-shows. The failure mode is not hypothetical: it is the Friday-night scenario in which two parties arrive for the same corner table and one of them leaves angry.
 
-Furthermore, contemporary reservation systems routinely exhibit severe concurrency anomalies during peak booking spikes. When prospective diners or front-of-house staff concurrently attempt to reserve dining tables, naive relational designs that rely on unconstrained continuous temporal ranges or optimistic client-side updates suffer from race conditions, resulting in overlapping reservations, zone overcapacity, and customer dissatisfaction \parencite{bernstein1987concurrency, kung1981optimistic}. When large parties require combining adjacent physical tables, transactional complexity compounds significantly. Compounding these scheduling challenges, standard commercial systems frequently employ imprecise IEEE-754 floating-point numeric types for financial accounting, introducing cumulative rounding errors into customer deposit ledgers and loyalty point balances.
+Modern commercial Software-as-a-Service (SaaS) hospitality platforms promised to solve these problems, and in metropolitan markets they largely have. Yet the dominant architecture of that industry carries its own costs. Mainstream suites are monolithic subscriptions burdened by deep dependencies on third-party backend frameworks, client-side JavaScript runtimes shipped from remote CDNs, telemetry pipelines, and pricing models that assume permanent connectivity to a vendor's cloud \parencite{stonebraker2007end, bezemer2010multitenant, chong2006multi}. For a campus dining commissary, a provincial family restaurant, or an evaluation laboratory behind an air gap, those dependencies are not conveniences --- they are liabilities. They compromise determinism, auditability, portability, and, increasingly, data sovereignty under statutes such as the Philippine Data Privacy Act of 2012 \parencite{ra10173}.
 
-To address these systemic vulnerabilities, the Enterprise Information Management System (EIMS) was conceptualized, designed, and engineered as a clean-room, multi-tenant restaurant ERP and high-concurrency reservation platform for the DCIT 24 Information Management capstone at Cavite State University - Main Campus. Built strictly from first principles using native PHP 8.3 without external backend or frontend frameworks, EIMS demonstrates that industrial-grade multi-tenancy, provably correct reservation concurrency control, dual-driver relational resilience, and active data integrity guards can be achieved with total architectural self-sufficiency.
+A second, subtler failure haunts the reservation problem specifically: concurrency. Dining tables are not inventory SKUs. They are finite physical assets bound to time intervals, arranged in zones, combinable in adjacency groups, and contested by hundreds of simultaneous booking requests during peak service windows. Naive relational designs that store continuous \texttt{DATETIME} ranges and rely on read-then-write availability checks produce classic race conditions: two transactions read ``table free,'' both commit, and the floor plan now contains an impossible state \parencite{bernstein1987concurrency, papadimitriou1979serializability, gray1993transaction}. The problem compounds when a party of eight requires two adjacent four-tops: the system must allocate a \emph{set} of resources atomically --- all or nothing --- or the reservation is useless.
 
-\section{Enterprise Restaurant Information Management Challenges}
-\label{sec:intro_challenges}
-Commercial restaurant and hospitality operations face multi-faceted data management challenges that span several distinct operational tiers:
+The Enterprise Information Management System (EIMS) was conceived as a direct answer to these failures. It is a clean-room, multi-tenant restaurant ERP and reservation platform engineered natively in PHP 8.3, with no external backend or frontend framework, no Composer runtime dependencies, no CDN assets, and no inline styles. More importantly, it is an \emph{argument}: that industrial-grade multi-tenancy, provably correct concurrency control, dual-driver relational resilience, and a defense-in-depth security kernel can be built from first principles on the standard library alone --- and documented rigorously enough that every decision can be audited, questioned, and improved.
 
-\begin{enumerate}[label=\textbf{C\arabic*.}]
-    \item \textbf{Peak-Hour Booking Concurrency and Physical Resource Contention:} Unlike static e-commerce inventories, dining tables represent finite, temporally bound physical assets. During high-demand reservation intervals (e.g., weekend dinner rushes or holiday seatings), hundreds of prospective diners simultaneously query availability and submit booking requests. Without strict transactional locking and boundary discretization, concurrent read-modify-write sequences generate severe double-booking anomalies \parencite{papadimitriou1979serializability, gray1993transaction}.
-    \item \textbf{Dynamic Floor Plan Topologies and Combinable Seating:} Restaurant dining rooms are organized into distinct physical zones (e.g., Main Dining, Al Fresco, Private Function Rooms, Mezzanine) with varying acoustic, ambient, and capacity characteristics. Accommodating variable party sizes requires dynamic table combinations, where two or more adjacent physical tables are merged into a single logical seating unit. Scheduling combinable tables demands atomic multi-resource allocation: either all required tables are locked and reserved simultaneously, or the entire transaction is rolled back cleanly.
-    \item \textbf{Kitchen Inventory Depletion and Menu Availability Synchronization:} A fundamental operational breakdown in hospitality management occurs when front-of-house staff accept orders for dishes whose raw ingredients have been exhausted in the kitchen. Maintaining relational synchronization between kitchen inventory stock levels, Bill of Materials (BOM) recipe requirements, and the real-time menu availability (the culinary ``86-list'') requires tight relational coupling across inventory movements and menu display states.
-    \item \textbf{Dual-Ledger Financial Precision and Auditability:} Managing reservation commitment deposits and customer loyalty rewards requires absolute numerical precision. Floating-point arithmetic introduces microscopic rounding errors that accumulate across thousands of customer transactions, creating regulatory compliance liabilities and ledger discrepancies. A robust hospitality information system must implement immutable, append-only ledger accounting using exact integer arithmetic.
-    \item \textbf{Multi-Tenant Governance and Data Privacy Compliance:} Modern enterprise platforms must support multiple independent restaurant entities within a single operational deployment. Ensuring complete cryptographic and logical data isolation between competing tenant organizations is paramount to prevent Insecure Direct Object References (IDOR), unauthorized cross-tenant data harvesting, and non-compliance with statutory data privacy mandates such as Republic Act No.~10173 (Data Privacy Act of 2012) \parencite{ra10173, owasp2021top10}.
+\section{The Information Management Problem Space}
+\label{sec:intro_problem_space}
+
+We frame the problem space of restaurant information management as five coupled operational concerns, each of which maps to a structural requirement on the system. Figure~\ref{fig:intro_problem_space} summarizes this decomposition.
+
+\begin{enumerate}[label=\textbf{IM\arabic*.}]
+    \item \textbf{Temporal Resource Contention (Scheduling).} Reservations compete for the same physical tables over overlapping time intervals. Correctness requires a concurrency control discipline stronger than ``check then insert.''
+    \item \textbf{Spatial Resource Topology (Floor Plan).} Tables live in zones on a coordinate grid, have capacities, and may be combinable. Allocation must respect topology, not just identifiers.
+    \item \textbf{Material Resource Coupling (Inventory).} A menu item is only sellable if its Bill of Materials ingredients are in stock; the ``86-list'' is a real-time projection of inventory truth onto the sales channel.
+    \item \textbf{Monetary Resource Accounting (Ledgers).} Deposits and loyalty points are money-like quantities. They demand exact integer arithmetic and append-only audit trails, never floating point.
+    \item \textbf{Organizational Resource Isolation (Tenancy).} Multiple restaurant tenants share one deployment. Every query, mutation, and audit record must be scoped by an organizational discriminator without exception.
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 1.0cm]
+    \node[entroot] (eims) {EIMS Core};
+    \node[ent, above left=1.1cm and 1.6cm of eims] (im1) {IM1\\Scheduling};
+    \node[ent, above=1.1cm of eims] (im2) {IM2\\Floor Plan};
+    \node[ent, above right=1.1cm and 1.6cm of eims] (im3) {IM3\\Inventory};
+    \node[ent, below left=1.1cm and 1.6cm of eims] (im4) {IM4\\Ledgers};
+    \node[ent, below right=1.1cm and 1.6cm of eims] (im5) {IM5\\Tenancy};
+    \draw[flowaccent] (im1) -- (eims);
+    \draw[flowaccent] (im2) -- (eims);
+    \draw[flowaccent] (im3) -- (eims);
+    \draw[flowaccent] (im4) -- (eims);
+    \draw[flowaccent] (im5) -- (eims);
+    \node[zone, fit=(im1)(im5), label={[zonelbl]above:Five Coupled Information-Management Concerns}] {};
+\end{tikzpicture}
+\caption{The five coupled information-management concerns that define EIMS's problem space. Each concern imposes a distinct correctness obligation on the architecture.}
+\label{fig:intro_problem_space}
+\end{figure}
+
+These concerns are not independent. A reservation simultaneously consumes time (IM1), space (IM2), and money (IM4); it is visible to exactly one tenant (IM5); and it may trigger an inventory deduction when the party orders (IM3). A system that treats them as separate features will eventually produce inconsistent states. EIMS treats them as one relational problem.
 
 \section{Problem Statement}
 \label{sec:intro_problem}
-In evaluating existing hospitality management and restaurant booking software, four persistent engineering flaws compromise operational integrity, data safety, and software longevity:
+
+Our evaluation of existing hospitality management and restaurant booking software identified four persistent engineering flaws that compromise operational integrity, data safety, and software longevity.
 
 \begin{enumerate}[label=\textbf{P\arabic*.}]
-    \item \textbf{Vulnerability to Concurrency Race Conditions:} Conventional database schemas represent reservations with continuous start and end timestamps (\texttt{DATETIME}). Under standard transaction isolation levels without mathematical slot discretization, concurrent requests targeting the same table evaluate availability simultaneously, pass procedural overlap checks, and commit conflicting records, creating physical double-bookings.
-    \item \textbf{Single-Point Persistence Failure in Constrained Environments:} Traditional web applications couple their data persistence exclusively to a centralized database daemon (e.g., MySQL). In local demonstration environments, air-gapped evaluation labs, or container chaos scenarios, any disruption in database daemon connectivity results in immediate, total application failure. The absence of an autonomous, zero-configuration local fallback persistence engine cripples operational resilience.
-    \item \textbf{Relational Corruption via Unguarded Active Mutations:} When restaurant managers modify, downsize, or archive dining tables or floor plans while active, confirmed future reservations remain linked to those resources, systems create orphaned foreign keys or reduce table capacities below party sizes, breaking operational continuity between floor layout and customer commitments.
-    \item \textbf{Software Bloat and Security Surface Expansion:} Modern enterprise stacks routinely incorporate hundreds of third-party dependencies (via Composer or npm), creating deep supply chain security vectors, introducing inline stylesheet violations that break Content Security Policy (CSP) directives, and enabling account enumeration attacks through disparate authentication timings.
+    \item \textbf{Vulnerability to Concurrency Race Conditions.} Conventional schemas represent reservations as continuous \texttt{start\_at}/\texttt{end\_at} timestamps and test overlap procedurally. Under standard isolation levels, two concurrent transactions can both observe a table as free and both commit, producing physical double-bookings \parencite{bernstein1987concurrency, kung1981optimistic}.
+    \item \textbf{Single-Point Persistence Failure in Constrained Environments.} Applications coupled exclusively to a centralized database daemon fail completely when that daemon is unreachable --- a routine event in air-gapped labs, container chaos drills, and edge deployments. The absence of an autonomous local fallback persistence engine converts a transient fault into total outage.
+    \item \textbf{Relational Corruption via Unguarded Active Mutations.} Administrative edits to dining tables --- soft-deletes, capacity reductions, zone reassignment --- while confirmed future reservations remain linked produce dangling references, impossible party sizes, and floor plans that disagree with the booking ledger.
+    \item \textbf{Software Bloat and Security Surface Expansion.} Dependency-heavy stacks introduce supply-chain vectors, inline-style violations that defeat Content Security Policy, and authentication designs vulnerable to account enumeration through response and timing differentials \parencite{owasp2021top10, kocher1996timing}.
 \end{enumerate}
 
-\section{Business Rationale and Operational Value}
-\label{sec:intro_business_rationale}
-The implementation of EIMS delivers measurable business, operational, and pedagogical value:
+\begin{keyidea}
+The four problems share a common root: \emph{the system of record was not designed as a system of record}. Time was stored as prose-like timestamps rather than as discrete lockable quanta; money was stored as floating point; availability was computed in application code rather than enforced by the storage engine; and trust boundaries were drawn around features rather than around invariants. EIMS inverts each of these choices.
+\end{keyidea}
 
-\begin{itemize}
-    \item \textbf{Mitigation of Revenue Loss from Scheduling Failures:} By mathematically eliminating double-booking collisions and automating waitlist queue promotions when cancellations occur, EIMS maximizes dining table utilization rates and prevents the direct financial and reputational damages associated with turned-away patrons.
-    \item \textbf{Air-Gapped Operational Self-Sufficiency:} By discarding external cloud APIs, CDN scripts, and third-party vendor frameworks, EIMS operates with 100\% local autonomy. A restaurant branch can execute full ERP and reservation scheduling operations on low-cost local hardware or an internal local area network (LAN) during external internet outages.
-    \item \textbf{Complete Financial Auditability:} Signed 64-bit integer centavo ledgers guarantee exact monetary balances for booking deposit holds, forfeitures, and loyalty point redemptions, ensuring complete compliance with accounting standards and auditing requirements.
-    \item \textbf{Pedagogical Excellence at Cavite State University:} Developed as the capstone deliverable for DCIT 24 Information Management, EIMS demonstrates the practical power of pure relational database theory (Third Normal Form normalization, composite foreign keys, transactional locking, and indexing strategies) in solving complex enterprise problems without relying on opaque framework abstractions.
-\end{itemize}
+\section{Objectives}
+\label{sec:intro_objectives}
+\label{chap:project_objectives}
 
-\section{Document Structure}
-\label{sec:intro_structure}
-This technical project report adheres rigorously to the 10-section project documentation standard mandated by the Cavite State University DCIT 24 Information Management syllabus:
+\subsection{General Objective}
+\label{sec:intro_obj_general}
+The overarching objective of this capstone project is to architect, formally specify, implement, and empirically verify the Enterprise Information Management System --- a clean-room, multi-tenant restaurant ERP and high-concurrency reservation platform engineered natively in PHP 8.3 with dual-driver relational persistence, provably correct concurrency control, and defensive runtime fault interception.
 
-\begin{itemize}
-    \item \textbf{Section 1: Title Page} establishes formal institutional, departmental, authorial, and academic identification.
-    \item \textbf{Section 2: Introduction (Chapter~\ref{chap:introduction})} outlines the background, industry challenges, formal problem statement, business rationale, and structural overview.
-    \item \textbf{Section 3: Project Objectives (Chapter~\ref{chap:project_objectives})} defines the general research objective alongside specific technical, architectural, and business milestones.
-    \item \textbf{Section 4: Scope and Limitations (Chapter~\ref{chap:scope_limitations})} details the functional boundaries, supported user roles (SuperAdmin, Admin, FOH, Kitchen, Customer), implemented features, and explicit project delimitations.
-    \item \textbf{Section 5: System Requirements (Chapter~\ref{chap:system_requirements})} specifies minimum and recommended hardware specifications, software runtimes, web server rewrite rules, and deployment network topologies.
-    \item \textbf{Section 6: Entity-Relationship Diagram (Chapter~\ref{chap:erd})} formalizes the 18-table relational architecture across five functional domains, detailing Crow's foot cardinalities and composite keys.
-    \item \textbf{Section 7: Database Design (Chapter~\ref{chap:database_design})} provides the exhaustive Data Dictionary for all database entities, mathematical normalization proofs (1NF through BCNF), indexing schemes, and dual-driver SQL dialect branching.
-    \item \textbf{Section 8: System Features (Chapter~\ref{chap:system_features})} presents a comprehensive walkthrough of implemented system capabilities, including multi-tenant isolation, bitmask RBAC, the 12x8 floor plan grid, the \texttt{TableAllocator} engine, waitlist promotions, kitchen 86-lists, and dual-ledger accounting.
-    \item \textbf{Section 9: Testing and Results (Chapter~\ref{chap:testing_results})} details the empirical verification methodology, reporting outcomes from 41 integration tests, 82 security hardening tests, 15 adversarial Red Team probes, the formal double-booking prevention proof, stress benchmarks, and chaos failover tests.
-    \item \textbf{Section 10: Conclusion (Chapter~\ref{chap:conclusion})} synthesizes project achievements against defined objectives, analyzes operational impact, verifies curriculum alignment, and proposes future engineering enhancements.
-    \item \textbf{Individual Member Reflections (Chapter~\ref{chap:reflections})} documents the reflective practice, individual accountability, technical contributions, database concepts mastered, and personal evaluations of all eight project team members.
-\end{itemize}
+\subsection{Specific Objectives}
+\label{sec:intro_obj_specific}
+We commit to the following measurable objectives:
+
+\begin{enumerate}[label=\textbf{O\arabic*.}]
+    \item Engineer a framework-independent request pipeline on the PHP 8.3 standard library: zero backend frameworks, zero Composer runtime dependencies, zero client-side meta-frameworks, zero remote CDN assets, and zero inline styles.
+    \item Formalize and implement a two-layer reservation concurrency engine coupling 15-minute slot discretization with driver-aware pessimistic locking, and prove that it prevents double-booking.
+    \item Design and normalize a 22-table relational model across five operational domains in Third Normal Form, with composite keys enforcing physical uniqueness at the storage engine.
+    \item Implement autonomous failover between primary MySQL 8.0 and a zero-configuration SQLite3 fallback, sustaining uninterrupted HTTP availability during primary database disruption.
+    \item Enforce active-state mutation guards on floor-plan resources, returning HTTP 422 when edits would orphan live reservations.
+    \item Implement immutable, append-only financial ledgers in signed 64-bit integer centavos, eliminating floating-point error from monetary state.
+    \item Deliver a defense-in-depth security kernel: bitwise RBAC, timing-safe authentication, dual-scope login throttling, CSRF tokens, strict CSP, and a sabotage-intercepting error handler.
+    \item Subject the system to Cartesian zero-trust verification: automated integration suites, security hardening suites, and adversarial red-team probes, all empirically executed.
+\end{enumerate}
+
+\section{Scope and Limitations}
+\label{sec:intro_scope}
+
+\subsection{In Scope}
+EIMS covers the full operational lifecycle of multi-tenant restaurant management: tenant provisioning and subdomain routing; bitmask role governance; dining zone and floor-plan topology on a 12\,$\times$\,8 coordinate grid; reservation intake, confirmation, seating, checkout, cancellation, and no-show handling; digital waitlist management; menu catalog with real-time 86-list synchronization; Bill of Materials recipe and inventory lifecycle; deposit and loyalty ledger accounting; customer discovery, booking, review, and portal flows; and comprehensive audit logging.
+
+\subsection{Out of Scope and Honest Limitations}
+We are deliberate about what EIMS is \emph{not}. It is not a payment processor: deposit holds are ledger records, not card charges. It is not a multi-node distributed database: failover is single-node and file-based, appropriate for the deployment class we target. It is not a real-time push system: availability updates propagate on request, not via websockets. It does not implement horizontal read replicas or geographic distribution. These boundaries are engineering choices, not oversights; each is revisited in the trade-off callouts throughout this monograph.
+
+\section{Methodology and Engineering Philosophy}
+\label{sec:intro_methodology}
+
+EIMS was developed under a set of codified invariants that we treat as engineering law rather than guideline. We summarize them here because every subsequent chapter references them.
+
+\begin{enumerate}[label=\textbf{INV\arabic*.}]
+    \item \textbf{Cartesian Zero-Trust Verification.} No completion claim is believed until reproduced empirically: files read, syntax linted, containers queried, tests executed with observed exit codes.
+    \item \textbf{Clean-Room Implementation.} One hundred percent vanilla PHP 8.3 with \texttt{declare(strict\_types=1);} on every source file; every routing, templating, validation, and persistence mechanism implemented natively.
+    \item \textbf{Dual-Driver Relational Resilience.} All persistence flows through \texttt{App\textbackslash Core\textbackslash Database}, abstracting MySQL 8.0 primary and SQLite3 fallback behind ANSI-SQL-compliant queries.
+    \item \textbf{Zero Inline Styles and Strict CSP.} All presentation flows through semantic CSS custom properties; headers enforce \texttt{default-src 'self'} with no \texttt{'unsafe-inline'}.
+    \item \textbf{Pessimistic UI Synchronization.} Client interfaces never mutate DOM state optimistically; the database is the single source of truth and the DOM reflects only verified persistence.
+    \item \textbf{Time-Slot Discretization and Driver-Aware Concurrency.} All reservation timestamps snap to 15-minute intervals enforced by a composite unique constraint, with \texttt{FOR UPDATE} on MySQL and \texttt{BEGIN IMMEDIATE} semantics on SQLite3.
+    \item \textbf{Unified Authentication and Zero Auth Salad.} All requests pass through centralized middleware; passwords use memory-hard hashing; all secret comparisons use \texttt{hash\_equals()}; session IDs regenerate on login; errors are uniform to prevent enumeration.
+    \item \textbf{Air-Gapped Self-Sufficiency.} Zero runtime dependence on remote CDNs; every font, style, script, and image asset is served locally from \texttt{src/public/assets/} or bundled into the paper's own build.
+    \item \textbf{Task Centralization and Headless Defaults.} All workflows run non-interactively through the repository \texttt{justfile}; shell execution forbids interactive flags; Git staging uses explicit paths only.
+    \item \textbf{Adversarial Red-Team QA.} Every positive assertion is paired with an adversarial negative counterpart asserting exact HTTP error codes; chaos and sabotage scripts verify resilience under induced failure.
+\end{enumerate}
+
+\section{Significance of the Study}
+\label{sec:intro_significance}
+
+The significance of EIMS is simultaneously practical, pedagogical, and archival.
+
+\paragraph{Practical significance.} A working, deployable restaurant ERP that operates in air-gapped and resource-constrained environments addresses a real gap: institutions, campus dining services, and small operators who cannot justify or cannot reach commercial SaaS dependencies gain a complete operational system they can own, audit, and modify.
+
+\paragraph{Pedagogical significance.} The monograph demonstrates that core information-management theory --- relational normalization, transaction isolation, concurrency control, access control models, threat modeling --- is not abstraction for its own sake. Each theoretical construct is bound to a specific line of shipping code, a specific test, and a specific failure it prevents. Students can trace a formal proof (\cref{chap:concurrency}) to the PHP statement that enforces it.
+
+\paragraph{Archival significance.} The clean-room constraint produces a codebase small enough to read end-to-end, yet complete enough to run a real business workflow. It stands as a reference implementation of what disciplined vanilla engineering can achieve, and as a baseline against which framework-based solutions can be honestly compared --- not on features, but on the trade-offs those features cost.
+
+\section{Report Organization}
+\label{sec:intro_organization}
+
+This monograph is organized as a progressive argument. \cref{chap:problem_context} situates EIMS in its operational context and dissects the ``Big 5'' userspaces it serves. \cref{chap:architecture} presents the system architecture, the dual-driver persistence design, and the architecture decision records that justify them. \cref{chap:relational_design} develops the relational model: the ERD, the normalization proofs, and the data dictionary. \cref{chap:concurrency} contains the formal heart of the document --- the mathematics of slot discretization and the proof of double-booking freedom. \cref{chap:security} completes the theory core with the bitwise RBAC model, the STRIDE threat analysis, and the authentication and session security kernel. Subsequent chapters (authored in the companion volume of this documentation) present the implemented feature set, the empirical test results, and the conclusion; appendices reproduce annotated source listings per module, following the per-file documentation technique pioneered in our ITEC50 practical monograph.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm, every node/.style={font=\small}]
+    \node[entroot, text width=3.4cm] (c1) {Ch.~1\\Introduction};
+    \node[ent, text width=3.4cm, below=of c1] (c2) {Ch.~2\\Problem Context \\\& Userspaces};
+    \node[ent, text width=3.4cm, below=of c2] (c3) {Ch.~3\\Architecture \\\& Dual-Driver PDO};
+    \node[ent, text width=3.4cm, below=of c3] (c4) {Ch.~4\\Relational Design};
+    \node[ent, text width=3.4cm, below=of c4] (c5) {Ch.~5\\Concurrency \\\& TableAllocator};
+    \node[ent, text width=3.4cm, below=of c5] (c6) {Ch.~6\\RBAC \\\& Security};
+    \node[ent, draw=slateGray, dashed, text width=3.4cm, below=of c6] (c7) {Ch.~7--10\\Features, Testing,\\Conclusion};
+    \node[ent, draw=slateGray, dashed, text width=3.4cm, below=of c7] (c8) {Appendices\\Annotated Listings};
+    \foreach \a/\b in {c1/c2,c2/c3,c3/c4,c4/c5,c5/c6,c6/c7,c7/c8} {
+        \draw[flow] (\a) -- (\b);
+    }
+\end{tikzpicture}
+\caption{Monograph roadmap: the theory core (Chapters 1--6) builds the formal foundation; the companion chapters and appendices extend it to features, verification, and annotated source.}
+\label{fig:intro_roadmap}
+\end{figure}

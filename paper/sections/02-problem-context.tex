@@ -1,0 +1,111 @@
+\chapter{Problem Context and the Big Five Userspaces}
+\label{chap:problem_context}
+
+\section{Operational Context}
+\label{sec:pc_context}
+
+A restaurant is not one user with one screen; it is an ecology of roles whose information needs differ by orders of magnitude in frequency and consequence. The host checking the floor plan forty times a night has different correctness requirements than the chef toggling the 86-list, which differ again from the owner reading month-end revenue analytics or the tourist browsing nearby restaurants on a phone. Systems that flatten this ecology into a single ``admin dashboard'' produce interfaces that are simultaneously too complex for some and too weak for others.
+
+EIMS was designed around the opposite premise: identify the distinct userspaces first, derive each one's data and authority requirements, and let the architecture emerge from that analysis. We call the result the \emph{Big Five Userspaces} --- five actor classes whose needs the system must satisfy simultaneously, each mapped to concrete roles, routes, and permissions in the implementation.
+
+\section{The Big Five Userspaces}
+\label{sec:pc_userspaces}
+
+Figure~\ref{fig:pc_userspaces} situates the five userspaces around the EIMS core. Table~\ref{tab:pc_userspaces} details each one's mandate, principal pain points in incumbent systems, and the EIMS subsystems that answer them.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 1.1cm]
+    \node[entroot, text width=2.6cm] (core) {EIMS\\Core};
+    \node[ent, text width=2.9cm, above left=1.2cm and 1.7cm of core] (u1) {U1 Platform\\Governance\\(SuperAdmin)};
+    \node[ent, text width=2.9cm, above=1.2cm of core] (u2) {U2 Tenant\\Administration\\(Admin)};
+    \node[ent, text width=2.9cm, above right=1.2cm and 1.7cm of core] (u3) {U3 Floor\\Operations\\(FOH / Staff)};
+    \node[ent, text width=2.9cm, below right=1.2cm and 1.7cm of core] (u4) {U4 Kitchen \\\& Inventory\\(Kitchen)};
+    \node[ent, text width=2.9cm, below left=1.2cm and 1.7cm of core] (u5) {U5 Customer\\Portal\\(Customer)};
+    \draw[flowaccent] (u1) -- (core);
+    \draw[flowaccent] (u2) -- (core);
+    \draw[flowaccent] (u3) -- (core);
+    \draw[flowaccent] (u4) -- (core);
+    \draw[flowaccent] (u5) -- (core);
+\end{tikzpicture}
+\caption{The Big Five Userspaces. Each actor class exercises a distinct slice of the system through role-gated route families documented in \texttt{src/public/index.php}.}
+\label{fig:pc_userspaces}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{The Big Five Userspaces: Mandate, Pain Points, and EIMS Response}
+\label{tab:pc_userspaces}
+\small
+\begin{tabularx}{\textwidth}{l p{3.1cm} X X}
+\toprule
+\textbf{Userspace} & \textbf{Principal Actors} & \textbf{Pain Points in Incumbent Systems} & \textbf{EIMS Subsystems} \\
+\midrule
+U1 Platform Governance & CvSU IT staff, platform operators & No cross-tenant visibility; opaque vendor telemetry; no audit access & \texttt{/superadmin/*} routes, global \texttt{audit\_logs}, driver health probe \\
+U2 Tenant Administration & Restaurant owners, general managers & Configuration spread across disconnected tools; no tenant-scoped RBAC & \texttt{/admin/*} ERP routes, staff invites, feature flags, zones/tables/menu CRUD \\
+U3 Floor Operations & Hosts, servers, floor managers & Double-bookings at peak; no atomic multi-table seating; stale floor plans & \texttt{TableAllocator}, \texttt{reservation\_*} tables, waitlist, floor-plan grid \\
+U4 Kitchen \& Inventory & Chefs, kitchen managers, inventory staff & 86-list divorced from stock; recipe math on paper; untracked wastage & \texttt{menu\_item\_recipes}, \texttt{ingredients}, \texttt{stock\_movements}, purchase orders \\
+U5 Customer Portal & Diners, event planners, regulars & Phone-tag booking; no deposit transparency; no loyalty visibility & \texttt{/discover}, \texttt{/bookings}, \texttt{/deposits}, \texttt{/loyalty}, review portal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{U1 --- Platform Governance (SuperAdmin)}
+The platform operator sits above all tenants. Their questions are meta-questions: Which organizations exist? Are they active? What did every tenant do, and when? Which database driver is live? EIMS answers with the \texttt{SuperAdmin} role mask (bit~0) that bypasses all permission checks, a cross-tenant audit log viewer, organization lifecycle management (create, suspend, subdomain assignment), and a public \texttt{/health} endpoint reporting driver identity and failover state. Crucially, SuperAdmin governance is itself audited: every mutation writes to \texttt{audit\_logs} with actor, entity, and client IP.
+
+\subsection{U2 --- Tenant Administration (Admin)}
+The tenant administrator owns one restaurant's operational configuration: profile, dining zones, floor-plan table placement on the coordinate grid, menu catalog and pricing, staff accounts and role assignments, deposit and loyalty policy, and review moderation. The Admin mask composes \texttt{USER\_MANAGE}, \texttt{DATA\_READ}, and \texttt{DATA\_WRITE}; finer capabilities such as reservation management are granted by additional role bits, which is why EIMS evaluates masks rather than role names (see \cref{chap:security}).
+
+\subsection{U3 --- Floor Operations (Front-of-House)}
+The host and server live in time-critical truth. Their correctness requirement is absolute: no double-bookings, no seating a party larger than the table combination allows, no losing a cancellation's freed capacity. This userspace drives the hardest engineering in the system --- the \texttt{TableAllocator} concurrency engine formalized in \cref{chap:concurrency} --- plus the waitlist FIFO queue, reservation state machine (\texttt{pending} $\to$ \texttt{confirmed} $\to$ \texttt{seated} $\to$ \texttt{completed}/\texttt{cancelled}/\texttt{no-show}), and the 12\,$\times$\,8 floor-plan visualization. The active-state mutation guards of \cref{sec:cc_mutation_guards} exist specifically because this userspace edits live physical resources.
+
+\subsection{U4 --- Kitchen and Inventory}
+The kitchen's information need is binary and urgent: is this dish sellable \emph{right now}? EIMS couples \texttt{menu\_items.is\_available} to \texttt{ingredients.on\_hand} through \texttt{menu\_item\_recipes} (the Bill of Materials) and an append-only \texttt{stock\_movements} ledger recording usage, wastage, delivery, and spoilage. Purchase orders replenish stock through a governed \texttt{pending} $\to$ \texttt{received} lifecycle. The design refuses the common SaaS pattern of a manually toggled ``sold out'' flag divorced from actual inventory arithmetic.
+
+\subsection{U5 --- Customer Portal}
+The diner experiences EIMS without an account wall where possible: discovery and restaurant browsing, real-time 15-minute slot availability, multi-step booking with email confirmation tokens, waitlist self-service with position tracking, deposit balance and hold visibility, loyalty points earn/redeem, and moderated review submission. Every portal mutation passes the same CSRF and throttle kernel as staff operations --- the security perimeter does not thin at the customer edge.
+
+\section{Cross-Cutting Problem Analysis}
+\label{sec:pc_analysis}
+
+\subsection{Concurrency Hotspots}
+The reservation write path is the system's concurrency hotspot. Peak-load analysis identifies three contention points: simultaneous booking requests for the same table and slot (resolved by the unique constraint of \cref{chap:concurrency}); simultaneous allocation requests spanning overlapping table sets (resolved by deterministic lock ordering); and cancellation racing a new booking on the freed slot (resolved by transactional slot cleanup in \texttt{TableAllocator::cancelReservation}).
+
+\subsection{Data Integrity Hotspots}
+Two integrity hazards recur across domains. First, \emph{temporal integrity}: reservations reference wall-clock intervals that must remain meaningful after floor-plan edits --- hence the active-state mutation guard. Second, \emph{monetary integrity}: deposit and loyalty balances are derived quantities over append-only ledgers, never stored as mutable running totals, so reconciliation is always possible by replay.
+
+\subsection{Security Hotspots}
+The attack surface concentrates at four boundaries: the login endpoint (credential stuffing, enumeration, timing), all POST routes (CSRF), all parameterized queries (SQL injection --- neutralized by \texttt{PDO::ATTR\_EMULATE\_PREPARES = false}), and all rendered output (XSS --- neutralized by output escaping and a CSP forbidding inline script). \cref{chap:security} develops each.
+
+\subsection{Availability Hotspots}
+The single greatest availability threat is database-daemon failure. EIMS's answer --- automatic SQLite3 fallback with schema bootstrap and a health endpoint that reports \texttt{fallback\_active} --- converts a catastrophic dependency into a degraded-but-alive mode. We analyze the failover state machine in \cref{sec:arch_failover}.
+
+\section{Requirements Traceability}
+\label{sec:pc_requirements}
+
+Table~\ref{tab:pc_requirements} traces each userspace's defining need to the architectural mechanism that satisfies it and the verification that proves it. This matrix is the contract the remainder of the monograph fulfills.
+
+\begin{table}[htbp]
+\centering
+\caption{Userspace Requirements Traceability Matrix}
+\label{tab:pc_requirements}
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Userspace} & \textbf{Requirement} & \textbf{Mechanism / Proof Location} \\
+\midrule
+U1 & Cross-tenant audit visibility & \texttt{audit\_logs} append-only ledger; \texttt{/superadmin/audit-logs}; \cref{sec:sec_audit} \\
+U2 & Tenant-scoped staff RBAC & Bitmask roles + invites; \cref{sec:sec_rbac} \\
+U3 & Zero double-bookings & \texttt{reservation\_slots} UNIQUE + \texttt{FOR UPDATE}; \cref{thm:no_double_booking} \\
+U3 & Atomic multi-table seating & Sorted lock order + all-or-nothing transaction; \cref{sec:cc_algorithm} \\
+U4 & Menu truth $=$ inventory truth & BOM join + stock ledger; \cref{sec:rd_domains} \\
+U5 & Booking without staff mediation & Public slot API + token confirmations; \texttt{/discover}, \texttt{/bookings} routes \\
+All & Survive primary DB loss & SQLite fallback + \texttt{DB\_FALLBACK\_ACTIVE}; \cref{sec:arch_failover} \\
+All & Resist account takeover & Throttle + dummy-hash timing defense + session regeneration; \cref{sec:sec_authn} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{tradeoffbox}
+We considered a single unified ``restaurant admin'' interface covering all five userspaces behind one role. We rejected it: the floor host needs a 12\,$\times$\,8 live grid refreshed constantly, the customer needs a phone-friendly discovery flow, and the platform operator needs cross-tenant aggregates. Forcing one interface to serve all three produces the worst of each. The cost of our choice is five route families and five view trees to maintain --- a cost we accept because the alternative is an interface that serves no one well.
+\end{tradeoffbox}
