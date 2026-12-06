@@ -3,7 +3,10 @@
 
 Walks src/, dev/tests/, and dev/scripts/ and emits one .tex chapter per source
 file into paper/appendix/. Stdlib only. Idempotent: all generated *.tex files
-are removed and rewritten on every run; handwritten files (README.md) survive.
+are removed and rewritten on every run; handwritten files (ABOUT-APPENDIX.md)
+survive. NOTE: no file named README.md may live in paper/appendix/ — its
+basename collides with the repository-root README.md during kpathsea
+resolution of \VerbatimInput{../README.md} inside generated wrappers.
 
 Usage: python3 dev/scripts/py/generate_paper_appendices.py
 """
@@ -228,8 +231,12 @@ def build_walkthrough(rel: str, path: Path, text: str, nlines: int) -> str:
 
     parts = [
         rf"\textbf{{Role.}} {tex_escape(role)}. ",
-        rf"This appendix reproduces the complete, unmodified source of {path_markup(rel)} "
-        rf"({nlines:,} lines, {nbytes:,} bytes) verbatim inside a syntax-highlighted listing. ",
+        rf"This chapter typesets {path_markup(rel)} ({nlines:,} lines, "
+        rf"{nbytes:,} bytes) via live file inclusion at XeLaTeX compile time "
+        rf"(\textbackslash lstinputlisting or \textbackslash VerbatimInput "
+        rf"reading the working-tree file "
+        rf"directly), so the printed listing is always byte-identical to the "
+        rf"repository source and can never drift from a stale paste. ",
     ]
     if symbol:
         parts.append(
@@ -252,8 +259,8 @@ def build_walkthrough(rel: str, path: Path, text: str, nlines: int) -> str:
         parts.append(r"The script uses only the Python standard library. ")
     parts.append(
         r"Reviewers may correlate this listing with the architectural discussion in "
-        r"Chapters~7--9; every line shown is byte-identical to the repository source "
-        r"at the commit recorded in the project changelog."
+        r"Chapters~7--9; because inclusion is live, every line shown is byte-identical "
+        r"to the repository source at whatever commit is checked out at compile time."
     )
     return "".join(parts)
 
@@ -268,31 +275,48 @@ def chapter_title(rel: str) -> str:
     return rf"Annotated Source: \texttt{{{tex_escape(rel)}}}"
 
 
+# Extensions routed through fancyvrb \VerbatimInput instead of listings:
+# prose/markup files that may contain box-drawing glyphs, emoji, or smart
+# punctuation that listings cannot tokenize safely.
+VERBATIM_EXTENSIONS = {".md", ".markdown", ".txt", ".html", ".htm"}
+
+
 def emit_file(path: Path, rel: str) -> str:
+    """Emit a lightweight wrapper chapter that includes the file LIVE.
+
+    latexmk runs with CWD=paper/, so live-inclusion paths are prefixed with
+    '../' to reach repository-root files. Zero source bytes are copied into
+    the .tex output.
+    """
     text = path.read_text(encoding="utf-8", errors="replace")
     nlines = line_count(path)
     lang = detect_language(rel)
     title = chapter_title(rel)
     label = "appx:" + slugify(rel)
+    live_path = "../" + rel  # resolved relative to paper/ build directory
 
-    # Guard: listings cannot contain a literal \end{lstlisting} line.
-    if "\\end{lstlisting}" in text:
-        text = text.replace("\\end{lstlisting}", "\\end{lstlisting }")
+    if path.suffix.lower() in VERBATIM_EXTENSIONS:
+        listing = (
+            "\\VerbatimInput[fontsize=\\scriptsize, numbers=left, frame=single]"
+            f"{{{live_path}}}"
+        )
+    else:
+        opts = f"style=dcitcode, language={lang}" if lang else "style=dcitcode"
+        listing = (
+            f"\\lstinputlisting[{opts}, caption={{\\texttt{{{tex_escape(rel)}}}}}, "
+            f"label={{{label}-src}}]{{{live_path}}}"
+        )
 
-    opts = f"language={lang}" if lang else "basicstyle=\\ttfamily\\footnotesize"
     out = [
         f"\\chapter{{{title}}}",
         f"\\label{{{label}}}",
         "",
         build_walkthrough(rel, path, text, nlines),
         "",
-        f"\\begin{{lstlisting}}[{opts}, caption={{\\texttt{{{tex_escape(rel)}}}}}, label={{{label}-src}}]",
-        "\n",
-        text if text.endswith("\n") else text + "\n",
-        "\\end{lstlisting}",
+        listing,
         "",
     ]
-    return "".join(out)
+    return "\n".join(out) + "\n"
 
 
 def emit_index(files: list[tuple[Path, str]]) -> str:
@@ -343,12 +367,15 @@ def emit_index(files: list[tuple[Path, str]]) -> str:
         "\\chapter{Annotated Source Index}",
         "\\label{appx:index}",
         "",
-        "This appendix reproduces the complete source tree of the Enterprise Information",
-        "Management System (EIMS) verbatim, one chapter per file, in the style of an",
+        "This appendix typesets the complete source tree of the Enterprise Information",
+        "Management System (EIMS), one chapter per file, in the style of an",
         "annotated code companion. Each chapter opens with a short architectural",
         "walkthrough describing the file's role, its primary declared symbol, and the",
-        "invariants it upholds, followed by the unmodified listing. The index below",
-        "enumerates every reproduced file together with its repository path, detected",
+        "invariants it upholds, followed by a live compile-time inclusion of the",
+        r"file itself (\textbackslash lstinputlisting for code, "
+        r"\textbackslash VerbatimInput for prose and",
+        "markup), so listings can never drift from the repository. The index below",
+        "enumerates every included file together with its repository path, detected",
         "architectural role, and line count.",
         "",
         f"A total of {len(files)} source files are reproduced across "
@@ -402,7 +429,7 @@ def main() -> None:
 
     total_lines = sum(line_count(p) for p, _ in files)
     print(f"[appendix] {len(files)} source files -> {OUT_DIR}")
-    print(f"[appendix] {total_lines:,} total source lines embedded")
+    print(f"[appendix] {total_lines:,} total source lines referenced (live inclusion)")
     print(f"[appendix] index: {OUT_DIR / '00-index.tex'}")
 
 

@@ -4,7 +4,7 @@
 \section{Purpose and Conventions}
 \label{sec:dd_purpose}
 
-The relational data dictionary is the contract between the EIMS application layer and its persistence tier. Every controller, service, migration, and seed script in the repository resolves column names, SQL types, nullability, and referential actions against the definitions reproduced in this chapter. The dictionary was generated programmatically by parsing \texttt{src/database/dict24\_resto\_erp.sql} and all numbered migrations under \texttt{src/database/migrations/}; no entry was transcribed by hand, so the tables below are guaranteed to match the shipped DDL at the commit recorded in the project changelog.
+The relational data dictionary is the contract between the EIMS application layer and its persistence tier. Every controller, service, migration, and seed script in the repository resolves column names, SQL types, nullability, and referential actions against the definitions reproduced in this chapter. The dictionary was generated programmatically by parsing \texttt{src/database/dcit24\_resto\_erp.sql} and all numbered migrations under \texttt{src/database/migrations/}; no entry was transcribed by hand, so the tables below are guaranteed to match the shipped DDL at the commit recorded in the project changelog.
 
 Five cross-cutting conventions govern the entire schema:
 
@@ -49,7 +49,7 @@ The following generated tables enumerate every column of every relation with its
 \section{Migration-versus-Base Divergence Notes}
 \label{sec:dd_divergence}
 
-Programmatic comparison of \texttt{dict24\_resto\_erp.sql} against migrations 001--008 surfaced three deliberate divergences that evaluators should note:
+Programmatic comparison of \texttt{dcit24\_resto\_erp.sql} against migrations 001--008 surfaced three deliberate divergences that evaluators should note:
 
 \begin{enumerate}
     \item \textbf{Richer referential actions in migrations.} The base schema declares \texttt{reservation\_tables.table\_id} with \texttt{ON DELETE CASCADE} and \texttt{deposit\_ledger.customer\_id} with \texttt{ON DELETE RESTRICT}; migration~007 tightens the junction to \texttt{RESTRICT} (a table with allocation history cannot be hard-deleted) and migration~008 relaxes the ledger customer link to \texttt{SET NULL} (financial history survives account anonymization). The dictionary reports the migration definitions as authoritative.
@@ -61,11 +61,11 @@ Programmatic comparison of \texttt{dict24\_resto\_erp.sql} against migrations 00
 
 \section{Representative Seed Rows}
 \label{sec:dd_seed}
-The genesis dataset embedded at the foot of \texttt{dict24\_resto\_erp.sql} (lines~280--456) populates two contrasting tenants so that every feature flag, ledger, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
+The genesis dataset embedded at the foot of \texttt{dcit24\_resto\_erp.sql} (lines~280--456) populates two contrasting tenants so that every feature flag, ledger, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
 
 \begin{table}[htbp]
 \centering
-\caption{Representative Seed Rows (Verbatim from \texttt{dict24\_resto\_erp.sql})}
+\caption{Representative Seed Rows (Verbatim from \texttt{dcit24\_resto\_erp.sql})}
 \label{tab:dd_seed_rows}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{2.7cm}X}

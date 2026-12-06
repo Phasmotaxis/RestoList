@@ -4,7 +4,7 @@
 \section{Dispatch Architecture}
 \label{sec:route_dispatch}
 
-Every HTTP request enters the system through a single front controller, \texttt{src/public/index.php}, which registers security headers and then delegates path resolution to \texttt{App\\Core\\Router}. The router supports exact paths and \texttt{:param} placeholders; each registration binds an HTTP verb, a path pattern, and a handler of the form \texttt{[Controller::class, 'method']} or an inline closure. There are \textbf{131 registered routes} in the shipping registry.
+Every HTTP request enters the system through a single front controller, \texttt{src/public/index.php}, which registers security headers and then delegates path resolution to \texttt{App\\Core\\Router}. The router supports exact paths and \texttt{:param} placeholders; each registration binds an HTTP verb, a path pattern, and a handler of the form \texttt{[Controller::class, 'method']} or an inline closure. There are \textbf{149 registered routes} in the shipping registry.
 
 Request handling is layered rather than delegated to a framework:
 
@@ -28,7 +28,7 @@ Feature-flagged surfaces are evaluated per request through \texttt{FeatureFlagSe
 \section{Complete Route Matrix}
 \label{sec:route_matrix}
 
-Table~\ref{tab:route_matrix} enumerates all 131 routes grouped by functional domain. Path parameters use the router's \texttt{:name} syntax. The \emph{Notes} sub-rows record controller-level behaviors detected statically: tenant-scoped organization resolution, \texttt{TableAllocator} slot-engine usage, append-only ledger writes, and login throttling.
+Table~\ref{tab:route_matrix} enumerates all 149 routes grouped by functional domain. Path parameters use the router's \texttt{:name} syntax. The \emph{Notes} sub-rows record controller-level behaviors detected statically: tenant-scoped organization resolution, \texttt{TableAllocator} slot-engine usage, append-only ledger writes, and login throttling.
 
 \input{specs/route-matrix}
 
