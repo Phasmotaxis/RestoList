@@ -9,6 +9,7 @@ require_once __DIR__ . '/../Core/Audit.php';
 require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
 require_once __DIR__ . '/../Services/TableAllocator.php';
+require_once __DIR__ . '/../Services/NotificationService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -16,6 +17,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
 use App\Middleware\RoleMiddleware;
+use App\Services\NotificationService;
 use App\Services\TableAllocator;
 
 /**
@@ -383,6 +385,15 @@ class WaitlistController
                 "Promoted to reservation {$resId}"
             );
 
+            $recipient = self::resolveWaitlistRecipient($orgId, $candidate);
+            NotificationService::record(
+                $orgId,
+                'sms',
+                $recipient,
+                'Waitlist table ready',
+                "A table is ready for your party of {$candidate['party_size']}. Reservation {$resId} has been created for you."
+            );
+
             return [
                 'waitlist_id' => $candidate['id'],
                 'reservation_id' => $resId,
@@ -392,5 +403,34 @@ class WaitlistController
         } catch (\Throwable $e) {
             return null;
         }
+    }
+
+    /**
+     * Resolve a waitlist candidate's contact recipient (customer email or entry reference).
+     *
+     * @param string $orgId Organization boundary.
+     * @param array $candidate Waitlist entry row.
+     *
+     * @return string Recipient identifier for notification dispatch.
+     */
+    private static function resolveWaitlistRecipient(string $orgId, array $candidate): string
+    {
+        $customerId = $candidate['customer_id'] ?? null;
+        if ($customerId) {
+            try {
+                $stmt = Database::executeQuery(
+                    'SELECT email FROM users WHERE id = :id AND tenant_id = :org_id LIMIT 1',
+                    ['id' => $customerId, 'org_id' => $orgId]
+                );
+                $email = $stmt->fetchColumn();
+                if ($email) {
+                    return (string) $email;
+                }
+            } catch (\Throwable $e) {
+                // Fall through to entry reference
+            }
+            return (string) $customerId;
+        }
+        return 'waitlist-' . (string) ($candidate['id'] ?? 'unknown');
     }
 }
