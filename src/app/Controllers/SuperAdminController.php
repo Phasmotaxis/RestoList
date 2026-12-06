@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Database;
+use App\Core\ListQuery;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
@@ -36,6 +37,19 @@ use App\Middleware\RoleMiddleware;
  */
 class SuperAdminController
 {
+    private const SORT_COLUMNS = [
+        'name' => ['u.last_name', 'u.first_name'],
+        'email' => ['u.email'],
+        'role' => ['u.role_mask'],
+        'created' => ['u.created_at'],
+    ];
+
+    private const ROLE_FILTERS = [
+        'superadmin' => RoleMiddleware::ROLE_SUPERADMIN,
+        'admin' => RoleMiddleware::ROLE_ADMIN,
+        'user' => RoleMiddleware::ROLE_USER,
+    ];
+
     /**
      * Render SuperAdmin dashboard with system metrics
      *
@@ -46,12 +60,16 @@ class SuperAdminController
         Session::start();
         $this->enforceRole(RoleMiddleware::ROLE_SUPERADMIN);
 
+        $sevenDaysAgo = Database::getDriverName() === 'sqlite'
+            ? "datetime('now', '-7 days')"
+            : '(UTC_TIMESTAMP() - INTERVAL 7 DAY)';
+
         try {
             $stmt = Database::executeQuery(
-                'SELECT
+                "SELECT
                     (SELECT COUNT(*) FROM tenants) AS tenant_count,
                     (SELECT COUNT(*) FROM users) AS user_count,
-                    (SELECT COUNT(*) FROM audit_logs WHERE created_at > datetime("now", "-7 days")) AS recent_audit_count'
+                    (SELECT COUNT(*) FROM audit_logs WHERE created_at > {$sevenDaysAgo}) AS recent_audit_count"
             );
             $metrics = $stmt->fetch() ?: [];
         } catch (\Throwable $e) {
@@ -213,16 +231,27 @@ class SuperAdminController
         Session::start();
         $this->enforceRole(RoleMiddleware::ROLE_SUPERADMIN);
 
+        $list = ListQuery::fromRequest(self::SORT_COLUMNS, self::ROLE_FILTERS);
+
         try {
-            $stmt = Database::executeQuery(
-                'SELECT id, tenant_id, email, first_name, last_name, role_mask, created_at FROM users ORDER BY created_at DESC LIMIT 100'
-            );
-            $users = $stmt->fetchAll() ?: [];
+            $sql = 'SELECT u.id, u.tenant_id, u.email, u.first_name, u.last_name, u.role_mask, u.created_at FROM users u WHERE 1 = 1';
+            $params = [];
+            if ($list['q'] !== '') {
+                $sql .= " AND (u.email LIKE :q_email ESCAPE '!' OR u.first_name LIKE :q_first ESCAPE '!' OR u.last_name LIKE :q_last ESCAPE '!')";
+                $params += ['q_email' => $list['likePattern'], 'q_first' => $list['likePattern'], 'q_last' => $list['likePattern']];
+            }
+            if ($list['roleMask'] !== null) {
+                $sql .= ' AND u.role_mask = :role_mask';
+                $params['role_mask'] = $list['roleMask'];
+            }
+            $sql .= " ORDER BY {$list['orderBy']} LIMIT 100";
+            $users = Database::executeQuery($sql, $params)->fetchAll() ?: [];
         } catch (\Throwable $e) {
             error_log('[ERROR] Users list query failed: ' . $e->getMessage());
             $users = [];
         }
 
+        $sortLabels = ['name' => 'Name', 'email' => 'Email', 'role' => 'Role', 'created' => 'Registered'];
         require_once __DIR__ . '/../Views/superadmin/users.php';
     }
 
