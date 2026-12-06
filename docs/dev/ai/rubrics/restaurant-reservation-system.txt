@@ -145,15 +145,14 @@ rows and optional inventory changes in immutable `stock_movements` rows.
 --### 2. Consolidated Product Specification & Team Ownership
 Write the full specification to `docs/SPECIFICATION.md` and team ownership matrix to
 `docs/TEAM-ALLOCATION.md`:
-- **Orchestration, Core Architecture & SuperAdmin (Lyra / `whinee`):**
+- **Orchestration, Core Architecture & SuperAdmin (Lyra Phasma):**
 - Multi-tenant organization provisioning & lifecycle (`active`, `suspended`, `archived`),
 subscription tiers, marketplace visibility.
 - Per-tenant feature-flag toggles (`enable_floor_plan`, `enable_inventory_erp`,
 `enable_deposits`, `enable_loyalty`).
 - Single-use hashed admin invitation links, global `audit_logs` viewer (actor, `org_id`,
 action, target, before/after diff, timestamp), and real-time cross-tenant session revocation.
-- **Client-Facing Restaurant ERP Squad (Rian / `orewayani`, Ares / `arezione`, Beatrice /
-`eyaaab`, Shiella / `ella-shiella`):**
+- **Client-Facing Restaurant ERP Squad (Yani, arezione, eyaa_b, Shiella):**
 - Live table status board (`available`, `reserved`, `occupied`, `cleaning`) with validated state
 transitions.
 - Reservation, walk-in waitlist, automated no-show cancellation windows, and instant
@@ -167,8 +166,7 @@ review response dashboard.
 + `dining_tables` grid coordinates mapped to CSS classes).
 - `[OPTIONAL / FLAG-GATED]` Inventory & recipe BOM (`ingredients`,
 `menu_item_recipes`, `purchase_orders`, `stock_movements`).
-- **Customer-Facing Diner Portal Squad (Zy / `cesszi`, Xy / `xxzaazxx`, Chie /
-`adoboenthusiast`):**
+- **Customer-Facing Diner Portal Squad (zylin, xxza, chyi):**
 - Multi-restaurant marketplace discovery & search (cuisine, zone, dietary support).
 - Slot-locked table booking flow with party size, preferred zone, and structured dietary/
 allergy tags/notes.

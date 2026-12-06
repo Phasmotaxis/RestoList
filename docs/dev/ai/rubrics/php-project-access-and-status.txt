@@ -276,8 +276,8 @@ you build it? How do you handle redundancy?) have to be answered with database m
 replicas, connection pooling, indexed tenant keys, transactional isolation, and automated
 backups—not just frontend hosting buzzwords [cite: 2].
 ●​ 8-Person Team Bottleneck: Looking at your group roster, you (Lyra) are carrying DevOps, Backend,
-Automation, Infrastructure, and Deployment, Rian splits Frontend/Backend, and the other six
-members (Zy, Xy, Shiella, Bea, Ares, Chie) are concentrated in UI Design, Frontend, Research, and
+Automation, Infrastructure, and Deployment, Yani splits Frontend/Backend, and the other six
+members (zylin, xxza, Shiella, eyaa_b, arezione, chyi) are concentrated in UI Design, Frontend, Research, and
 Documentation [cite: 2]. If you make every ERP feature mandatory, you become a
 single-point-of-failure bottleneck while six teammates collide on CSS and docs. Feature-flagging the
 secondary ERP modules lets the UI/docs team design the full vision while keeping the backend
@@ -527,7 +527,7 @@ Orchestration, Core
 Architecture &
 SuperAdmin
 
-Lyra (whinee)
+Lyra Phasma
 
 Repo governance, Docker/CI
 gates (just test), core DB
@@ -548,10 +548,9 @@ Deliverables
 Client-Facing Restaurant
 ERP Squad
 
-Rian (orewayani), Ares
-(arezione), Beatrice
-(eyaaab), Shiella
-(ella-shiella)
+Yani,
+arezione, eyaa_b,
+Shiella
 
 Live table status board,
 reservation/waitlist/no-show
@@ -564,8 +563,8 @@ PO/inventory views.
 Customer-Facing Diner
 Portal Squad
 
-Zy (cesszi), Xy (xxzaazxx),
-Chie (adoboenthusiast)
+zylin, xxza,
+chyi
 
 Marketplace restaurant
 directory, slot-locked booking
@@ -678,15 +677,14 @@ matches in `src/` and `docs/specimens/`, and exit code `0` on `just test`.​
 ### 2. Consolidated Product Specification & Team Ownership​
 Write the full specification to `docs/SPECIFICATION.md` and team ownership matrix to
 `docs/TEAM-ALLOCATION.md`:​
-- **Orchestration, Core Architecture & SuperAdmin (Lyra / `whinee`):**​
+- **Orchestration, Core Architecture & SuperAdmin (Lyra Phasma):**​
 - Multi-tenant organization provisioning & lifecycle (`active`, `suspended`, `archived`), subscription tiers,
 marketplace visibility.​
 - Per-tenant feature-flag toggles (`enable_floor_plan`, `enable_inventory_erp`, `enable_deposits`,
 `enable_loyalty`).​
 - Single-use hashed admin invitation links, global `audit_logs` viewer (actor, `org_id`, action, target,
 before/after diff, timestamp), and real-time cross-tenant session revocation.​
-- **Client-Facing Restaurant ERP Squad (Rian / `orewayani`, Ares / `arezione`, Beatrice / `eyaaab`, Shiella /
-`ella-shiella`):**​
+- **Client-Facing Restaurant ERP Squad (Yani, arezione, eyaa_b, Shiella):**​
 
 - Live table status board (`available`, `reserved`, `occupied`, `cleaning`) with validated state transitions.​
 - Reservation, walk-in waitlist, automated no-show cancellation windows, and instant waitlist backfill
@@ -699,7 +697,7 @@ dashboard.​
 `dining_tables` grid coordinates mapped to CSS classes).​
 - `[OPTIONAL / FLAG-GATED]` Inventory & recipe BOM (`ingredients`, `menu_item_recipes`,
 `purchase_orders`, `stock_movements`).​
-- **Customer-Facing Diner Portal Squad (Zy / `cesszi`, Xy / `xxzaazxx`, Chie / `adoboenthusiast`):**​
+- **Customer-Facing Diner Portal Squad (zylin, xxza, chyi):**​
 - Multi-restaurant marketplace discovery & search (cuisine, zone, dietary support).​
 - Slot-locked table booking flow with party size, preferred zone, and structured dietary/allergy tags/notes.​
 - Live interactive digital menu synced with restaurant ERP availability and allergen tags.​
