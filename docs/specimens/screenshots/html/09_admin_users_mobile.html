@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="lyra">
 <head>
     <meta name="apple-mobile-web-app-title" content="Tenant Users - Admin" />
     <meta name="twitter:title" content="Tenant Users - Admin" />
@@ -34,8 +34,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
     <script src="/assets/css/theme-engine.js"></script>
     <script defer src="/assets/js/app.js"></script>
 </head>
@@ -44,15 +47,29 @@
         <div class="container site-header-content">
             <div>
                 <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 2nd year 1st semester 2026-27</p>
+                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
             </div>
             <div class="theme-switcher-container">
                 <label for="theme-select" class="theme-switcher-label">Theme:</label>
                 <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                    <option value="lyra" selected>Lyra (Platform Neon)</option>
+                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
                     <option value="default">Default (Neutral)</option>
-                    <option value="lyra">Lyra (Piiiiink WCAG AA)</option>
                 </select>
             </div>
+        </div>
+        <div class="container">
+            <nav class="site-nav" aria-label="Main Application Navigation">
+                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
+                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
+                    <a href="/superadmin/users" class="nav-item">User Directory</a>
+                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
+                    <a href="/discover" class="nav-item">Marketplace</a>
+                    <form method="POST" action="/logout" class="nav-logout-form">
+                        <input type="hidden" name="_csrf" value="026bf98cb4794b32289c277da3fed2edda60dc2d786f1704c48902a2f2289f30">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                    </form>
+                            </nav>
         </div>
     </header>
     <main class="container">
@@ -69,7 +86,7 @@
 <section class="card">
     <h3>Provision User Within Tenant</h3>
         <form method="POST" action="/admin/users" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="a6dd363dcd50396fc5a70c7c59697c6d4429e1c931b7481652a70f2056aeb88e">        <div>
+        <input type="hidden" name="_csrf" value="026bf98cb4794b32289c277da3fed2edda60dc2d786f1704c48902a2f2289f30">        <div>
             <label for="first_name" class="form-label">First Name</label>
             <input type="text" id="first_name" name="first_name" class="form-input" required maxlength="128" value="" placeholder="Juan" aria-describedby="first_name_error">
                     </div>
@@ -148,28 +165,12 @@
             </thead>
             <tbody>
                                                         <tr>
-                        <td><code>usr-admin-002</code></td>
-                        <td class="text-bold">Campus Administrator</td>
-                        <td>admin@cvsu.edu.ph</td>
-                        <td><span class="badge-role">Admin (2)</span></td>
-                        <td>2026-11-05 23:52:25</td>
-                        <td><a href="/admin/users/edit?id=usr-admin-002" class="link-nav">Edit</a></td>
-                    </tr>
-                                                        <tr>
-                        <td><code>usr-user-003</code></td>
-                        <td class="text-bold">Standard StudentUser</td>
-                        <td>user@cvsu.edu.ph</td>
-                        <td><span class="badge-role">User (4)</span></td>
-                        <td>2026-11-05 23:52:25</td>
-                        <td><a href="/admin/users/edit?id=usr-user-003" class="link-nav">Edit</a></td>
-                    </tr>
-                                                        <tr>
-                        <td><code>usr-superadmin-001</code></td>
+                        <td><code>usr-superadmin-4610bbac</code></td>
                         <td class="text-bold">System SuperAdmin</td>
-                        <td>superadmin@cvsu.edu.ph</td>
+                        <td>admin@cvsu.edu.ph</td>
                         <td><span class="badge-role">User (1)</span></td>
-                        <td>2026-11-05 23:52:25</td>
-                        <td><a href="/admin/users/edit?id=usr-superadmin-001" class="link-nav">Edit</a></td>
+                        <td>2026-12-06 08:47:46</td>
+                        <td><a href="/admin/users/edit?id=usr-superadmin-4610bbac" class="link-nav">Edit</a></td>
                     </tr>
                             </tbody>
         </table>

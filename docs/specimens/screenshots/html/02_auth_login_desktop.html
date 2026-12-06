@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="lyra">
 <head>
     <meta name="apple-mobile-web-app-title" content="Login - EIMS" />
     <meta name="twitter:title" content="Login - EIMS" />
@@ -34,8 +34,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
     <script src="/assets/css/theme-engine.js"></script>
     <script defer src="/assets/js/app.js"></script>
 </head>
@@ -44,22 +47,32 @@
         <div class="container site-header-content">
             <div>
                 <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 2nd year 1st semester 2026-27</p>
+                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
             </div>
             <div class="theme-switcher-container">
                 <label for="theme-select" class="theme-switcher-label">Theme:</label>
                 <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                    <option value="lyra" selected>Lyra (Platform Neon)</option>
+                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
                     <option value="default">Default (Neutral)</option>
-                    <option value="lyra">Lyra (Piiiiink WCAG AA)</option>
                 </select>
             </div>
+        </div>
+        <div class="container">
+            <nav class="site-nav" aria-label="Main Application Navigation">
+                                    <a href="/" class="nav-item">Home</a>
+                    <a href="/discover" class="nav-item">Discover Restaurants</a>
+                    <a href="/health" class="nav-item">Health Telemetry</a>
+                    <a href="/login" class="nav-item nav-item-primary">Sign In &rarr;</a>
+                            </nav>
         </div>
     </header>
     <main class="container">
 <section class="card card-auth">
     <h2>Authentication</h2>
         <form method="POST" action="/login">
-        <input type="hidden" name="_csrf" value="d33d58096fe23d39cb9a92def80287e39e0fe43e998e6de49ed79ccd2cac3357">        <div class="form-group">
+        <input type="hidden" name="_csrf" value="4e1b7e5abd12460ed33ed075c8db6c755aaa47ee6b9ad466634928707fe14079">        <div class="form-group">
             <label for="email" class="form-label">Email Address</label>
             <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
         </div>
