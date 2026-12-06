@@ -1,5 +1,5 @@
 -- ==============================================================================
--- DICT24 Multi-Tenant Restaurant ERP & Reservation Platform
+-- DCIT24 Multi-Tenant Restaurant ERP & Reservation Platform
 -- Unified Production, XAMPP, and In-Memory Genesis Schema + Seed Dataset
 -- Clean-room standard SQL compatible with both MySQL 8.0 and SQLite3
 -- ==============================================================================

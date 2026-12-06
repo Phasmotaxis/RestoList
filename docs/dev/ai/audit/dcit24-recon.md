@@ -1,4 +1,4 @@
-# DICT24 Final Project Reconnaissance Report
+# DCIT24 Final Project Reconnaissance Report
 
 Scope: read-only inventory of the 61 Finals worktree against the DCIT 24 final project brief. No files were changed except this report. The brief PDF (DCIT-24-PROJECT.pdf) is not in the repository, so the brief requirements below come from the operator's pasted task text, not from the PDF itself.
 

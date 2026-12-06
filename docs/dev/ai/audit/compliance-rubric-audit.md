@@ -16,7 +16,7 @@
 The codebase was subjected to an exhaustive, clause-by-clause adversarial audit across all 5 grading categories and access prerequisites. The platform represents an extraordinary clean-room architectural achievement in native PHP 8.3 with zero external frameworks, featuring a 22-table normalized relational schema, dual-driver persistence failover (MySQL 8.0 Primary to SQLite3 Fallback), an industrial-grade two-layer concurrency control engine (`TableAllocator`), 41/41 passing integration tests, and 82/82 passing security hardening tests.
 
 Following the execution of the 5-Step Remediation Action Plan:
-1. **Resolved Standalone XAMPP Execution:** Created `public/.htaccess` and repository root `.htaccess` Apache rewrite rules, updated `Request::getBasePath()`, `Request::url()`, and `Request::getPath()` to dynamically strip subfolder directory prefixes, and updated `Response::redirect()` to automatically prepend base paths, guaranteeing seamless routing whether hosted at root (`/`) or in subdirectories (`/dict24-resto-erp/public/`).
+1. **Resolved Standalone XAMPP Execution:** Created `public/.htaccess` and repository root `.htaccess` Apache rewrite rules, updated `Request::getBasePath()`, `Request::url()`, and `Request::getPath()` to dynamically strip subfolder directory prefixes, and updated `Response::redirect()` to automatically prepend base paths, guaranteeing seamless routing whether hosted at root (`/`) or in subdirectories (`/dcit24-resto-erp/public/`).
 2. **Restored Role Navigation & Eliminated Dashboard Dead-Ends:** The global header (`src/app/Views/layouts/header.php`) now renders a semantic, accessible navigation bar tailored to the authenticated user's role. The Admin Dashboard (`src/app/Views/dashboards/admin.php`) features direct, resilient links to all 8 core ERP modules (Tables, Zones, Reservations, Waitlist, Menu 86-List, Staff RBAC, Analytics, Reviews).
 3. **Optimized Post-Login Role Routing:** Authentication redirection in `src/app/Controllers/AuthController.php` now routes SuperAdmin to `/superadmin/dashboard`, Restaurant Admin to `/admin/dashboard`, FrontOfHouse to `/admin/tables`, Kitchen to `/admin/menu/86`, Customer to `/discover`, and standard Staff to `/user/dashboard`.
 4. **Added Comprehensive XAMPP Setup in README.md:** `README.md` now features prominent copy-paste evaluation credentials for all 6 roles and step-by-step instructions for standalone XAMPP / WAMP installation.
@@ -41,14 +41,14 @@ Following the execution of the 5-Step Remediation Action Plan:
 
 | ID | Rubric Category | Requirement Clause | Status | Empirical Evidence Path & Command | Notes / Gaps |
 |---|---|---|---|---|---|
-| **DB-01** | Database (25%) | Minimum four (4) interconnected tables | **COMPLIANT** | `database/dict24_resto_erp.sql` lines 7–270 (`grep -c "CREATE TABLE" database/dict24_resto_erp.sql` → 22 tables) | 22 normalized tables spanning core tenants, RBAC, floor plan, reservations, waitlist, menu, ledgers, and inventory. |
-| **DB-02** | Database (25%) | Clearly defined Primary Keys (PK) on each table | **COMPLIANT** | `database/dict24_resto_erp.sql` (`grep -c "PRIMARY KEY" database/dict24_resto_erp.sql` → 22) | Every table specifies an explicit `PRIMARY KEY` (UUID `VARCHAR(36)` or surrogate `INTEGER PRIMARY KEY`, or composite PK on junction tables). |
-| **DB-03** | Database (25%) | Foreign Keys (FK) implementing table relationships | **COMPLIANT** | `database/dict24_resto_erp.sql` (`grep -c "FOREIGN KEY" database/dict24_resto_erp.sql` → 22) | Extensive foreign key hierarchy (`ON DELETE CASCADE` / `ON DELETE RESTRICT`) binding organizations, dining tables, reservations, and inventory. |
-| **DB-04** | Database (25%) | Appropriate SQL data types (INT, VARCHAR, TEXT, DATE, DATETIME, DECIMAL) | **COMPLIANT** | `database/dict24_resto_erp.sql` | Uses `INT`/`BIGINT` for centavos/roles, `VARCHAR(36..255)`, `TEXT` for notes/reviews, `DATETIME`/`TIMESTAMP`, and `DECIMAL(10,2)` for ingredient stock. |
-| **DB-05** | Database (25%) | Sufficient realistic sample records | **COMPLIANT** | `database/dict24_resto_erp.sql` lines 272–405 | Seeds 2 restaurant tenants (Hiraya Bistro, Katipunan Grill), 8 accounts across 5 roles, 5 zones, 12 tables, 8 dishes, 8 ingredients, reservations, waitlist, ledgers, and reviews. |
+| **DB-01** | Database (25%) | Minimum four (4) interconnected tables | **COMPLIANT** | `database/dcit24_resto_erp.sql` lines 7–270 (`grep -c "CREATE TABLE" database/dcit24_resto_erp.sql` → 22 tables) | 22 normalized tables spanning core tenants, RBAC, floor plan, reservations, waitlist, menu, ledgers, and inventory. |
+| **DB-02** | Database (25%) | Clearly defined Primary Keys (PK) on each table | **COMPLIANT** | `database/dcit24_resto_erp.sql` (`grep -c "PRIMARY KEY" database/dcit24_resto_erp.sql` → 22) | Every table specifies an explicit `PRIMARY KEY` (UUID `VARCHAR(36)` or surrogate `INTEGER PRIMARY KEY`, or composite PK on junction tables). |
+| **DB-03** | Database (25%) | Foreign Keys (FK) implementing table relationships | **COMPLIANT** | `database/dcit24_resto_erp.sql` (`grep -c "FOREIGN KEY" database/dcit24_resto_erp.sql` → 22) | Extensive foreign key hierarchy (`ON DELETE CASCADE` / `ON DELETE RESTRICT`) binding organizations, dining tables, reservations, and inventory. |
+| **DB-04** | Database (25%) | Appropriate SQL data types (INT, VARCHAR, TEXT, DATE, DATETIME, DECIMAL) | **COMPLIANT** | `database/dcit24_resto_erp.sql` | Uses `INT`/`BIGINT` for centavos/roles, `VARCHAR(36..255)`, `TEXT` for notes/reviews, `DATETIME`/`TIMESTAMP`, and `DECIMAL(10,2)` for ingredient stock. |
+| **DB-05** | Database (25%) | Sufficient realistic sample records | **COMPLIANT** | `database/dcit24_resto_erp.sql` lines 272–405 | Seeds 2 restaurant tenants (Hiraya Bistro, Katipunan Grill), 8 accounts across 5 roles, 5 zones, 12 tables, 8 dishes, 8 ingredients, reservations, waitlist, ledgers, and reviews. |
 | **DB-06** | Database (25%) | Zero hardcoded records in application views | **COMPLIANT** | `src/app/Controllers/DiscoveryController.php:120-150` | Application views read dynamically from controller variables. `DiscoveryController` dynamically reads database fields for `cuisine`, `location`, `phone`, `operating_hours`, and `parking`. |
 | **DB-07** | Database (25%) | Demonstration of SELECT, INSERT, UPDATE, DELETE | **COMPLIANT** | `src/app/Controllers/` (`grep -rn "Database::executeQuery" src/app/Controllers/`) | Full SQL manipulation verified across controllers: `SELECT` (listings/lookups), `INSERT` (bookings/users/tables), `UPDATE` (status/menu/positions), `DELETE` (slots/users/tables). |
-| **DB-08** | Database (25%) | Clean, standalone, portable exported `.sql` file | **COMPLIANT** | `database/dict24_resto_erp.sql` (20,288 bytes) | Standalone, portable SQL schema and seed file compatible with both MySQL 8.0 and SQLite3. |
+| **DB-08** | Database (25%) | Clean, standalone, portable exported `.sql` file | **COMPLIANT** | `database/dcit24_resto_erp.sql` (20,288 bytes) | Standalone, portable SQL schema and seed file compatible with both MySQL 8.0 and SQLite3. |
 | **FUNC-01** | Functionality (30%) | User Authentication: Secure login, invalid credential handling, logout, session rotation | **COMPLIANT** | `src/app/Controllers/AuthController.php:110-114`, `src/app/Core/Session.php:176-190`, `tests/runner.php` Tests 1–11 | Bcrypt `password_verify()`, constant-time dummy hash on missing user, `session_regenerate_id(true)`, cookie clearing on POST `/logout`, per-email `LoginThrottle`. |
 | **FUNC-02** | Functionality (30%) | Role-Based Access Control (SuperAdmin, Admin, Staff, Customer) | **COMPLIANT** | `src/app/Middleware/RoleMiddleware.php:20-25`, `src/app/Controllers/StaffRBACController.php` | Bitwise role masks: `ROLE_SUPERADMIN` (1), `ROLE_ADMIN` (2), `ROLE_USER` (4), `ROLE_FRONTOFHOUSE` (8), `ROLE_KITCHEN` (16), `ROLE_CUSTOMER` (32). Tested in Tests 1–3, 27. |
 | **FUNC-03** | Functionality (30%) | Complete CRUD Workflows across domain entities | **COMPLIANT** | `src/app/Controllers/` (`DiningTablesController`, `ReservationController`, `MenuItemController`, `WaitlistController`, `AdminController`) | Complete Create, Read, Update, Delete workflows implemented for tables, reservations, menu items, waitlist entries, and users. Web forms redirect cleanly. |
@@ -66,7 +66,7 @@ Following the execution of the 5-Step Remediation Action Plan:
 | **CODE-03** | Code & Docs (10%) | Setup Guide in README.md | **COMPLIANT** | `README.md:28-75` | Prominently displays all 6 role evaluation credentials, Docker setup, and step-by-step XAMPP installation runbook. |
 | **ACCESS-01** | Instructor Access | Documented and Functional Test Accounts | **COMPLIANT** | `README.md:28-38`, `docs/DEMO-RUNBOOK.md:15-22` | 6 evaluation accounts documented (`superadmin@cvsu.edu.ph`, `manager@hirayabistro.ph`, `user@cvsu.edu.ph`, `foh@cvsu.edu.ph`, `kitchen@cvsu.edu.ph`, `customer@cvsu.edu.ph`, all password `Password123!`). |
 | **ACCESS-02** | Instructor Access | Out-of-the-Box Local Run (Docker Environment) | **COMPLIANT** | `docker-compose.yaml`, `justfile` | Full multi-container Docker Compose setup (`app`, `web`, `db`) with automated `just setup`, `just build`, `just up`. |
-| **ACCESS-03** | Instructor Access | Out-of-the-Box Local Run (XAMPP Environment) | **COMPLIANT** | `src/public/.htaccess`, `.htaccess`, `src/app/Core/Request.php:109-140`, `dist/dict24-resto-erp-xampp.zip` | Runs seamlessly in standalone XAMPP: Apache rewrite `.htaccess` files present, dynamic base path detection and stripping in `Request::getPath()`, and verified zip archive. |
+| **ACCESS-03** | Instructor Access | Out-of-the-Box Local Run (XAMPP Environment) | **COMPLIANT** | `src/public/.htaccess`, `.htaccess`, `src/app/Core/Request.php:109-140`, `dist/dcit24-resto-erp-xampp.zip` | Runs seamlessly in standalone XAMPP: Apache rewrite `.htaccess` files present, dynamic base path detection and stripping in `Request::getPath()`, and verified zip archive. |
 
 ---
 
@@ -76,14 +76,14 @@ Following the execution of the 5-Step Remediation Action Plan:
 - **Location:** `src/public/` (missing file) and `src/app/Core/Request.php:109-118`
 - **Impact:** Complete failure to run in local XAMPP/WAMP environments, which is the primary evaluation environment for Cavite State University faculty evaluation machines.
 - **Root Cause Analysis:**
-  1. Apache web servers in XAMPP rely on `mod_rewrite` via `.htaccess` in `public/` to route all non-file/directory requests to `index.php`. No `.htaccess` file exists in `src/public/` or in `dist/dict24-resto-erp-xampp.zip`. Without it, visiting any URL like `/login` or `/admin/dashboard` returns Apache's native HTTP 404.
+  1. Apache web servers in XAMPP rely on `mod_rewrite` via `.htaccess` in `public/` to route all non-file/directory requests to `index.php`. No `.htaccess` file exists in `src/public/` or in `dist/dcit24-resto-erp-xampp.zip`. Without it, visiting any URL like `/login` or `/admin/dashboard` returns Apache's native HTTP 404.
   2. In `Request::getPath()`, the URI path is extracted directly from `$_SERVER['REQUEST_URI']`:
      ```php
      $uri = $_SERVER['REQUEST_URI'] ?? '/';
      $position = strpos($uri, '?');
      $path = $position === false ? $uri : substr($uri, 0, $position);
      ```
-     When running in XAMPP under `http://localhost/dict24-resto-erp/public/login`, `$_SERVER['REQUEST_URI']` is `/dict24-resto-erp/public/login`. The router attempts to match this full string against registered routes (`/login`), fails, and outputs a 404 error.
+     When running in XAMPP under `http://localhost/dcit24-resto-erp/public/login`, `$_SERVER['REQUEST_URI']` is `/dcit24-resto-erp/public/login`. The router attempts to match this full string against registered routes (`/login`), fails, and outputs a 404 error.
 - **Empirical Proof:** Any deployment outside domain root fails routing unless the base script directory is dynamically stripped.
 
 ### DEFECT-02 (HIGH — SEVERITY 2): Missing Application Navigation Bar & Admin Dashboard Module Links
@@ -174,7 +174,7 @@ To elevate the system from 85.6% (1.75) to 100% (1.00 Flat) compliance before th
        return $path === '' ? '/' : $path;
    }
    ```
-3. Re-execute `dev/scripts/sh/package-xampp.sh` to refresh `dist/dict24-resto-erp-xampp.zip`.
+3. Re-execute `dev/scripts/sh/package-xampp.sh` to refresh `dist/dcit24-resto-erp-xampp.zip`.
 
 ### Step 2: Implement Dynamic Role Navigation Bar & Enrich Admin Dashboard (Resolves DEFECT-02)
 1. In `src/app/Views/layouts/header.php`, introduce a semantic `<nav class="site-nav">` that dynamically renders links based on `Session::get('role_mask')`:
@@ -214,10 +214,10 @@ $response->redirect('/user/dashboard');
 
 ### Step 4: Expand Root README.md with XAMPP Setup (Resolves DEFECT-04)
 Add a dedicated "XAMPP / WAMP Installation (No Docker Required)" section to `README.md` providing step-by-step instructions:
-1. Extract zip to `C:\xampp\htdocs\dict24-resto-erp`.
+1. Extract zip to `C:\xampp\htdocs\dcit24-resto-erp`.
 2. Create database `eims_db` in phpMyAdmin.
-3. Import `database/dict24_resto_erp.sql`.
-4. Open `http://localhost/dict24-resto-erp/public/`.
+3. Import `database/dcit24_resto_erp.sql`.
+4. Open `http://localhost/dcit24-resto-erp/public/`.
 5. Log in with instructor test credentials.
 
 ### Step 5: Clean Static Specimen Screenshots (Resolves DEFECT-06)
@@ -230,10 +230,10 @@ Re-generate or sanitize `docs/specimens/screenshots/*.html` to replace residual 
 EIMS provides a technically outstanding, mathematically proven, clean-room foundation that comfortably surpasses standard undergraduate database project standards. Its 22 normalized tables, 41 integration tests, 82 security assertions, dual-driver failover, and comprehensive XeLaTeX academic monograph establish a formidable defense position.
 
 All 5 remediation action steps have been fully executed and empirically verified:
-1. **XAMPP & Apache URL Rewriting:** `.htaccess` and `src/public/.htaccess` configured; `Request::getBasePath()` and `Request::url()` dynamically handle subfolder hosting (`/dict24-resto-erp/public/`) with zero 404 errors.
+1. **XAMPP & Apache URL Rewriting:** `.htaccess` and `src/public/.htaccess` configured; `Request::getBasePath()` and `Request::url()` dynamically handle subfolder hosting (`/dcit24-resto-erp/public/`) with zero 404 errors.
 2. **Role Navigation Bar & Admin Modules:** Semantic `<nav class="site-nav">` rendered in header across all views; Admin Dashboard enriched with links to all 8 ERP modules and marketplace; post-login redirection mapped per role.
 3. **Full CRUD & Allowlist Search/Sort:** Complete CRUD workflows verified for Tables, Reservations, Menu Items, Waitlist, and Users with allowlist-validated search/filter/sort; web forms redirect cleanly; No-Show, Add Menu Item, and Archive actions active.
-4. **Deliverable Packaging & Documentation:** Standalone `database/dict24_resto_erp.sql` seeded; `dist/dict24-resto-erp-xampp.zip` rebuilt with `.htaccess` dotfiles; root `README.md` updated with copy-paste credentials and setup steps.
+4. **Deliverable Packaging & Documentation:** Standalone `database/dcit24_resto_erp.sql` seeded; `dist/dcit24-resto-erp-xampp.zip` rebuilt with `.htaccess` dotfiles; root `README.md` updated with copy-paste credentials and setup steps.
 5. **Empirical Test Verification:** 41/41 integration tests pass (`tests/runner.php`); 82/82 security hardening tests pass (`dev/scripts/php/test-hardening.php`); 100% of PHP files pass `php -l` with 0 syntax errors; 0 residual inline styles in `docs/specimens/`.
 
 The system has achieved **100% full compliance (Grade 1.00 - Excellent)** across all 24 rubric criteria.

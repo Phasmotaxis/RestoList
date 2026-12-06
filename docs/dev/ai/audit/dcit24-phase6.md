@@ -1,4 +1,4 @@
-# DICT24 Phase 6: Restaurant ERP Domain Layer Implementation Audit Report
+# DCIT24 Phase 6: Restaurant ERP Domain Layer Implementation Audit Report
 
 **Date**: 2026-11-20  
 **Phase**: Phase 6 - Restaurant ERP Domain Layer Implementation  

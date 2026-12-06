@@ -1,8 +1,8 @@
-# DICT24 Green Team Fix Report — Round 2 Remediation
+# DCIT24 Green Team Fix Report — Round 2 Remediation
 
-**Remediation Agent:** DICT24 Green Team Fixer (Round 2)
+**Remediation Agent:** DCIT24 Green Team Fixer (Round 2)
 **Date:** 2026-11-22
-**Target Audit:** `docs/dev/ai/audit/dict24-red-team-layer0-audit.md`
+**Target Audit:** `docs/dev/ai/audit/dcit24-red-team-layer0-audit.md`
 **System:** Enterprise Information Management System (EIMS) — Multi-Tenant Restaurant ERP
 **Status:** ALL DEFECTS RESOLVED & EMPIRICALLY VERIFIED (100% PASS)
 
@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-In response to the independent Layer 0 Adversarial Audit (`docs/dev/ai/audit/dict24-red-team-layer0-audit.md`), the Green Team resolved the two confirmed BROKEN findings:
+In response to the independent Layer 0 Adversarial Audit (`docs/dev/ai/audit/dcit24-red-team-layer0-audit.md`), the Green Team resolved the two confirmed BROKEN findings:
 1. **FIX 1 (HIGH Severity):** Dining table archiving and capacity updates lacked mutation guards preventing deletion or capacity reduction when future active reservations exist on the table.
 2. **FIX 2 (MEDIUM Severity):** Primary list endpoints lacked uniform `?sort=` and `?dir=` allowlist validation, relying on hardcoded orderings without exposing safe dynamic query sorting.
 

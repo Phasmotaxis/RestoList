@@ -1,8 +1,8 @@
-# DICT24 Red Team — Round 2 Adversarial Re-Audit & Philosophy Codification Report
+# DCIT24 Red Team — Round 2 Adversarial Re-Audit & Philosophy Codification Report
 
 **Auditor:** Independent Layer 0 Red Team (dispatched by Orca coordinator, task `task_9c27bd566f3a`, dispatch `ctx_0404b8ce64d6`)
 **Date:** 2026-11-22
-**Target Fixes:** Green Team Remediation (`docs/dev/ai/audit/dict24-green-team-fix-report.md`) responding to Layer 0 Audit (`docs/dev/ai/audit/dict24-red-team-layer0-audit.md`)
+**Target Fixes:** Green Team Remediation (`docs/dev/ai/audit/dcit24-green-team-fix-report.md`) responding to Layer 0 Audit (`docs/dev/ai/audit/dcit24-red-team-layer0-audit.md`)
 **System:** Enterprise Information Management System (EIMS) — Multi-Tenant Restaurant ERP
 **Mandate:** Cartesian Zero-Trust Invariant ("Unless You See It, Don't Believe It"). Re-audit, fuzz, and attack all remediated gates empirically.
 

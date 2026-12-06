@@ -1,4 +1,4 @@
-# RED TEAM FINAL AUDIT: DICT24 Restaurant ERP Waves 0–3
+# RED TEAM FINAL AUDIT: DCIT24 Restaurant ERP Waves 0–3
 
 **Date**: 2026-11-20T05:15:02Z  
 **Role**: RED TEAM (verification, read-only on code)  
@@ -178,12 +178,12 @@ public static function isBlocked(string $ip, string $email): bool
 
 ### 5. XAMPP Deliverable
 
-**Requirement**: Extract `dist/dict24-resto-erp-xampp.zip`; verify files, import SQL, test app
+**Requirement**: Extract `dist/dcit24-resto-erp-xampp.zip`; verify files, import SQL, test app
 
 **Current Status**: Wave 3 (packaging) not yet executed. **Skip for now**; Wave 2–3 (workers + merge) required before XAMPP assembly.
 
 **Expected files** (after Wave 3):
-- `src/`, `public/`, `database/dict24_resto_erp.sql`, `README.md`, `.htaccess`, `.env.example`
+- `src/`, `public/`, `database/dcit24_resto_erp.sql`, `README.md`, `.htaccess`, `.env.example`
 
 **Verdict**: ⏳ **BLOCKED** — XAMPP packaging deferred to Wave 3 (requires merged branches + seed data)
 

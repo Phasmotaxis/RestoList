@@ -233,7 +233,7 @@ python3 dev/scripts/py/screenshot_routes.py
 
 ## Deliverables Checklist
 
-- ✓ `docs/dev/ai/audit/dict24-green-r5.md` created (this file, 5 items marked DONE with test output)
+- ✓ `docs/dev/ai/audit/dcit24-green-r5.md` created (this file, 5 items marked DONE with test output)
 - ✓ `docs/CHANGELOG.md` updated (See below)
 - ✓ All 5 fixes staged and verified
 - ✓ Exit code 0 on `just test`

@@ -93,7 +93,7 @@ arrival.
 link logins, social sign-on (Google/Apple), guest checkout authentication tokens, and
 secure password storage for diner accounts.
 
-You are the **Master Orchestrator** for the DICT24 Information Management Finals project
+You are the **Master Orchestrator** for the DCIT24 Information Management Finals project
 (**Multi-Tenant Restaurant ERP & Reservation Platform**) located at:
 `/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31
 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24
@@ -183,7 +183,7 @@ deposit checkout and visit-based loyalty points ledger.
 
 ### 3. Execution Waves (Run Sequentially; Parallelize Within Wave 2)
 #### Wave 0 — Hardening Closure & Spec Lock (`main` worktree)
-1. Inspect `git status` and `docs/dev/ai/audit/dict24-red-r4.md`. Finish any remaining Green
+1. Inspect `git status` and `docs/dev/ai/audit/dcit24-red-r4.md`. Finish any remaining Green
 R5 fixes if not yet completed:
 - Scrub live `Password123!` and inline `style=` from `docs/specimens/screenshots/
 09_admin_users.html` and harden `dev/scripts/py/screenshot_routes.py`.

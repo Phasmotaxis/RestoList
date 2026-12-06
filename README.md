@@ -95,11 +95,11 @@ If Docker is not running or socket permissions are restricted, EIMS automaticall
 - **Offline Fallback**: When Docker cannot be started, `just test` automatically falls back to host PHP (`tests/runner.php` and `dev/scripts/php/test-hardening.php`) with 100% test pass rates against local SQLite.
 
 ### XAMPP Environment (Windows / Mac / Linux Standalone)
-1. **Extract**: Extract `dist/dict24-resto-erp-xampp.zip` into your XAMPP web root:
-   - Windows: `C:\xampp\htdocs\dict24-resto-erp`
-   - Linux: `/opt/lampp/htdocs/dict24-resto-erp`
-2. **Database Import**: In phpMyAdmin (`http://localhost/phpmyadmin/`), create database `eims_db` (utf8mb4_unicode_ci) and import `database/dict24_resto_erp.sql`.
-3. **Launch**: Navigate to `http://localhost/dict24-resto-erp/public/` (or `http://localhost/dict24-resto-erp/`).
+1. **Extract**: Extract `dist/dcit24-resto-erp-xampp.zip` into your XAMPP web root:
+   - Windows: `C:\xampp\htdocs\dcit24-resto-erp`
+   - Linux: `/opt/lampp/htdocs/dcit24-resto-erp`
+2. **Database Import**: In phpMyAdmin (`http://localhost/phpmyadmin/`), create database `eims_db` (utf8mb4_unicode_ci) and import `database/dcit24_resto_erp.sql`.
+3. **Launch**: Navigate to `http://localhost/dcit24-resto-erp/public/` (or `http://localhost/dcit24-resto-erp/`).
 4. **Log In**: Use any of the evaluation accounts listed in Section 2 above (all accounts use password `Password123!`).
 
 For full setup instructions, offline tar deployment, and panel defense procedures, refer to [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md).

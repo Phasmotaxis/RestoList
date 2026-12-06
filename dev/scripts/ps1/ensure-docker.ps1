@@ -1,6 +1,6 @@
 # ==============================================================================
 # EIMS Docker Engine Windows Pre-Flight & Diagnostics Controller (PowerShell)
-# Cavite State University - DICT24 Information Management
+# Cavite State University - DCIT24 Information Management
 # ==============================================================================
 
 [CmdletBinding()]

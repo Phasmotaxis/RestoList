@@ -3,7 +3,7 @@
 **Date**: 2026-11-20  
 **Role**: RED TEAM (verifier, read-only on code)  
 **Target**: running stack `eims_web` (`http://127.0.0.1:8080`), `eims_app`, `eims_db` (MySQL 8.0), Compose project `61finals`  
-**Evidence directory**: `/tmp/dict24-red-r5/` (outside repo)  
+**Evidence directory**: `/tmp/dcit24-red-r5/` (outside repo)  
 **Repo guard**: `git status --short | wc -l` was 166 before and after test runs
 
 ---

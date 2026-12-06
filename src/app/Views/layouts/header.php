@@ -61,7 +61,7 @@ require __DIR__ . '/../partials/header.php';
         <div class="container site-header-content">
             <div>
                 <h1><a href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($sys['name'] ?? 'Enterprise Information Management System', ENT_QUOTES, 'UTF-8') ?></a></h1>
-                <p class="subtitle"><?= htmlspecialchars(($sys['institution'] ?? 'Cavite State University') . ' - ' . ($sys['academic_term'] ?? 'DICT24 Information Management'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="subtitle"><?= htmlspecialchars(($sys['institution'] ?? 'Cavite State University') . ' - ' . ($sys['academic_term'] ?? 'DCIT24 Information Management'), ENT_QUOTES, 'UTF-8') ?></p>
             </div>
             <div class="theme-switcher-container">
                 <label for="theme-select" class="theme-switcher-label">Theme:</label>

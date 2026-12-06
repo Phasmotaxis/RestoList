@@ -1,21 +1,21 @@
-# DICT24 RED Round 3: Verification of RED R2 and Fresh Attack Run
+# DCIT24 RED Round 3: Verification of RED R2 and Fresh Attack Run
 
-Scope: the uncommitted working tree. Nothing under `src/`, `dev/`, `docs/CHANGELOG.md` or `docs/dev/ai/audit/` was edited except this file. Scratch output is in `/tmp/dict24-red-r3/`. No git add, commit, reset, checkout or clean was run. `git status --short` gave 152 lines before and after the run, with identical content.
+Scope: the uncommitted working tree. Nothing under `src/`, `dev/`, `docs/CHANGELOG.md` or `docs/dev/ai/audit/` was edited except this file. Scratch output is in `/tmp/dcit24-red-r3/`. No git add, commit, reset, checkout or clean was run. `git status --short` gave 152 lines before and after the run, with identical content.
 
 ## Environment and connectivity gate
 
 - `getent hosts api.anthropic.com` → `2607:6bc0::10   api.anthropic.com` (exit 0)
 - `docker info >/dev/null 2>&1; echo $?` → `0`
-- Scratch copy: `cp -r src /tmp/dict24-red-r3/app`
-- PHP image: `docker build -t dict24-r3-php` from `/tmp/dict24-red-r3/Dockerfile.php` (`FROM php:8.3-cli`, `docker-php-ext-install pdo_mysql`). Reports PHP 8.3.36 with pdo_mysql.
-- MySQL: `docker run -d --name dict24-r3-mysql --network dict24-r3-net -e MYSQL_ROOT_PASSWORD=r3root -e MYSQL_DATABASE=eims_db -v /tmp/dict24-red-r3/app/database/migrations:/docker-entrypoint-initdb.d:ro mysql:8.0`. Tables: audit_logs, permissions, roles, tenants, users.
-- App: `docker run -d --name dict24-r3-app --network dict24-r3-net -p 127.0.0.1:18780:8000 -v .../app:/app:ro -w /app -e APP_DEBUG=false -e DB_CONNECTION=mysql ... dict24-r3-php php -S 0.0.0.0:8000 -t public public/index.php`. `/health` returned 200.
+- Scratch copy: `cp -r src /tmp/dcit24-red-r3/app`
+- PHP image: `docker build -t dcit24-r3-php` from `/tmp/dcit24-red-r3/Dockerfile.php` (`FROM php:8.3-cli`, `docker-php-ext-install pdo_mysql`). Reports PHP 8.3.36 with pdo_mysql.
+- MySQL: `docker run -d --name dcit24-r3-mysql --network dcit24-r3-net -e MYSQL_ROOT_PASSWORD=r3root -e MYSQL_DATABASE=eims_db -v /tmp/dcit24-red-r3/app/database/migrations:/docker-entrypoint-initdb.d:ro mysql:8.0`. Tables: audit_logs, permissions, roles, tenants, users.
+- App: `docker run -d --name dcit24-r3-app --network dcit24-r3-net -p 127.0.0.1:18780:8000 -v .../app:/app:ro -w /app -e APP_DEBUG=false -e DB_CONNECTION=mysql ... dcit24-r3-php php -S 0.0.0.0:8000 -t public public/index.php`. `/health` returned 200.
 - Test accounts, MySQL only: `r3sa@test.edu` (SuperAdmin, role 1), `r3admin@test.edu` (Org Admin, role 2, tenant educ-002), `r3user@test.edu` (User, role 4, tenant main-001). Password `RedR3Pass!2026`.
-- Helper scripts: `/tmp/dict24-red-r3/lib.sh`, `a6-a10.sh`, `a9-a11.sh`, `a6-a11-b.sh`. Evidence: `/tmp/dict24-red-r3/ev/`.
+- Helper scripts: `/tmp/dcit24-red-r3/lib.sh`, `a6-a10.sh`, `a9-a11.sh`, `a6-a11-b.sh`. Evidence: `/tmp/dcit24-red-r3/ev/`.
 
 ## Part A: Verify RED R2
 
-The evidence directory `/tmp/dict24-red-r2/` no longer exists, so no R2 raw output can be checked. Each row is judged by reading the code and by my own re-run in Part B.
+The evidence directory `/tmp/dcit24-red-r2/` no longer exists, so no R2 raw output can be checked. Each row is judged by reading the code and by my own re-run in Part B.
 
 | R2 row | Claim | Verified | Reason |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Part A totals: 13 of 13 rows agree with the code. Row 13 counts are unverified. 
 
 | # | Attack | Exact command (summary) | Observed | Verdict | Evidence |
 |---|---|---|---|---|---|
-| 1 | Clean SQLite boot, no env | `docker run --rm -v app:/app:ro -v sqlite:/data -e DB_CONNECTION=sqlite -e DB_SQLITE_PATH=/data/a.sqlite dict24-r3-php php -r '... SELECT COUNT(*) FROM users'` | `users=0` | HELD | `ev/a1-a2-sqlite.txt` |
+| 1 | Clean SQLite boot, no env | `docker run --rm -v app:/app:ro -v sqlite:/data -e DB_CONNECTION=sqlite -e DB_SQLITE_PATH=/data/a.sqlite dcit24-r3-php php -r '... SELECT COUNT(*) FROM users'` | `users=0` | HELD | `ev/a1-a2-sqlite.txt` |
 | 2 | Bootstrap twice, different passwords | `SUPERADMIN_EMAIL=sa@test.edu SUPERADMIN_PASSWORD=FirstPassword!123 php database/bootstrap_superadmin.php`, then `SecondPassword!456` on the same DB | Run 1 `SuperAdmin created.` (exit 0). Run 2 `Password unchanged.` (exit 0). First password verifies, second does not. | HELD | `ev/a1-a2-sqlite.txt` |
 | 3 | MySQL re-seed after password change | Insert `r3admin@test.edu` with hash of `RedR3Admin!2026`; record hash; run `init_seed.sql`; compare | BEFORE = AFTER = `$2y$10$Y.Q1Q3GpFu5ZfszXLmxzjOy5oUVrZ1qTxErbeRBGpzNmzMbe1D9mG`. Seed exit 0. Seed contains 0 `INSERT INTO users`. | HELD | `ev/a2-mysql-reseed.txt` |
 | 4 | APP_DEBUG=false, unhandled exception | `curl /diagnostics/sabotage`, grep body for `Stack trace`, `Call Stack`, `#0`, `/app/`, `/var/www`, `.php`, `SQLSTATE`, `Exception`, `line N`, `PDO` | Status 500. Every pattern 0. The `select` hit was theme dropdown markup. | HELD | `ev/a3-grep.txt`, `ev/a3-body.html` |
@@ -73,4 +73,4 @@ Yes. No BROKEN item remains from the attacks I reproduced. Three items stay UNVE
 
 ## Cleanup
 
-Scratch containers `dict24-r3-app` and `dict24-r3-mysql`, and network `dict24-r3-net`, were removed after this report was written. Evidence stays in `/tmp/dict24-red-r3/ev/`. Nothing was committed or pushed.
+Scratch containers `dcit24-r3-app` and `dcit24-r3-mysql`, and network `dcit24-r3-net`, were removed after this report was written. Evidence stays in `/tmp/dcit24-red-r3/ev/`. Nothing was committed or pushed.

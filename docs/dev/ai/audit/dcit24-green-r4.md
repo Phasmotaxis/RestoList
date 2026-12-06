@@ -1,4 +1,4 @@
-# DICT24 GREEN Round 4: Implementation and Verification Report
+# DCIT24 GREEN Round 4: Implementation and Verification Report
 
 **Role**: GREEN TEAM (implementer and documentation writer)
 **Last verified**: 2026-11-19 on Linux 7.2.15-300.fc45.x86_64, Docker Compose stack `eims_app`, `eims_db`, `eims_web` already running.

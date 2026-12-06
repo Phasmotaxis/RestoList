@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary
 
-DICT24 Restaurant ERP & Reservation Platform is a multi-tenant, real-time reservation and dining management system for restaurant chains and independent venues. The platform operates in three distinct user spaces:
+DCIT24 Restaurant ERP & Reservation Platform is a multi-tenant, real-time reservation and dining management system for restaurant chains and independent venues. The platform operates in three distinct user spaces:
 
 1. **SuperAdmin Portal**: Organization & tenant management, feature flags, audit logging
 2. **Restaurant Client ERP**: Dining zone floor plan management, table reservations, waitlist, staff RBAC, kitchen integration, 86-list (item unavailability), analytics
@@ -591,7 +591,7 @@ CACHE_DRIVER=file
 SESSION_DRIVER=database
 
 MAIL_FROM_ADDRESS=noreply@restaurant.com
-MAIL_FROM_NAME=DICT24 Restaurant ERP
+MAIL_FROM_NAME=DCIT24 Restaurant ERP
 
 FEATURE_FLAGS_DEFAULT_JSON={"enable_floor_plan":false,"enable_inventory_erp":false,"enable_deposits":false,"enable_loyalty":false}
 
