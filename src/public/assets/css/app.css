@@ -10,7 +10,7 @@
  * - Table Shapes: .shape-round, .shape-square, .shape-rect, .shape-booth
  *
  * Zero inline style policy: all floor plan table placements and status indicators
- * use these deterministic CSS classes instead of style="" attributes.
+ * use these deterministic CSS classes instead of inline style attributes.
  * Meets WCAG AA contrast requirements across both dark and light modes.
  */
 
