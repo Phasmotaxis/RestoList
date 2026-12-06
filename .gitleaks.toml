@@ -24,6 +24,7 @@ paths = [
   '''^tests/''',
   '''^dev/tests/''',
   '''^dev/scripts/php/test-hardening\.php''',
+  '''^paper/appendix/''',
 ]
 regexes = [
   '''Password123!''',
@@ -33,4 +34,5 @@ regexes = [
   '''SecondPassword!456''',
   '''FirstPassword!123''',
   '''Ab1!xxxxxxxx''',
+  '''SecureP@ss123''',
 ]

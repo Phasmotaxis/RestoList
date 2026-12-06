@@ -1,0 +1,178 @@
+
+================================================================================
+EIMS INTEGRATION TEST SUITE — Restaurant ERP Multi-Tenant Platform
+================================================================================
+
+[TEST 1] auth_matrix_superadmin
+  Description: SuperAdmin RBAC matrix: list organizations, audit logs, provision tenants
+  Status: ✓ PASS
+
+[TEST 2] auth_matrix_admin
+  Description: Admin RBAC matrix: tenant-scoped user, inventory, and shift management
+  Status: ✓ PASS
+
+[TEST 3] auth_matrix_user
+  Description: User RBAC matrix: self-service dashboard, data export, schedule view
+  Status: ✓ PASS
+
+[TEST 4] logout_clears_session
+  Description: Logout invalidation: session cookie cleared, user data flushed
+  Status: ✓ PASS
+
+[TEST 5] logout_regenerates_token
+  Description: Logout CSRF regeneration: new token issued, old token invalidated
+  Status: ✓ PASS
+
+[TEST 6] rate_limit_per_email
+  Description: Rate limiting per email: 5 failures → account locked (15 min window)
+  Status: ✓ PASS
+
+[TEST 7] rate_limit_per_ip
+  Description: Rate limiting per IP: 10 failures → IP blocked (15 min window, higher threshold protects unrelated accounts)
+  Status: ✓ PASS
+
+[TEST 8] rate_limit_window_resets
+  Description: Rate limit window reset: successful login clears per-email counter, per-IP counter persists
+  Status: ✓ PASS
+
+[TEST 9] password_min_length
+  Description: Password policy: minimum 8 characters enforced
+  Status: ✓ PASS
+
+[TEST 10] password_requires_mixed_case
+  Description: Password policy: mixed case (upper + lower) required
+  Status: ✓ PASS
+
+[TEST 11] password_requires_digit_or_special
+  Description: Password policy: digit or special character required
+  Status: ✓ PASS
+
+[TEST 12] xss_output_encoding
+  Description: XSS protection: output HTML-entity escaped (htmlspecialchars + ENT_QUOTES)
+  Status: ✓ PASS
+
+[TEST 13] xss_form_input_sanitized
+  Description: XSS protection: form input stripped of tags, then HTML-entity escaped
+  Status: ✓ PASS
+
+[TEST 14] csp_header_present
+  Description: CSP header enforcement: default-src 'self', script-src 'self', no inline scripts
+  Status: ✓ PASS
+
+[TEST 15] csp_no_unsafe_inline
+  Description: CSP strictness: script-src does not contain 'unsafe-inline'
+  Status: ✓ PASS
+
+[TEST 16] app_debug_false_hides_traces
+  Description: Debug mode suppression: APP_DEBUG=false hides stack traces from HTTP responses
+  Status: ✓ PASS
+
+[TEST 17] app_debug_false_shows_generic_error
+  Description: Debug mode suppression: APP_DEBUG=false serves generic error message to users
+  Status: ✓ PASS
+
+[TEST 18] app_debug_true_shows_diagnostic
+  Description: Debug mode enabled: APP_DEBUG=true shows full diagnostic stack to developers
+  Status: ✓ PASS
+
+[TEST 19] table_allocator_double_booking_prevention
+  Description: TableAllocator double-booking prevention: overlapping reservation rejected
+  Status: ✓ PASS
+
+[TEST 20] table_allocator_slot_cleanup_on_cancel
+  Description: TableAllocator slot cleanup: cancelled reservation releases slots for rebooking
+  Status: ✓ PASS
+
+[TEST 21] table_allocator_combinable_tables
+  Description: TableAllocator combinable tables: multi-table booking locks all linked tables
+  Status: ✓ PASS
+
+[TEST 22] client_erp_dining_zones_crud
+  Description: Client ERP Dining Zones: CRUD operations and multi-tenant isolation
+  Status: ✓ PASS
+
+[TEST 23] client_erp_dining_tables_status
+  Description: Client ERP Dining Tables: Floor plan layout coordinates and active status mapping
+  Status: ✓ PASS
+
+[TEST 24] client_erp_reservation_lifecycle
+  Description: Client ERP Reservations: 15-minute boundary snapping, slot discretization, and confirmation
+  Status: ✓ PASS
+
+[TEST 25] client_erp_waitlist_and_backfill
+  Description: Client ERP Waitlist: Queue management and automatic cancellation backfill algorithm
+  Status: ✓ PASS
+
+[TEST 26] client_erp_menu_item_86_list
+  Description: Client ERP Menu 86-List: Real-time item toggling and sold-out list filtering
+  Status: ✓ PASS
+
+[TEST 27] client_erp_staff_rbac_boundaries
+  Description: Client ERP Staff RBAC: Bitwise role boundary enforcement (FrontOfHouse, Kitchen, Admin)
+  Status: ✓ PASS
+
+[TEST 28] client_erp_analytics_reporting
+  Description: Client ERP Analytics: Seat turnover calculation and integer centavos revenue reporting
+  Status: ✓ PASS
+
+[TEST 29] client_erp_review_moderation
+  Description: Client ERP Reviews: Moderation queue, spam detection heuristic, and manager replies
+  Status: ✓ PASS
+
+[TEST 30] customer_discovery_search_and_dietary_filter
+  Description: DiscoveryController: keyword search, dietary tags filtering, and pagination metadata
+  Status: ✓ PASS
+
+[TEST 31] customer_slot_availability_discretization
+  Description: SlotAvailabilityController: 15-minute boundary discretization and privacy-preserving table counts
+  Status: ✓ PASS
+
+[TEST 32] customer_booking_flow_lifecycle
+  Description: BookingFlowController: atomic allocation, token creation, confirmation, and cancellation slot cleanup
+  Status: ✗ FAIL
+  Error: Reservation ID must be returned on successful booking
+
+[TEST 33] customer_menu_sync_86_list_availability
+  Description: MenuSyncController: centavo currency formatting and kitchen 86-list unavailability sync
+  Status: ✓ PASS
+
+[TEST 34] customer_waitlist_queue_tracking_and_cancel
+  Description: WaitlistPortalController: queue registration, dynamic position calculation, and cancellation
+  Status: ✓ PASS
+
+[TEST 35] customer_review_spam_auto_moderation
+  Description: ReviewSubmissionController: 1-5 rating, comment length validation, and anti-spam link auto-moderation
+  Status: ✓ PASS
+
+[TEST 36] customer_deposits_feature_gating_and_ledger
+  Description: DepositPortalController: feature flag guard and immutable deposit ledger balance calculation
+  Status: ✓ PASS
+
+[TEST 37] customer_loyalty_feature_gating_and_redemption
+  Description: LoyaltyPortalController: feature flag guard, points balance, earn, and overdraft protection on redeem
+  Status: ✓ PASS
+
+[TEST 38] customer_concierge_deterministic_ranking
+  Description: ConciergeController: deterministic rule-based ranking (dietary match, non-peak bonus, rating)
+  Status: ✓ PASS
+
+[TEST 39] client_erp_dining_table_future_reservation_mutation_guard
+  Description: DiningTablesController mutation guard: HTTP 422 on table archiving or capacity reduction with active reservations
+  Status: ✓ PASS
+
+[TEST 40] list_controllers_sort_dir_allowlist_sanitization
+  Description: List Controllers sort/dir sanitization: strict allowlists and safe default fallback across all list endpoints
+  Status: ✓ PASS
+
+[TEST 41] reservation_checkout_flow_deposit_and_loyalty_accrual
+  Description: Reservation Checkout Flow: atomic slot release, DepositLedgerService settlement, and LoyaltyLedgerService accrual
+  Status: ✓ PASS
+
+================================================================================
+TEST SUMMARY
+================================================================================
+Total Tests: 41
+Passed: 40
+Failed: 1
+
+[FAILURE] 1 test(s) failed (exit code 1).

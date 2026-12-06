@@ -1,0 +1,86 @@
+PASS password 11 chars rejected
+PASS password 12 chars accepted
+PASS password 73 bytes rejected
+PASS sort injection falls back to first whitelisted key
+PASS dir injection falls back to ASC
+PASS orderBy contains no user text
+PASS valid sort and DESC accepted
+PASS q wildcards escaped
+PASS unknown role filter ignored
+PASS bound search payload returns no rows: ' OR '1'='1
+PASS bound search payload returns no rows: '; DROP TABLE users; --
+PASS bound search payload returns no rows: x' UNION SELECT password_hash FROM users --
+PASS bound search payload returns no rows: %
+PASS bound search payload returns no rows: _
+PASS users table intact after payloads
+PASS 4 failures do not block
+PASS 5th failure blocks
+PASS per-email block applies from another IP
+PASS successful login reset clears email counter
+PASS APP_DEBUG=true enables trace
+PASS APP_DEBUG=false hides trace
+PASS APP_DEBUG=TRUE (not exact) hides trace
+PASS sort UNION payload falls back to default
+PASS role filter tautology ignored
+PASS role filter comment marker ignored
+PASS whitelisted role filter applied
+PASS stacked search text is escaped as data
+PASS scoped query never returns another tenant row: ' OR '1'='1
+PASS scoped query never returns another tenant row: %
+PASS scoped query never returns another tenant row: x' OR tenant_id <> 't1' --
+PASS detector flags eval()
+PASS detector ignores PDO ->exec()
+PASS detector flags include from $_GET
+PASS src has no forbidden calls (eval, assert, exec, system, unserialize, variable include)
+PASS export reads no request input
+PASS export opens php://output only, no file path
+PASS createUser ignores is_active from POST
+PASS updateUser never reads role_mask from a hidden field alone for SuperAdmin
+PASS updateUser applies Validator::password to a new password
+PASS login regenerates the session before storing user_id
+PASS GET /logout is not routed
+PASS POST /logout is routed
+PASS untrusted remote ignores X-Forwarded-For
+PASS trusted proxy uses first X-Forwarded-For entry
+PASS trusted proxy with invalid forwarded value keeps remote
+PASS 6th attempt is blocked (429 path)
+PASS ErrorHandler renders the 500 view before any trace output when debug is off
+PASS 500 view prints no file, line, trace or SQL markers
+PASS XSS script escaping neutralizes < and >
+PASS XSS script escaping neutralizes quotes
+PASS XSS attr escaping neutralizes < and >
+PASS XSS attr escaping neutralizes quotes
+PASS XSS js_url escaping neutralizes < and >
+PASS XSS js_url escaping neutralizes quotes
+PASS XSS single_quote escaping neutralizes < and >
+PASS XSS single_quote escaping neutralizes quotes
+PASS edit view $v() escapes script tag
+PASS edit view $v() escapes attribute breaker
+PASS SuperAdmin satisfies SuperAdmin permission
+PASS SuperAdmin satisfies Admin permission
+PASS SuperAdmin satisfies User permission
+PASS Admin satisfies Admin permission
+PASS Admin does NOT satisfy SuperAdmin permission
+PASS User satisfies User permission
+PASS User does NOT satisfy Admin permission
+PASS User does NOT satisfy SuperAdmin permission
+
+Deprecated: Method ReflectionMethod::setAccessible() is deprecated since 8.5, as it has no effect since PHP 8.1 in /home/lyra/orca/workspaces/61 Finals/l3-w5-paper-appendices/dev/scripts/php/test-hardening.php on line 319
+PASS Admin of tenant-a can manage user in tenant-a
+PASS Admin of tenant-a CANNOT manage user in tenant-b (cross-tenant blocked)
+PASS Admin of tenant-a CANNOT manage admin in tenant-b
+PASS Admin of tenant-a CANNOT manage SuperAdmin in same tenant
+PASS Admin of tenant-b can manage user in tenant-b
+PASS Admin of tenant-b CANNOT manage user in tenant-a
+PASS Session::isHttps detects HTTPS=on
+PASS Session::isHttps detects port 443
+PASS Session::isHttps returns false for plain HTTP
+PASS at least 4 migration files exist
+PASS all migrations apply to fresh SQLite store
+PASS fresh migration creates table tenants
+PASS fresh migration creates table roles
+PASS fresh migration creates table permissions
+PASS fresh migration creates table users
+PASS fresh migration creates table audit_logs
+
+RESULT pass=82 fail=0

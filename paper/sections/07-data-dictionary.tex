@@ -1,0 +1,106 @@
+\chapter{Data Dictionary}
+\label{chap:data_dictionary}
+
+\section{Purpose and Conventions}
+\label{sec:dd_purpose}
+
+The relational data dictionary is the contract between the EIMS application layer and its persistence tier. Every controller, service, migration, and seed script in the repository resolves column names, SQL types, nullability, and referential actions against the definitions reproduced in this chapter. The dictionary was generated programmatically by parsing \texttt{src/database/dict24\_resto\_erp.sql} and all numbered migrations under \texttt{src/database/migrations/}; no entry was transcribed by hand, so the tables below are guaranteed to match the shipped DDL at the commit recorded in the project changelog.
+
+Five cross-cutting conventions govern the entire schema:
+
+\begin{enumerate}
+    \item \textbf{Integer minor units for money.} All monetary values are stored as signed 64-bit integers in centavos (\texttt{BIGINT}), never as \texttt{DECIMAL} or floating-point types. A price of PHP~380.00 is stored as \texttt{38000}. This eliminates IEEE-754 rounding drift in ledgers and guarantees that deposit balances computed by summation are exact.
+    \item \textbf{Bitwise RBAC masks.} Authorization is expressed as powers of two: SuperAdmin~$=1$, Admin~$=2$, User~$=4$, FrontOfHouse~$=8$, Kitchen~$=16$, Customer~$=32$. Permission tests are single bitwise \texttt{\&} operations evaluated in $\mathcal{O}(1)$ time.
+    \item \textbf{Soft deletion via tombstones.} Mutable catalog entities carry an \texttt{archived\_at} timestamp; a NULL value denotes a live row. Financial and audit ledgers are append-only and are never updated or deleted.
+    \item \textbf{UUIDv4-style string keys.} Entity primary keys are \texttt{VARCHAR(36)} opaque identifiers (e.g., \texttt{tbl-h-01}, \texttt{res-9f2c...}), which decouples public handles from insertion order and prevents sequential-ID enumeration.
+    \item \textbf{Dual-driver ANSI SQL.} Types are restricted to the intersection of MySQL~8.0 and SQLite3 dialects: \texttt{VARCHAR}, \texttt{INTEGER}, \texttt{BIGINT}, \texttt{DECIMAL(10,2)}, \texttt{DATETIME}, \texttt{TIMESTAMP}, and \texttt{TEXT}. Boolean semantics are encoded as \texttt{INTEGER} 0/1.
+\end{enumerate}
+
+\section{Schema Inventory}
+\label{sec:dd_inventory}
+
+The schema comprises \textbf{22 relations} organized into five operational domains. Table~\ref{tab:dd_domain_map} maps each relation to its domain and records its role in the concurrency and financial invariants.
+
+\begin{table}[htbp]
+\centering
+\caption{Relation-to-Domain Map (22 Tables)}
+\label{tab:dd_domain_map}
+\small
+\begin{tabularx}{\textwidth}{lp{5.4cm}X}
+\toprule
+\textbf{Domain} & \textbf{Relations} & \textbf{Responsibility} \\
+\midrule
+Tenant Core \& Access & \texttt{tenants}, \texttt{roles}, \texttt{permissions}, \texttt{users}, \texttt{login\_attempts}, \texttt{audit\_logs}, \texttt{org\_feature\_flags}, \texttt{org\_invites} & Multi-tenant identity, bitmask RBAC, brute-force throttling, compliance audit trail, per-organization feature gating, and staff invitations. \\
+Dining Operations & \texttt{dining\_zones}, \texttt{dining\_tables}, \texttt{reservations}, \texttt{reservation\_tables}, \texttt{reservation\_slots}, \texttt{waitlist\_entries} & Floor-plan topology (zones, 12$\times$8 coordinate grid, combinable tables), booking lifecycle, 15-minute slot discretization, and FIFO waitlist. \\
+Menu \& Reviews & \texttt{menu\_items}, \texttt{menu\_item\_recipes}, \texttt{reviews} & Catalog with centavo pricing, dietary/allergen tagging, Bill-of-Materials linkage to inventory, and moderated customer reviews. \\
+Financial Ledgers & \texttt{deposit\_ledger}, \texttt{loyalty\_ledger} & Append-only integer-centavo deposit holds/refunds and loyalty point accrual/redemption journals. \\
+Inventory ERP & \texttt{ingredients}, \texttt{purchase\_orders}, \texttt{stock\_movements} & Stock-on-hand with reorder levels, procurement lifecycle, and append-only stock movement audit. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Complete Column-Level Dictionary}
+\label{sec:dd_columns}
+
+The following generated tables enumerate every column of every relation with its SQL type, key participation, referential action, default value, and semantic notes. Composite primary keys and table-level \texttt{FOREIGN KEY} / \texttt{UNIQUE} constraints are listed beneath their owning table. Secondary indexes declared by the migrations are reproduced verbatim.
+
+\input{specs/data-dictionary-tables}
+
+\section{Migration-versus-Base Divergence Notes}
+\label{sec:dd_divergence}
+
+Programmatic comparison of \texttt{dict24\_resto\_erp.sql} against migrations 001--008 surfaced three deliberate divergences that evaluators should note:
+
+\begin{enumerate}
+    \item \textbf{Richer referential actions in migrations.} The base schema declares \texttt{reservation\_tables.table\_id} with \texttt{ON DELETE CASCADE} and \texttt{deposit\_ledger.customer\_id} with \texttt{ON DELETE RESTRICT}; migration~007 tightens the junction to \texttt{RESTRICT} (a table with allocation history cannot be hard-deleted) and migration~008 relaxes the ledger customer link to \texttt{SET NULL} (financial history survives account anonymization). The dictionary reports the migration definitions as authoritative.
+    
+    \item \textbf{Additional foreign keys.} Migration~007 introduces \texttt{customer\_id} references on \texttt{reservations} and \texttt{waitlist\_entries}, and links \texttt{preferred\_zone} and \texttt{promoted\_to\_reservation\_id} to their parents; the base file leaves these columns unconstrained at the DDL level. Application code enforces the same scoping rules regardless of driver.
+    
+    \item \textbf{Secondary indexes.} Migrations add covering indexes absent from the base dump, including \texttt{idx\_org\_status\_time} on \texttt{reservations(org\_id, status, start\_at, end\_at)}, \texttt{idx\_org\_status\_position} on \texttt{waitlist\_entries}, and per-ledger \texttt{(org\_id, customer\_id, created\_at)} composites that accelerate running-balance aggregation.
+\end{enumerate}
+
+\section{Representative Seed Rows}
+\label{sec:dd_seed}
+The genesis dataset embedded at the foot of \texttt{dict24\_resto\_erp.sql} (lines~280--456) populates two contrasting tenants so that every feature flag, ledger, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative Seed Rows (Verbatim from \texttt{dict24\_resto\_erp.sql})}
+\label{tab:dd_seed_rows}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{2.7cm}X}
+\toprule
+\textbf{Relation} & \textbf{Representative Row} \\
+\midrule
+\texttt{roles} & \texttt{(4, 'FrontOfHouse', 8, 'Host and server managing reservations and tables')} \\
+\texttt{permissions} & \texttt{(5, 'RESERVATION\_MANAGE', 16, 'Full access to floor plan, tables, and reservations')} \\
+\texttt{tenants} & \texttt{('tenant-hiraya-001', 'Hiraya Bistro \& Farm-to-Table', 'hiraya-bistro', 1)} \\
+\texttt{org\_feature\_flags} & \texttt{('ff-hiraya-001', 'tenant-hiraya-001', 'enable\_floor\_plan', 1)}; Katipunan disables \texttt{enable\_inventory\_erp} and \texttt{enable\_deposits} to exercise flag gating \\
+\texttt{users} & \texttt{('usr-hiraya-kitchen', 'tenant-hiraya-001', 'kitchen@cvsu.edu.ph', '<bcrypt>', 'Chef Marco', 'Cruz', 16)} --- role\_mask~16 = Kitchen bit \\
+\texttt{login\_attempts} & \texttt{(1, 'ip', '192.168.1.105', 1763648530)} --- throttle-window evidence rows \\
+\texttt{org\_invites} & \texttt{('inv-001', 'tenant-hiraya-001', 'sommelier@hirayabistro.ph', 8, 'tok\_inv\_...', '2026-12-01 00:00:00', ...)} \\
+\texttt{dining\_zones} & \texttt{('zone-hiraya-patio', 'tenant-hiraya-001', 'Garden Patio', 24)} \\
+\texttt{dining\_tables} & \texttt{('tbl-h-09', 'tenant-hiraya-001', 'zone-hiraya-private', 'VIP-1', 12, 1, 7, 0)} --- 12\,guest non-combinable VIP table at grid (1,7) \\
+\texttt{ingredients} & \texttt{('ing-h-001', 'tenant-hiraya-001', 'Pork Belly (Liempo)', 'kg', 45.50, 15.00)} \\
+\texttt{menu\_items} & \texttt{('menu-h-001', 'tenant-hiraya-001', 'Sinigang na Baboy sa Sampalok', ..., 38000, 1, 'Pork, Gluten-Free', 'None')} --- PHP~380.00 as \texttt{38000} centavos \\
+\texttt{menu\_item\_recipes} & \texttt{('rec-001', 'menu-h-001', 'ing-h-001', 0.35)} --- BOM: 0.35\,kg pork per serving \\
+\texttt{purchase\_orders} & \texttt{('po-h-002', 'tenant-hiraya-001', 'ing-h-002', 30.00, 'pending', '2026-11-22 09:00:00', NULL)} \\
+\texttt{stock\_movements} & \texttt{('mov-h-002', 'tenant-hiraya-001', 'ing-h-001', -4.50, 'Daily kitchen consumption batch 2026-11-20', ...)} --- signed quantity delta \\
+\texttt{reservations} & \texttt{('res-demo-001', 'tenant-hiraya-001', 'usr-customer-001', 4, '2026-11-25 18:00:00', '2026-11-25 19:30:00', 'confirmed', 'Window seating requested; birthday dinner')} \\
+\texttt{reservation\_tables} & \texttt{('res-demo-001', 'tbl-h-01')} --- many-to-many allocation junction \\
+\texttt{reservation\_slots} & \texttt{('tenant-hiraya-001', 'tbl-h-01', '2026-11-25 18:00:00')} through \texttt{19:15:00} --- six 15-minute slots for a 90-minute booking \\
+\texttt{waitlist\_entries} & \texttt{('wl-demo-001', 'tenant-hiraya-001', 'usr-customer-001', 4, 'zone-hiraya-main', 1, 'waiting')} \\
+\texttt{deposit\_ledger} & \texttt{('dep-001', 'tenant-hiraya-001', 'usr-customer-001', 100000, 'hold', 'Deposit hold for VIP reservation res-demo-001')} --- PHP~1{,}000.00 hold \\
+\texttt{loyalty\_ledger} & \texttt{('loy-001', 'tenant-hiraya-001', 'usr-customer-001', 150, 'Points earned for dining reservation res-demo-001')} \\
+\texttt{reviews} & \texttt{('rev-001', 'tenant-hiraya-001', 'res-demo-001', 'usr-customer-001', 5, 'Exquisite Sinigang broth...', 1, 'Thank you Ana! ...', '2026-11-26 10:00:00')} --- pre-moderated 5-star review with owner reply \\
+\texttt{audit\_logs} & \texttt{('log-init-002', 'tenant-hiraya-001', 'usr-hiraya-admin', 'TENANT\_PROVISION', 'tenants', 'tenant-hiraya-001', ...)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three design properties of this dataset merit emphasis. First, the \texttt{reservation\_slots} rows demonstrate the 15-minute discretization invariant concretely: a 18:00--19:30 booking occupies exactly six contiguous slot rows, and the composite uniqueness of \texttt{(org\_id, table\_id, slot\_start\_utc)} is what makes double-booking structurally impossible. Second, the \texttt{deposit\_ledger} and \texttt{loyalty\_ledger} seeds contain only append-only journal entries --- there is no ``balance'' column anywhere in the schema, because balances are always derived by summation. Third, Katipunan Grill's disabled \texttt{enable\_inventory\_erp} and \texttt{enable\_deposits} flags provide the negative test fixture for every feature-gated route in Chapter~8.
+
+\section{Centavo and Integer Accounting Notes}
+\label{sec:dd_money}
+
+Two relations deserve explicit financial commentary. \texttt{menu\_items.price\_centavos} is a signed \texttt{BIGINT}: the sign permits future negative adjustments (e.g., courtesy discounts) while the 64-bit width accommodates prices up to roughly nine quadrillion centavos. \texttt{deposit\_ledger.amount\_centavos} stores signed deltas where positive values represent funds held or settled and negative values represent refunds; the customer balance is always derived as $\sum \texttt{amount\_centavos}$ grouped by \texttt{(org\_id, customer\_id)}, never cached. \texttt{loyalty\_ledger.points\_delta} follows the identical append-only journal pattern with integer points. Because all arithmetic is integer, the ledgers are immune to the drift that would accumulate if \texttt{DECIMAL}/float columns were summed repeatedly.

@@ -1,0 +1,135 @@
+\chapter{Route and API Specification}
+\label{chap:route_api_spec}
+
+\section{Dispatch Architecture}
+\label{sec:route_dispatch}
+
+Every HTTP request enters the system through a single front controller, \texttt{src/public/index.php}, which registers security headers and then delegates path resolution to \texttt{App\\Core\\Router}. The router supports exact paths and \texttt{:param} placeholders; each registration binds an HTTP verb, a path pattern, and a handler of the form \texttt{[Controller::class, 'method']} or an inline closure. There are \textbf{131 registered routes} in the shipping registry.
+
+Request handling is layered rather than delegated to a framework:
+
+\begin{enumerate}
+    \item \textbf{Kernel guards (front controller).} The air-gapped Content Security Policy, \texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}, and \texttt{Referrer-Policy: same-origin} headers are emitted before any routing occurs, and \texttt{ErrorHandler::register()} installs the defense kernel that intercepts all runtime faults.
+    \item \textbf{Authentication.} \texttt{RoleMiddleware::handle()} internally invokes \texttt{AuthMiddleware::handle()}, which validates the session and redirects unauthenticated requests to \texttt{/login} (HTTP~302) or returns HTTP~401 for JSON callers.
+    \item \textbf{Authorization.} The session \texttt{role\_mask} is tested against the required bitmask; SuperAdmin (bit~0) bypasses every check. Denial renders HTTP~403 as JSON for \texttt{Accept: application/json} clients or the styled 403 view otherwise.
+    \item \textbf{Tenant scoping.} ERP controllers resolve the effective \texttt{org\_id} through \texttt{getAuthorizedOrgId()}, which rejects cross-tenant identifiers with HTTP~403 before any query executes.
+    \item \textbf{Validation.} Request bodies are filtered through \texttt{App\\Core\\Validator}; failures return HTTP~422 with a per-field error map. List endpoints sanitize \texttt{sort}/\texttt{dir}/\texttt{q} parameters against controller allowlists.
+\end{enumerate}
+
+\section{Access-Control and CSRF Posture}
+\label{sec:route_access}
+
+The \emph{Access} column of the matrix reports the strongest role requirement detected inside each handler: either a \texttt{RoleMiddleware::handle()} mask, a \texttt{hasAnyRole()} alternation, the SuperAdmin-only \texttt{enforceRole()} guard, or ``Public / session-checked'' for endpoints that rely on session context without a role gate. Customer-portal routes are intentionally public: they authenticate diners through booking/waitlist bearer tokens rather than staff sessions.
+
+CSRF enforcement is explicit rather than middleware-global: \texttt{Session::verifyCsrf()} is invoked on the authentication endpoints (\texttt{/login}, \texttt{/logout}) and on the SuperAdmin and Admin user-management mutations, where forms embed \texttt{Session::csrfField()}. State-changing ERP endpoints rely on the session cookie's \texttt{SameSite=Strict} attribute combined with role-gated POST handlers; the matrix marks each POST accordingly so reviewers can audit the posture directly.
+
+Feature-flagged surfaces are evaluated per request through \texttt{FeatureFlagService::isEnabled()}: \texttt{enable\_floor\_plan} gates floor-plan mutations, \texttt{enable\_inventory\_erp} gates stock and recipe writes, \texttt{enable\_deposits} gates deposit holds, and \texttt{enable\_loyalty} gates point accrual/redemption. Disabled flags return HTTP~403 with a uniform error envelope.
+
+\section{Complete Route Matrix}
+\label{sec:route_matrix}
+
+Table~\ref{tab:route_matrix} enumerates all 131 routes grouped by functional domain. Path parameters use the router's \texttt{:name} syntax. The \emph{Notes} sub-rows record controller-level behaviors detected statically: tenant-scoped organization resolution, \texttt{TableAllocator} slot-engine usage, append-only ledger writes, and login throttling.
+
+\input{specs/route-matrix}
+
+\section{Representative API Exchanges}
+\label{sec:route_examples}
+To make the matrix concrete, this section walks five representative request/response exchanges drawn verbatim from controller behavior. Response envelopes are reproduced from the emitting controller source; field names are exact.
+
+\subsection*{Exchange 1 --- Customer Booking Creation (\texttt{POST /bookings})}
+A public diner submits a party booking. On success the controller returns HTTP~201 with the reservation payload and confirmation/cancellation URLs (\texttt{BookingFlowController::create()}, lines~233--252):
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /bookings HTTP/1.1
+Host: restaurant.example
+Content-Type: application/x-www-form-urlencoded
+Accept: application/json
+
+org_id=1&party_size=4&start_at=2026-12-20T18:00:00Z&customer_name=...
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id": 4812, "token": "4812", "org_id": 1, "table_ids": [17, 18],
+ "party_size": 4, "customer_email": "...", "customer_name": "...",
+ "start_at_utc": "2026-12-20 18:00:00", "end_at_utc": "2026-12-20 20:30:00",
+ "status": "pending",
+ "confirmation_url": "/bookings/4812/confirm",
+ "cancellation_url": "/bookings/4812/cancel",
+ "view_url": "/bookings/4812"}
+\end{lstlisting}
+
+A slot collision surfaces as HTTP~409 from the \texttt{reservation\_slots} unique-key guard; a past-date or malformed body returns HTTP~422 with a \texttt{fields} error map (\texttt{\{'error': 'Validation failed', 'fields': \{...\}\}}).
+
+\subsection*{Exchange 2 --- Staff Login (\texttt{POST /login})}
+The only public state-changing route pair gated by an explicit CSRF token and dual-window throttling. Failure modes: HTTP~422 on validation, HTTP~429 once five failures accumulate per email or per IP inside fifteen minutes, HTTP~302 to the role-appropriate dashboard on success.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /login HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+Cookie: EIMSSESSID=...; EIMSCSRF=...
+
+csrf_token=...&email=manager@example.com&password=********
+
+HTTP/1.1 302 Found
+Location: /admin/dashboard          # Admin role_mask=2
+Set-Cookie: EIMSSESSID=<regenerated>; SameSite=Strict; HttpOnly
+\end{lstlisting}
+
+\subsection*{Exchange 3 --- Cross-Tenant Probe (\texttt{GET /admin/reservations?org\_id=2})}
+An Admin scoped to organization~1 requests organization~2 data. \texttt{getAuthorizedOrgId()} rejects the foreign identifier before any query executes, returning a uniform denial --- the same 403 a genuinely missing record would produce, so cross-tenant existence is never leaked (PROBE-07 in \S\ref{sec:test_redteam}).
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+GET /admin/reservations?org_id=2 HTTP/1.1
+Cookie: EIMSSESSID=...               # role_mask=2 (Admin, org_id=1)
+
+HTTP/1.1 403 Forbidden               # or styled 403 view for HTML clients
+{"error": "Forbidden"}
+\end{lstlisting}
+
+\subsection*{Exchange 4 --- Feature-Flag Gate (\texttt{POST /deposits/hold})}
+Deposit holds sit behind the \texttt{enable\_deposits} flag. With the flag disabled for the tenant, \texttt{DepositPortalController::isFeatureEnabled()} short-circuits the handler before any ledger write:
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /deposits/hold HTTP/1.1
+Content-Type: application/json
+
+{"org_id": 1, "customer_email": "diner@example.com",
+ "amount_centavos": 5000, "reason": "large-party guarantee"}
+
+HTTP/1.1 403 Forbidden
+{"error": "Feature disabled",
+ "message": "Deposits are not enabled for this restaurant.",
+ "feature": "deposits"}
+\end{lstlisting}
+
+When enabled, the same request returns HTTP~201 with the append-only ledger row: \texttt{id}, \texttt{org\_id}, \texttt{customer\_id}, \texttt{action: "hold"}, \texttt{amount\_centavos}, dual formatted balances, and the audit \texttt{reason} --- all integer centavos, never floats (DepositPortalController lines~204--214).
+
+\subsection*{Exchange 5 --- Booking Cancellation (\texttt{POST /bookings/:token/cancel})}
+Diners cancel with the reservation token (no staff session). Missing tokens return HTTP~400, unknown reservations HTTP~404, and success atomically releases every slot through \texttt{TableAllocator::cancelReservation()} before returning HTTP~200:
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
+POST /bookings/4812/cancel HTTP/1.1
+Accept: application/json
+
+HTTP/1.1 200 OK
+{"message": "Reservation cancelled successfully",
+ "id": "4812", "status": "cancelled"}
+\end{lstlisting}
+
+\section{Status Code Contract}
+\label{sec:route_status}
+
+Controllers converge on a small, auditable status vocabulary:
+
+\begin{itemize}
+    \item \textbf{200 OK} --- successful render or JSON payload.
+    \item \textbf{302 Found} --- post-mutation redirect to the canonical list view for non-JSON clients.
+    \item \textbf{401 Unauthorized} --- missing or expired session on JSON endpoints.
+    \item \textbf{403 Forbidden} --- insufficient role mask, disabled feature flag, or cross-tenant identifier.
+    \item \textbf{404 Not Found} --- unknown route, missing record, or deliberately uniform response for cross-tenant probes (no existence leakage).
+    \item \textbf{409 Conflict} --- \texttt{TableAllocator} slot collision detected by the unique-key guard; the transaction is rolled back atomically.
+    \item \textbf{422 Unprocessable Content} --- validation failure or active-state mutation guard (e.g., archiving a table that still carries confirmed future reservations).
+    \item \textbf{429 Too Many Requests} --- \texttt{LoginThrottle} sliding-window exhaustion (5 failures per email and per IP within 15 minutes).
+    \item \textbf{500 Internal Server Error} --- any uncaught fault, intercepted by \texttt{ErrorHandler} and rendered through the diagnostic kernel with stack traces suppressed when \texttt{APP\_DEBUG=false}.
+\end{itemize}

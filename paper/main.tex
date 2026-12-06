@@ -159,13 +159,21 @@ published works.
 \input{sections/04-relational-design}
 \input{sections/05-concurrency-tableallocator}
 \input{sections/06-security-rbac}
+\input{sections/07-system-features}
+\input{sections/07-data-dictionary}
+\input{sections/08-route-api-spec}
+\input{sections/09-testing-verification}
+\input{sections/10-reflections-conclusion}
 
-% Chapters 07--10 are owned by the companion worker; inputs are guarded so this
-% branch compiles standalone while the merge reconciles the full monograph.
-\IfFileExists{sections/07-system-features.tex}{\input{sections/07-system-features}}{}
-\IfFileExists{sections/08-testing-and-results.tex}{\input{sections/08-testing-and-results}}{}
-\IfFileExists{sections/09-conclusion.tex}{\input{sections/09-conclusion}}{}
-\IfFileExists{sections/10-individual-member-reflections.tex}{\input{sections/10-individual-member-reflections}}{}
+% -----------------------------------------------------------------------------
+% Annotated Source Appendix (L3 worker block — safe to merge; single \input)
+% Regenerate with: python3 dev/scripts/py/generate_paper_appendices.py
+% -----------------------------------------------------------------------------
+\appendix
+% 263 annotated-source chapters exceed \Alph{chapter} (26 letters); number them A1..A263.
+\renewcommand{\thechapter}{A\arabic{chapter}}
+\setcounter{chapter}{0}
+\input{appendix/00-index}
 
 % -----------------------------------------------------------------------------
 % Backmatter
