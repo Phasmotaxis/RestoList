@@ -140,9 +140,9 @@ class Database
 
         // Check for unified master schema (22 operational tables + seed dataset)
         $masterSchemaCandidates = [
-            __DIR__ . '/../../database/dict24_resto_erp.sql',
-            dirname(__DIR__, 3) . '/database/dict24_resto_erp.sql',
-            dirname(__DIR__, 2) . '/database/dict24_resto_erp.sql',
+            __DIR__ . '/../../database/dcit24_resto_erp.sql',
+            dirname(__DIR__, 3) . '/database/dcit24_resto_erp.sql',
+            dirname(__DIR__, 2) . '/database/dcit24_resto_erp.sql',
         ];
 
         foreach ($masterSchemaCandidates as $schemaPath) {

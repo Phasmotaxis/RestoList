@@ -1,4 +1,4 @@
-# DICT24 Final Project Reconnaissance Report
+# DCIT24 Final Project Reconnaissance Report
 
 Scope: read-only inventory of the 61 Finals worktree against the DCIT 24 final project brief. No files were changed except this report. The brief PDF (DCIT-24-PROJECT.pdf) is not in the repository, so the brief requirements below come from the operator's pasted task text, not from the PDF itself.
 
@@ -12,7 +12,7 @@ The domain is not decided. The current code models tenants, users, roles, permis
 
 ## Repository State
 
-- Branch: `main`. Three commits in history: `02127db`, `3214d85`, `d8c3f4b`. One author in shortlog (`Lyra Phasma`, 3 commits), so there is no visible multi-member contribution history.
+- Branch: `main`. Three commits in history: `02127db`, `3214d85`, `d8c3f4b`. One author in shortlog (`[handle]`, 3 commits), so there is no visible multi-member contribution history.
 - Working tree has many staged (`A`) and unstaged (`M`) changes. Full list via `git status --short`.
 - Untracked: `docs/dev/ideas.md`.
 - Staged deletions: `docs/audit/rules-reconciliation.md` and `docs/dev/ai-agent-handoff.md`. Their replacements are staged as `docs/dev/ai/audit/rules-reconciliation.md` and `docs/dev/ai/agent-handoff.md`. Treat the old paths as stale once the move is committed.

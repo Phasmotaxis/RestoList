@@ -16,7 +16,7 @@ use DateTime;
  * Concurrency model: BEGIN IMMEDIATE → SELECT...FOR UPDATE → INSERT slots → COMMIT
  * On conflict, ROLLBACK and return false; caller retries or shows "unavailable" to user.
  *
- * @author DICT24 Wave 1 Layer 1
+ * @author DCIT24 Wave 1 Layer 1
  */
 class TableAllocator
 {
@@ -132,7 +132,7 @@ class TableAllocator
  * Used to gate experimental features (floor_plan, inventory_erp, deposits, loyalty)
  * and enforce conditional access control in controllers.
  *
- * @author DICT24 Wave 1 Layer 1
+ * @author DCIT24 Wave 1 Layer 1
  */
 class FeatureFlagService
 {
@@ -205,7 +205,7 @@ class FeatureFlagService
  * (never updating ledger). Used by Portal for deposit balance display and ERP for
  * financial reconciliation.
  *
- * @author DICT24 Wave 1 Layer 1
+ * @author DCIT24 Wave 1 Layer 1
  */
 class DepositLedgerService
 {
@@ -274,7 +274,7 @@ class DepositLedgerService
  * Supports low-stock alerts, reorder tracking, and inventory reconciliation.
  * Feature-gated: only available if enable_inventory_erp = true.
  *
- * @author DICT24 Wave 1 Layer 1
+ * @author DCIT24 Wave 1 Layer 1
  */
 class StockLedgerService
 {

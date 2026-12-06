@@ -16,7 +16,7 @@ use DateTimeZone;
  * Security: Audit logs are immutable (append-only, no UPDATE/DELETE permissions).
  * Org scoping: Every log entry tied to org_id for multi-tenant audit trail isolation.
  *
- * @author DICT24 Wave 1 Layer 1
+ * @author DCIT24 Wave 1 Layer 1
  */
 class AuditLogger
 {

@@ -1,12 +1,12 @@
-# DICT24 GREEN Round 2: Fixes for RED R1
+# DCIT24 GREEN Round 2: Fixes for RED R1
 
-Scope: the BROKEN items in `dict24-red-r1.md` (B1 to B4), plus the injection and hardening specs in the brief. Red's reports were not edited.
+Scope: the BROKEN items in `dcit24-red-r1.md` (B1 to B4), plus the injection and hardening specs in the brief. Red's reports were not edited.
 
 ## Environment and commands
 
 - PHP: `docker run --rm -v "$PWD/src":/app -w /app php:8.3-cli ...` (stock image; `pdo_sqlite` is built in. `pdo_mysql` was not exercised in this round).
 - Unit checks: `docker run --rm -v "$PWD/src":/app -v "$PWD/dev":/dev-scripts:ro -e DB_CONNECTION=sqlite -e DB_SQLITE_PATH=/tmp/hardening.sqlite -w /app php:8.3-cli php /dev-scripts/scripts/php/test-hardening.php`
-- HTTP probes: app container on `127.0.0.1:18765`, `php -S` over `src/public`, SQLite store at `/tmp/dict24-green-r2/storage`, `APP_DEBUG=false`. A second container on `18766` ran with `APP_DEBUG=true`.
+- HTTP probes: app container on `127.0.0.1:18765`, `php -S` over `src/public`, SQLite store at `/tmp/dcit24-green-r2/storage`, `APP_DEBUG=false`. A second container on `18766` ran with `APP_DEBUG=true`.
 - Lint: `php -l` over all 36 `src/` PHP files in `php:8.3-cli`: `files=36 failed=0`.
 - Not run: MySQL 8.0 (no MySQL container in this round), HTTPS, a real browser for CSP.
 

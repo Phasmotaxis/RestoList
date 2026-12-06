@@ -99,7 +99,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 
 ##### TSK-VID-02: High-Definition OBS Studio Screen Recording Capture
 - **Objective**: Capture 1080p 60fps screen recordings of all system workflows with zero frame drops, crisp text rendering, and visible mouse interactions.
-- **Prerequisites**: Local instance running via Docker (`just up`) or native XAMPP (`http://localhost:8080` or `http://localhost/dict24-resto-erp`).
+- **Prerequisites**: Local instance running via Docker (`just up`) or native XAMPP (`http://localhost:8080` or `http://localhost/dcit24-resto-erp`).
 - **Execution Steps**:
   1. Configure OBS Studio with 1920x1080 canvas, 60fps, crisp Lanczos scaling, and system audio mute.
   2. Record Scene 1: SuperAdmin governance (`superadmin@cvsu.edu.ph`), tenant provisioning, and global audit log inspection.
@@ -153,11 +153,11 @@ The workload scales dynamically based on actual group roster size. Every team me
 #### Detailed Task Specifications for Role B
 
 ##### TSK-QA-01: Windows 10/11 Native XAMPP Full Lifecycle Deployment Test
-- **Objective**: Validate the pre-packaged evaluator archive `dist/dict24-resto-erp-xampp.zip` on a clean Windows machine without Docker installed.
+- **Objective**: Validate the pre-packaged evaluator archive `dist/dcit24-resto-erp-xampp.zip` on a clean Windows machine without Docker installed.
 - **Prerequisites**: Windows 10/11 laptop, XAMPP with PHP 8.2+ and MySQL/MariaDB.
 - **Execution Steps**:
-  1. Extract `dist/dict24-resto-erp-xampp.zip` into `C:\xampp\htdocs\dict24-resto-erp\`.
-  2. Open phpMyAdmin (`http://localhost/phpmyadmin`), create database `dict24_resto_erp`, and import `dict24_resto_erp.sql`.
+  1. Extract `dist/dcit24-resto-erp-xampp.zip` into `C:\xampp\htdocs\dcit24-resto-erp\`.
+  2. Open phpMyAdmin (`http://localhost/phpmyadmin`), create database `dcit24_resto_erp`, and import `dcit24_resto_erp.sql`.
   3. Verify `.htaccess` rewrites in `src/public/` route all requests properly through `index.php` on Apache.
   4. Test each seeded login account (`superadmin@cvsu.edu.ph`, `manager@hirayabistro.ph`, `user@cvsu.edu.ph`, etc.).
   5. Test SQLite fallback on Windows by stopping MySQL in the XAMPP Control Panel and verifying the application serves requests via `storage/fallback.sqlite`.
@@ -251,7 +251,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 
 ##### TSK-DAT-04: Historical Reservations & Review Simulation Data (50 Records)
 - **Objective**: Generate realistic historical data spanning the past 30 days, including completed diner bookings, seatings, cancellations, and authenticated diner reviews.
-- **Prerequisites**: Seeded dining tables in `src/database/dict24_resto_erp.sql`.
+- **Prerequisites**: Seeded dining tables in `src/database/dcit24_resto_erp.sql`.
 - **Execution Steps**:
   1. Create 50 reservation rows across past dates with realistic Filipino names (e.g., Juan dela Cruz, Maria Clara Santos, Jose Rizalino, Andres Bonifacio, Emilio Aguinaldo, Apolinario Mabini).
   2. Generate corresponding `reservation_slots` rows snapped to 15-minute intervals.
@@ -374,8 +374,8 @@ The workload scales dynamically based on actual group roster size. Every team me
 - **Prerequisites**: 16GB+ USB 3.0 flash drive, portable XAMPP for Windows, project repository.
 - **Execution Steps**:
   1. Copy portable XAMPP (Apache + PHP 8.2 + MySQL) to the USB root directory.
-  2. Place the EIMS application in `xampp/htdocs/dict24-resto-erp`.
-  3. Pre-load MySQL data directory with the fully seeded `dict24_resto_erp` database.
+  2. Place the EIMS application in `xampp/htdocs/dcit24-resto-erp`.
+  3. Pre-load MySQL data directory with the fully seeded `dcit24_resto_erp` database.
   4. Store offline PDF copies of `paper/main.pdf`, `docs/USER-MANUAL.md`, presentation slides, and demonstration video.
   5. Test running the entire demo directly from the USB on a clean third-party laptop disconnected from Wi-Fi.
 - **Verification & Acceptance Criteria**: Physical USB drive configured; `docs/dev/airgap-runbook.md` committed detailing plug-and-play instructions.
@@ -458,7 +458,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 - **Prerequisites**: MySQL 8.0 server and local SQLite3 engine.
 - **Execution Steps**:
   1. Compare SQL data type mappings: `VARCHAR` $\leftrightarrow$ `TEXT`, `DATETIME` $\leftrightarrow$ `TEXT (ISO8601)`, `INT / BIGINT` $\leftrightarrow$ `INTEGER`, `DECIMAL` $\leftrightarrow$ integer centavos.
-  2. Verify that dual migrations in `src/database/dict24_resto_erp.sql` and `App\Core\Database::createSchemaSqlite()` produce identical structural schemas.
+  2. Verify that dual migrations in `src/database/dcit24_resto_erp.sql` and `App\Core\Database::createSchemaSqlite()` produce identical structural schemas.
   3. Test SQL transactions: verify MySQL `START TRANSACTION / COMMIT` and SQLite `BEGIN IMMEDIATE / COMMIT` handle deadlocks properly.
 - **Verification & Acceptance Criteria**: Compatibility report committed to `docs/dev/specifications/migration-compatibility.md` confirming 100% ANSI cross-driver compliance.
 

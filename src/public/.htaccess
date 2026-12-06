@@ -1,5 +1,5 @@
 # ==============================================================================
-# DICT24 Restaurant ERP: Public Directory Apache Configuration
+# DCIT24 Restaurant ERP: Public Directory Apache Configuration
 # Routes all non-static requests to index.php gateway
 # ==============================================================================
 

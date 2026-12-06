@@ -1,4 +1,4 @@
-# DICT24 Restaurant ERP: Layer 2 Worker Team Allocation
+# DCIT24 Restaurant ERP: Layer 2 Worker Team Allocation
 
 **Date**: 2026-11-20  
 **Phase**: Wave 0.2 Team Allocation  

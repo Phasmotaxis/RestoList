@@ -72,8 +72,8 @@ A comprehensive grep across all Git-tracked repository files was conducted to de
    - `pyproject.toml`: Replaced `team@eims-cvsu.edu.ph` with RFC 2606 compliant `team@example.com`.
    - Verified zero occurrences of `team@eims-cvsu.edu.ph` remain in the repository.
 2. **Personal Handle / Alias Scrub**:
-   - `docs/dev/specifications/architecture.md`: Scrubbed reference `whinee/piiiiink.json` in ADR-008 to `design-tokens/piiiiink.json`.
-   - Verified zero occurrences of `whinee` or `whinee` across tracked files.
+   - `docs/dev/specifications/architecture.md`: Scrubbed reference `[handle]/piiiiink.json` in ADR-008 to `design-tokens/piiiiink.json`.
+   - Verified zero occurrences of the restricted personal handles across tracked files.
 3. **Legal Name & Sensitive Data Audit**:
    - Automated regex search for personal student names, civil legal names, and student ID numbers yielded zero occurrences in tracked source code, templates, and documentation.
 4. **Git Commit History & Local Configuration**:

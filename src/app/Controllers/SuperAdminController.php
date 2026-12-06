@@ -32,7 +32,7 @@ use App\Middleware\RoleMiddleware;
  * - Org-agnostic viewing; logs all changes to audit trail
  * - Error handling: 422 validation, 404 not found, 403 unauthorized, 500 server error
  *
- * @author DICT24 Wave 1
+ * @author DCIT24 Wave 1
  */
 class SuperAdminController
 {

@@ -1,4 +1,4 @@
-# DICT24 Multi-Tenant Restaurant ERP & Reservation Platform: Evaluator Demo Runbook
+# DCIT24 Multi-Tenant Restaurant ERP & Reservation Platform: Evaluator Demo Runbook
 
 This guide provides instructors and defense evaluators with a structured, step-by-step procedure to inspect and test all platform capabilities across all 5 user roles, multi-tenant boundaries, and resilient dual-driver failover.
 
@@ -86,8 +86,8 @@ To demonstrate zero-downtime resilience when MySQL encounters a catastrophic fai
 To test in a vanilla Windows/Linux XAMPP environment without Docker:
 
 1. Locate the standalone build archive:
-   `dist/dict24-resto-erp-xampp.zip`
-2. Extract to `htdocs/dict24-resto-erp/`.
-3. In phpMyAdmin, create database `eims_db` and import `database/dict24_resto_erp.sql`.
-4. Navigate to `http://localhost/dict24-resto-erp/public/`.
+   `dist/dcit24-resto-erp-xampp.zip`
+2. Extract to `htdocs/dcit24-resto-erp/`.
+3. In phpMyAdmin, create database `eims_db` and import `database/dcit24_resto_erp.sql`.
+4. Navigate to `http://localhost/dcit24-resto-erp/public/`.
 5. Log in with any of the evaluation credentials listed in Section 1.

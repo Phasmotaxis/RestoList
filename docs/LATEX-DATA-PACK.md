@@ -1,4 +1,4 @@
-# DICT24 Multi-Tenant Restaurant ERP & Reservation Platform: LaTeX Data Pack
+# DCIT24 Multi-Tenant Restaurant ERP & Reservation Platform: LaTeX Data Pack
 
 This document aggregates empirical benchmark telemetry, database schema metrics, concurrency SLAs, and security verification results for ingestion into the academic defense monograph (`Paper/main.tex`).
 
@@ -13,7 +13,7 @@ This document aggregates empirical benchmark telemetry, database schema metrics,
 | **External Backend Frameworks** | 0 | Clean-room vanilla PHP 8.3 standard library |
 | **External Backend Packages (Composer)** | 0 | Standard library PDO, Session, OpenSSL |
 | **Inline CSS Invocations (`style=""`)** | 0 | `grep -r 'style="' src/app/Views` |
-| **Foreign Key Cascade Policy** | Strict `RESTRICT` / `CASCADE` | Verified in `database/dict24_resto_erp.sql` DDL |
+| **Foreign Key Cascade Policy** | Strict `RESTRICT` / `CASCADE` | Verified in `database/dcit24_resto_erp.sql` DDL |
 | **Financial Ledger Type** | Signed `BIGINT` (centavos) | Deposit & loyalty ledgers; zero floating-point math |
 | **Timestamp Standardization** | UTC (ISO 8601 / SQL DATETIME) | Uniform across `created_at`, `start_at`, `end_at` |
 

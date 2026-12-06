@@ -57,7 +57,7 @@ During this operational cycle, the Lead Systems Architect and Heavy AI Orchestra
     - Hardening tests: 82/82 passing (`pass=82 fail=0`, `exit code 0`).
     - PHP syntax lint (`php -l`): 100% clean on all modified files.
   - **Packaging & Academic Monograph Verification**:
-    - Refreshed standalone air-gapped XAMPP bundle `dist/dict24-resto-erp-xampp.zip` (176 KB, integrity verified).
+    - Refreshed standalone air-gapped XAMPP bundle `dist/dcit24-resto-erp-xampp.zip` (176 KB, integrity verified).
     - Compiled XeLaTeX CvSU academic monograph (`Paper/main.pdf`, 78 KB, 6 pages).
   - **Governance & Documentation Triad**: Synchronized `AGENTS.md`, `docs/CHANGELOG.md`, `docs/dev/ai/tasks.md` (`TASK-018`, `TASK-019`), and `docs/dev/ai/agent-handoff.md`.
 - **Problems faced & resolved**:

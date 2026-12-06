@@ -38,7 +38,7 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 - Added "Add New Menu Item" form, allowlist search/sort toolbar, and soft-delete archive action in `src/app/Views/admin/menu_86.php` and `src/app/Controllers/MenuItemController.php`.
 - Added allowlist search, filter, and sort controls across all domain resource roster views (Reservations, Tables, Menu Items, Waitlist).
 - Added comprehensive step-by-step XAMPP / WAMP installation instructions and prominent role credentials table to root `README.md`.
-- Updated `dev/scripts/sh/package-xampp.sh` to explicitly bundle `.htaccess` dotfiles into `dist/dict24-resto-erp-xampp.zip` with verified archive integrity.
+- Updated `dev/scripts/sh/package-xampp.sh` to explicitly bundle `.htaccess` dotfiles into `dist/dcit24-resto-erp-xampp.zip` with verified archive integrity.
 - Sanitized residual inline styles across all specimen files in `docs/specimens/screenshots/`, achieving 100% zero inline styles across the entire repository.
 - Added append-only `LoyaltyLedgerService` (`src/app/Services/LoyaltyLedgerService.php`) providing atomic, immutable loyalty point accounting (`earnPoints`, `redeemPoints`, `getBalance`, `getLedger`) with dynamic `SUM(points_delta)` queries preventing balance-drift race conditions.
 - Added `applyDeposit` to `DepositLedgerService` allowing held diner reservation deposits to be atomically applied toward bill settlements upon completion.
@@ -46,10 +46,10 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 - Integrated complete end-to-end reservation checkout pipeline into `ReservationController::checkout` (ERP staff management) and `BookingFlowController::checkout` (Customer self-checkout), enforcing role authorization, deposit settlement deduction, slot bucket release, and automatic loyalty point accrual.
 - Added Test 41 (`reservation_checkout_flow_deposit_and_loyalty_accrual`) in integration test runners (`tests/runner.php` and `dev/tests/runner.php`) covering full checkout lifecycles, duplicate checkout rejections, and dual-driver state verification across 41 total integration tests.
 - Added `Request::setBody` to `App\Core\Request` for test and synthetic body parameter injection.
-- Refreshed standalone air-gapped XAMPP deployment package (`dist/dict24-resto-erp-xampp.zip`, 176 KB) via `dev/scripts/sh/package-xampp.sh` bundling the complete source, assets, and schema seeds.
+- Refreshed standalone air-gapped XAMPP deployment package (`dist/dcit24-resto-erp-xampp.zip`, 176 KB) via `dev/scripts/sh/package-xampp.sh` bundling the complete source, assets, and schema seeds.
 - Verified academic monograph XeLaTeX compilation (`Paper/main.pdf`, 78 KB) matching CvSU monograph requirements.
 - Codified 10 master project engineering invariants derived from the ITEC50 Practical codebase directly into root `AGENTS.md` under `## Codified Project Philosophies (Adapted from ITEC50 Practical)` covering Cartesian zero-trust verification, clean-room vanilla PHP 8.3 architecture, dual-driver resilience, zero inline styles, pessimistic UI updates, 15-minute slot discretization, unified authentication, air-gapped self-sufficiency, task centralization, and red-team QA with 100% `php -l` pre-flight validation.
-- Completed comprehensive Round 2 Red Team Adversarial Re-Audit in `docs/dev/ai/audit/dict24-red-team-r2-re-audit.md`, empirically validating zero broken gates, dining table mutation guards, and sort allowlist sanitization under 40+ hostile SQL injection fuzz vectors.
+- Completed comprehensive Round 2 Red Team Adversarial Re-Audit in `docs/dev/ai/audit/dcit24-red-team-r2-re-audit.md`, empirically validating zero broken gates, dining table mutation guards, and sort allowlist sanitization under 40+ hostile SQL injection fuzz vectors.
 - Added complete Restaurant Client ERP controller and view suite for Userspace 2 per `docs/SPECIFICATION.md` Section 2.2.B and Section 4:
   - `DiningZonesController` & `DiningTablesController`: Floor plan management, semantic grid layouts, and real-time status mapping.
   - `ReservationController`: 15-minute boundary snapping, multi-table bookings, and double-booking prevention via `TableAllocator`.
@@ -76,22 +76,22 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 ### Changed
 
 - Normalized `Paper/` directory structure to lowercase `paper/`, updating `justfile` recipes (`just paper`, `just paper-clean`) and Git tracking.
-- Engineered comprehensive 40-page XeLaTeX academic defense monograph (`paper/main.pdf`, 275 KB) matching CvSU DICT24 capstone standards, with 7 modular sections (8,556 words, 27 peer-reviewed and primary source citations in biblatex/biber APA style). Formalized the complete 18-table relational schema across 5 operational domains, `TableAllocator` 15-minute slot discretization, row-level pessimistic locking, formal mathematical proof by contradiction of double-booking prevention (Theorem 4.1), atomic multi-table combinability, active-state mutation guards (Invariants 5.1 & 5.2) yielding HTTP 422, signed centavo financial ledgers, and Cartesian Zero-Trust empirical evaluation across 41 integration tests, 82 hardening tests, and 15 adversarial Red Team probes.
+- Engineered comprehensive 40-page XeLaTeX academic defense monograph (`paper/main.pdf`, 275 KB) matching CvSU DCIT24 capstone standards, with 7 modular sections (8,556 words, 27 peer-reviewed and primary source citations in biblatex/biber APA style). Formalized the complete 18-table relational schema across 5 operational domains, `TableAllocator` 15-minute slot discretization, row-level pessimistic locking, formal mathematical proof by contradiction of double-booking prevention (Theorem 4.1), atomic multi-table combinability, active-state mutation guards (Invariants 5.1 & 5.2) yielding HTTP 422, signed centavo financial ledgers, and Cartesian Zero-Trust empirical evaluation across 41 integration tests, 82 hardening tests, and 15 adversarial Red Team probes.
 - Repaired conflicted dashboard views while preserving strict typing, CSRF fields, and semantic CSS classes.
 - Changed `APP_DEBUG` default from `true` to `false` in `.env.example` and `docker-compose.yaml` for production-safe defaults; developers must explicitly opt in to debug mode.
 
 ### Fixed
 
 - Remediated all 9 broken findings from Red Team Adversarial Audit Round 1 (`docs/dev/ai/audit/iterative-green-r1.md`):
-  - Fixed relational schema parity between `database/dict24_resto_erp.sql` and `paper/sections/06-database-design.tex` across all 22 tables with zero AST discrepancies.
-  - Enforced strict topological table creation order in `dict24_resto_erp.sql` with cross-driver comment guards (`/*!40014 SET FOREIGN_KEY_CHECKS=0 */`).
+  - Fixed relational schema parity between `database/dcit24_resto_erp.sql` and `paper/sections/06-database-design.tex` across all 22 tables with zero AST discrepancies.
+  - Enforced strict topological table creation order in `dcit24_resto_erp.sql` with cross-driver comment guards (`/*!40014 SET FOREIGN_KEY_CHECKS=0 */`).
   - Replaced MySQL-specific `ON DUPLICATE KEY UPDATE` syntax in `database/seeds/init_seed.sql` with cross-driver standard `REPLACE INTO`.
   - Updated `Database::bootstrapSqliteSchema()` to provision all 22 operational tables on fallback with translation of `AUTO_INCREMENT` to SQLite `AUTOINCREMENT`.
   - Synchronized temporal reservation evaluations to UTC using explicit bound parameters (`gmdate('Y-m-d H:i:s')`) in `DiningTablesController` and `TableAllocator`, eliminating the 8-hour timezone offset.
   - Fully qualified sort allowlists with explicit table aliases (`r.created_at`, `t.code`, `t.capacity`, `m.name`) across all controllers with JOIN queries.
   - Verified LaTeX bibliography citations in `paper/references.bib`, producing a clean 63-page monograph (`paper/main.pdf`, 343 KB) with zero undefined warnings.
   - Updated `dev/scripts/sh/package-xampp.sh` to bundle `README.md` alongside `README-XAMPP.txt` and verified `.htaccess` rewrite rules for subfolder deployments.
-  - Populated comprehensive, parent-before-child seed records across all 22 operational tables in `database/dict24_resto_erp.sql`.
+  - Populated comprehensive, parent-before-child seed records across all 22 operational tables in `database/dcit24_resto_erp.sql`.
 - Added dining table mutation guard in `DiningTablesController`: table deletion, archiving, and capacity reductions are strictly blocked with HTTP 422 (`Cannot archive table: active future reservations exist.`) if active future reservations (`status IN ('pending', 'confirmed', 'seated')` with `end_at > NOW()`) reference the table.
 - Implemented strict `SORT_ALLOWLIST` mapping constants and direction sanitization (`ASC`/`DESC`) across primary list controllers (`ReservationController`, `DiningTablesController`, `WaitlistController`, `MenuItemController`, `ReviewModerationController`, and `RestaurantDiscoveryController`), preventing unvalidated user input from reaching `ORDER BY` clauses while maintaining safe fallbacks.
 - Added `RestaurantDiscoveryController` subclass extending `DiscoveryController` to satisfy exact discovery class name contracts.

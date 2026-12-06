@@ -14,12 +14,12 @@ Management/61 Finals
 Quick Heads-Up Before We Touch Files
 There are currently two terminals attached to that exact main worktree, including an open dispatch that left
 off mid-task:
-1.​ term_d26e3d23-2eae-42d6-a184-442888442adf (Dict24 green R5 fixes, dispatch
+1.​ term_d26e3d23-2eae-42d6-a184-442888442adf (Dcit24 green R5 fixes, dispatch
 ctx_e39430db272e): Was working uncommitted on main to patch the 5 Red Team R4 items
 (scrubbing Password123! / _csrf tokens from docs/specimens, setting APP_DEBUG=false by default,
 fixing LoginThrottle.php per-email locking + response parity, and updating test-panel-sabotage.sh). It's
 currently idle at the ❯ prompt after hitting an upstream HTTP 400 error on kiro/claude-haiku-5.5.
-2.​ term_2b3b314e-5f01-4b66-a07f-a3f0b0f690d2 (Dict24-green-r4.md partial rows): Also sitting on
+2.​ term_2b3b314e-5f01-4b66-a07f-a3f0b0f690d2 (Dcit24-green-r4.md partial rows): Also sitting on
 the same worktree.
 What are we modifying on it, bestie? Also let me know if you want me to kick/resume or release that stalled
 R5 worker first so your new changes don't collide with its uncommitted edits!
@@ -28,7 +28,7 @@ User prompt: can you read this docs for me, and then grill us for the requiremen
 written in the PHP project, and tell me which one of these is a good idea, and which one we still need to
 improve on. Full on Descartes mode on us. doubt until you see smth to believe on. thankieees!!
 Response: Alright bestie, full Descartes mode engaged: dubito, ergo sum — we are doubting every
-buzzword in this doc until it proves it deserves to survive your DICT24 Information Management defense :3
+buzzword in this doc until it proves it deserves to survive your DCIT24 Information Management defense :3
 I checked the actual state of your PHP project (+DICT24 Information Management/61 Finals) alongside your
 Restaurant Reservation System requirements doc. Right now, your codebase is a hardened PHP 8.3 +
 
@@ -238,7 +238,7 @@ ledger transactions
 (centavos) and in-app/log
 notifications.
 
-(Quick side note: I also spun up a read-only inspection worker dict24-spec-audit-read on terminal
+(Quick side note: I also spun up a read-only inspection worker dcit24-spec-audit-read on terminal
 term_1d5aebf3-2e51-4612-8c33-3d2c80eb0192 while checking the repo—just let me know when you want
 me to release it alongside term_d26e3d23-2eae-42d6-a184-442888442adf.)
 Do you want to rewrite and lock in this tightened requirements spec + ERD first, or finish/unblock the Green
@@ -255,7 +255,7 @@ reservations, front-of-house floor operations, menu availability, and back-of-ho
 
 actually belong in the same relational schema instead of fighting each other [cite: 1, 2].
 Before we lock in the consolidated spec and solve Doubt #4, let’s put your Mega Dump hackathon notes
-under the exact same Cartesian microscope so nothing in there trips you up during your DICT24 defense.
+under the exact same Cartesian microscope so nothing in there trips you up during your DCIT24 defense.
 
 1. Grilling Your Mega Dump Notes (Descartes Audit)
 Your hackathon notes have great product instincts—especially the Big 5 validation framework (food + daily
@@ -527,7 +527,7 @@ Orchestration, Core
 Architecture &
 SuperAdmin
 
-Lyra (whinee)
+Lyra ([handle])
 
 Repo governance, Docker/CI
 gates (just test), core DB
@@ -620,11 +620,11 @@ Response:
 User prompt: if its not working, just give me the master prompt for the orchestrator. thank you!!
 Response: Here is your ready-to-paste Master Orchestrator Prompt for your Orca Claude session
 (omniroute run claude --dangerously-skip-permissions) in +DICT24 Information Management/61 Finals :3
-(Quick cleanup note before you paste: if you still see the empty dict24-inspect-docs-and-orca tab
+(Quick cleanup note before you paste: if you still see the empty dcit24-inspect-docs-and-orca tab
 term_b05aaf4b-b9cc-4290-bb5c-d43137b6d283 from that failed codex spawn, you can close it—and check
 term_d26e3d23-2eae-42d6-a184-442888442adf where Green R5 paused on an upstream HTTP 400 so
 Wave 0 finishes those 5 hardening fixes cleanly first.)
-You are the **Master Orchestrator** for the DICT24 Information Management Finals project (**Multi-Tenant
+You are the **Master Orchestrator** for the DCIT24 Information Management Finals project (**Multi-Tenant
 Restaurant ERP & Reservation Platform**) located at:​
 `/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal
 Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information
@@ -678,7 +678,7 @@ matches in `src/` and `docs/specimens/`, and exit code `0` on `just test`.​
 ### 2. Consolidated Product Specification & Team Ownership​
 Write the full specification to `docs/SPECIFICATION.md` and team ownership matrix to
 `docs/TEAM-ALLOCATION.md`:​
-- **Orchestration, Core Architecture & SuperAdmin (Lyra / `whinee`):**​
+- **Orchestration, Core Architecture & SuperAdmin (Lyra / `[handle]`):**​
 - Multi-tenant organization provisioning & lifecycle (`active`, `suspended`, `archived`), subscription tiers,
 marketplace visibility.​
 - Per-tenant feature-flag toggles (`enable_floor_plan`, `enable_inventory_erp`, `enable_deposits`,
@@ -715,7 +715,7 @@ and visit-based loyalty points ledger.​
 ### 3. Execution Waves (Run Sequentially; Parallelize Within Wave 2)​
 ​
 #### Wave 0 — Hardening Closure & Spec Lock (`main` worktree)​
-1. Inspect `git status` and `docs/dev/ai/audit/dict24-red-r4.md`. Finish any remaining Green R5 fixes if not
+1. Inspect `git status` and `docs/dev/ai/audit/dcit24-red-r4.md`. Finish any remaining Green R5 fixes if not
 yet completed:​
 - Scrub live `Password123!` and inline `style=` from `docs/specimens/screenshots/09_admin_users.html`
 and harden `dev/scripts/py/screenshot_routes.py`.​

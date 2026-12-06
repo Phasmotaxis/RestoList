@@ -1,4 +1,4 @@
-# DICT24 GREEN Round 1: Implementation Report
+# DCIT24 GREEN Round 1: Implementation Report
 
 Scope: domain-neutral hardening and user/tenant management of the existing EIMS. No new domain entities, no DATE/DECIMAL columns.
 
@@ -82,8 +82,8 @@ Verification environment: PHP is not installed on the host, so lint and runtime 
 ## Deliverables
 
 - `docs/CHANGELOG.md`: entries under `## [Unreleased]`, with `### Security` and additions to `### Added`.
-- This report: `docs/dev/ai/audit/dict24-green-r1.md`.
-- `docs/dev/ai/audit/dict24-recon.md` was not modified.
+- This report: `docs/dev/ai/audit/dcit24-green-r1.md`.
+- `docs/dev/ai/audit/dcit24-recon.md` was not modified.
 - Not committed or staged. The worktree is left for operator review.
 
 ## Known gaps

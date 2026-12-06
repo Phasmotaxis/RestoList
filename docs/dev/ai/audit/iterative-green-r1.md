@@ -19,7 +19,7 @@ Following implementation, all 9 previously broken findings have been remediated,
 - **AST Schema Parity Audit (`perfect_schema_parity.py`):** 22/22 Tables, 0 Discrepancies.
 - **Topological FK Verification (`check_fk_order.py`):** 100% Topological Compliance, 0 forward FK references.
 - **Academic Monograph Compilation (`latexmk -xelatex`):** 63 pages compiled cleanly, 0 undefined citation warnings.
-- **XAMPP Distribution Package (`dist/dict24-resto-erp-xampp.zip`):** 188 KB verified archive with root and public `.htaccess` and `README.md`.
+- **XAMPP Distribution Package (`dist/dcit24-resto-erp-xampp.zip`):** 188 KB verified archive with root and public `.htaccess` and `README.md`.
 
 ---
 
@@ -28,21 +28,21 @@ Following implementation, all 9 previously broken findings have been remediated,
 | Finding # | Category / Attack Vector | Red Team Finding (Broken) | Green Team Remediation Applied | Verification Method & Output | Post-Fix Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Finding 1** | Schema Parity (Paper vs SQL) | 7 production SQL attributes missing in `paper/sections/06-database-design.tex` | Inserted all 7 missing columns with exact SQL types, constraints, and defaults into LaTeX tables (`tab:dict_gov_misc`, `tab:dict_reservations`, `tab:dict_waitlist`, `tab:dict_inventory`). Aligned `login_attempts` to match `LoginThrottle` runtime schema. | `python3 /tmp/iterative-red-r1/perfect_schema_parity.py`<br>**Output:** `SQL Tables: 22, LaTeX Tables: 22, Total Discrepancies: 0` | **REMEDIATED (HELD)** |
-| **Finding 2** | SQL Ordering & Cross-Driver Fallback | `init_seed.sql` failed on SQLite with `ON DUPLICATE KEY UPDATE` syntax error; `dict24_resto_erp.sql` lacked cross-driver comment guards; `Database::bootstrapSqliteSchema` missed 17 tables | Replaced MySQL syntax in `init_seed.sql` with ANSI `REPLACE INTO`. Wrapped foreign key checks in `dict24_resto_erp.sql` with cross-driver comments (`/*!40014 SET FOREIGN_KEY_CHECKS=0 */`). Reordered tables topologically (parent `ingredients` before child tables). Updated `bootstrapSqliteSchema()` to load full DDL on fallback. | `sqlite3 test.sqlite < database/dict24_resto_erp.sql && sqlite3 test.sqlite < database/seeds/init_seed.sql`<br>**Output:** Clean import, exit code 0.<br>`python3 /tmp/iterative-red-r1/check_fk_order.py`<br>**Output:** 100% topological compliance. | **REMEDIATED (HELD)** |
+| **Finding 2** | SQL Ordering & Cross-Driver Fallback | `init_seed.sql` failed on SQLite with `ON DUPLICATE KEY UPDATE` syntax error; `dcit24_resto_erp.sql` lacked cross-driver comment guards; `Database::bootstrapSqliteSchema` missed 17 tables | Replaced MySQL syntax in `init_seed.sql` with ANSI `REPLACE INTO`. Wrapped foreign key checks in `dcit24_resto_erp.sql` with cross-driver comments (`/*!40014 SET FOREIGN_KEY_CHECKS=0 */`). Reordered tables topologically (parent `ingredients` before child tables). Updated `bootstrapSqliteSchema()` to load full DDL on fallback. | `sqlite3 test.sqlite < database/dcit24_resto_erp.sql && sqlite3 test.sqlite < database/seeds/init_seed.sql`<br>**Output:** Clean import, exit code 0.<br>`python3 /tmp/iterative-red-r1/check_fk_order.py`<br>**Output:** 100% topological compliance. | **REMEDIATED (HELD)** |
 | **Finding 3** | Deposit Ledger Overdraft & Inflation | `DepositLedgerService` accepted negative centavos, inflating balances or driving balances into unbacked negatives | Enforced strict positive integer validation across all methods. Implemented driver-aware atomic transactions (`BEGIN IMMEDIATE` on SQLite, `SELECT ... FOR UPDATE` on MySQL) in `executeAtomicDeduction()`. Enforced balance check against `SUM(amount_centavos)` to reject overdrafts. Added `recordRefund()`. | Fuzzing deposit methods with negative amounts and overdrafts.<br>**Output:** Negative amounts and overdrafts blocked with `InvalidArgumentException`. | **REMEDIATED (HELD)** |
 | **Finding 4** | Timezone Divergence in Mutation Guards | `DiningTablesController::index()` used local time (`date()`), creating an 8-hour offset against UTC reservation timestamps | Replaced all local `date('Y-m-d H:i:s')` and SQL `CURRENT_TIMESTAMP` calls with explicit bound parameters computed via `gmdate('Y-m-d H:i:s')` in `DiningTablesController` and `TableAllocator`. | `php /tmp/iterative-red-r1/fuzz_dining_tables.php`<br>**Output:** Active reservations detected accurately in UTC; mutation guards return HTTP 422. | **REMEDIATED (HELD)** |
 | **Finding 5** | Sort Column Table Alias Ambiguity | Dynamic sorting allowlists used bare column names (e.g. `created_at`, `name`), risking SQL ambiguity errors on JOIN queries | Fully qualified all allowlist keys with explicit table aliases across `ReservationController` (`r.created_at`, `r.start_at`), `DiningTablesController` (`t.code`, `t.label`), `ReviewModerationController` (`r.created_at`, `r.rating`), and `DiscoveryController` (`t.name`). | `php /tmp/iterative-red-r1/test_sort_allowlists.php`<br>**Output:** 36/36 sort fuzz tests returned HTTP 200 with safe fallbacks. | **REMEDIATED (HELD)** |
 | **Finding 6** | Loyalty Points Double-Spend & Overdraft | Non-atomic check-then-act pattern in `LoyaltyLedgerService::redeemPoints()` allowed concurrent double-spending; negative points allowed | Enforced positive integer guards on `earnPoints()` and `redeemPoints()`. Implemented driver-aware atomic transaction locking (`BEGIN IMMEDIATE` / `SELECT ... FOR UPDATE`) in `redeemPoints()`. Enhanced customer resolution to support email and UUID lookups. | Concurrent double-spend simulation and negative parameter fuzzing.<br>**Output:** Negative points rejected with `InvalidArgumentException`; insufficient balance rejected with `RuntimeException`. | **REMEDIATED (HELD)** |
 | **Finding 7** | LaTeX Bibliography Citation Resolution | Discrepancies between narrative citations and `references.bib` | Verified all citation keys in `paper/sections/*.tex` resolve against `paper/references.bib` (27 valid entries, 0 missing). Section 5.4 narrative aligned with SQL surrogate PK. Figure 5.1 TikZ updated with `login_attempts` and `org_invites`. | `latexmk -xelatex -interaction=nonstopmode paper/main.tex`<br>**Output:** 63 pages compiled cleanly, 0 undefined citation warnings. | **REMEDIATED (HELD)** |
-| **Finding 8** | Subdirectory RewriteBase & Packaging | Packaging script lacked `README.md` in distribution zip; subdirectory rewrites required dynamic base path support | Configured `.htaccess` and `src/public/.htaccess` with `Options -Indexes -MultiViews`, direct file passthrough, and rewrite routing. Updated `dev/scripts/sh/package-xampp.sh` to package `README.md` alongside `README-XAMPP.txt`. | `bash dev/scripts/sh/package-xampp.sh`<br>**Output:** Packaged `dist/dict24-resto-erp-xampp.zip` (188K), integrity verified (exit 0). `README.md` present. | **REMEDIATED (HELD)** |
-| **Finding 9** | Seed Data Completeness | Empty or incomplete sample datasets for operational ERP tables | Added realistic, parent-before-child seed records across all 22 tables in `database/dict24_resto_erp.sql`, including `login_attempts`, `org_invites`, `menu_item_recipes`, `purchase_orders`, and `stock_movements`. | Verified 22/22 tables populated in clean database import. | **REMEDIATED (HELD)** |
+| **Finding 8** | Subdirectory RewriteBase & Packaging | Packaging script lacked `README.md` in distribution zip; subdirectory rewrites required dynamic base path support | Configured `.htaccess` and `src/public/.htaccess` with `Options -Indexes -MultiViews`, direct file passthrough, and rewrite routing. Updated `dev/scripts/sh/package-xampp.sh` to package `README.md` alongside `README-XAMPP.txt`. | `bash dev/scripts/sh/package-xampp.sh`<br>**Output:** Packaged `dist/dcit24-resto-erp-xampp.zip` (188K), integrity verified (exit 0). `README.md` present. | **REMEDIATED (HELD)** |
+| **Finding 9** | Seed Data Completeness | Empty or incomplete sample datasets for operational ERP tables | Added realistic, parent-before-child seed records across all 22 tables in `database/dcit24_resto_erp.sql`, including `login_attempts`, `org_invites`, `menu_item_recipes`, `purchase_orders`, and `stock_movements`. | Verified 22/22 tables populated in clean database import. | **REMEDIATED (HELD)** |
 
 ---
 
 ## 3. Detailed Component Patches
 
 ### 3.1 Finding 1 & Finding 9: Relational Schema Parity & Seed Completeness
-- **Files Modified:** `database/dict24_resto_erp.sql`, `paper/sections/06-database-design.tex`, `paper/sections/05-entity-relationship-diagram.tex`
+- **Files Modified:** `database/dcit24_resto_erp.sql`, `paper/sections/06-database-design.tex`, `paper/sections/05-entity-relationship-diagram.tex`
 - **Root Cause:** Documentation drift between operational SQL DDL and academic monograph tables, and missing seed rows for extended ERP tables.
 - **Remediation Details:**
   1. Updated `paper/sections/06-database-design.tex` to include all 7 missing attributes:
@@ -55,16 +55,16 @@ Following implementation, all 9 previously broken findings have been remediated,
      - `waitlist_entries.created_at` (`TIMESTAMP`, NOT NULL, `CURRENT_TIMESTAMP`)
   2. Aligned `login_attempts` schema between SQL DDL, `LoginThrottle.php`, and LaTeX Table `tab:dict_gov_security` (`id INTEGER PRIMARY KEY`, `scope VARCHAR(8)`, `subject VARCHAR(255)`, `attempted_at INTEGER`).
   3. Added `login_attempts` and `org_invites` nodes to Figure 5.1 TikZ ERD, and extended Table 5.1 Crow's Foot matrix to encompass `purchase_orders`, `stock_movements`, `org_invites`, and `ingredients`.
-  4. Seeded non-empty, parent-before-child datasets for all 22 operational tables in `database/dict24_resto_erp.sql`.
+  4. Seeded non-empty, parent-before-child datasets for all 22 operational tables in `database/dcit24_resto_erp.sql`.
 
 ### 3.2 Finding 2: SQL FK Ordering & Cross-Driver Resilience
-- **Files Modified:** `database/dict24_resto_erp.sql`, `database/seeds/init_seed.sql`, `src/app/Core/Database.php`
+- **Files Modified:** `database/dcit24_resto_erp.sql`, `database/seeds/init_seed.sql`, `src/app/Core/Database.php`
 - **Root Cause:** MySQL-specific `ON DUPLICATE KEY UPDATE` syntax crashed SQLite imports; tables were not created in topological dependency order; `Database::bootstrapSqliteSchema` did not provision all 22 tables.
 - **Remediation Details:**
-  1. Reordered `database/dict24_resto_erp.sql` to position parent `ingredients` (table 10) before child tables (`menu_items`, `menu_item_recipes`, `purchase_orders`, `stock_movements`).
+  1. Reordered `database/dcit24_resto_erp.sql` to position parent `ingredients` (table 10) before child tables (`menu_items`, `menu_item_recipes`, `purchase_orders`, `stock_movements`).
   2. Wrapped MySQL foreign key checks with cross-driver comments: `/*!40014 SET FOREIGN_KEY_CHECKS=0 */;` and `/*!40014 SET FOREIGN_KEY_CHECKS=1 */;`.
   3. Replaced `ON DUPLICATE KEY UPDATE` and boolean literals in `database/seeds/init_seed.sql` with cross-driver standard `REPLACE INTO` statements.
-  4. Updated `Database::bootstrapSqliteSchema()` to parse and execute all 22 table DDL statements from `dict24_resto_erp.sql`, translating `AUTO_INCREMENT` to SQLite `AUTOINCREMENT` and decoupling DDL from test fixture seed isolation.
+  4. Updated `Database::bootstrapSqliteSchema()` to parse and execute all 22 table DDL statements from `dcit24_resto_erp.sql`, translating `AUTO_INCREMENT` to SQLite `AUTOINCREMENT` and decoupling DDL from test fixture seed isolation.
 
 ### 3.3 Finding 3: Deposit Ledger Overdraw & Balance Guard
 - **File Modified:** `src/app/Services/DepositLedgerService.php`
@@ -116,7 +116,7 @@ Following implementation, all 9 previously broken findings have been remediated,
 - **Remediation Details:**
   1. Configured root and public `.htaccess` files to route non-static requests dynamically without hardcoded RewriteBase paths.
   2. Updated `dev/scripts/sh/package-xampp.sh` to package `README.md` alongside `README-XAMPP.txt` and `.htaccess` dotfiles.
-  3. Built and validated `dist/dict24-resto-erp-xampp.zip` (188 KB), verifying zero broken symlinks and clean archive integrity (`unzip -t`).
+  3. Built and validated `dist/dcit24-resto-erp-xampp.zip` (188 KB), verifying zero broken symlinks and clean archive integrity (`unzip -t`).
 
 ---
 

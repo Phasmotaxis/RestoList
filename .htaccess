@@ -1,5 +1,5 @@
 # ==============================================================================
-# DICT24 Restaurant ERP: Root Directory Apache Configuration
+# DCIT24 Restaurant ERP: Root Directory Apache Configuration
 # Forward requests to public/ subfolder for stock XAMPP htdocs deployments
 # ==============================================================================
 

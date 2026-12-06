@@ -1,4 +1,4 @@
-# DICT24 Red Team — Layer 0 Adversarial Audit
+# DCIT24 Red Team — Layer 0 Adversarial Audit
 
 **Auditor:** Independent Layer 0 Red Team (dispatched by Orca coordinator, task `task_954546b62df4`)
 **Date:** 2026-11-21
@@ -29,8 +29,8 @@
 | 15 | Sort allowlist on primary list views | `ListQuery::fromRequest()` — strict allowlist in `AdminController` (user list). **SuperAdminController** org list, user list, and audit log views use hardcoded `ORDER BY` with no `?sort=`/`?dir=` support. **ReservationController** list uses hardcoded `ORDER BY r.start_at ASC`. **WaitlistController** list uses hardcoded position sort. **MenuItemController** uses hardcoded name sort. **StaffRBACController** uses hardcoded last_name sort. Only `AdminController` user list supports explicit `?sort=`/`?dir=` with allowlist. | **BROKEN** | MEDIUM |
 | 16 | PHP syntax lint — all src/ files | `docker compose exec -T app find /var/www/html -name "*.php" -exec php -l {} \;` | All files: `No syntax errors detected`. Zero failures. | **HELD** | — |
 | 17 | Integration test suite (38 tests) | `docker compose exec -T -e DB_CONNECTION=sqlite app php /var/www/dev/tests/runner.php` | 38/38 PASS, exit code 0. | **HELD** | — |
-| 18 | SQL seed: 18-table schema with seed | `grep "^CREATE TABLE" database/dict24_resto_erp.sql \| wc -l` → 22 tables (spec said 18 minimum). Line count: 413. Includes realistic seed per comments. | **HELD** (exceeds spec) | — |
-| 19 | XAMPP dist zip exists and complete | `ls -lh dist/dict24-resto-erp-xampp.zip` → 172K, 114 files. Contains app/, core/, public/, database/dict24_resto_erp.sql, .env, .env.example, README-XAMPP.txt. | **HELD** | — |
+| 18 | SQL seed: 18-table schema with seed | `grep "^CREATE TABLE" database/dcit24_resto_erp.sql \| wc -l` → 22 tables (spec said 18 minimum). Line count: 413. Includes realistic seed per comments. | **HELD** (exceeds spec) | — |
+| 19 | XAMPP dist zip exists and complete | `ls -lh dist/dcit24-resto-erp-xampp.zip` → 172K, 114 files. Contains app/, core/, public/, database/dcit24_resto_erp.sql, .env, .env.example, README-XAMPP.txt. | **HELD** | — |
 | 20 | README credentials for all 5 roles | `head -80 README.md` — documents SuperAdmin, Admin, Staff (User), FrontOfHouse, Kitchen, Customer with emails and `Password123!`. | **HELD** | — |
 | 21 | docs/LATEX-DATA-PACK.md exists | `ls -lh docs/LATEX-DATA-PACK.md` → 4.4K. | **HELD** | — |
 | 22 | docs/DEMO-RUNBOOK.md exists | `ls -lh docs/DEMO-RUNBOOK.md` → 5.0K. | **HELD** | — |
@@ -107,8 +107,8 @@ Failed:       0
 
 | Artifact | Status |
 |---|---|
-| `database/dict24_resto_erp.sql` | Present, 413 lines, 22 tables (≥18), seed included |
-| `dist/dict24-resto-erp-xampp.zip` | Present, 172K, 114 files, complete app structure |
+| `database/dcit24_resto_erp.sql` | Present, 413 lines, 22 tables (≥18), seed included |
+| `dist/dcit24-resto-erp-xampp.zip` | Present, 172K, 114 files, complete app structure |
 | `README.md` | Credentials for all 5 roles documented |
 | `docs/LATEX-DATA-PACK.md` | Present, 4.4K |
 | `docs/DEMO-RUNBOOK.md` | Present, 5.0K |
@@ -204,10 +204,10 @@ Breakdown:
 - `docs/specimens/`: 512 (static HTML snapshot files — not live app views)
 - **Live PHP view files: 0 inline `style=` attributes**
 
-### 6.7 `ls -lh database/dict24_resto_erp.sql dist/dict24-resto-erp-xampp.zip`
+### 6.7 `ls -lh database/dcit24_resto_erp.sql dist/dcit24-resto-erp-xampp.zip`
 ```
--rw-r--r-- 1 lyra lyra  20K Nov 21 15:37 database/dict24_resto_erp.sql
--rw-r--r-- 1 lyra lyra 172K Nov 21 15:53 dist/dict24-resto-erp-xampp.zip
+-rw-r--r-- 1 lyra lyra  20K Nov 21 15:37 database/dcit24_resto_erp.sql
+-rw-r--r-- 1 lyra lyra 172K Nov 21 15:53 dist/dcit24-resto-erp-xampp.zip
 ```
 
 ### 6.8 CSRF live attack

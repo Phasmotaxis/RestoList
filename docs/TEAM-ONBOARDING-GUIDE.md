@@ -163,7 +163,7 @@ If you prefer running XAMPP without Docker:
 2. Open XAMPP Control Panel and start **Apache** and **MySQL**.
 3. Open your browser and go to phpMyAdmin: `http://localhost/phpmyadmin/`
 4. Create a new database named `eims_db` with collation `utf8mb4_unicode_ci`.
-5. Click **Import** and select `src/database/dict24_resto_erp.sql` to import the schema and baseline data.
+5. Click **Import** and select `src/database/dcit24_resto_erp.sql` to import the schema and baseline data.
 6. Open the application in your browser:
    `http://localhost/RestoList/src/public/` (or `http://localhost/RestoList/`).
 

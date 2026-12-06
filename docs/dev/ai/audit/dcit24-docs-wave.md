@@ -332,7 +332,7 @@ script:
 ### 9.1 Files Created
 
 - `tests/runner.php` — Unified integration test runner (18 tests, restaurant ERP domain)
-- `docs/dev/ai/audit/dict24-docs-wave.md` — This comprehensive audit report
+- `docs/dev/ai/audit/dcit24-docs-wave.md` — This comprehensive audit report
 
 ### 9.2 Files Modified
 
@@ -364,4 +364,4 @@ just test  # Exit code 0 on success (all suites pass)
 
 ---
 
-*This audit report verifies the DOCS WAVE consolidation across inline documentation, integration tests, and documentation updates for the restaurant ERP platform (DICT24, CvSU Finals, 2026-2027).*
+*This audit report verifies the DOCS WAVE consolidation across inline documentation, integration tests, and documentation updates for the restaurant ERP platform (DCIT24, CvSU Finals, 2026-2027).*

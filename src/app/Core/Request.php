@@ -99,7 +99,7 @@ class Request
     }
 
     /**
-     * Detect script base directory path (e.g. '/dict24-resto-erp/public' in XAMPP, or '' at root).
+     * Detect script base directory path (e.g. '/dcit24-resto-erp/public' in XAMPP, or '' at root).
      *
      * @return string Subfolder base directory without trailing slash, or empty string if at root.
      */
