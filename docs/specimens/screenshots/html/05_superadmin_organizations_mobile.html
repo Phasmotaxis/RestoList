@@ -1,1 +1,169 @@
-Access denied: SuperAdmin role required
+<!DOCTYPE html>
+<html lang="en" data-theme="lyra">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Tenant Organizations - SuperAdmin" />
+    <meta name="twitter:title" content="Tenant Organizations - SuperAdmin" />
+    <meta property="og:site_name" content="Tenant Organizations - SuperAdmin" />
+    <meta property="og:title" content="Tenant Organizations - SuperAdmin" />
+    <title>Tenant Organizations - SuperAdmin</title>
+
+    <meta name="author" content="EIMS Development Team">
+
+    <meta name="description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+    <meta property="og:description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
+    <meta property="og:url" content="https://eims-cvsu.lyra-on.top" />
+    <link rel="canonical" href="https://eims-cvsu.lyra-on.top" />
+
+    <meta name="twitter:card" content="/assets/images/banner.png" />
+    <meta name="twitter:image" content="/assets/images/banner.png" />
+    <meta property="og:image" content="/assets/images/banner.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <meta property="og:type" content="website" />
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="245d196d4a6567c45e891a9f0360b3b0166665255362821a42d803ca55e9a3bd" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-content">
+            <div>
+                <h1><a href="/">Enterprise Information Management System</a></h1>
+                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
+            </div>
+            <div class="theme-switcher-container">
+                <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                    <option value="lyra" selected>Lyra (Platform Neon)</option>
+                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                    <option value="default">Default (Neutral)</option>
+                </select>
+            </div>
+        </div>
+        <div class="container">
+            <nav class="site-nav" aria-label="Main Application Navigation">
+                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
+                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
+                    <a href="/superadmin/users" class="nav-item">User Directory</a>
+                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
+                    <a href="/discover" class="nav-item">Marketplace</a>
+                    <form method="POST" action="/logout" class="nav-logout-form">
+                        <input type="hidden" name="_csrf" value="245d196d4a6567c45e891a9f0360b3b0166665255362821a42d803ca55e9a3bd">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                    </form>
+                            </nav>
+        </div>
+    </header>
+    <main class="container">
+<section class="card">
+    <div class="header-actions">
+        <div>
+            <h2>Tenant Organizations</h2>
+            <p class="subtitle">Global multi-tenant provisioning and quota management</p>
+        </div>
+        <a href="/superadmin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Provision New Tenant Organization</h3>
+    <form method="POST" action="/superadmin/organizations" class="form-grid-org" novalidate>
+        <input type="hidden" name="_csrf" value="245d196d4a6567c45e891a9f0360b3b0166665255362821a42d803ca55e9a3bd">        <div>
+            <label for="name" class="form-label">Organization Name</label>
+            <input type="text" id="name" name="name" class="form-input" required maxlength="255" value="" placeholder="e.g. CvSU Silang Campus" aria-describedby="name_error">
+                    </div>
+        <div>
+            <label for="subdomain" class="form-label">Subdomain Slug</label>
+            <input type="text" id="subdomain" name="subdomain" class="form-input" required maxlength="64" value="" placeholder="e.g. cvsu-silang" aria-describedby="subdomain_error">
+                    </div>
+        <div>
+            <button type="submit" class="btn-primary">Provision Tenant</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Existing Tenant Organizations</h3>
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Tenant ID</th>
+                    <th>Organization Name</th>
+                    <th>Subdomain</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td><code>tenant-cvsu-main-001</code></td>
+                        <td class="text-bold">CvSU Main Institutional Commissary</td>
+                        <td><code>cvsu-main</code></td>
+                        <td><span class="badge-status-active">Active</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-cvsu-main-001" class="link-nav">Edit</a></td>
+                    </tr>
+                                    <tr>
+                        <td><code>tenant-hiraya-001</code></td>
+                        <td class="text-bold">Hiraya Bistro &amp; Farm-to-Table</td>
+                        <td><code>hiraya-bistro</code></td>
+                        <td><span class="badge-status-active">Active</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-hiraya-001" class="link-nav">Edit</a></td>
+                    </tr>
+                                    <tr>
+                        <td><code>tenant-katipunan-002</code></td>
+                        <td class="text-bold">Katipunan Grill &amp; Smokehouse</td>
+                        <td><code>katipunan-grill</code></td>
+                        <td><span class="badge-status-active">Active</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-katipunan-002" class="link-nav">Edit</a></td>
+                    </tr>
+                                    <tr>
+                        <td><code>conc-org-001</code></td>
+                        <td class="text-bold">Concurrency Org</td>
+                        <td><code>conc-org</code></td>
+                        <td><span class="badge-status-active">Active</span></td>
+                        <td>2026-12-06 14:04:36</td>
+                        <td><a href="/superadmin/organizations/edit?id=conc-org-001" class="link-nav">Edit</a></td>
+                    </tr>
+                                    <tr>
+                        <td><code>tenant-cvsu-educ-002</code></td>
+                        <td class="text-bold">CvSU College of Education</td>
+                        <td><code>cvsu-educ</code></td>
+                        <td><span class="badge-status-active">Active</span></td>
+                        <td>2026-12-06 14:01:46</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-cvsu-educ-002" class="link-nav">Edit</a></td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+</section>
+    </main>
+    <footer class="site-footer container">
+        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
+    </footer>
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>

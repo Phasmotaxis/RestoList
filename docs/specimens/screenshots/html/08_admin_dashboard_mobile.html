@@ -32,6 +32,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="9257c0dee178b58b8586b400770ab195b399e8ae79a4ff912dc261791ba1b165" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
@@ -61,27 +62,33 @@
         </div>
         <div class="container">
             <nav class="site-nav" aria-label="Main Application Navigation">
-                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
-                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
-                    <a href="/superadmin/users" class="nav-item">User Directory</a>
-                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
+                                    <a href="/admin/dashboard" class="nav-item">Dashboard</a>
+                    <a href="/admin/tables" class="nav-item">Tables & Floor</a>
+                    <a href="/admin/zones" class="nav-item">Zones</a>
+                    <a href="/admin/reservations" class="nav-item">Reservations</a>
+                    <a href="/admin/waitlist" class="nav-item">Waitlist</a>
+                    <a href="/admin/menu" class="nav-item">Menu & 86</a>
+                    <a href="/admin/staff" class="nav-item">Staff RBAC</a>
+                    <a href="/admin/analytics" class="nav-item">Analytics</a>
+                    <a href="/admin/reviews" class="nav-item">Reviews</a>
+                    <a href="/admin/users" class="nav-item">Users</a>
                     <a href="/discover" class="nav-item">Marketplace</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="026bf98cb4794b32289c277da3fed2edda60dc2d786f1704c48902a2f2289f30">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="9257c0dee178b58b8586b400770ab195b399e8ae79a4ff912dc261791ba1b165">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
     </header>
     <main class="container">
 <section class="card">
-    <h2>Tenant Administration: Cavite State University Main Campus</h2>
+    <h2>Tenant Administration: CvSU Main Institutional Commissary</h2>
     <p class="subtitle">Subdomain: <code>cvsu-main</code></p>
 </section>
 
 <div class="specimen-grid-cards">
     <div class="card specimen-card-tight">
         <h3>Scoped Users</h3>
-        <p class="specimen-stat-primary">1</p>
+        <p class="specimen-stat-primary">3</p>
         <p class="subtitle">Users within this organization</p>
     </div>
     <div class="card specimen-card-tight">
@@ -104,7 +111,7 @@
         <li><a href="/admin/reviews" class="specimen-link-primary">Customer Review Moderation &rarr;</a></li>
         <li><a href="/admin/users" class="specimen-link-primary">Manage Tenant Users & Accounts &rarr;</a></li>
         <li><a href="/discover" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
-        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="026bf98cb4794b32289c277da3fed2edda60dc2d786f1704c48902a2f2289f30"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
+        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="9257c0dee178b58b8586b400770ab195b399e8ae79a4ff912dc261791ba1b165"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
     </ul>
 </section>
 
@@ -122,28 +129,58 @@
                 </thead>
                 <tbody>
                                             <tr class="specimen-row">
+                            <td class="specimen-cell"><code>AUTH_LOGOUT</code></td>
+                            <td class="specimen-cell">users</td>
+                            <td class="specimen-cell">User logged out</td>
+                            <td class="specimen-cell">2026-12-06 15:05:09</td>
+                        </tr>
+                                            <tr class="specimen-row">
                             <td class="specimen-cell"><code>AUTH_LOGIN</code></td>
                             <td class="specimen-cell">users</td>
                             <td class="specimen-cell">User logged in successfully</td>
-                            <td class="specimen-cell">2026-12-06 13:42:40</td>
+                            <td class="specimen-cell">2026-12-06 15:04:58</td>
                         </tr>
                                             <tr class="specimen-row">
-                            <td class="specimen-cell"><code>USER_ONBOARD</code></td>
+                            <td class="specimen-cell"><code>AUTH_LOGIN</code></td>
                             <td class="specimen-cell">users</td>
-                            <td class="specimen-cell">Standard user initialized</td>
-                            <td class="specimen-cell">2026-12-06 08:47:37</td>
+                            <td class="specimen-cell">User logged in successfully</td>
+                            <td class="specimen-cell">2026-12-06 15:04:58</td>
                         </tr>
                                             <tr class="specimen-row">
-                            <td class="specimen-cell"><code>TENANT_PROVISION</code></td>
-                            <td class="specimen-cell">tenants</td>
-                            <td class="specimen-cell">Tenant verified and activated</td>
-                            <td class="specimen-cell">2026-12-06 08:47:37</td>
+                            <td class="specimen-cell"><code>AUTH_LOGIN</code></td>
+                            <td class="specimen-cell">users</td>
+                            <td class="specimen-cell">User logged in successfully</td>
+                            <td class="specimen-cell">2026-12-06 15:04:58</td>
+                        </tr>
+                                            <tr class="specimen-row">
+                            <td class="specimen-cell"><code>AUTH_LOGOUT</code></td>
+                            <td class="specimen-cell">users</td>
+                            <td class="specimen-cell">User logged out</td>
+                            <td class="specimen-cell">2026-12-06 15:03:38</td>
+                        </tr>
+                                            <tr class="specimen-row">
+                            <td class="specimen-cell"><code>AUTH_LOGIN</code></td>
+                            <td class="specimen-cell">users</td>
+                            <td class="specimen-cell">User logged in successfully</td>
+                            <td class="specimen-cell">2026-12-06 15:03:26</td>
+                        </tr>
+                                            <tr class="specimen-row">
+                            <td class="specimen-cell"><code>AUTH_LOGIN</code></td>
+                            <td class="specimen-cell">users</td>
+                            <td class="specimen-cell">User logged in successfully</td>
+                            <td class="specimen-cell">2026-12-06 15:03:26</td>
+                        </tr>
+                                            <tr class="specimen-row">
+                            <td class="specimen-cell"><code>AUTH_LOGIN</code></td>
+                            <td class="specimen-cell">users</td>
+                            <td class="specimen-cell">User logged in successfully</td>
+                            <td class="specimen-cell">2026-12-06 15:03:26</td>
                         </tr>
                                             <tr class="specimen-row">
                             <td class="specimen-cell"><code>SYSTEM_INIT</code></td>
                             <td class="specimen-cell">system</td>
                             <td class="specimen-cell">Initial system genesis provisioning executed</td>
-                            <td class="specimen-cell">2026-12-06 08:47:37</td>
+                            <td class="specimen-cell">2026-12-06 14:07:37</td>
                         </tr>
                                     </tbody>
             </table>

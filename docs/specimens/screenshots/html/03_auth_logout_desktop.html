@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="lyra">
 <head>
-    <meta name="apple-mobile-web-app-title" content="403 Forbidden - EIMS" />
-    <meta name="twitter:title" content="403 Forbidden - EIMS" />
-    <meta property="og:site_name" content="403 Forbidden - EIMS" />
-    <meta property="og:title" content="403 Forbidden - EIMS" />
-    <title>403 Forbidden - EIMS</title>
+    <meta name="apple-mobile-web-app-title" content="Login - EIMS" />
+    <meta name="twitter:title" content="Login - EIMS" />
+    <meta property="og:site_name" content="Login - EIMS" />
+    <meta property="og:title" content="Login - EIMS" />
+    <title>Login - EIMS</title>
 
     <meta name="author" content="EIMS Development Team">
 
@@ -32,6 +32,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="dc3cc7a23bae6eb6c08adb4d2489c640d8a2ad640efdf6ba68c2590c2e7451a1" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
@@ -69,9 +70,19 @@
         </div>
     </header>
     <main class="container">
-<section class="card card-error">
-    <h2 class="error-title">403 Forbidden</h2>
-    <p>You do not have the required permissions to access this resource.</p>
+<section class="card card-auth">
+    <h2>Authentication</h2>
+        <form method="POST" action="/login">
+        <input type="hidden" name="_csrf" value="dc3cc7a23bae6eb6c08adb4d2489c640d8a2ad640efdf6ba68c2590c2e7451a1">        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
+        </div>
+        <div class="form-group-lg">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+    </form>
 </section>
     </main>
     <footer class="site-footer container">

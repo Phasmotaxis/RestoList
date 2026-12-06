@@ -1,1 +1,337 @@
-Access denied: SuperAdmin role required
+<!DOCTYPE html>
+<html lang="en" data-theme="lyra">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Global Audit Logs - SuperAdmin" />
+    <meta name="twitter:title" content="Global Audit Logs - SuperAdmin" />
+    <meta property="og:site_name" content="Global Audit Logs - SuperAdmin" />
+    <meta property="og:title" content="Global Audit Logs - SuperAdmin" />
+    <title>Global Audit Logs - SuperAdmin</title>
+
+    <meta name="author" content="EIMS Development Team">
+
+    <meta name="description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+    <meta property="og:description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
+    <meta property="og:url" content="https://eims-cvsu.lyra-on.top" />
+    <link rel="canonical" href="https://eims-cvsu.lyra-on.top" />
+
+    <meta name="twitter:card" content="/assets/images/banner.png" />
+    <meta name="twitter:image" content="/assets/images/banner.png" />
+    <meta property="og:image" content="/assets/images/banner.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <meta property="og:type" content="website" />
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="245d196d4a6567c45e891a9f0360b3b0166665255362821a42d803ca55e9a3bd" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-content">
+            <div>
+                <h1><a href="/">Enterprise Information Management System</a></h1>
+                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
+            </div>
+            <div class="theme-switcher-container">
+                <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                    <option value="lyra" selected>Lyra (Platform Neon)</option>
+                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                    <option value="default">Default (Neutral)</option>
+                </select>
+            </div>
+        </div>
+        <div class="container">
+            <nav class="site-nav" aria-label="Main Application Navigation">
+                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
+                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
+                    <a href="/superadmin/users" class="nav-item">User Directory</a>
+                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
+                    <a href="/discover" class="nav-item">Marketplace</a>
+                    <form method="POST" action="/logout" class="nav-logout-form">
+                        <input type="hidden" name="_csrf" value="245d196d4a6567c45e891a9f0360b3b0166665255362821a42d803ca55e9a3bd">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                    </form>
+                            </nav>
+        </div>
+    </header>
+    <main class="container">
+<section class="card">
+    <div class="header-actions">
+        <div>
+            <h2>Global Security Audit Stream</h2>
+            <p class="subtitle">System-wide immutable security and administrative event ledger</p>
+        </div>
+        <a href="/superadmin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+    </div>
+</section>
+
+<section class="card">
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Action</th>
+                    <th>Tenant</th>
+                    <th>Entity</th>
+                    <th>Details</th>
+                    <th>IP Address</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td><code>log-6935b636f449fb4d</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:05:09</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-02a35ba739858664</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:04:58</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-226c1b6fa34ca744</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:04:58</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-6053ca96b86e23fa</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:04:58</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-32f8f8457b6b2811</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:03:38</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0d0e6951df3c97ca</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:03:26</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-8d9364a043df5209</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:03:26</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-1bb8fcc04ca381a7</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:03:26</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-023482c231ab8b37</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-6adf15a82ec1fc3b</td>
+                        <td>{&quot;name&quot;:&quot;e2e-1796566128-zone&quot;,&quot;capacity&quot;:10}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c710378d3690a064</code></td>
+                        <td><code class="code-action">DELETE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-hiraya-main</td>
+                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:08:48&quot;}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c4bb365ca3ac2f07</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>dining_tables:tbl-c2c0943734fafc35</td>
+                        <td>{&quot;label&quot;:&quot;e2e-1796566128-T1&quot;,&quot;capacity&quot;:4,&quot;zone_id&quot;:null,&quot;x_coord&quot;:1,&quot;y_coord&quot;:1,&quot;is_combinable&quot;:0}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-94acfcc9dc38954d</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>menu_items:item-8fa90a51a4e4be12</td>
+                        <td>{&quot;name&quot;:&quot;e2e-1796566128-Dish&quot;,&quot;price_centavos&quot;:15000}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-58c991076c22afb6</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-hiraya-admin</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-185abc28c0067df3</code></td>
+                        <td><code class="code-action">DELETE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-1d8d67041ddc2908</td>
+                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:08:48&quot;}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-147500cfe5ffec28</code></td>
+                        <td><code class="code-action">DELETE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-hiraya-patio</td>
+                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:07:43&quot;}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:43</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-bb302c4485706145</code></td>
+                        <td><code class="code-action">DELETE</code></td>
+                        <td>N/A</td>
+                        <td>menu_items:menu-h-003</td>
+                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:07:43&quot;}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:43</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0f88cd6a6d89d3cb</code></td>
+                        <td><code class="code-action">DELETE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-hiraya-private</td>
+                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:07:43&quot;}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:43</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-676eea883c4d46e9</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>dining_tables:tbl-230e0d40aaedfb1a</td>
+                        <td>{&quot;label&quot;:&quot;e2e-1796566062-T1&quot;,&quot;capacity&quot;:4,&quot;zone_id&quot;:null,&quot;x_coord&quot;:1,&quot;y_coord&quot;:1,&quot;is_combinable&quot;:0}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:42</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-267e550aee534aa8</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>menu_items:item-fbdaa51cf3fdc522</td>
+                        <td>{&quot;name&quot;:&quot;e2e-1796566062-Dish&quot;,&quot;price_centavos&quot;:15000}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:42</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-8e12b0e43b591a77</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-hiraya-admin</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:42</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-ea064e4724bc794a</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-1d8d67041ddc2908</td>
+                        <td>{&quot;name&quot;:&quot;e2e-1796566062-zone&quot;,&quot;capacity&quot;:10}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:42</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-init-001</code></td>
+                        <td><code class="code-action">SYSTEM_INIT</code></td>
+                        <td>N/A</td>
+                        <td>system:root</td>
+                        <td>Initial system genesis provisioning executed</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-init-002</code></td>
+                        <td><code class="code-action">TENANT_PROVISION</code></td>
+                        <td>N/A</td>
+                        <td>tenants:tenant-hiraya-001</td>
+                        <td>Hiraya Bistro organization activated with floor plan and ERP flags</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-init-003</code></td>
+                        <td><code class="code-action">TENANT_PROVISION</code></td>
+                        <td>N/A</td>
+                        <td>tenants:tenant-katipunan-002</td>
+                        <td>Katipunan Grill activated with standard dining configuration</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-015f71f32a1328c1</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-hiraya-admin</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:18</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+</section>
+    </main>
+    <footer class="site-footer container">
+        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
+    </footer>
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>

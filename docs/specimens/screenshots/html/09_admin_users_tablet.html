@@ -32,6 +32,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="9257c0dee178b58b8586b400770ab195b399e8ae79a4ff912dc261791ba1b165" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
@@ -61,13 +62,19 @@
         </div>
         <div class="container">
             <nav class="site-nav" aria-label="Main Application Navigation">
-                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
-                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
-                    <a href="/superadmin/users" class="nav-item">User Directory</a>
-                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
+                                    <a href="/admin/dashboard" class="nav-item">Dashboard</a>
+                    <a href="/admin/tables" class="nav-item">Tables & Floor</a>
+                    <a href="/admin/zones" class="nav-item">Zones</a>
+                    <a href="/admin/reservations" class="nav-item">Reservations</a>
+                    <a href="/admin/waitlist" class="nav-item">Waitlist</a>
+                    <a href="/admin/menu" class="nav-item">Menu & 86</a>
+                    <a href="/admin/staff" class="nav-item">Staff RBAC</a>
+                    <a href="/admin/analytics" class="nav-item">Analytics</a>
+                    <a href="/admin/reviews" class="nav-item">Reviews</a>
+                    <a href="/admin/users" class="nav-item">Users</a>
                     <a href="/discover" class="nav-item">Marketplace</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="026bf98cb4794b32289c277da3fed2edda60dc2d786f1704c48902a2f2289f30">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="9257c0dee178b58b8586b400770ab195b399e8ae79a4ff912dc261791ba1b165">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
@@ -86,7 +93,7 @@
 <section class="card">
     <h3>Provision User Within Tenant</h3>
         <form method="POST" action="/admin/users" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="026bf98cb4794b32289c277da3fed2edda60dc2d786f1704c48902a2f2289f30">        <div>
+        <input type="hidden" name="_csrf" value="9257c0dee178b58b8586b400770ab195b399e8ae79a4ff912dc261791ba1b165">        <div>
             <label for="first_name" class="form-label">First Name</label>
             <input type="text" id="first_name" name="first_name" class="form-input" required maxlength="128" value="" placeholder="Juan" aria-describedby="first_name_error">
                     </div>
@@ -165,12 +172,28 @@
             </thead>
             <tbody>
                                                         <tr>
-                        <td><code>usr-superadmin-4610bbac</code></td>
-                        <td class="text-bold">System SuperAdmin</td>
+                        <td><code>usr-admin-002</code></td>
+                        <td class="text-bold">Main Admin</td>
                         <td>admin@cvsu.edu.ph</td>
+                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                        <td><a href="/admin/users/edit?id=usr-admin-002" class="link-nav">Edit</a></td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-user-003</code></td>
+                        <td class="text-bold">Standard Staff</td>
+                        <td>user@cvsu.edu.ph</td>
+                        <td><span class="badge-role">User (4)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                        <td><a href="/admin/users/edit?id=usr-user-003" class="link-nav">Edit</a></td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-superadmin-001</code></td>
+                        <td class="text-bold">System SuperAdmin</td>
+                        <td>superadmin@cvsu.edu.ph</td>
                         <td><span class="badge-role">User (1)</span></td>
-                        <td>2026-12-06 08:47:46</td>
-                        <td><a href="/admin/users/edit?id=usr-superadmin-4610bbac" class="link-nav">Edit</a></td>
+                        <td>2026-12-06 14:07:37</td>
+                        <td><a href="/admin/users/edit?id=usr-superadmin-001" class="link-nav">Edit</a></td>
                     </tr>
                             </tbody>
         </table>
