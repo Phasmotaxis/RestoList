@@ -32,7 +32,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="cfba1d41e85b413d0a90b1fdd9bc760da161bbed60940049710953643e320cfc" />
+    <meta name="csrf-token" content="05398391183888e6886a5285ea1b5f3f3f81a7cc169bd64ea9f81a319a78d66e" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
@@ -68,7 +68,7 @@
                     <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
                     <a href="/discover" class="nav-item">Marketplace</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="cfba1d41e85b413d0a90b1fdd9bc760da161bbed60940049710953643e320cfc">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="05398391183888e6886a5285ea1b5f3f3f81a7cc169bd64ea9f81a319a78d66e">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
@@ -88,11 +88,121 @@
     <form method="GET" action="/superadmin/users" class="form-grid-admin" role="search">
         <div>
             <label for="q" class="form-label">Search email or name</label>
-            <input type="search" id="q" name="q" class="form-input" maxlength="100" value="<section class="card card-error">
-    <h2 class="error-title">500 Internal Server Error</h2>
-    <p>An unexpected error occurred. Give this request ID to the administrator:</p>
-    <p><code>96c6d031631a</code></p>
+            <input type="search" id="q" name="q" class="form-input" maxlength="100" value="">
+        </div>
+        <div>
+            <label for="role" class="form-label">Role</label>
+            <select id="role" name="role" class="form-input">
+                <option value="" selected>All roles</option>
+                <option value="superadmin" >SuperAdmin</option>
+                <option value="admin" >Admin</option>
+                <option value="user" >User</option>
+            </select>
+        </div>
+        <div>
+            <label for="sort" class="form-label">Sort by</label>
+            <select id="sort" name="sort" class="form-input">
+                                    <option value="name" selected>Name</option>
+                                    <option value="email" >Email</option>
+                                    <option value="role" >Role</option>
+                                    <option value="created" >Registered</option>
+                            </select>
+        </div>
+        <div>
+            <label for="dir" class="form-label">Direction</label>
+            <select id="dir" name="dir" class="form-input">
+                <option value="ASC" selected>Ascending</option>
+                <option value="DESC" >Descending</option>
+            </select>
+        </div>
+        <div>
+            <button type="submit" class="btn-secondary">Apply</button>
+        </div>
+    </form>
 </section>
+
+<section class="card">
+        <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Tenant Organization</th>
+                    <th>Role Mask</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                        <tr>
+                        <td><code>usr-admin-002</code></td>
+                        <td class="text-bold">Main Admin</td>
+                        <td>admin@cvsu.edu.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-customer-001</code></td>
+                        <td class="text-bold">Ana Bautista</td>
+                        <td>customer@cvsu.edu.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">User (32)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-hiraya-kitchen</code></td>
+                        <td class="text-bold">Chef Marco Cruz</td>
+                        <td>kitchen@cvsu.edu.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">User (16)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-katipunan-admin</code></td>
+                        <td class="text-bold">Mateo Del Rosario</td>
+                        <td>admin@katipunangrill.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-hiraya-foh</code></td>
+                        <td class="text-bold">Paolo Reyes</td>
+                        <td>foh@cvsu.edu.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">User (8)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-hiraya-admin</code></td>
+                        <td class="text-bold">Maria Santos</td>
+                        <td>manager@hirayabistro.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-user-003</code></td>
+                        <td class="text-bold">Standard Staff</td>
+                        <td>user@cvsu.edu.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">User (4)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                                                        <tr>
+                        <td><code>usr-superadmin-001</code></td>
+                        <td class="text-bold">System SuperAdmin</td>
+                        <td>superadmin@cvsu.edu.ph</td>
+                        <td>N/A</td>
+                        <td><span class="badge-role">SuperAdmin (1)</span></td>
+                        <td>2026-12-06 14:07:37</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+    </section>
     </main>
     <footer class="site-footer container">
         <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>

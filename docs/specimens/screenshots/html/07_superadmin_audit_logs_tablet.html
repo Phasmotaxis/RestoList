@@ -32,7 +32,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="cfba1d41e85b413d0a90b1fdd9bc760da161bbed60940049710953643e320cfc" />
+    <meta name="csrf-token" content="05398391183888e6886a5285ea1b5f3f3f81a7cc169bd64ea9f81a319a78d66e" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
@@ -68,7 +68,7 @@
                     <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
                     <a href="/discover" class="nav-item">Marketplace</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="cfba1d41e85b413d0a90b1fdd9bc760da161bbed60940049710953643e320cfc">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="05398391183888e6886a5285ea1b5f3f3f81a7cc169bd64ea9f81a319a78d66e">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
@@ -99,6 +99,51 @@
                 </tr>
             </thead>
             <tbody>
+                                    <tr>
+                        <td><code>log-79431db0770cc527</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:14:49</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-8772be0d3d07644b</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:14:40</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-798f79cd93ba2a3d</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:14:39</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-aba450ac37726862</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:14:39</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-9a6c70b1abd7981b</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td>N/A</td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 15:13:19</td>
+                    </tr>
                                     <tr>
                         <td><code>log-e0b2773ea71beaa9</code></td>
                         <td><code class="code-action">AUTH_LOGOUT</code></td>
@@ -181,19 +226,19 @@
                         <td>2026-12-06 15:03:38</td>
                     </tr>
                                     <tr>
-                        <td><code>log-0d0e6951df3c97ca</code></td>
+                        <td><code>log-1bb8fcc04ca381a7</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td>N/A</td>
-                        <td>users:usr-user-003</td>
+                        <td>users:usr-superadmin-001</td>
                         <td>User logged in successfully</td>
                         <td><code>127.0.0.1</code></td>
                         <td>2026-12-06 15:03:26</td>
                     </tr>
                                     <tr>
-                        <td><code>log-1bb8fcc04ca381a7</code></td>
+                        <td><code>log-0d0e6951df3c97ca</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td>N/A</td>
-                        <td>users:usr-superadmin-001</td>
+                        <td>users:usr-user-003</td>
                         <td>User logged in successfully</td>
                         <td><code>127.0.0.1</code></td>
                         <td>2026-12-06 15:03:26</td>
@@ -217,20 +262,20 @@
                         <td>2026-12-06 14:08:48</td>
                     </tr>
                                     <tr>
-                        <td><code>log-c710378d3690a064</code></td>
-                        <td><code class="code-action">DELETE</code></td>
-                        <td>N/A</td>
-                        <td>dining_zones:zone-hiraya-main</td>
-                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:08:48&quot;}</td>
-                        <td><code>127.0.0.1</code></td>
-                        <td>2026-12-06 14:08:48</td>
-                    </tr>
-                                    <tr>
                         <td><code>log-c4bb365ca3ac2f07</code></td>
                         <td><code class="code-action">CREATE</code></td>
                         <td>N/A</td>
                         <td>dining_tables:tbl-c2c0943734fafc35</td>
                         <td>{&quot;label&quot;:&quot;e2e-1796566128-T1&quot;,&quot;capacity&quot;:4,&quot;zone_id&quot;:null,&quot;x_coord&quot;:1,&quot;y_coord&quot;:1,&quot;is_combinable&quot;:0}</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:08:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c710378d3690a064</code></td>
+                        <td><code class="code-action">DELETE</code></td>
+                        <td>N/A</td>
+                        <td>dining_zones:zone-hiraya-main</td>
+                        <td>{&quot;archived_at&quot;:&quot;2026-12-06 22:08:48&quot;}</td>
                         <td><code>127.0.0.1</code></td>
                         <td>2026-12-06 14:08:48</td>
                     </tr>
@@ -289,20 +334,20 @@
                         <td>2026-12-06 14:07:43</td>
                     </tr>
                                     <tr>
-                        <td><code>log-676eea883c4d46e9</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td>N/A</td>
-                        <td>dining_tables:tbl-230e0d40aaedfb1a</td>
-                        <td>{&quot;label&quot;:&quot;e2e-1796566062-T1&quot;,&quot;capacity&quot;:4,&quot;zone_id&quot;:null,&quot;x_coord&quot;:1,&quot;y_coord&quot;:1,&quot;is_combinable&quot;:0}</td>
-                        <td><code>127.0.0.1</code></td>
-                        <td>2026-12-06 14:07:42</td>
-                    </tr>
-                                    <tr>
                         <td><code>log-8e12b0e43b591a77</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td>N/A</td>
                         <td>users:usr-hiraya-admin</td>
                         <td>User logged in successfully</td>
+                        <td><code>127.0.0.1</code></td>
+                        <td>2026-12-06 14:07:42</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-676eea883c4d46e9</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td>N/A</td>
+                        <td>dining_tables:tbl-230e0d40aaedfb1a</td>
+                        <td>{&quot;label&quot;:&quot;e2e-1796566062-T1&quot;,&quot;capacity&quot;:4,&quot;zone_id&quot;:null,&quot;x_coord&quot;:1,&quot;y_coord&quot;:1,&quot;is_combinable&quot;:0}</td>
                         <td><code>127.0.0.1</code></td>
                         <td>2026-12-06 14:07:42</td>
                     </tr>
