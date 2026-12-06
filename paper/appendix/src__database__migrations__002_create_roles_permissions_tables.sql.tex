@@ -1,0 +1,16 @@
+\chapter{Annotated Source: \texttt{src/database/migrations/002\_create\_roles\_permissions\_tables.sql}}\label{appx:src__database__migrations__002_create_roles_permissions_tables.sql}\textbf{Role.} Schema Migration (DDL). This appendix reproduces the complete, unmodified source of \path{src/database/migrations/002_create_roles_permissions_tables.sql} (14 lines, 377 bytes) verbatim inside a syntax-highlighted listing. The statements are written in clean-room ANSI SQL compatible with both MySQL 8.0 and SQLite3 drivers. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=SQLANSI, caption={\texttt{src/database/migrations/002\_create\_roles\_permissions\_tables.sql}}, label={appx:src__database__migrations__002_create_roles_permissions_tables.sql-src}]
+-- Migration 002: Create Roles & Permissions Tables
+CREATE TABLE IF NOT EXISTS roles (
+    id INT PRIMARY KEY,
+    name VARCHAR(64) NOT NULL UNIQUE,
+    mask INT NOT NULL UNIQUE,
+    description VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS permissions (
+    id INT PRIMARY KEY,
+    name VARCHAR(64) NOT NULL UNIQUE,
+    mask INT NOT NULL UNIQUE,
+    description VARCHAR(255)
+);
+\end{lstlisting}

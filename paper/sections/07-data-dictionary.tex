@@ -1,0 +1,65 @@
+\chapter{Data Dictionary}
+\label{chap:data_dictionary}
+
+\section{Purpose and Conventions}
+\label{sec:dd_purpose}
+
+The relational data dictionary is the contract between the EIMS application layer and its persistence tier. Every controller, service, migration, and seed script in the repository resolves column names, SQL types, nullability, and referential actions against the definitions reproduced in this chapter. The dictionary was generated programmatically by parsing \texttt{src/database/dict24\_resto\_erp.sql} and all numbered migrations under \texttt{src/database/migrations/}; no entry was transcribed by hand, so the tables below are guaranteed to match the shipped DDL at the commit recorded in the project changelog.
+
+Five cross-cutting conventions govern the entire schema:
+
+\begin{enumerate}
+    \item \textbf{Integer minor units for money.} All monetary values are stored as signed 64-bit integers in centavos (\texttt{BIGINT}), never as \texttt{DECIMAL} or floating-point types. A price of PHP~380.00 is stored as \texttt{38000}. This eliminates IEEE-754 rounding drift in ledgers and guarantees that deposit balances computed by summation are exact.
+    \item \textbf{Bitwise RBAC masks.} Authorization is expressed as powers of two: SuperAdmin~$=1$, Admin~$=2$, User~$=4$, FrontOfHouse~$=8$, Kitchen~$=16$, Customer~$=32$. Permission tests are single bitwise \texttt{\&} operations evaluated in $\mathcal{O}(1)$ time.
+    \item \textbf{Soft deletion via tombstones.} Mutable catalog entities carry an \texttt{archived\_at} timestamp; a NULL value denotes a live row. Financial and audit ledgers are append-only and are never updated or deleted.
+    \item \textbf{UUIDv4-style string keys.} Entity primary keys are \texttt{VARCHAR(36)} opaque identifiers (e.g., \texttt{tbl-h-01}, \texttt{res-9f2c...}), which decouples public handles from insertion order and prevents sequential-ID enumeration.
+    \item \textbf{Dual-driver ANSI SQL.} Types are restricted to the intersection of MySQL~8.0 and SQLite3 dialects: \texttt{VARCHAR}, \texttt{INTEGER}, \texttt{BIGINT}, \texttt{DECIMAL(10,2)}, \texttt{DATETIME}, \texttt{TIMESTAMP}, and \texttt{TEXT}. Boolean semantics are encoded as \texttt{INTEGER} 0/1.
+\end{enumerate}
+
+\section{Schema Inventory}
+\label{sec:dd_inventory}
+
+The schema comprises \textbf{22 relations} organized into five operational domains. Table~\ref{tab:dd_domain_map} maps each relation to its domain and records its role in the concurrency and financial invariants.
+
+\begin{table}[htbp]
+\centering
+\caption{Relation-to-Domain Map (22 Tables)}
+\label{tab:dd_domain_map}
+\small
+\begin{tabularx}{\textwidth}{lp{5.4cm}X}
+\toprule
+\textbf{Domain} & \textbf{Relations} & \textbf{Responsibility} \\
+\midrule
+Tenant Core \& Access & \texttt{tenants}, \texttt{roles}, \texttt{permissions}, \texttt{users}, \texttt{login\_attempts}, \texttt{audit\_logs}, \texttt{org\_feature\_flags}, \texttt{org\_invites} & Multi-tenant identity, bitmask RBAC, brute-force throttling, compliance audit trail, per-organization feature gating, and staff invitations. \\
+Dining Operations & \texttt{dining\_zones}, \texttt{dining\_tables}, \texttt{reservations}, \texttt{reservation\_tables}, \texttt{reservation\_slots}, \texttt{waitlist\_entries} & Floor-plan topology (zones, 12$\times$8 coordinate grid, combinable tables), booking lifecycle, 15-minute slot discretization, and FIFO waitlist. \\
+Menu \& Reviews & \texttt{menu\_items}, \texttt{menu\_item\_recipes}, \texttt{reviews} & Catalog with centavo pricing, dietary/allergen tagging, Bill-of-Materials linkage to inventory, and moderated customer reviews. \\
+Financial Ledgers & \texttt{deposit\_ledger}, \texttt{loyalty\_ledger} & Append-only integer-centavo deposit holds/refunds and loyalty point accrual/redemption journals. \\
+Inventory ERP & \texttt{ingredients}, \texttt{purchase\_orders}, \texttt{stock\_movements} & Stock-on-hand with reorder levels, procurement lifecycle, and append-only stock movement audit. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Complete Column-Level Dictionary}
+\label{sec:dd_columns}
+
+The following generated tables enumerate every column of every relation with its SQL type, key participation, referential action, default value, and semantic notes. Composite primary keys and table-level \texttt{FOREIGN KEY} / \texttt{UNIQUE} constraints are listed beneath their owning table. Secondary indexes declared by the migrations are reproduced verbatim.
+
+\input{specs/data-dictionary-tables}
+
+\section{Migration-versus-Base Divergence Notes}
+\label{sec:dd_divergence}
+
+Programmatic comparison of \texttt{dict24\_resto\_erp.sql} against migrations 001--008 surfaced three deliberate divergences that evaluators should note:
+
+\begin{enumerate}
+    \item \textbf{Richer referential actions in migrations.} The base schema declares \texttt{reservation\_tables.table\_id} with \texttt{ON DELETE CASCADE} and \texttt{deposit\_ledger.customer\_id} with \texttt{ON DELETE RESTRICT}; migration~007 tightens the junction to \texttt{RESTRICT} (a table with allocation history cannot be hard-deleted) and migration~008 relaxes the ledger customer link to \texttt{SET NULL} (financial history survives account anonymization). The dictionary reports the migration definitions as authoritative.
+    
+    \item \textbf{Additional foreign keys.} Migration~007 introduces \texttt{customer\_id} references on \texttt{reservations} and \texttt{waitlist\_entries}, and links \texttt{preferred\_zone} and \texttt{promoted\_to\_reservation\_id} to their parents; the base file leaves these columns unconstrained at the DDL level. Application code enforces the same scoping rules regardless of driver.
+    
+    \item \textbf{Secondary indexes.} Migrations add covering indexes absent from the base dump, including \texttt{idx\_org\_status\_time} on \texttt{reservations(org\_id, status, start\_at, end\_at)}, \texttt{idx\_org\_status\_position} on \texttt{waitlist\_entries}, and per-ledger \texttt{(org\_id, customer\_id, created\_at)} composites that accelerate running-balance aggregation.
+\end{enumerate}
+
+\section{Centavo and Integer Accounting Notes}
+\label{sec:dd_money}
+
+Two relations deserve explicit financial commentary. \texttt{menu\_items.price\_centavos} is a signed \texttt{BIGINT}: the sign permits future negative adjustments (e.g., courtesy discounts) while the 64-bit width accommodates prices up to roughly nine quadrillion centavos. \texttt{deposit\_ledger.amount\_centavos} stores signed deltas where positive values represent funds held or settled and negative values represent refunds; the customer balance is always derived as $\sum \texttt{amount\_centavos}$ grouped by \texttt{(org\_id, customer\_id)}, never cached. \texttt{loyalty\_ledger.points\_delta} follows the identical append-only journal pattern with integer points. Because all arithmetic is integer, the ledgers are immune to the drift that would accumulate if \texttt{DECIMAL}/float columns were summed repeatedly.

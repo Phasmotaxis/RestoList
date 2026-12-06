@@ -84,9 +84,20 @@ Empirical evaluation demonstrates sub-millisecond query resolution across primar
 \input{sections/05-entity-relationship-diagram}
 \input{sections/06-database-design}
 \input{sections/07-system-features}
-\input{sections/08-testing-and-results}
-\input{sections/09-conclusion}
-\input{sections/10-individual-member-reflections}
+\input{sections/07-data-dictionary}
+\input{sections/08-route-api-spec}
+\input{sections/09-testing-verification}
+\input{sections/10-reflections-conclusion}
+
+% -----------------------------------------------------------------------------
+% Annotated Source Appendix (L3 worker block — safe to merge; single \input)
+% Regenerate with: python3 dev/scripts/py/generate_paper_appendices.py
+% -----------------------------------------------------------------------------
+\appendix
+% 119 annotated-source chapters exceed \Alph{chapter} (26 letters); number them A1..A119.
+\renewcommand{\thechapter}{A\arabic{chapter}}
+\setcounter{chapter}{0}
+\input{appendix/00-index}
 
 % -----------------------------------------------------------------------------
 % Backmatter

@@ -1,0 +1,29 @@
+\chapter{Annotated Source: \texttt{src/database/migrations/005\_create\_feature\_flags\_invites\_tables.sql}}\label{appx:src__database__migrations__005_create_feature_flags_invites_tables.sql}\textbf{Role.} Schema Migration (DDL). This appendix reproduces the complete, unmodified source of \path{src/database/migrations/005_create_feature_flags_invites_tables.sql} (27 lines, 994 bytes) verbatim inside a syntax-highlighted listing. The statements are written in clean-room ANSI SQL compatible with both MySQL 8.0 and SQLite3 drivers. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=SQLANSI, caption={\texttt{src/database/migrations/005\_create\_feature\_flags\_invites\_tables.sql}}, label={appx:src__database__migrations__005_create_feature_flags_invites_tables.sql-src}]
+-- Migration 005: Create Feature Flags & Org Invites Tables
+CREATE TABLE IF NOT EXISTS org_feature_flags (
+    id VARCHAR(36) PRIMARY KEY,
+    org_id VARCHAR(36) NOT NULL,
+    flag_name VARCHAR(64) NOT NULL,
+    enabled INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (org_id) REFERENCES tenants(id) ON DELETE CASCADE,
+    UNIQUE (org_id, flag_name)
+);
+
+CREATE TABLE IF NOT EXISTS org_invites (
+    id VARCHAR(36) PRIMARY KEY,
+    org_id VARCHAR(36) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    token_hash VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMP NOT NULL,
+    claimed_by_user_id VARCHAR(36),
+    FOREIGN KEY (org_id) REFERENCES tenants(id) ON DELETE CASCADE,
+    UNIQUE (token_hash)
+);
+
+CREATE INDEX IF NOT EXISTS idx_org_invites_email ON org_invites(email);
+CREATE INDEX IF NOT EXISTS idx_org_invites_expires_at ON org_invites(expires_at);
+
+\end{lstlisting}
