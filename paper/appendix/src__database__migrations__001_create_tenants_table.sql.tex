@@ -1,11 +1,7 @@
-\chapter{Annotated Source: \texttt{src/database/migrations/001\_create\_tenants\_table.sql}}\label{appx:src__database__migrations__001_create_tenants_table.sql}\textbf{Role.} Schema Migration (DDL). This appendix reproduces the complete, unmodified source of \path{src/database/migrations/001_create_tenants_table.sql} (9 lines, 331 bytes) verbatim inside a syntax-highlighted listing. The statements are written in clean-room ANSI SQL compatible with both MySQL 8.0 and SQLite3 drivers. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=SQLANSI, caption={\texttt{src/database/migrations/001\_create\_tenants\_table.sql}}, label={appx:src__database__migrations__001_create_tenants_table.sql-src}]
--- Migration 001: Create Tenants Table
-CREATE TABLE IF NOT EXISTS tenants (
-    id VARCHAR(36) PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    subdomain VARCHAR(64) NOT NULL UNIQUE,
-    is_active INTEGER NOT NULL DEFAULT 1,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-\end{lstlisting}
+\chapter{Annotated Source: \texttt{src/database/migrations/001\_create\_tenants\_table.sql}}
+\label{appx:src__database__migrations__001_create_tenants_table.sql}
+
+\textbf{Role.} Schema Migration (DDL). This chapter typesets \path{src/database/migrations/001_create_tenants_table.sql} (9 lines, 331 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. The statements are written in clean-room ANSI SQL compatible with both MySQL 8.0 and SQLite3 drivers. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+
+\lstinputlisting[style=dcitcode, language=SQLANSI, caption={\texttt{src/database/migrations/001\_create\_tenants\_table.sql}}, label={appx:src__database__migrations__001_create_tenants_table.sql-src}]{../src/database/migrations/001_create_tenants_table.sql}
+

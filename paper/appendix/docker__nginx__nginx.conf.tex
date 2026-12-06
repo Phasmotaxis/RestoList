@@ -1,29 +1,7 @@
-\chapter{Annotated Source: \texttt{docker/nginx/nginx.conf}}\label{appx:docker__nginx__nginx.conf}\textbf{Role.} Container / Infrastructure Configuration. This appendix reproduces the complete, unmodified source of \path{docker/nginx/nginx.conf} (27 lines, 636 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, caption={\texttt{docker/nginx/nginx.conf}}, label={appx:docker__nginx__nginx.conf-src}]
-user nginx;
-worker_processes auto;
-error_log /var/log/nginx/error.log warn;
-pid /var/run/nginx.pid;
+\chapter{Annotated Source: \texttt{docker/nginx/nginx.conf}}
+\label{appx:docker__nginx__nginx.conf}
 
-events {
-    worker_connections 1024;
-}
+\textbf{Role.} Container / Infrastructure Configuration. This chapter typesets \path{docker/nginx/nginx.conf} (27 lines, 636 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-http {
-    include /etc/nginx/mime.types;
-    default_type application/octet-stream;
+\lstinputlisting[style=dcitcode, caption={\texttt{docker/nginx/nginx.conf}}, label={appx:docker__nginx__nginx.conf-src}]{../docker/nginx/nginx.conf}
 
-    log_format main '$remote_addr - $remote_user [$time_local] "$request" '
-                    '$status $body_bytes_sent "$http_referer" '
-                    '"$http_user_agent" "$http_x_forwarded_for"';
-
-    access_log /var/log/nginx/access.log main;
-
-    sendfile on;
-    tcp_nopush on;
-    tcp_nodelay on;
-    keepalive_timeout 65;
-    types_hash_max_size 2048;
-
-    include /etc/nginx/conf.d/*.conf;
-}
-\end{lstlisting}

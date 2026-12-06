@@ -44,15 +44,17 @@
 \chapter{Annotated Source Index}
 \label{appx:index}
 
-This appendix reproduces the complete source tree of the Enterprise Information
-Management System (EIMS) verbatim, one chapter per file, in the style of an
+This appendix typesets the complete source tree of the Enterprise Information
+Management System (EIMS), one chapter per file, in the style of an
 annotated code companion. Each chapter opens with a short architectural
 walkthrough describing the file's role, its primary declared symbol, and the
-invariants it upholds, followed by the unmodified listing. The index below
-enumerates every reproduced file together with its repository path, detected
+invariants it upholds, followed by a live compile-time inclusion of the
+file itself (\textbackslash lstinputlisting for code, \textbackslash VerbatimInput for prose and
+markup), so listings can never drift from the repository. The index below
+enumerates every included file together with its repository path, detected
 architectural role, and line count.
 
-A total of 263 source files are reproduced across 17 top-level trees.
+A total of 303 source files are reproduced across 17 top-level trees.
 
 \begin{longtable}{p{7.2cm}p{4.6cm}r}
 \toprule
@@ -69,51 +71,56 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \bottomrule
 \endlastfoot
 \path{src/app/Controllers/AdminController.php} & HTTP Controller (request handler) & 339 \\
-\path{src/app/Controllers/AnalyticsController.php} & HTTP Controller (request handler) & 261 \\
+\path{src/app/Controllers/AnalyticsController.php} & HTTP Controller (request handler) & 360 \\
 \path{src/app/Controllers/AuthController.php} & HTTP Controller (request handler) & 232 \\
-\path{src/app/Controllers/BookingFlowController.php} & HTTP Controller (request handler) & 562 \\
+\path{src/app/Controllers/BookingFlowController.php} & HTTP Controller (request handler) & 643 \\
 \path{src/app/Controllers/ConciergeController.php} & HTTP Controller (request handler) & 166 \\
 \path{src/app/Controllers/CustomerController.php} & HTTP Controller (request handler) & 176 \\
-\path{src/app/Controllers/DepositPortalController.php} & HTTP Controller (request handler) & 216 \\
-\path{src/app/Controllers/DiningTablesController.php} & HTTP Controller (request handler) & 545 \\
-\path{src/app/Controllers/DiningZonesController.php} & HTTP Controller (request handler) & 304 \\
+\path{src/app/Controllers/DepositPortalController.php} & HTTP Controller (request handler) & 217 \\
+\path{src/app/Controllers/DiningTablesController.php} & HTTP Controller (request handler) & 583 \\
+\path{src/app/Controllers/DiningZonesController.php} & HTTP Controller (request handler) & 340 \\
 \path{src/app/Controllers/DiscoveryController.php} & HTTP Controller (request handler) & 296 \\
+\path{src/app/Controllers/InventoryController.php} & HTTP Controller (request handler) & 405 \\
 \path{src/app/Controllers/LoyaltyPortalController.php} & HTTP Controller (request handler) & 290 \\
-\path{src/app/Controllers/MenuItemController.php} & HTTP Controller (request handler) & 322 \\
+\path{src/app/Controllers/MenuItemController.php} & HTTP Controller (request handler) & 325 \\
 \path{src/app/Controllers/MenuSyncController.php} & HTTP Controller (request handler) & 107 \\
-\path{src/app/Controllers/ReservationController.php} & HTTP Controller (request handler) & 626 \\
-\path{src/app/Controllers/RestaurantController.php} & HTTP Controller (request handler) & 232 \\
+\path{src/app/Controllers/PurchaseOrderController.php} & HTTP Controller (request handler) & 304 \\
+\path{src/app/Controllers/ReservationController.php} & HTTP Controller (request handler) & 646 \\
+\path{src/app/Controllers/RestaurantController.php} & HTTP Controller (request handler) & 235 \\
 \path{src/app/Controllers/RestaurantDiscoveryController.php} & HTTP Controller (request handler) & 22 \\
-\path{src/app/Controllers/ReviewModerationController.php} & HTTP Controller (request handler) & 216 \\
-\path{src/app/Controllers/ReviewSubmissionController.php} & HTTP Controller (request handler) & 241 \\
+\path{src/app/Controllers/ReviewModerationController.php} & HTTP Controller (request handler) & 219 \\
+\path{src/app/Controllers/ReviewSubmissionController.php} & HTTP Controller (request handler) & 242 \\
 \path{src/app/Controllers/SlotAvailabilityController.php} & HTTP Controller (request handler) & 171 \\
-\path{src/app/Controllers/StaffRBACController.php} & HTTP Controller (request handler) & 291 \\
+\path{src/app/Controllers/StaffRBACController.php} & HTTP Controller (request handler) & 328 \\
 \path{src/app/Controllers/SuperAdminController.php} & HTTP Controller (request handler) & 278 \\
 \path{src/app/Controllers/UserController.php} & HTTP Controller (request handler) & 101 \\
-\path{src/app/Controllers/WaitlistController.php} & HTTP Controller (request handler) & 396 \\
-\path{src/app/Controllers/WaitlistPortalController.php} & HTTP Controller (request handler) & 284 \\
+\path{src/app/Controllers/WaitlistController.php} & HTTP Controller (request handler) & 440 \\
+\path{src/app/Controllers/WaitlistPortalController.php} & HTTP Controller (request handler) & 287 \\
 \path{src/app/Core/Audit.php} & Core Infrastructure (kernel) & 81 \\
 \path{src/app/Core/Config.php} & Core Infrastructure (kernel) & 205 \\
-\path{src/app/Core/Database.php} & Core Infrastructure (kernel) & 303 \\
+\path{src/app/Core/Database.php} & Core Infrastructure (kernel) & 312 \\
 \path{src/app/Core/ErrorHandler.php} & Core Infrastructure (kernel) & 322 \\
 \path{src/app/Core/ListQuery.php} & Core Infrastructure (kernel) & 87 \\
 \path{src/app/Core/LoginThrottle.php} & Core Infrastructure (kernel) & 194 \\
 \path{src/app/Core/Request.php} & Core Infrastructure (kernel) & 206 \\
 \path{src/app/Core/Response.php} & Core Infrastructure (kernel) & 101 \\
 \path{src/app/Core/Router.php} & Core Infrastructure (kernel) & 156 \\
-\path{src/app/Core/Session.php} & Core Infrastructure (kernel) & 191 \\
+\path{src/app/Core/SafePDO.php} & Core Infrastructure (kernel) & 157 \\
+\path{src/app/Core/Session.php} & Core Infrastructure (kernel) & 192 \\
 \path{src/app/Core/Validator.php} & Core Infrastructure (kernel) & 138 \\
 \path{src/app/Middleware/AuthMiddleware.php} & Middleware (cross-cutting concern) & 34 \\
+\path{src/app/Middleware/CsrfMiddleware.php} & Middleware (cross-cutting concern) & 74 \\
 \path{src/app/Middleware/RoleMiddleware.php} & Middleware (cross-cutting concern) & 120 \\
-\path{src/app/Services/AuditLogger.php} & Domain Service (business logic) & 105 \\
-\path{src/app/Services/DepositLedgerService.php} & Domain Service (business logic) & 293 \\
-\path{src/app/Services/FeatureFlagService.php} & Domain Service (business logic) & 171 \\
-\path{src/app/Services/LoyaltyLedgerService.php} & Domain Service (business logic) & 212 \\
+\path{src/app/Services/DepositLedgerService.php} & Domain Service (business logic) & 319 \\
+\path{src/app/Services/FeatureFlagService.php} & Domain Service (business logic) & 185 \\
+\path{src/app/Services/LoyaltyLedgerService.php} & Domain Service (business logic) & 238 \\
+\path{src/app/Services/NotificationService.php} & Domain Service (business logic) & 57 \\
 \path{src/app/Services/StockLedgerService.php} & Domain Service (business logic) & 137 \\
-\path{src/app/Services/TableAllocator.php} & Domain Service (business logic) & 281 \\
-\path{src/app/Services/Wave1CoreServices.php} & Domain Service (business logic) & 334 \\
-\path{src/app/Views/admin/analytics.php} & Server-Rendered View Template & 38 \\
+\path{src/app/Services/TableAllocator.php} & Domain Service (business logic) & 376 \\
+\path{src/app/Views/admin/analytics.php} & Server-Rendered View Template & 140 \\
+\path{src/app/Views/admin/inventory.php} & Server-Rendered View Template & 157 \\
 \path{src/app/Views/admin/menu_86.php} & Server-Rendered View Template & 139 \\
+\path{src/app/Views/admin/purchase_orders.php} & Server-Rendered View Template & 124 \\
 \path{src/app/Views/admin/reservations.php} & Server-Rendered View Template & 175 \\
 \path{src/app/Views/admin/reviews.php} & Server-Rendered View Template & 74 \\
 \path{src/app/Views/admin/staff.php} & Server-Rendered View Template & 79 \\
@@ -123,11 +130,11 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{src/app/Views/admin/waitlist.php} & Server-Rendered View Template & 133 \\
 \path{src/app/Views/admin/zones.php} & Server-Rendered View Template & 79 \\
 \path{src/app/Views/auth/login.php} & Server-Rendered View Template & 27 \\
-\path{src/app/Views/customer/booking.php} & Server-Rendered View Template & 50 \\
-\path{src/app/Views/customer/booking_confirmation.php} & Server-Rendered View Template & 45 \\
+\path{src/app/Views/customer/booking.php} & Server-Rendered View Template & 51 \\
+\path{src/app/Views/customer/booking_confirmation.php} & Server-Rendered View Template & 46 \\
 \path{src/app/Views/customer/discover.php} & Server-Rendered View Template & 105 \\
-\path{src/app/Views/customer/restaurant.php} & Server-Rendered View Template & 136 \\
-\path{src/app/Views/customer/waitlist.php} & Server-Rendered View Template & 68 \\
+\path{src/app/Views/customer/restaurant.php} & Server-Rendered View Template & 137 \\
+\path{src/app/Views/customer/waitlist.php} & Server-Rendered View Template & 70 \\
 \path{src/app/Views/dashboards/admin.php} & Server-Rendered View Template & 76 \\
 \path{src/app/Views/dashboards/superadmin.php} & Server-Rendered View Template & 50 \\
 \path{src/app/Views/dashboards/user.php} & Server-Rendered View Template & 59 \\
@@ -137,13 +144,13 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{src/app/Views/home.php} & Server-Rendered View Template & 41 \\
 \path{src/app/Views/layouts/footer.php} & Server-Rendered View Template & 7 \\
 \path{src/app/Views/layouts/header.php} & Server-Rendered View Template & 149 \\
-\path{src/app/Views/partials/header.php} & Server-Rendered View Template & 65 \\
+\path{src/app/Views/partials/header.php} & Server-Rendered View Template & 68 \\
 \path{src/app/Views/superadmin/audit_logs.php} & Server-Rendered View Template & 47 \\
 \path{src/app/Views/superadmin/organization_edit.php} & Server-Rendered View Template & 44 \\
 \path{src/app/Views/superadmin/organizations.php} & Server-Rendered View Template & 71 \\
 \path{src/app/Views/superadmin/users.php} & Server-Rendered View Template & 89 \\
 \path{src/database/bootstrap_superadmin.php} & Database Schema / Bootstrap Script & 77 \\
-\path{src/database/dict24_resto_erp.sql} & Database Schema / Bootstrap Script & 458 \\
+\path{src/database/dcit24_resto_erp.sql} & Database Schema / Bootstrap Script & 458 \\
 \path{src/database/migrations/001_create_tenants_table.sql} & Schema Migration (DDL) & 9 \\
 \path{src/database/migrations/002_create_roles_permissions_tables.sql} & Schema Migration (DDL) & 14 \\
 \path{src/database/migrations/003_create_users_table.sql} & Schema Migration (DDL) & 12 \\
@@ -152,7 +159,9 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{src/database/migrations/006_create_dining_zones_tables.sql} & Schema Migration (DDL) & 31 \\
 \path{src/database/migrations/007_create_reservations_slots_tables.sql} & Schema Migration (DDL) & 57 \\
 \path{src/database/migrations/008_create_menu_ledger_tables.sql} & Schema Migration (DDL) & 113 \\
-\path{src/database/seeds/init_seed.sql} & Reference Seed Dataset (DML) & 24 \\
+\path{src/database/migrations/009_notification_and_attempts.sql} & Schema Migration (DDL) & 24 \\
+\path{src/database/seeds/002_eval_users.sql} & Reference Seed Dataset (DML) & 15 \\
+\path{src/database/seeds/init_seed.sql} & Reference Seed Dataset (DML) & 49 \\
 \path{src/public/.htaccess} & Public Web Root Entry Point & 24 \\
 \path{src/public/assets/css/app.css} & Static Frontend Asset & 241 \\
 \path{src/public/assets/css/base.css} & Static Frontend Asset & 712 \\
@@ -165,20 +174,22 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{src/public/assets/css/themes/lyra.css} & Static Frontend Asset & 45 \\
 \path{src/public/assets/images/banner.svg} & Static Frontend Asset & 6 \\
 \path{src/public/assets/images/icons/logo.svg} & Static Frontend Asset & 6 \\
-\path{src/public/assets/js/app.js} & Static Frontend Asset & 6 \\
-\path{src/public/index.php} & Front Controller / HTTP Gateway & 319 \\
+\path{src/public/assets/js/app.js} & Static Frontend Asset & 20 \\
+\path{src/public/index.php} & Front Controller / HTTP Gateway & 356 \\
 \path{dev/tests/integration/RestaurantERP_Test.php} & Automated Test Harness & 451 \\
-\path{dev/tests/runner.php} & Automated Test Harness & 2,081 \\
+\path{dev/tests/runner.php} & Automated Test Harness & 2,100 \\
+\path{dev/tests/test_concurrency.php} & Automated Test Harness & 257 \\
 \path{dev/scripts/php/test-hardening.php} & PHP Verification / Hardening Script & 396 \\
 \path{dev/scripts/ps1/ensure-docker.ps1} & PowerShell Operations Script & 128 \\
 \path{dev/scripts/ps1/package-xampp.ps1} & PowerShell Operations Script & 78 \\
 \path{dev/scripts/py/benchmark_queries.py} & Python Tooling / Benchmark Script & 242 \\
 \path{dev/scripts/py/check_links.py} & Python Tooling / Benchmark Script & 83 \\
 \path{dev/scripts/py/extract_paper_specs.py} & Python Tooling / Benchmark Script & 636 \\
-\path{dev/scripts/py/generate_paper_appendices.py} & Python Tooling / Benchmark Script & 410 \\
-\path{dev/scripts/py/migrate.py} & Python Tooling / Benchmark Script & 218 \\
+\path{dev/scripts/py/generate_paper_appendices.py} & Python Tooling / Benchmark Script & 434 \\
+\path{dev/scripts/py/migrate.py} & Python Tooling / Benchmark Script & 220 \\
 \path{dev/scripts/py/screenshot_routes.py} & Python Tooling / Benchmark Script & 311 \\
 \path{dev/scripts/py/seed_stress.py} & Python Tooling / Benchmark Script & 183 \\
+\path{dev/scripts/py/test_e2e.py} & Python Tooling / Benchmark Script & 362 \\
 \path{dev/scripts/sh/check-latex.sh} & POSIX Shell Operations Script & 64 \\
 \path{dev/scripts/sh/doctor.sh} & POSIX Shell Operations Script & 244 \\
 \path{dev/scripts/sh/ensure-docker.sh} & POSIX Shell Operations Script & 257 \\
@@ -187,6 +198,8 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{dev/scripts/sh/pre-cache.sh} & POSIX Shell Operations Script & 38 \\
 \path{dev/scripts/sh/test-failover-chaos.sh} & POSIX Shell Operations Script & 153 \\
 \path{dev/scripts/sh/test-panel-sabotage.sh} & POSIX Shell Operations Script & 179 \\
+\path{dev/scripts/sh/test-smoke.sh} & POSIX Shell Operations Script & 134 \\
+\path{dev/scripts/sh/test-static-hygiene.sh} & POSIX Shell Operations Script & 195 \\
 \path{dev/values/config/build.test.yaml} & Helm-Style Values Configuration & 5 \\
 \path{dev/values/config/build.yaml} & Helm-Style Values Configuration & 5 \\
 \path{dev/values/config/feature_flags.test.yaml} & Helm-Style Values Configuration & 5 \\
@@ -201,11 +214,17 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{dev/templates/pdoc3/html.mako} & Configuration / Documentation Template & 4 \\
 \path{tests/integration/RestaurantERP_Test.php} & Integration Test Suite & 451 \\
 \path{tests/runner.php} & Integration Test Suite & 2,081 \\
+\path{tests/unit/run_unit.php} & Integration Test Suite & 346 \\
 \path{docker/nginx/conf.d/default.conf} & Container / Infrastructure Configuration & 34 \\
 \path{docker/nginx/nginx.conf} & Container / Infrastructure Configuration & 27 \\
 \path{docker/php/Dockerfile} & Container / Infrastructure Configuration & 45 \\
 \path{docker/php/conf.d/custom.ini} & Container / Infrastructure Configuration & 15 \\
-\path{docs/CHANGELOG.md} & Project Documentation (Markdown) & 189 \\
+\path{docs/.obsidian/app.json} & Project Documentation (Markdown) & 4 \\
+\path{docs/.obsidian/appearance.json} & Project Documentation (Markdown) & 6 \\
+\path{docs/.obsidian/community-plugins.json} & Project Documentation (Markdown) & 3 \\
+\path{docs/.obsidian/core-plugins.json} & Project Documentation (Markdown) & 33 \\
+\path{docs/.obsidian/workspace.json} & Project Documentation (Markdown) & 256 \\
+\path{docs/CHANGELOG.md} & Project Documentation (Markdown) & 198 \\
 \path{docs/DEMO-RUNBOOK.md} & Project Documentation (Markdown) & 93 \\
 \path{docs/GETTING-STARTED.md} & Project Documentation (Markdown) & 93 \\
 \path{docs/LATEX-DATA-PACK.md} & Project Documentation (Markdown) & 85 \\
@@ -220,22 +239,22 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{docs/dev/ai/audit/branding-theming-report.md} & Project Documentation (Markdown) & 182 \\
 \path{docs/dev/ai/audit/compliance-rubric-audit.md} & Project Documentation (Markdown) & 239 \\
 \path{docs/dev/ai/audit/compliance-summary.json} & Project Documentation (Markdown) & 108 \\
-\path{docs/dev/ai/audit/dict24-docs-wave.md} & Project Documentation (Markdown) & 367 \\
-\path{docs/dev/ai/audit/dict24-green-r1.md} & Project Documentation (Markdown) & 96 \\
-\path{docs/dev/ai/audit/dict24-green-r2.md} & Project Documentation (Markdown) & 49 \\
-\path{docs/dev/ai/audit/dict24-green-r4.md} & Project Documentation (Markdown) & 77 \\
-\path{docs/dev/ai/audit/dict24-green-r5.md} & Project Documentation (Markdown) & 261 \\
-\path{docs/dev/ai/audit/dict24-green-team-fix-report.md} & Project Documentation (Markdown) & 165 \\
-\path{docs/dev/ai/audit/dict24-phase6.md} & Project Documentation (Markdown) & 213 \\
-\path{docs/dev/ai/audit/dict24-recon.md} & Project Documentation (Markdown) & 159 \\
-\path{docs/dev/ai/audit/dict24-red-r1.md} & Project Documentation (Markdown) & 59 \\
-\path{docs/dev/ai/audit/dict24-red-r2.md} & Project Documentation (Markdown) & 60 \\
-\path{docs/dev/ai/audit/dict24-red-r3.md} & Project Documentation (Markdown) & 76 \\
-\path{docs/dev/ai/audit/dict24-red-r4.md} & Project Documentation (Markdown) & 86 \\
-\path{docs/dev/ai/audit/dict24-red-r5.md} & Project Documentation (Markdown) & 223 \\
-\path{docs/dev/ai/audit/dict24-red-team-final.md} & Project Documentation (Markdown) & 300 \\
-\path{docs/dev/ai/audit/dict24-red-team-layer0-audit.md} & Project Documentation (Markdown) & 243 \\
-\path{docs/dev/ai/audit/dict24-red-team-r2-re-audit.md} & Project Documentation (Markdown) & 163 \\
+\path{docs/dev/ai/audit/dcit24-docs-wave.md} & Project Documentation (Markdown) & 367 \\
+\path{docs/dev/ai/audit/dcit24-green-r1.md} & Project Documentation (Markdown) & 96 \\
+\path{docs/dev/ai/audit/dcit24-green-r2.md} & Project Documentation (Markdown) & 49 \\
+\path{docs/dev/ai/audit/dcit24-green-r4.md} & Project Documentation (Markdown) & 77 \\
+\path{docs/dev/ai/audit/dcit24-green-r5.md} & Project Documentation (Markdown) & 261 \\
+\path{docs/dev/ai/audit/dcit24-green-team-fix-report.md} & Project Documentation (Markdown) & 165 \\
+\path{docs/dev/ai/audit/dcit24-phase6.md} & Project Documentation (Markdown) & 213 \\
+\path{docs/dev/ai/audit/dcit24-recon.md} & Project Documentation (Markdown) & 159 \\
+\path{docs/dev/ai/audit/dcit24-red-r1.md} & Project Documentation (Markdown) & 59 \\
+\path{docs/dev/ai/audit/dcit24-red-r2.md} & Project Documentation (Markdown) & 60 \\
+\path{docs/dev/ai/audit/dcit24-red-r3.md} & Project Documentation (Markdown) & 76 \\
+\path{docs/dev/ai/audit/dcit24-red-r4.md} & Project Documentation (Markdown) & 86 \\
+\path{docs/dev/ai/audit/dcit24-red-r5.md} & Project Documentation (Markdown) & 223 \\
+\path{docs/dev/ai/audit/dcit24-red-team-final.md} & Project Documentation (Markdown) & 300 \\
+\path{docs/dev/ai/audit/dcit24-red-team-layer0-audit.md} & Project Documentation (Markdown) & 243 \\
+\path{docs/dev/ai/audit/dcit24-red-team-r2-re-audit.md} & Project Documentation (Markdown) & 163 \\
 \path{docs/dev/ai/audit/iterative-green-r1.md} & Project Documentation (Markdown) & 162 \\
 \path{docs/dev/ai/audit/iterative-red-r1.md} & Project Documentation (Markdown) & 131 \\
 \path{docs/dev/ai/audit/iterative-red-r2.md} & Project Documentation (Markdown) & 123 \\
@@ -243,10 +262,33 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{docs/dev/ai/audit/paper-restructure-report.md} & Project Documentation (Markdown) & 96 \\
 \path{docs/dev/ai/audit/pii-scrub-and-reflections-report.md} & Project Documentation (Markdown) & 165 \\
 \path{docs/dev/ai/audit/rules-reconciliation.md} & Project Documentation (Markdown) & 34 \\
+\path{docs/dev/ai/condom/layer-0/001.md} & Project Documentation (Markdown) & 92 \\
+\path{docs/dev/ai/condom/layer-0/001a1r1.md} & Project Documentation (Markdown) & 156 \\
+\path{docs/dev/ai/condom/layer-0/001a1r2.md} & Project Documentation (Markdown) & 994 \\
+\path{docs/dev/ai/condom/layer-0/001a1r3.md} & Project Documentation (Markdown) & 66 \\
+\path{docs/dev/ai/condom/layer-0/001a1r4.md} & Project Documentation (Markdown) & 21 \\
+\path{docs/dev/ai/condom/layer-0/002.md} & Project Documentation (Markdown) & 59 \\
+\path{docs/dev/ai/condom/layer-1/001/001.md} & Project Documentation (Markdown) & 340 \\
+\path{docs/dev/ai/condom/layer-1/001/002.md} & Project Documentation (Markdown) & 240 \\
+\path{docs/dev/ai/condom/layer-1/001/003.md} & Project Documentation (Markdown) & 248 \\
+\path{docs/dev/ai/condom/layer-1/001/004.md} & Project Documentation (Markdown) & 311 \\
+\path{docs/dev/ai/condom/layer-2/001/001/task-001-scaffolding.contract.md} & Project Documentation (Markdown) & 42 \\
+\path{docs/dev/ai/condom/layer-2/001/001/task-002-docker.contract.md} & Project Documentation (Markdown) & 30 \\
+\path{docs/dev/ai/condom/layer-2/001/001/task-003-phase2-execution.contract.md} & Project Documentation (Markdown) & 26 \\
+\path{docs/dev/ai/condom/layer-2/001/003/task-001-config-header-repair.contract.md} & Project Documentation (Markdown) & 24 \\
+\path{docs/dev/ai/condom/layer-2/001/003/task-002-rules-synchronization.contract.md} & Project Documentation (Markdown) & 25 \\
+\path{docs/dev/ai/condom/layer-2/001/003/task-003-routes-testing-playwright.contract.md} & Project Documentation (Markdown) & 30 \\
+\path{docs/dev/ai/condom/layer-2/001/003/task-004-compact-latex-paper.contract.md} & Project Documentation (Markdown) & 27 \\
+\path{docs/dev/ai/condom/layer-2/001/004/task-001-path-reconciliation.contract.md} & Project Documentation (Markdown) & 27 \\
+\path{docs/dev/ai/condom/layer-2/001/004/task-002-failover-chaos-harness.contract.md} & Project Documentation (Markdown) & 25 \\
+\path{docs/dev/ai/condom/layer-2/001/004/task-003-seed-stress-engine.contract.md} & Project Documentation (Markdown) & 28 \\
+\path{docs/dev/ai/condom/layer-2/001/004/task-004-lyra-theme-css.contract.md} & Project Documentation (Markdown) & 45 \\
+\path{docs/dev/ai/condom/layer-2/001/004/task-005-getting-started-docs.contract.md} & Project Documentation (Markdown) & 44 \\
+\path{docs/dev/ai/condom/layer-2/001/004/task-006-screenshot-a11y-suite.contract.md} & Project Documentation (Markdown) & 35 \\
 \path{docs/dev/ai/philosophies-itec50-extracted.md} & Project Documentation (Markdown) & 411 \\
 \path{docs/dev/ai/rubrics/dcit24-project-2.txt} & Evaluation Rubric / Reference Text & 197 \\
-\path{docs/dev/ai/rubrics/php-project-access-and-status.txt} & Evaluation Rubric / Reference Text & 779 \\
-\path{docs/dev/ai/rubrics/restaurant-reservation-system.txt} & Evaluation Rubric / Reference Text & 245 \\
+\path{docs/dev/ai/rubrics/php-project-access-and-status.txt} & Evaluation Rubric / Reference Text & 777 \\
+\path{docs/dev/ai/rubrics/restaurant-reservation-system.txt} & Evaluation Rubric / Reference Text & 243 \\
 \path{docs/dev/ai/tasks.md} & Project Documentation (Markdown) & 45 \\
 \path{docs/dev/audit/accessibility-report.md} & Project Documentation (Markdown) & 52 \\
 \path{docs/dev/audit/database-performance.md} & Project Documentation (Markdown) & 90 \\
@@ -279,52 +321,52 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \path{docs/specimens/screenshots/11_user_export.html} & Visual Specimen Snapshot (HTML) & 24 \\
 \path{docs/specimens/screenshots/12_health_probe.html} & Visual Specimen Snapshot (HTML) & 8 \\
 \path{docs/specimens/screenshots/13_diagnostics_sabotage.html} & Visual Specimen Snapshot (HTML) & 145 \\
-\path{docs/specimens/screenshots/html/01_public_landing_desktop.html} & Visual Specimen Snapshot (HTML) & 98 \\
-\path{docs/specimens/screenshots/html/01_public_landing_mobile.html} & Visual Specimen Snapshot (HTML) & 98 \\
-\path{docs/specimens/screenshots/html/01_public_landing_tablet.html} & Visual Specimen Snapshot (HTML) & 98 \\
-\path{docs/specimens/screenshots/html/02_auth_login_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/02_auth_login_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/02_auth_login_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/03_auth_logout_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/03_auth_logout_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/03_auth_logout_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/04_superadmin_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 102 \\
-\path{docs/specimens/screenshots/html/04_superadmin_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 102 \\
-\path{docs/specimens/screenshots/html/04_superadmin_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 102 \\
-\path{docs/specimens/screenshots/html/05_superadmin_organizations_desktop.html} & Visual Specimen Snapshot (HTML) & 559 \\
-\path{docs/specimens/screenshots/html/05_superadmin_organizations_mobile.html} & Visual Specimen Snapshot (HTML) & 559 \\
-\path{docs/specimens/screenshots/html/05_superadmin_organizations_tablet.html} & Visual Specimen Snapshot (HTML) & 559 \\
-\path{docs/specimens/screenshots/html/06_superadmin_users_desktop.html} & Visual Specimen Snapshot (HTML) & 84 \\
-\path{docs/specimens/screenshots/html/06_superadmin_users_mobile.html} & Visual Specimen Snapshot (HTML) & 84 \\
-\path{docs/specimens/screenshots/html/06_superadmin_users_tablet.html} & Visual Specimen Snapshot (HTML) & 84 \\
-\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_desktop.html} & Visual Specimen Snapshot (HTML) & 544 \\
-\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_mobile.html} & Visual Specimen Snapshot (HTML) & 544 \\
-\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_tablet.html} & Visual Specimen Snapshot (HTML) & 544 \\
-\path{docs/specimens/screenshots/html/08_admin_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 156 \\
-\path{docs/specimens/screenshots/html/08_admin_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 156 \\
-\path{docs/specimens/screenshots/html/08_admin_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 156 \\
-\path{docs/specimens/screenshots/html/09_admin_users_desktop.html} & Visual Specimen Snapshot (HTML) & 184 \\
-\path{docs/specimens/screenshots/html/09_admin_users_mobile.html} & Visual Specimen Snapshot (HTML) & 184 \\
-\path{docs/specimens/screenshots/html/09_admin_users_tablet.html} & Visual Specimen Snapshot (HTML) & 184 \\
-\path{docs/specimens/screenshots/html/10_user_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/10_user_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/10_user_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/11_user_export_desktop.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/11_user_export_mobile.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\path{docs/specimens/screenshots/html/11_user_export_tablet.html} & Visual Specimen Snapshot (HTML) & 79 \\
+\path{docs/specimens/screenshots/html/01_public_landing_desktop.html} & Visual Specimen Snapshot (HTML) & 112 \\
+\path{docs/specimens/screenshots/html/01_public_landing_mobile.html} & Visual Specimen Snapshot (HTML) & 112 \\
+\path{docs/specimens/screenshots/html/01_public_landing_tablet.html} & Visual Specimen Snapshot (HTML) & 112 \\
+\path{docs/specimens/screenshots/html/02_auth_login_desktop.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/02_auth_login_mobile.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/02_auth_login_tablet.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/03_auth_logout_desktop.html} & Visual Specimen Snapshot (HTML) & 82 \\
+\path{docs/specimens/screenshots/html/03_auth_logout_mobile.html} & Visual Specimen Snapshot (HTML) & 82 \\
+\path{docs/specimens/screenshots/html/03_auth_logout_tablet.html} & Visual Specimen Snapshot (HTML) & 82 \\
+\path{docs/specimens/screenshots/html/04_superadmin_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/04_superadmin_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/04_superadmin_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/05_superadmin_organizations_desktop.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/05_superadmin_organizations_mobile.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/05_superadmin_organizations_tablet.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/06_superadmin_users_desktop.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/06_superadmin_users_mobile.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/06_superadmin_users_tablet.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_desktop.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_mobile.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/07_superadmin_audit_logs_tablet.html} & Visual Specimen Snapshot (HTML) & 1 \\
+\path{docs/specimens/screenshots/html/08_admin_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 158 \\
+\path{docs/specimens/screenshots/html/08_admin_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 158 \\
+\path{docs/specimens/screenshots/html/08_admin_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 158 \\
+\path{docs/specimens/screenshots/html/09_admin_users_desktop.html} & Visual Specimen Snapshot (HTML) & 185 \\
+\path{docs/specimens/screenshots/html/09_admin_users_mobile.html} & Visual Specimen Snapshot (HTML) & 185 \\
+\path{docs/specimens/screenshots/html/09_admin_users_tablet.html} & Visual Specimen Snapshot (HTML) & 185 \\
+\path{docs/specimens/screenshots/html/10_user_dashboard_desktop.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/10_user_dashboard_mobile.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/10_user_dashboard_tablet.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/11_user_export_desktop.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/11_user_export_mobile.html} & Visual Specimen Snapshot (HTML) & 92 \\
+\path{docs/specimens/screenshots/html/11_user_export_tablet.html} & Visual Specimen Snapshot (HTML) & 92 \\
 \path{docs/specimens/screenshots/html/12_health_probe_desktop.html} & Visual Specimen Snapshot (HTML) & 10 \\
 \path{docs/specimens/screenshots/html/12_health_probe_mobile.html} & Visual Specimen Snapshot (HTML) & 10 \\
 \path{docs/specimens/screenshots/html/12_health_probe_tablet.html} & Visual Specimen Snapshot (HTML) & 10 \\
-\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_desktop.html} & Visual Specimen Snapshot (HTML) & 70 \\
-\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_mobile.html} & Visual Specimen Snapshot (HTML) & 70 \\
-\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_tablet.html} & Visual Specimen Snapshot (HTML) & 70 \\
+\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_desktop.html} & Visual Specimen Snapshot (HTML) & 83 \\
+\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_mobile.html} & Visual Specimen Snapshot (HTML) & 83 \\
+\path{docs/specimens/screenshots/html/13_diagnostics_sabotage_tablet.html} & Visual Specimen Snapshot (HTML) & 83 \\
 \path{.github/ISSUE_TEMPLATE/task_ticket.md} & Repository Governance Template & 54 \\
 \path{.github/PULL_REQUEST_TEMPLATE.md} & Repository Governance Template & 67 \\
 \path{README.md} & Repository Root Configuration / Documentation & 116 \\
 \path{CONTRIBUTING.md} & Repository Root Configuration / Documentation & 124 \\
-\path{AGENTS.md} & Repository Root Configuration / Documentation & 80 \\
+\path{AGENTS.md} & Repository Root Configuration / Documentation & 87 \\
 \path{CLAUDE.md} & Repository Root Configuration / Documentation & 11 \\
-\path{justfile} & Repository Root Configuration / Documentation & 217 \\
+\path{justfile} & Repository Root Configuration / Documentation & 273 \\
 \path{docker-compose.yaml} & Repository Root Configuration / Documentation & 66 \\
 \path{docker-compose.example.yaml} & Repository Root Configuration / Documentation & 66 \\
 \path{.env.example} & Repository Root Configuration / Documentation & 16 \\
@@ -344,9 +386,11 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/src__app__Controllers__DiningTablesController.php}
 \input{appendix/src__app__Controllers__DiningZonesController.php}
 \input{appendix/src__app__Controllers__DiscoveryController.php}
+\input{appendix/src__app__Controllers__InventoryController.php}
 \input{appendix/src__app__Controllers__LoyaltyPortalController.php}
 \input{appendix/src__app__Controllers__MenuItemController.php}
 \input{appendix/src__app__Controllers__MenuSyncController.php}
+\input{appendix/src__app__Controllers__PurchaseOrderController.php}
 \input{appendix/src__app__Controllers__ReservationController.php}
 \input{appendix/src__app__Controllers__RestaurantController.php}
 \input{appendix/src__app__Controllers__RestaurantDiscoveryController.php}
@@ -367,19 +411,22 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/src__app__Core__Request.php}
 \input{appendix/src__app__Core__Response.php}
 \input{appendix/src__app__Core__Router.php}
+\input{appendix/src__app__Core__SafePDO.php}
 \input{appendix/src__app__Core__Session.php}
 \input{appendix/src__app__Core__Validator.php}
 \input{appendix/src__app__Middleware__AuthMiddleware.php}
+\input{appendix/src__app__Middleware__CsrfMiddleware.php}
 \input{appendix/src__app__Middleware__RoleMiddleware.php}
-\input{appendix/src__app__Services__AuditLogger.php}
 \input{appendix/src__app__Services__DepositLedgerService.php}
 \input{appendix/src__app__Services__FeatureFlagService.php}
 \input{appendix/src__app__Services__LoyaltyLedgerService.php}
+\input{appendix/src__app__Services__NotificationService.php}
 \input{appendix/src__app__Services__StockLedgerService.php}
 \input{appendix/src__app__Services__TableAllocator.php}
-\input{appendix/src__app__Services__Wave1CoreServices.php}
 \input{appendix/src__app__Views__admin__analytics.php}
+\input{appendix/src__app__Views__admin__inventory.php}
 \input{appendix/src__app__Views__admin__menu_86.php}
+\input{appendix/src__app__Views__admin__purchase_orders.php}
 \input{appendix/src__app__Views__admin__reservations.php}
 \input{appendix/src__app__Views__admin__reviews.php}
 \input{appendix/src__app__Views__admin__staff.php}
@@ -409,7 +456,7 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/src__app__Views__superadmin__organizations.php}
 \input{appendix/src__app__Views__superadmin__users.php}
 \input{appendix/src__database__bootstrap_superadmin.php}
-\input{appendix/src__database__dict24_resto_erp.sql}
+\input{appendix/src__database__dcit24_resto_erp.sql}
 \input{appendix/src__database__migrations__001_create_tenants_table.sql}
 \input{appendix/src__database__migrations__002_create_roles_permissions_tables.sql}
 \input{appendix/src__database__migrations__003_create_users_table.sql}
@@ -418,6 +465,8 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/src__database__migrations__006_create_dining_zones_tables.sql}
 \input{appendix/src__database__migrations__007_create_reservations_slots_tables.sql}
 \input{appendix/src__database__migrations__008_create_menu_ledger_tables.sql}
+\input{appendix/src__database__migrations__009_notification_and_attempts.sql}
+\input{appendix/src__database__seeds__002_eval_users.sql}
 \input{appendix/src__database__seeds__init_seed.sql}
 \input{appendix/src__public__.htaccess}
 \input{appendix/src__public__assets__css__app.css}
@@ -435,6 +484,7 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/src__public__index.php}
 \input{appendix/dev__tests__integration__RestaurantERP_Test.php}
 \input{appendix/dev__tests__runner.php}
+\input{appendix/dev__tests__test_concurrency.php}
 \input{appendix/dev__scripts__php__test-hardening.php}
 \input{appendix/dev__scripts__ps1__ensure-docker.ps1}
 \input{appendix/dev__scripts__ps1__package-xampp.ps1}
@@ -445,6 +495,7 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/dev__scripts__py__migrate.py}
 \input{appendix/dev__scripts__py__screenshot_routes.py}
 \input{appendix/dev__scripts__py__seed_stress.py}
+\input{appendix/dev__scripts__py__test_e2e.py}
 \input{appendix/dev__scripts__sh__check-latex.sh}
 \input{appendix/dev__scripts__sh__doctor.sh}
 \input{appendix/dev__scripts__sh__ensure-docker.sh}
@@ -453,6 +504,8 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/dev__scripts__sh__pre-cache.sh}
 \input{appendix/dev__scripts__sh__test-failover-chaos.sh}
 \input{appendix/dev__scripts__sh__test-panel-sabotage.sh}
+\input{appendix/dev__scripts__sh__test-smoke.sh}
+\input{appendix/dev__scripts__sh__test-static-hygiene.sh}
 \input{appendix/dev__values__config__build.test.yaml}
 \input{appendix/dev__values__config__build.yaml}
 \input{appendix/dev__values__config__feature_flags.test.yaml}
@@ -467,10 +520,16 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/dev__templates__pdoc3__html.mako}
 \input{appendix/tests__integration__RestaurantERP_Test.php}
 \input{appendix/tests__runner.php}
+\input{appendix/tests__unit__run_unit.php}
 \input{appendix/docker__nginx__conf.d__default.conf}
 \input{appendix/docker__nginx__nginx.conf}
 \input{appendix/docker__php__Dockerfile}
 \input{appendix/docker__php__conf.d__custom.ini}
+\input{appendix/docs__.obsidian__app.json}
+\input{appendix/docs__.obsidian__appearance.json}
+\input{appendix/docs__.obsidian__community-plugins.json}
+\input{appendix/docs__.obsidian__core-plugins.json}
+\input{appendix/docs__.obsidian__workspace.json}
 \input{appendix/docs__CHANGELOG.md}
 \input{appendix/docs__DEMO-RUNBOOK.md}
 \input{appendix/docs__GETTING-STARTED.md}
@@ -486,22 +545,22 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/docs__dev__ai__audit__branding-theming-report.md}
 \input{appendix/docs__dev__ai__audit__compliance-rubric-audit.md}
 \input{appendix/docs__dev__ai__audit__compliance-summary.json}
-\input{appendix/docs__dev__ai__audit__dict24-docs-wave.md}
-\input{appendix/docs__dev__ai__audit__dict24-green-r1.md}
-\input{appendix/docs__dev__ai__audit__dict24-green-r2.md}
-\input{appendix/docs__dev__ai__audit__dict24-green-r4.md}
-\input{appendix/docs__dev__ai__audit__dict24-green-r5.md}
-\input{appendix/docs__dev__ai__audit__dict24-green-team-fix-report.md}
-\input{appendix/docs__dev__ai__audit__dict24-phase6.md}
-\input{appendix/docs__dev__ai__audit__dict24-recon.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-r1.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-r2.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-r3.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-r4.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-r5.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-team-final.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-team-layer0-audit.md}
-\input{appendix/docs__dev__ai__audit__dict24-red-team-r2-re-audit.md}
+\input{appendix/docs__dev__ai__audit__dcit24-docs-wave.md}
+\input{appendix/docs__dev__ai__audit__dcit24-green-r1.md}
+\input{appendix/docs__dev__ai__audit__dcit24-green-r2.md}
+\input{appendix/docs__dev__ai__audit__dcit24-green-r4.md}
+\input{appendix/docs__dev__ai__audit__dcit24-green-r5.md}
+\input{appendix/docs__dev__ai__audit__dcit24-green-team-fix-report.md}
+\input{appendix/docs__dev__ai__audit__dcit24-phase6.md}
+\input{appendix/docs__dev__ai__audit__dcit24-recon.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-r1.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-r2.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-r3.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-r4.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-r5.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-team-final.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-team-layer0-audit.md}
+\input{appendix/docs__dev__ai__audit__dcit24-red-team-r2-re-audit.md}
 \input{appendix/docs__dev__ai__audit__iterative-green-r1.md}
 \input{appendix/docs__dev__ai__audit__iterative-red-r1.md}
 \input{appendix/docs__dev__ai__audit__iterative-red-r2.md}
@@ -509,6 +568,29 @@ A total of 263 source files are reproduced across 17 top-level trees.
 \input{appendix/docs__dev__ai__audit__paper-restructure-report.md}
 \input{appendix/docs__dev__ai__audit__pii-scrub-and-reflections-report.md}
 \input{appendix/docs__dev__ai__audit__rules-reconciliation.md}
+\input{appendix/docs__dev__ai__condom__layer-0__001.md}
+\input{appendix/docs__dev__ai__condom__layer-0__001a1r1.md}
+\input{appendix/docs__dev__ai__condom__layer-0__001a1r2.md}
+\input{appendix/docs__dev__ai__condom__layer-0__001a1r3.md}
+\input{appendix/docs__dev__ai__condom__layer-0__001a1r4.md}
+\input{appendix/docs__dev__ai__condom__layer-0__002.md}
+\input{appendix/docs__dev__ai__condom__layer-1__001__001.md}
+\input{appendix/docs__dev__ai__condom__layer-1__001__002.md}
+\input{appendix/docs__dev__ai__condom__layer-1__001__003.md}
+\input{appendix/docs__dev__ai__condom__layer-1__001__004.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__001__task-001-scaffolding.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__001__task-002-docker.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__001__task-003-phase2-execution.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__003__task-001-config-header-repair.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__003__task-002-rules-synchronization.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__003__task-003-routes-testing-playwright.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__003__task-004-compact-latex-paper.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__004__task-001-path-reconciliation.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__004__task-002-failover-chaos-harness.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__004__task-003-seed-stress-engine.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__004__task-004-lyra-theme-css.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__004__task-005-getting-started-docs.contract.md}
+\input{appendix/docs__dev__ai__condom__layer-2__001__004__task-006-screenshot-a11y-suite.contract.md}
 \input{appendix/docs__dev__ai__philosophies-itec50-extracted.md}
 \input{appendix/docs__dev__ai__rubrics__dcit24-project-2.txt}
 \input{appendix/docs__dev__ai__rubrics__php-project-access-and-status.txt}

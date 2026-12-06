@@ -1,36 +1,7 @@
-\chapter{Annotated Source: \texttt{docker/nginx/conf.d/default.conf}}\label{appx:docker__nginx__conf.d__default.conf}\textbf{Role.} Container / Infrastructure Configuration. This appendix reproduces the complete, unmodified source of \path{docker/nginx/conf.d/default.conf} (34 lines, 887 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, caption={\texttt{docker/nginx/conf.d/default.conf}}, label={appx:docker__nginx__conf.d__default.conf-src}]
-server {
-    listen 80;
-    server_name localhost;
-    root /var/www/html/public;
-    index index.php index.html;
+\chapter{Annotated Source: \texttt{docker/nginx/conf.d/default.conf}}
+\label{appx:docker__nginx__conf.d__default.conf}
 
-    client_max_body_size 32M;
+\textbf{Role.} Container / Infrastructure Configuration. This chapter typesets \path{docker/nginx/conf.d/default.conf} (34 lines, 887 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
+\lstinputlisting[style=dcitcode, caption={\texttt{docker/nginx/conf.d/default.conf}}, label={appx:docker__nginx__conf.d__default.conf-src}]{../docker/nginx/conf.d/default.conf}
 
-    location ~ \.php$ {
-        try_files $uri =404;
-        fastcgi_split_path_info ^(.+\.php)(/.+)$;
-        fastcgi_pass app:9000;
-        fastcgi_index index.php;
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_param PATH_INFO $fastcgi_path_info;
-        fastcgi_intercept_errors off;
-        fastcgi_buffer_size 16k;
-        fastcgi_buffers 4 16k;
-    }
-
-    location ~ /\.ht {
-        deny all;
-    }
-
-    location ~* \.(css|js|ico|gif|jpeg|jpg|png|svg|woff|woff2|ttf|eot)$ {
-        expires 7d;
-        add_header Cache-Control "public, must-revalidate, proxy-revalidate";
-    }
-}
-\end{lstlisting}

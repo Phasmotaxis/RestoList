@@ -1,8 +1,7 @@
-\chapter{Annotated Source: \texttt{src/public/assets/images/banner.svg}}\label{appx:src__public__assets__images__banner.svg}\textbf{Role.} Static Frontend Asset. This appendix reproduces the complete, unmodified source of \path{src/public/assets/images/banner.svg} (6 lines, 607 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=EIMXML, caption={\texttt{src/public/assets/images/banner.svg}}, label={appx:src__public__assets__images__banner.svg-src}]
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
-  <rect width="1280" height="800" fill="#0f172a"/>
-  <rect x="40" y="40" width="1200" height="720" rx="16" fill="none" stroke="#1e3a8a" stroke-width="4"/>
-  <text x="640" y="380" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="44" font-weight="bold" text-anchor="middle">ENTERPRISE INFORMATION MANAGEMENT SYSTEM</text>
-  <text x="640" y="450" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="24" font-weight="500" text-anchor="middle">Cavite State University - DICT24 Capstone</text>
-</svg>
-\end{lstlisting}
+\chapter{Annotated Source: \texttt{src/public/assets/images/banner.svg}}
+\label{appx:src__public__assets__images__banner.svg}
+
+\textbf{Role.} Static Frontend Asset. This chapter typesets \path{src/public/assets/images/banner.svg} (6 lines, 607 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+
+\lstinputlisting[style=dcitcode, language=EIMXML, caption={\texttt{src/public/assets/images/banner.svg}}, label={appx:src__public__assets__images__banner.svg-src}]{../src/public/assets/images/banner.svg}
+

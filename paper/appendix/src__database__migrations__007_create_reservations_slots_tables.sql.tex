@@ -1,59 +1,7 @@
-\chapter{Annotated Source: \texttt{src/database/migrations/007\_create\_reservations\_slots\_tables.sql}}\label{appx:src__database__migrations__007_create_reservations_slots_tables.sql}\textbf{Role.} Schema Migration (DDL). This appendix reproduces the complete, unmodified source of \path{src/database/migrations/007_create_reservations_slots_tables.sql} (57 lines, 2,396 bytes) verbatim inside a syntax-highlighted listing. The statements are written in clean-room ANSI SQL compatible with both MySQL 8.0 and SQLite3 drivers. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=SQLANSI, caption={\texttt{src/database/migrations/007\_create\_reservations\_slots\_tables.sql}}, label={appx:src__database__migrations__007_create_reservations_slots_tables.sql-src}]
--- Migration 007: Create Reservations & Slot Bucketing Tables
-CREATE TABLE IF NOT EXISTS reservations (
-    id VARCHAR(36) PRIMARY KEY,
-    org_id VARCHAR(36) NOT NULL,
-    customer_id VARCHAR(36),
-    party_size INTEGER NOT NULL,
-    start_at DATETIME NOT NULL,
-    end_at DATETIME NOT NULL,
-    status VARCHAR(32) NOT NULL DEFAULT 'pending',
-    notes TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (org_id) REFERENCES tenants(id) ON DELETE CASCADE,
-    FOREIGN KEY (customer_id) REFERENCES users(id) ON DELETE SET NULL
-);
+\chapter{Annotated Source: \texttt{src/database/migrations/007\_create\_reservations\_slots\_tables.sql}}
+\label{appx:src__database__migrations__007_create_reservations_slots_tables.sql}
 
-CREATE INDEX IF NOT EXISTS idx_org_status_time ON reservations(org_id, status, start_at, end_at);
-CREATE INDEX IF NOT EXISTS idx_customer ON reservations(customer_id);
+\textbf{Role.} Schema Migration (DDL). This chapter typesets \path{src/database/migrations/007_create_reservations_slots_tables.sql} (57 lines, 2,396 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. The statements are written in clean-room ANSI SQL compatible with both MySQL 8.0 and SQLite3 drivers. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-CREATE TABLE IF NOT EXISTS reservation_tables (
-    reservation_id VARCHAR(36) NOT NULL,
-    table_id VARCHAR(36) NOT NULL,
-    PRIMARY KEY (reservation_id, table_id),
-    FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE CASCADE,
-    FOREIGN KEY (table_id) REFERENCES dining_tables(id) ON DELETE RESTRICT
-);
+\lstinputlisting[style=dcitcode, language=SQLANSI, caption={\texttt{src/database/migrations/007\_create\_reservations\_slots\_tables.sql}}, label={appx:src__database__migrations__007_create_reservations_slots_tables.sql-src}]{../src/database/migrations/007_create_reservations_slots_tables.sql}
 
-CREATE INDEX IF NOT EXISTS idx_table_reservation ON reservation_tables(table_id, reservation_id);
-
-CREATE TABLE IF NOT EXISTS reservation_slots (
-    org_id VARCHAR(36) NOT NULL,
-    table_id VARCHAR(36) NOT NULL,
-    slot_start_utc DATETIME NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (org_id, table_id, slot_start_utc),
-    FOREIGN KEY (org_id) REFERENCES tenants(id) ON DELETE CASCADE,
-    FOREIGN KEY (table_id) REFERENCES dining_tables(id) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS waitlist_entries (
-    id VARCHAR(36) PRIMARY KEY,
-    org_id VARCHAR(36) NOT NULL,
-    customer_id VARCHAR(36),
-    party_size INTEGER NOT NULL,
-    preferred_zone VARCHAR(36),
-    position INTEGER NOT NULL,
-    status VARCHAR(32) NOT NULL DEFAULT 'waiting',
-    join_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    promoted_to_reservation_id VARCHAR(36),
-    FOREIGN KEY (org_id) REFERENCES tenants(id) ON DELETE CASCADE,
-    FOREIGN KEY (customer_id) REFERENCES users(id) ON DELETE SET NULL,
-    FOREIGN KEY (preferred_zone) REFERENCES dining_zones(id) ON DELETE SET NULL,
-    FOREIGN KEY (promoted_to_reservation_id) REFERENCES reservations(id) ON DELETE SET NULL
-);
-
-CREATE INDEX IF NOT EXISTS idx_org_status_position ON waitlist_entries(org_id, status, position);
-
-\end{lstlisting}

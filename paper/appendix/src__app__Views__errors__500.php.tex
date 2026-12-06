@@ -1,14 +1,7 @@
-\chapter{Annotated Source: \texttt{src/app/Views/errors/500.php}}\label{appx:src__app__Views__errors__500.php}\textbf{Role.} Server-Rendered View Template. This appendix reproduces the complete, unmodified source of \path{src/app/Views/errors/500.php} (12 lines, 405 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=PHPStrict, caption={\texttt{src/app/Views/errors/500.php}}, label={appx:src__app__Views__errors__500.php-src}]
-<?php
-$title = '500 Internal Error - EIMS';
-require_once __DIR__ . '/../layouts/header.php';
-?>
-<section class="card card-error">
-    <h2 class="error-title">500 Internal Server Error</h2>
-    <p>An unexpected error occurred. Give this request ID to the administrator:</p>
-    <p><code><?= $safeRequestId ?? 'unavailable' ?></code></p>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
-?>
-\end{lstlisting}
+\chapter{Annotated Source: \texttt{src/app/Views/errors/500.php}}
+\label{appx:src__app__Views__errors__500.php}
+
+\textbf{Role.} Server-Rendered View Template. This chapter typesets \path{src/app/Views/errors/500.php} (12 lines, 405 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+
+\lstinputlisting[style=dcitcode, language=PHPStrict, caption={\texttt{src/app/Views/errors/500.php}}, label={appx:src__app__Views__errors__500.php-src}]{../src/app/Views/errors/500.php}
+

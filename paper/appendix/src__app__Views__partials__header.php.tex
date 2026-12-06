@@ -1,67 +1,7 @@
-\chapter{Annotated Source: \texttt{src/app/Views/partials/header.php}}\label{appx:src__app__Views__partials__header.php}\textbf{Role.} Server-Rendered View Template. This appendix reproduces the complete, unmodified source of \path{src/app/Views/partials/header.php} (65 lines, 3,350 bytes) verbatim inside a syntax-highlighted listing. It complies with the project-wide strict type-safety invariant (\texttt{declare(strict\_types=1)}). It participates in the \texttt{App} namespace hierarchy. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[language=PHPStrict, caption={\texttt{src/app/Views/partials/header.php}}, label={appx:src__app__Views__partials__header.php-src}]
-<?php
+\chapter{Annotated Source: \texttt{src/app/Views/partials/header.php}}
+\label{appx:src__app__Views__partials__header.php}
 
-declare(strict_types=1);
+\textbf{Role.} Server-Rendered View Template. This chapter typesets \path{src/app/Views/partials/header.php} (68 lines, 3,568 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. It complies with the project-wide strict type-safety invariant (\texttt{declare(strict\_types=1)}). It participates in the \texttt{App} namespace hierarchy. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-/**
- * Global Header Partial
- * Dynamically resolves meta properties via App\Core\Config
- */
+\lstinputlisting[style=dcitcode, language=PHPStrict, caption={\texttt{src/app/Views/partials/header.php}}, label={appx:src__app__Views__partials__header.php-src}]{../src/app/Views/partials/header.php}
 
-require_once __DIR__ . '/../../Core/Config.php';
-
-use App\Core\Config;
-
-$sys = Config::get('system', []);
-
-$pageTitle = htmlspecialchars($pageTitle ?? ($sys['short_name'] ?? 'EIMS'), ENT_QUOTES, 'UTF-8');
-$author = htmlspecialchars($sys['author'] ?? 'EIMS Development Team', ENT_QUOTES, 'UTF-8');
-$desc = htmlspecialchars($sys['description'] ?? 'EIMS', ENT_QUOTES, 'UTF-8');
-$domain = htmlspecialchars($sys['domain'] ?? 'eims-cvsu.lyra-on.top', ENT_QUOTES, 'UTF-8');
-$siteUrl = htmlspecialchars($sys['site_url'] ?? 'https://eims-cvsu.lyra-on.top', ENT_QUOTES, 'UTF-8');
-$banner = htmlspecialchars($sys['banner_image'] ?? '/assets/images/banner.png', ENT_QUOTES, 'UTF-8');
-$logo = htmlspecialchars($sys['logo_image'] ?? '/assets/images/icons/logo.png', ENT_QUOTES, 'UTF-8');
-?>
-<head>
-    <meta name="apple-mobile-web-app-title" content="<?= $pageTitle ?>" />
-    <meta name="twitter:title" content="<?= $pageTitle ?>" />
-    <meta property="og:site_name" content="<?= $pageTitle ?>" />
-    <meta property="og:title" content="<?= $pageTitle ?>" />
-    <title><?= $pageTitle ?></title>
-
-    <meta name="author" content="<?= $author ?>">
-
-    <meta name="description" content="<?= $desc ?>" />
-    <meta property="og:description" content="<?= $desc ?>" />
-
-    <meta name="twitter:site:domain" content="<?= $domain ?>" />
-    <meta name="twitter:url" content="<?= $siteUrl ?>" />
-    <meta property="og:url" content="<?= $siteUrl ?>" />
-    <link rel="canonical" href="<?= $siteUrl ?>" />
-
-    <meta name="twitter:card" content="<?= $banner ?>" />
-    <meta name="twitter:image" content="<?= $banner ?>" />
-    <meta property="og:image" content="<?= $banner ?>" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="800" />
-
-    <link rel="icon" type="image/x-icon" href="<?= $logo ?>">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?= $logo ?>" />
-
-    <meta property="twitter:card" content="summary_large_image" />
-
-    <meta property="og:type" content="website" />
-
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/base.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/default.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/lyra.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/hiraya.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/katipunan.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <script src="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/theme-engine.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
-    <script defer src="<?= htmlspecialchars(\App\Core\Request::url('/assets/js/app.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
-</head>
-\end{lstlisting}

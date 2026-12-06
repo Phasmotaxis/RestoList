@@ -1,44 +1,7 @@
-\chapter{Annotated Source: \texttt{docs/dev/specifications/contracts/rbac.contract.md}}\label{appx:docs__dev__specifications__contracts__rbac.contract.md}\textbf{Role.} Project Documentation (Markdown). This appendix reproduces the complete, unmodified source of \path{docs/dev/specifications/contracts/rbac.contract.md} (42 lines, 2,220 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, caption={\texttt{docs/dev/specifications/contracts/rbac.contract.md}}, label={appx:docs__dev__specifications__contracts__rbac.contract.md-src}]
-# Subsystem Contract: Role-Based Access Control (RBAC)
+\chapter{Annotated Source: \texttt{docs/dev/specifications/contracts/rbac.contract.md}}
+\label{appx:docs__dev__specifications__contracts__rbac.contract.md}
 
-- **Parent Specification**: [System Architecture](../architecture.md)
-- **Active Task Ledger**: [Subsystem Tasks](../../ai/tasks.md)
-- **Changelog Tracker**: [Project Changelog](../../../CHANGELOG.md)
-- **Target Implementation**: `src/app/Middleware/RoleMiddleware.php`
+\textbf{Role.} Project Documentation (Markdown). This chapter typesets \path{docs/dev/specifications/contracts/rbac.contract.md} (42 lines, 2,220 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
----
+\VerbatimInput[fontsize=\scriptsize, numbers=left, frame=single]{../docs/dev/specifications/contracts/rbac.contract.md}
 
-## 1. Interface Specification
-Role-Based Access Control governs access to protected route handlers using an integer bitmask permission model.
-
-```php
-namespace App\Middleware;
-
-interface RoleMiddlewareInterface
-{
-    public const ROLE_SUPERADMIN = 1 << 0; // 1
-    public const ROLE_ADMIN       = 1 << 1; // 2
-    public const ROLE_USER        = 1 << 2; // 4
-
-    public static function checkPermission(int $userMask, int $requiredMask): bool;
-    public static function handle(int $requiredMask): void;
-}
-```
-
-## 2. Invariants
-1. **Mathematical Representation**: Roles and granular privileges are represented as powers of two.
-2. **Evaluation Logic**: Access is granted if and only if `($userMask & $requiredMask) === $requiredMask` (or non-zero for any-role access).
-3. **Session Verification**: The middleware inspects the active session state (`$_SESSION['user']['role_mask']`). If missing or invalid, execution aborts with HTTP 401 Unauthorized or redirects to login.
-4. **Denial Interception**: If the evaluated mask lacks required privileges, the middleware aborts execution with HTTP 403 Forbidden and renders `src/app/Views/errors/403.php`.
-
-## 3. Hierarchical Scope & Tenant Isolation
-1. **Super Admin Scope (`ROLE_SUPERADMIN = 1`)**:
-   - Possesses global cloud deployment authority.
-   - Has unrestricted cross-tenant read/write/audit visibility across all organizations (`tenants`), organization administrators, and end-users.
-   - Can inspect global security and data mutation audit logs (`audit_logs`) without `tenant_id` filtering.
-2. **Organization Admin Scope (`ROLE_ADMIN = 2`)**:
-   - Strictly constrained to their assigned `tenant_id`.
-   - Cannot view or manage users, logs, or configurations of another tenant organization.
-3. **Standard User Scope (`ROLE_USER = 4`)**:
-   - Constrained to operational record creation and reading within their assigned `tenant_id`.
-\end{lstlisting}

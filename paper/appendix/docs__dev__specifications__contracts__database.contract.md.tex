@@ -1,40 +1,7 @@
-\chapter{Annotated Source: \texttt{docs/dev/specifications/contracts/database.contract.md}}\label{appx:docs__dev__specifications__contracts__database.contract.md}\textbf{Role.} Project Documentation (Markdown). This appendix reproduces the complete, unmodified source of \path{docs/dev/specifications/contracts/database.contract.md} (38 lines, 1,804 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, caption={\texttt{docs/dev/specifications/contracts/database.contract.md}}, label={appx:docs__dev__specifications__contracts__database.contract.md-src}]
-# Subsystem Contract: Relational Database & Offline Persistence
+\chapter{Annotated Source: \texttt{docs/dev/specifications/contracts/database.contract.md}}
+\label{appx:docs__dev__specifications__contracts__database.contract.md}
 
-- **Parent Specification**: [System Architecture](../architecture.md)
-- **Active Task Ledger**: [Subsystem Tasks](../../ai/tasks.md)
-- **Changelog Tracker**: [Project Changelog](../../../CHANGELOG.md)
-- **Target Implementation**: `src/app/Core/Database.php`
+\textbf{Role.} Project Documentation (Markdown). This chapter typesets \path{docs/dev/specifications/contracts/database.contract.md} (38 lines, 1,804 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
----
+\VerbatimInput[fontsize=\scriptsize, numbers=left, frame=single]{../docs/dev/specifications/contracts/database.contract.md}
 
-## 1. Interface Specification
-The Database subsystem provides a unified PDO connection abstraction supporting dynamic engine failover from MySQL 8.0 to SQLite3.
-
-```php
-namespace App\Core;
-
-use PDO;
-
-interface DatabaseConnectionInterface
-{
-    public static function getConnection(): PDO;
-    public static function isFallbackActive(): bool;
-    public static function executeQuery(string $sql, array $params = []): \PDOStatement;
-}
-```
-
-## 2. Invariants & Failover Semantics
-1. **Primary Engine**: MySQL 8.0 accessed via `PDO_MYSQL` driver using credentials from environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`).
-2. **Fallback Engine**: SQLite3 accessed via `PDO_SQLITE` driver pointing to an isolated local file (e.g. `storage/fallback.sqlite`).
-3. **Automatic Failover**: If the primary MySQL connection fails with a `\PDOException`, the connection manager must:
-   - Log the failure state with diagnostic details.
-   - Initialize the SQLite fallback database.
-   - Run baseline schema migrations if tables are absent.
-   - Set internal status flag `is_fallback = true`.
-4. **Statement Execution**: Prepared statements must always be used for parameterized inputs to prevent SQL injection vulnerabilities.
-
-## 3. Schema Invariants
-- Multi-tenancy must be enforced via `tenant_id` foreign keys on tenant-scoped tables.
-- Foreign keys must be indexed and enforce referential integrity (`ON DELETE RESTRICT` or `ON DELETE CASCADE` as specified).
-\end{lstlisting}

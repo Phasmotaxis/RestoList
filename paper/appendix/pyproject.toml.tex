@@ -1,15 +1,7 @@
-\chapter{Annotated Source: \texttt{pyproject.toml}}\label{appx:pyproject.toml}\textbf{Role.} Repository Root Configuration / Documentation. This appendix reproduces the complete, unmodified source of \path{pyproject.toml} (13 lines, 321 bytes) verbatim inside a syntax-highlighted listing. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; every line shown is byte-identical to the repository source at the commit recorded in the project changelog.\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, caption={\texttt{pyproject.toml}}, label={appx:pyproject.toml-src}]
-[project]
-name = "eims-devtools"
-version = "0.1.0"
-description = "Development utilities and migration runners for EIMS"
-authors = [
-    { name = "EIMS Development Team", email = "team@example.com" }
-]
-requires-python = ">=3.10"
-dependencies = []
+\chapter{Annotated Source: \texttt{pyproject.toml}}
+\label{appx:pyproject.toml}
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-\end{lstlisting}
+\textbf{Role.} Repository Root Configuration / Documentation. This chapter typesets \path{pyproject.toml} (13 lines, 321 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+
+\lstinputlisting[style=dcitcode, caption={\texttt{pyproject.toml}}, label={appx:pyproject.toml-src}]{../pyproject.toml}
+
