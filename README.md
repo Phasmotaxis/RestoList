@@ -108,6 +108,8 @@ For full setup instructions, offline tar deployment, and panel defense procedure
 
 ## 5. Team Collaboration & Onboarding
 
+Made by Phasmotaxis!
+
 For all 8 student team members joining development, testing, copywriting, or video production:
 - **Comprehensive Onboarding Handbook**: Follow [docs/TEAM-ONBOARDING-GUIDE.md](docs/TEAM-ONBOARDING-GUIDE.md) for step-by-step guidance on Git branching, atomic commits, quality gates, and merge conflict resolution.
 - **Contributing Guidelines**: Review [CONTRIBUTING.md](CONTRIBUTING.md) for code invariants and PR review expectations.
