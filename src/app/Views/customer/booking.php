@@ -9,6 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
     </div>
 
     <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/bookings'), ENT_QUOTES, 'UTF-8') ?>" class="booking-form">
+        <?= \App\Core\Session::csrfField() ?>
         <input type="hidden" name="restaurant_id" value="<?= htmlspecialchars($_GET['restaurant_id'] ?? $restaurant['id'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
         <div class="grid-form">

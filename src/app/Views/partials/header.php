@@ -8,6 +8,8 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../../Core/Config.php';
+require_once __DIR__ . '/../../Core/Request.php';
+require_once __DIR__ . '/../../Core/Session.php';
 
 use App\Core\Config;
 
@@ -53,6 +55,7 @@ $logo = htmlspecialchars($sys['logo_image'] ?? '/assets/images/icons/logo.png', 
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="<?= htmlspecialchars(\App\Core\Session::csrfToken(), ENT_QUOTES, 'UTF-8') ?>" />
 
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/base.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>" />

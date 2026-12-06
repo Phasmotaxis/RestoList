@@ -54,7 +54,7 @@ If Docker is not running, `just up` provides clear recovery steps and `just fix-
 Application endpoints:
 - Web Application Gateway: `http://localhost:8080`
 - Health Telemetry Probe: `http://localhost:8080/health`
-- Live Sabotage Shield: `http://localhost:8080/diagnostics/sabotage`
+- Live Sabotage Shield (debug builds only, `APP_DEBUG=true`): `http://localhost:8080/diagnostics/sabotage`
 - MySQL Primary Database: `localhost:3306`
 
 ---

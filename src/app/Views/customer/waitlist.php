@@ -29,12 +29,14 @@ require_once __DIR__ . '/../layouts/header.php';
 
         <div class="action-group">
             <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/waitlist/' . urlencode($entry['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" onsubmit="return confirm('Leave waitlist queue?');">
+                <?= \App\Core\Session::csrfField() ?>
                 <button type="submit" class="btn-secondary link-danger">Leave Queue</button>
             </form>
             <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Other Restaurants</a>
         </div>
     <?php else: ?>
         <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/waitlist/' . urlencode($restaurant['id'] ?? '') . '/join'), ENT_QUOTES, 'UTF-8') ?>" class="waitlist-form">
+            <?= \App\Core\Session::csrfField() ?>
             <div class="grid-form">
                 <div class="form-group">
                     <label for="wl-email">Email Address</label>

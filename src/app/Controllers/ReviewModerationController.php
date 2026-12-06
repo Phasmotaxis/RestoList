@@ -115,6 +115,7 @@ class ReviewModerationController
      */
     public function approve(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $reviewId = (string) ($params['review_id'] ?? $request->getParam('review_id') ?? '');
@@ -143,6 +144,7 @@ class ReviewModerationController
      */
     public function reject(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $reviewId = (string) ($params['review_id'] ?? $request->getParam('review_id') ?? '');
@@ -176,6 +178,7 @@ class ReviewModerationController
      */
     public function reply(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $reviewId = (string) ($params['review_id'] ?? $request->getParam('review_id') ?? '');

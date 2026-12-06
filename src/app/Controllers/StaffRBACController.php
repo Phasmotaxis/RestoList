@@ -145,6 +145,7 @@ class StaffRBACController
      */
     public function invite(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $body = $request->getBody();
@@ -206,6 +207,7 @@ class StaffRBACController
      */
     public function revokeAccess(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $userId = (string) ($params['user_id'] ?? $request->getParam('user_id') ?? '');
@@ -242,6 +244,7 @@ class StaffRBACController
      */
     public function updateRole(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $userId = (string) ($params['user_id'] ?? $request->getParam('user_id') ?? '');

@@ -149,6 +149,7 @@ class WaitlistController
      */
     public function add(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $body = $request->getBody();
@@ -213,6 +214,7 @@ class WaitlistController
      */
     public function updatePosition(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $entryId = (string) ($params['entry_id'] ?? $request->getParam('entry_id') ?? '');
@@ -255,6 +257,7 @@ class WaitlistController
      */
     public function notify(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $entryId = (string) ($params['entry_id'] ?? $request->getParam('entry_id') ?? '');
@@ -294,6 +297,7 @@ class WaitlistController
      */
     public function remove(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $entryId = (string) ($params['entry_id'] ?? $request->getParam('entry_id') ?? '');

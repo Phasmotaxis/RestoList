@@ -12,7 +12,7 @@ cd "${REPO_ROOT}"
 echo "[INFO] === Starting EIMS Panel Sabotage Verification ==="
 
 USE_DOCKER=false
-if command -v docker >/dev/null 2>&1 && docker compose ps --status running -q app >/dev/null 2>&1; then
+if command -v docker >/dev/null 2>&1 && [ -n "$(docker compose ps --status running -q app 2>/dev/null)" ]; then
     USE_DOCKER=true
     echo "[INFO] Active 'app' container detected. Running sabotage verification inside container..."
 elif command -v php >/dev/null 2>&1; then

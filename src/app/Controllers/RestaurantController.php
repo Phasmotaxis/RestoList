@@ -81,6 +81,7 @@ class RestaurantController
      */
     public function store(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_SUPERADMIN);
         $body = $request->getBody();
 
@@ -189,6 +190,7 @@ class RestaurantController
      */
     public function update(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_SUPERADMIN, RoleMiddleware::ROLE_ADMIN]);
         $id = (string) ($params['id'] ?? $request->getParam('id') ?? Session::get('tenant_id') ?? '');
         $body = $request->getBody();
@@ -217,6 +219,7 @@ class RestaurantController
      */
     public function delete(Request $request, Response $response, array $params = []): void
     {
+        Session::verifyCsrf();
         RoleMiddleware::handle(RoleMiddleware::ROLE_SUPERADMIN);
         $id = (string) ($params['id'] ?? $request->getParam('id') ?? '');
 
