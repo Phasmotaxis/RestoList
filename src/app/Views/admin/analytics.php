@@ -1,15 +1,28 @@
 <?php
+declare(strict_types=1);
+
+use App\Core\Request;
+
 $title = $title ?? 'Restaurant Analytics - Admin';
 require_once __DIR__ . '/../layouts/header.php';
 $metrics = $metrics ?? [];
+
+$dateFrom = htmlspecialchars((string)($metrics['date_from'] ?? ''), ENT_QUOTES, 'UTF-8');
+$dateTo = htmlspecialchars((string)($metrics['date_to'] ?? ''), ENT_QUOTES, 'UTF-8');
+$search = htmlspecialchars((string)($metrics['search'] ?? ''), ENT_QUOTES, 'UTF-8');
+$sort = htmlspecialchars((string)($metrics['sort'] ?? 'price_centavos'), ENT_QUOTES, 'UTF-8');
+$dir = htmlspecialchars((string)($metrics['dir'] ?? 'DESC'), ENT_QUOTES, 'UTF-8');
+$peakHours = is_array($metrics['peak_hours'] ?? null) ? $metrics['peak_hours'] : [];
+$topItems = is_array($metrics['top_items'] ?? null) ? $metrics['top_items'] : [];
+$orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
 <section class="card">
     <div class="header-actions">
         <div>
             <h2>Restaurant Operational Analytics</h2>
-            <p class="subtitle">Real-time metrics on seat turnover, booking trends, and revenue</p>
+            <p class="subtitle">Real-time metrics on seat turnover, booking trends, peak hours, and revenue</p>
         </div>
-        <a href="/admin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -22,17 +35,106 @@ $metrics = $metrics ?? [];
     <div class="card metric-card">
         <h4 class="metric-title">No-Show / Cancel Rate</h4>
         <div class="metric-value"><?= htmlspecialchars((string)($metrics['no_show_rate_percent'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>%</div>
-        <p class="metric-desc"><?= (int)($metrics['no_shows'] ?? 0) ?> of <?= (int)($metrics['total_reservations'] ?? 0) ?> bookings</p>
+        <p class="metric-desc"><?= (int)($metrics['no_shows'] ?? 0) ?> of <?= (int)($metrics['total_all'] ?? $metrics['total_reservations'] ?? 0) ?> bookings</p>
     </div>
     <div class="card metric-card">
         <h4 class="metric-title">Total Revenue</h4>
         <div class="metric-value"><?= htmlspecialchars((string)($metrics['revenue_formatted'] ?? '$0.00'), ENT_QUOTES, 'UTF-8') ?></div>
-        <p class="metric-desc">Aggregated deposit ledger</p>
+        <p class="metric-desc"><?= (int)($metrics['revenue_centavos'] ?? 0) ?> centavos aggregated</p>
     </div>
     <div class="card metric-card">
-        <h4 class="metric-title">Active Reservations</h4>
-        <div class="metric-value"><?= (int)($metrics['total_reservations'] ?? 0) ?></div>
-        <p class="metric-desc">Scheduled for today</p>
+        <h4 class="metric-title">Repeat-Customer Retention</h4>
+        <div class="metric-value"><?= htmlspecialchars((string)($metrics['retention_rate_percent'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>%</div>
+        <p class="metric-desc"><?= (int)($metrics['repeat_customers'] ?? 0) ?> repeat / <?= (int)($metrics['unique_customers'] ?? 0) ?> unique customers</p>
     </div>
+</section>
+
+<section class="card">
+    <h3>Filter &amp; Date Range</h3>
+    <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . $orgId . '/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
+        <div>
+            <label for="filter_date_from" class="form-label">Date From (YYYY-MM-DD)</label>
+            <input type="date" id="filter_date_from" name="date_from" value="<?= $dateFrom ?>" class="form-input">
+        </div>
+        <div>
+            <label for="filter_date_to" class="form-label">Date To (YYYY-MM-DD)</label>
+            <input type="date" id="filter_date_to" name="date_to" value="<?= $dateTo ?>" class="form-input">
+        </div>
+        <div>
+            <label for="filter_q" class="form-label">Menu Item Search</label>
+            <input type="text" id="filter_q" name="q" value="<?= $search ?>" class="form-input" placeholder="Filter top items...">
+        </div>
+        <div>
+            <label for="filter_sort" class="form-label">Sort Top Items By</label>
+            <select id="filter_sort" name="sort" class="form-input">
+                <option value="price_centavos" <?= $sort === 'price_centavos' ? 'selected' : '' ?>>Price</option>
+                <option value="name" <?= $sort === 'name' ? 'selected' : '' ?>>Name</option>
+                <option value="created_at" <?= $sort === 'created_at' ? 'selected' : '' ?>>Date Added</option>
+            </select>
+        </div>
+        <div>
+            <label for="filter_dir" class="form-label">Sort Direction</label>
+            <select id="filter_dir" name="dir" class="form-input">
+                <option value="DESC" <?= $dir === 'DESC' ? 'selected' : '' ?>>Descending &darr;</option>
+                <option value="ASC" <?= $dir === 'ASC' ? 'selected' : '' ?>>Ascending &uarr;</option>
+            </select>
+        </div>
+        <div class="form-full">
+            <button type="submit" class="btn-primary">Apply Filters</button>
+            <a href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . $orgId . '/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset</a>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Peak Booking Hours</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Hour (UTC)</th>
+                <th>Reservations</th>
+                <th>Total Guests</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (empty($peakHours)): ?>
+                <tr><td colspan="3" class="text-center text-muted">No reservation data for the selected range.</td></tr>
+            <?php else: ?>
+                <?php foreach ($peakHours as $row): ?>
+                    <tr>
+                        <td><?= htmlspecialchars((string)$row['hour_of_day'], ENT_QUOTES, 'UTF-8') ?>:00</td>
+                        <td><?= (int)$row['reservation_count'] ?></td>
+                        <td><?= (int)$row['total_guests'] ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h3>Top Menu Items</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Availability</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (empty($topItems)): ?>
+                <tr><td colspan="3" class="text-center text-muted">No menu items match the current filters.</td></tr>
+            <?php else: ?>
+                <?php foreach ($topItems as $item): ?>
+                    <tr>
+                        <td><?= htmlspecialchars((string)$item['name'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string)$item['price_formatted'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= $item['is_available'] ? 'Available' : '86\'d' ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tbody>
+    </table>
 </section>
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>
