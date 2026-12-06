@@ -55,6 +55,8 @@ require_once __DIR__ . '/../app/Controllers/StaffRBACController.php';
 require_once __DIR__ . '/../app/Controllers/AnalyticsController.php';
 require_once __DIR__ . '/../app/Controllers/ReviewModerationController.php';
 require_once __DIR__ . '/../app/Controllers/RestaurantController.php';
+require_once __DIR__ . '/../app/Controllers/InventoryController.php';
+require_once __DIR__ . '/../app/Controllers/PurchaseOrderController.php';
 
 // Userspace 3: Customer Portal Controllers
 require_once __DIR__ . '/../app/Controllers/DiscoveryController.php';
@@ -88,6 +90,8 @@ use App\Controllers\StaffRBACController;
 use App\Controllers\AnalyticsController;
 use App\Controllers\ReviewModerationController;
 use App\Controllers\RestaurantController;
+use App\Controllers\InventoryController;
+use App\Controllers\PurchaseOrderController;
 use App\Controllers\DiscoveryController;
 use App\Controllers\SlotAvailabilityController;
 use App\Controllers\BookingFlowController;
@@ -222,6 +226,28 @@ $router->post('/admin/restaurants/:id/menu', [MenuItemController::class, 'store'
 $router->get('/admin/restaurants/:id/menu/86', [MenuItemController::class, 'list86']);
 $router->post('/admin/restaurants/:id/menu/:item_id/toggle-86', [MenuItemController::class, 'toggle86']);
 $router->post('/admin/restaurants/:id/menu/:item_id/delete', [MenuItemController::class, 'delete']);
+
+// Inventory ERP: Ingredients, Stock Movements & Low-Stock Alerts
+$router->get('/admin/inventory', [InventoryController::class, 'index']);
+$router->post('/admin/inventory', [InventoryController::class, 'store']);
+$router->get('/admin/inventory/low-stock', [InventoryController::class, 'lowStock']);
+$router->post('/admin/inventory/:ingredient_id/update', [InventoryController::class, 'update']);
+$router->post('/admin/inventory/:ingredient_id/delete', [InventoryController::class, 'delete']);
+$router->post('/admin/inventory/:ingredient_id/movements', [InventoryController::class, 'recordMovement']);
+$router->get('/admin/restaurants/:id/inventory', [InventoryController::class, 'index']);
+$router->post('/admin/restaurants/:id/inventory', [InventoryController::class, 'store']);
+$router->get('/admin/restaurants/:id/inventory/low-stock', [InventoryController::class, 'lowStock']);
+$router->post('/admin/restaurants/:id/inventory/:ingredient_id/update', [InventoryController::class, 'update']);
+$router->post('/admin/restaurants/:id/inventory/:ingredient_id/delete', [InventoryController::class, 'delete']);
+$router->post('/admin/restaurants/:id/inventory/:ingredient_id/movements', [InventoryController::class, 'recordMovement']);
+
+// Inventory ERP: Purchase Orders
+$router->get('/admin/purchase-orders', [PurchaseOrderController::class, 'index']);
+$router->post('/admin/purchase-orders', [PurchaseOrderController::class, 'store']);
+$router->post('/admin/purchase-orders/:po_id/receive', [PurchaseOrderController::class, 'receive']);
+$router->get('/admin/restaurants/:id/purchase-orders', [PurchaseOrderController::class, 'index']);
+$router->post('/admin/restaurants/:id/purchase-orders', [PurchaseOrderController::class, 'store']);
+$router->post('/admin/restaurants/:id/purchase-orders/:po_id/receive', [PurchaseOrderController::class, 'receive']);
 
 // Staff RBAC
 $router->get('/admin/staff', [StaffRBACController::class, 'index']);

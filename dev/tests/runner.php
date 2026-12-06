@@ -568,6 +568,11 @@ function setupTableAllocatorTestDb(): \PDO {
         ('tbl-2', 'org-1', 'zone-1', 'T2', 4, 1),
         ('tbl-3', 'org-1', 'zone-1', 'T3', 2, 0);");
 
+    // Enable optional ERP modules for the seeded test tenant.
+    $pdo->exec("INSERT OR IGNORE INTO org_feature_flags (id, org_id, flag_name, enabled) VALUES
+        ('ff-org1-floor', 'org-1', 'enable_floor_plan', 1),
+        ('ff-org1-inv', 'org-1', 'enable_inventory_erp', 1);");
+
     return $pdo;
 }
 
@@ -1103,6 +1108,13 @@ function setupCustomerPortalTestDb(): \PDO {
         ('rest-1', 'Bella Italia Trattoria', 'bellaitalia', 1),
         ('rest-2', 'Bistro Cafe Moderne', 'bistrocafe', 1);");
 
+    // Enable optional ERP modules for the seeded test tenants.
+    $pdo->exec("INSERT OR IGNORE INTO org_feature_flags (id, org_id, flag_name, enabled) VALUES
+        ('ff-rest1-floor', 'rest-1', 'enable_floor_plan', 1),
+        ('ff-rest1-inv', 'rest-1', 'enable_inventory_erp', 1),
+        ('ff-rest2-floor', 'rest-2', 'enable_floor_plan', 1),
+        ('ff-rest2-inv', 'rest-2', 'enable_inventory_erp', 1);");
+
     // Seed dining tables for rest-1
     $pdo->exec("INSERT INTO dining_zones (id, org_id, name, capacity) VALUES ('zone-1', 'rest-1', 'Dining Room', 30);");
     $pdo->exec("INSERT INTO dining_tables (id, org_id, zone_id, label, capacity, is_combinable) VALUES
@@ -1203,8 +1215,8 @@ registerTest(
         $controller = new \App\Controllers\BookingFlowController();
         $_SERVER['HTTP_ACCEPT'] = 'application/json';
 
-        // 1. Create reservation
-        $startUtc = '2026-11-25 18:00:00';
+        // 1. Create reservation (dynamic future date: fixed calendar dates rot into the past)
+        $startUtc = gmdate('Y-m-d H:i:s', strtotime('+4 days 18:00 UTC'));
         $payload = [
             'restaurant_id' => 'rest-1',
             'customer_email' => 'diner@example.com',

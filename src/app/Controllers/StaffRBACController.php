@@ -8,6 +8,7 @@ require_once __DIR__ . '/../Core/Database.php';
 require_once __DIR__ . '/../Core/Audit.php';
 require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
+require_once __DIR__ . '/../Services/FeatureFlagService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -16,6 +17,7 @@ use App\Core\Response;
 use App\Core\Session;
 use App\Core\Validator;
 use App\Middleware\RoleMiddleware;
+use App\Services\FeatureFlagService;
 
 /**
  * Staff RBAC Controller: Staff provisioning, role enforcement, and access revocation.
@@ -47,7 +49,9 @@ class StaffRBACController
         $userMask = (int) (Session::get('role_mask') ?? 0);
 
         if (($userMask & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN) {
-            return $requestedOrgId ?: $sessionTenantId;
+            $resolvedOrgId = $requestedOrgId ?: $sessionTenantId;
+            $this->requireFloorPlanFlag($resolvedOrgId);
+            return $resolvedOrgId;
         }
 
         if ($requestedOrgId === '') {
@@ -65,8 +69,38 @@ class StaffRBACController
             exit;
         }
 
+        $this->requireFloorPlanFlag($requestedOrgId);
         return $requestedOrgId;
     }
+
+    /**
+     * Enforce the enable_floor_plan feature flag for the resolved organization.
+     *
+     * @param string $orgId Organization identifier.
+     *
+     * @return void Renders HTTP 403 and exits when the module is disabled.
+     */
+    private function requireFloorPlanFlag(string $orgId): void
+    {
+        try {
+            $enabled = FeatureFlagService::isEnabled($orgId, 'enable_floor_plan');
+        } catch (\Throwable $e) {
+            // Flag store unavailable (e.g. minimal schema): do not break core flows.
+            $enabled = true;
+        }
+
+        if (!$enabled) {
+            http_response_code(403);
+            if ($this->isJsonRequest()) {
+                header('Content-Type: application/json');
+                echo json_encode(['error' => 'Forbidden', 'message' => 'Floor plan module is not enabled for this restaurant']);
+                exit;
+            }
+            require_once __DIR__ . '/../Views/errors/403.php';
+            exit;
+        }
+    }
+
 
     /**
      * List all staff members for the restaurant.

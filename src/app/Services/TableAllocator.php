@@ -51,11 +51,21 @@ class TableAllocator
             throw new Exception('At least one table must be specified');
         }
 
+        // Snap reservation window to discrete 15-minute UTC boundaries:
+        // start floors down to :00/:15/:30/:45, end ceils up (aligned ends kept).
+        $startTime = self::snapBoundary(new \DateTime($startAt, new \DateTimeZone('UTC')), false);
+        $endTime = self::snapBoundary(new \DateTime($endAt, new \DateTimeZone('UTC')), true);
+        $startAt = $startTime->format('Y-m-d H:i:s');
+        $endAt = $endTime->format('Y-m-d H:i:s');
+
         $pdo = Database::getConnection();
         $reservationId = bin2hex(random_bytes(18));
+        $ownsTransaction = !$pdo->inTransaction();
 
         try {
-            $pdo->beginTransaction();
+            if ($ownsTransaction) {
+                $pdo->beginTransaction();
+            }
 
             // Layer 1: Lock all candidate tables in deterministic order (prevent deadlock).
             $tableIdsSorted = $tableIds;
@@ -85,8 +95,6 @@ class TableAllocator
             }
 
             // Layer 2: Discretize time window into 15-minute buckets and lock via UNIQUE constraint.
-            $startTime = new \DateTime($startAt, new \DateTimeZone('UTC'));
-            $endTime = new \DateTime($endAt, new \DateTimeZone('UTC'));
             $slots = self::getSlotBuckets($startTime, $endTime);
 
             $slotStmt = $pdo->prepare(
@@ -132,10 +140,14 @@ class TableAllocator
                 $linkStmt->execute([$reservationId, $tableId]);
             }
 
-            $pdo->commit();
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
             return $reservationId;
         } catch (Exception $e) {
-            $pdo->rollBack();
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
             throw $e;
         }
     }
@@ -159,8 +171,8 @@ class TableAllocator
         string $startAt,
         string $endAt
     ): array {
-        $startTime = new \DateTime($startAt, new \DateTimeZone('UTC'));
-        $endTime = new \DateTime($endAt, new \DateTimeZone('UTC'));
+        $startTime = self::snapBoundary(new \DateTime($startAt, new \DateTimeZone('UTC')), false);
+        $endTime = self::snapBoundary(new \DateTime($endAt, new \DateTimeZone('UTC')), true);
         $slots = self::getSlotBuckets($startTime, $endTime);
 
         $pdo = Database::getConnection();
@@ -196,9 +208,12 @@ class TableAllocator
     public static function cancelReservation(string $reservationId): void
     {
         $pdo = Database::getConnection();
+        $ownsTransaction = !$pdo->inTransaction();
 
         try {
-            $pdo->beginTransaction();
+            if ($ownsTransaction) {
+                $pdo->beginTransaction();
+            }
 
             // Mark reservation as cancelled with explicit UTC timestamp.
             $nowUtc = gmdate('Y-m-d H:i:s');
@@ -210,9 +225,13 @@ class TableAllocator
                 'DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN (SELECT rs.org_id, rs.table_id, rs.slot_start_utc FROM reservation_slots rs INNER JOIN reservation_tables rt ON rs.table_id = rt.table_id WHERE rt.reservation_id = ?)'
             )->execute([$reservationId]);
 
-            $pdo->commit();
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
         } catch (Exception $e) {
-            $pdo->rollBack();
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
             throw $e;
         }
     }
@@ -232,9 +251,12 @@ class TableAllocator
     public static function completeReservation(string $reservationId): void
     {
         $pdo = Database::getConnection();
+        $ownsTransaction = !$pdo->inTransaction();
 
         try {
-            $pdo->beginTransaction();
+            if ($ownsTransaction) {
+                $pdo->beginTransaction();
+            }
 
             // Mark reservation as completed with explicit UTC timestamp.
             $nowUtc = gmdate('Y-m-d H:i:s');
@@ -246,11 +268,48 @@ class TableAllocator
                 'DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN (SELECT rs.org_id, rs.table_id, rs.slot_start_utc FROM reservation_slots rs INNER JOIN reservation_tables rt ON rs.table_id = rt.table_id WHERE rt.reservation_id = ?)'
             )->execute([$reservationId]);
 
-            $pdo->commit();
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
         } catch (Exception $e) {
-            $pdo->rollBack();
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
             throw $e;
         }
+    }
+
+    /**
+     * Snap a UTC DateTime to the 15-minute discretization boundary.
+     *
+     * Start times floor down to the nearest :00/:15/:30/:45 mark; end times ceil up
+     * to the next boundary (an already-aligned timestamp is kept unchanged).
+     *
+     * @param \DateTime $time Time to snap (interpreted in its own timezone; callers pass UTC).
+     * @param bool $ceilUp True to round up (window end), false to round down (window start).
+     *
+     * @return \DateTime Snapped time.
+     */
+    private static function snapBoundary(\DateTime $time, bool $ceilUp): \DateTime
+    {
+        $slotSeconds = 900; // 15 minutes
+        $ts = $time->getTimestamp();
+        $remainder = $ts % $slotSeconds;
+        if ($remainder < 0) {
+            $remainder += $slotSeconds;
+        }
+
+        if ($ceilUp) {
+            if ($remainder !== 0) {
+                $ts += $slotSeconds - $remainder;
+            }
+        } else {
+            $ts -= $remainder;
+        }
+
+        $snapped = clone $time;
+        $snapped->setTimestamp($ts);
+        return $snapped;
     }
 
     /**

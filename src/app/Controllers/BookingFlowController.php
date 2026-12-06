@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+require_once __DIR__ . '/../Services/DepositLedgerService.php';
+require_once __DIR__ . '/../Services/LoyaltyLedgerService.php';
+require_once __DIR__ . '/../Services/NotificationService.php';
+
 use App\Core\Audit;
 use App\Core\Database;
 use App\Core\Request;
@@ -13,6 +17,7 @@ use App\Core\Validator;
 use App\Services\DepositLedgerService;
 use App\Services\FeatureFlagService;
 use App\Services\LoyaltyLedgerService;
+use App\Services\NotificationService;
 use App\Services\TableAllocator;
 
 /**
@@ -230,6 +235,23 @@ class BookingFlowController
             "Reservation {$reservationId} allocated for party of {$partySize} at {$startAt}"
         );
 
+        NotificationService::record(
+            $orgId,
+            'email',
+            $email,
+            'Reservation received',
+            "Reservation {$reservationId} for party of {$partySize} at {$startAt} UTC is pending email confirmation."
+        );
+        if ($customerPhone !== '') {
+            NotificationService::record(
+                $orgId,
+                'sms',
+                $customerPhone,
+                'Reservation received',
+                "Reservation {$reservationId} for party of {$partySize} at {$startAt} UTC is pending confirmation."
+            );
+        }
+
         $responseData = [
             'id' => $reservationId,
             'token' => $reservationId,
@@ -324,7 +346,7 @@ class BookingFlowController
         }
 
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare('SELECT id, org_id, status FROM reservations WHERE id = :id');
+        $stmt = $pdo->prepare('SELECT id, org_id, customer_id, status FROM reservations WHERE id = :id');
         $stmt->execute([':id' => $token]);
         $booking = $stmt->fetch();
 
@@ -335,6 +357,17 @@ class BookingFlowController
 
         $updateStmt = $pdo->prepare('UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
         $updateStmt->execute([':status' => 'confirmed', ':id' => $token]);
+
+        $confirmEmail = $this->resolveCustomerEmail($pdo, $booking['org_id'], $booking['customer_id'] ?? null);
+        if ($confirmEmail !== '') {
+            NotificationService::record(
+                (string) $booking['org_id'],
+                'email',
+                $confirmEmail,
+                'Reservation confirmed',
+                "Reservation {$token} has been confirmed. We look forward to seeing you."
+            );
+        }
 
         Audit::log(
             $booking['org_id'],
@@ -371,7 +404,7 @@ class BookingFlowController
         }
 
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare('SELECT id, org_id, status FROM reservations WHERE id = :id');
+        $stmt = $pdo->prepare('SELECT id, org_id, customer_id, status FROM reservations WHERE id = :id');
         $stmt->execute([':id' => $token]);
         $booking = $stmt->fetch();
 
@@ -385,6 +418,17 @@ class BookingFlowController
         } catch (\Throwable $e) {
             $response->json(['error' => 'Failed to cancel reservation', 'details' => $e->getMessage()], 500);
             return;
+        }
+
+        $cancelEmail = $this->resolveCustomerEmail($pdo, $booking['org_id'], $booking['customer_id'] ?? null);
+        if ($cancelEmail !== '') {
+            NotificationService::record(
+                (string) $booking['org_id'],
+                'email',
+                $cancelEmail,
+                'Reservation cancelled',
+                "Reservation {$token} has been cancelled and all table slots released."
+            );
         }
 
         Audit::log(
@@ -442,40 +486,53 @@ class BookingFlowController
         $partySize = (int) ($booking['party_size'] ?? 1);
         $billCentavos = (int) ($body['bill_centavos'] ?? ($partySize * 2500));
 
-        try {
-            TableAllocator::completeReservation($token);
-        } catch (\Throwable $e) {
-            $response->json(['error' => 'Failed to complete reservation', 'details' => $e->getMessage()], 500);
-            return;
+        // Atomic checkout: slot release + deposit settlement + loyalty accrual in one transaction.
+        $ownsTransaction = !$pdo->inTransaction();
+        if ($ownsTransaction) {
+            $pdo->beginTransaction();
         }
 
-        $depositApplied = 0;
-        if (FeatureFlagService::isEnabled($orgId, 'deposits') || FeatureFlagService::isEnabled($orgId, 'enable_deposits')) {
-            if ($customerId) {
-                $depositBalance = DepositLedgerService::getBalance($orgId, $customerId);
-                if ($depositBalance > 0) {
-                    $depositApplied = min($depositBalance, $billCentavos);
-                    DepositLedgerService::applyDeposit(
+        try {
+            TableAllocator::completeReservation($token);
+
+            $depositApplied = 0;
+            if (FeatureFlagService::isEnabled($orgId, 'deposits') || FeatureFlagService::isEnabled($orgId, 'enable_deposits')) {
+                if ($customerId) {
+                    $depositBalance = DepositLedgerService::getBalance($orgId, $customerId);
+                    if ($depositBalance > 0) {
+                        $depositApplied = min($depositBalance, $billCentavos);
+                        DepositLedgerService::applyDeposit(
+                            $orgId,
+                            $customerId,
+                            $depositApplied,
+                            "Applied deposit to reservation {$token} checkout"
+                        );
+                    }
+                }
+            }
+
+            $pointsAwarded = 0;
+            if (FeatureFlagService::isEnabled($orgId, 'loyalty') || FeatureFlagService::isEnabled($orgId, 'enable_loyalty')) {
+                if ($customerId) {
+                    $pointsAwarded = max(50, (int) round($billCentavos / 100));
+                    LoyaltyLedgerService::earnPoints(
                         $orgId,
                         $customerId,
-                        $depositApplied,
-                        "Applied deposit to reservation {$token} checkout"
+                        $pointsAwarded,
+                        "Reservation {$token} checkout loyalty reward"
                     );
                 }
             }
-        }
 
-        $pointsAwarded = 0;
-        if (FeatureFlagService::isEnabled($orgId, 'loyalty') || FeatureFlagService::isEnabled($orgId, 'enable_loyalty')) {
-            if ($customerId) {
-                $pointsAwarded = max(50, (int) round($billCentavos / 100));
-                LoyaltyLedgerService::earnPoints(
-                    $orgId,
-                    $customerId,
-                    $pointsAwarded,
-                    "Reservation {$token} checkout loyalty reward"
-                );
+            if ($ownsTransaction) {
+                $pdo->commit();
             }
+        } catch (\Throwable $e) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $response->json(['error' => 'Checkout failed', 'details' => $e->getMessage()], 500);
+            return;
         }
 
         Audit::log(
@@ -494,6 +551,30 @@ class BookingFlowController
             'deposit_applied_centavos' => $depositApplied,
             'loyalty_points_awarded' => $pointsAwarded,
         ], 200);
+    }
+
+    /**
+     * Resolve a customer's email address from their user record.
+     *
+     * @param \PDO $pdo Database connection.
+     * @param string $orgId Organization identifier.
+     * @param ?string $customerId Customer user primary key.
+     *
+     * @return string Customer email or empty string when unresolvable.
+     */
+    private function resolveCustomerEmail(\PDO $pdo, string $orgId, ?string $customerId): string
+    {
+        if (!$customerId) {
+            return '';
+        }
+        try {
+            $stmt = $pdo->prepare('SELECT email FROM users WHERE id = :id AND tenant_id = :org_id LIMIT 1');
+            $stmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            $email = $stmt->fetchColumn();
+            return $email ? (string) $email : '';
+        } catch (\Throwable $e) {
+            return '';
+        }
     }
 
     /**

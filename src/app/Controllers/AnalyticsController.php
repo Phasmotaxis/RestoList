@@ -56,6 +56,12 @@ class AnalyticsController
         return $requestedOrgId;
     }
 
+    private const TOP_ITEM_SORT_ALLOWLIST = [
+        'name' => 'm.name',
+        'price_centavos' => 'm.price_centavos',
+        'created_at' => 'm.created_at',
+    ];
+
     /**
      * Executive analytics summary dashboard.
      */
@@ -63,6 +69,25 @@ class AnalyticsController
     {
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
+
+        // Date-range filter (inclusive, Y-m-d). Invalid values are ignored.
+        $dateFrom = (string) $request->getParam('date_from', '');
+        $dateTo = (string) $request->getParam('date_to', '');
+        $dateFrom = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateFrom) ? $dateFrom : '';
+        $dateTo = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateTo) ? $dateTo : '';
+
+        $rangeClause = '';
+        $rangeParams = [];
+        if ($dateFrom !== '') {
+            $rangeClause .= ' AND start_at >= :date_from';
+            $rangeParams['date_from'] = $dateFrom . ' 00:00:00';
+        }
+        if ($dateTo !== '') {
+            $rangeClause .= ' AND start_at <= :date_to';
+            $rangeParams['date_to'] = $dateTo . ' 23:59:59';
+        }
+
+        $resParams = ['org_id' => $orgId] + $rangeParams;
 
         // 1. Turnover & Capacity
         $capStmt = Database::executeQuery(
@@ -74,8 +99,8 @@ class AnalyticsController
         $resStmt = Database::executeQuery(
             'SELECT COUNT(*) as res_count, COALESCE(SUM(party_size), 0) as total_guests
              FROM reservations
-             WHERE org_id = :org_id AND status IN ("confirmed", "seated")',
-            ['org_id' => $orgId]
+             WHERE org_id = :org_id AND status IN ("confirmed", "seated")' . $rangeClause,
+            $resParams
         );
         $resRow = $resStmt->fetch();
         $totalReservations = (int) ($resRow['res_count'] ?? 0);
@@ -86,8 +111,8 @@ class AnalyticsController
         $allResStmt = Database::executeQuery(
             'SELECT COUNT(*) as total_all,
                     SUM(CASE WHEN status IN ("cancelled", "no_show") THEN 1 ELSE 0 END) as no_shows
-             FROM reservations WHERE org_id = :org_id',
-            ['org_id' => $orgId]
+             FROM reservations WHERE org_id = :org_id' . $rangeClause,
+            $resParams
         );
         $allResRow = $allResStmt->fetch();
         $totalAll = (int) ($allResRow['total_all'] ?? 0);
@@ -101,6 +126,69 @@ class AnalyticsController
         );
         $revenueCentavos = (int) ($revStmt->fetch()['rev'] ?? 0);
 
+        // 4. Peak booking hours distribution
+        $driver = Database::getDriverName();
+        $hourExpr = ($driver === 'sqlite') ? "strftime('%H', start_at)" : "LPAD(HOUR(start_at), 2, '0')";
+        $peakStmt = Database::executeQuery(
+            "SELECT {$hourExpr} as hour_of_day, COUNT(*) as reservation_count, COALESCE(SUM(party_size), 0) as total_guests
+             FROM reservations
+             WHERE org_id = :org_id" . $rangeClause . '
+             GROUP BY hour_of_day
+             ORDER BY reservation_count DESC
+             LIMIT 8',
+            $resParams
+        );
+        $peakHours = $peakStmt->fetchAll();
+
+        // 5. Top menu items with search filter and allowlisted sort
+        $search = trim((string) $request->getParam('q', ''));
+        $itemWhere = 'm.org_id = :org_id AND m.archived_at IS NULL';
+        $itemParams = ['org_id' => $orgId];
+        if ($search !== '') {
+            $itemWhere .= ' AND (m.name LIKE :q OR m.description LIKE :q)';
+            $itemParams['q'] = '%' . $search . '%';
+        }
+        $sortKey = (string) $request->getParam('sort', 'price_centavos');
+        $sortDir = strtoupper((string) $request->getParam('dir', 'DESC')) === 'ASC' ? 'ASC' : 'DESC';
+        $orderBy = self::TOP_ITEM_SORT_ALLOWLIST[$sortKey] ?? 'm.price_centavos';
+        $topStmt = Database::executeQuery(
+            "SELECT m.id, m.name, m.price_centavos, m.is_available
+             FROM menu_items m
+             WHERE {$itemWhere}
+             ORDER BY {$orderBy} {$sortDir}
+             LIMIT 10",
+            $itemParams
+        );
+        $topItems = $topStmt->fetchAll();
+        foreach ($topItems as &$item) {
+            $item['price_centavos'] = (int) $item['price_centavos'];
+            $item['is_available'] = (int) $item['is_available'];
+            $item['price_formatted'] = sprintf('$%.2f', $item['price_centavos'] / 100.0);
+        }
+        unset($item);
+
+        // 6. Repeat-customer retention: share of customers with more than one reservation
+        $retentionStmt = Database::executeQuery(
+            'SELECT COUNT(DISTINCT customer_id) as unique_customers,
+                    COUNT(*) as total_bookings
+             FROM reservations
+             WHERE org_id = :org_id AND customer_id IS NOT NULL AND customer_id != ""' . $rangeClause,
+            $resParams
+        );
+        $retRow = $retentionStmt->fetch();
+        $uniqueCustomers = (int) ($retRow['unique_customers'] ?? 0);
+        $customerBookings = (int) ($retRow['total_bookings'] ?? 0);
+        $repeatCustomersStmt = Database::executeQuery(
+            'SELECT COUNT(*) as repeaters FROM (
+                SELECT customer_id FROM reservations
+                WHERE org_id = :org_id AND customer_id IS NOT NULL AND customer_id != ""' . $rangeClause . '
+                GROUP BY customer_id HAVING COUNT(*) > 1
+             ) AS repeaters',
+            $resParams
+        );
+        $repeatCustomers = (int) ($repeatCustomersStmt->fetch()['repeaters'] ?? 0);
+        $retentionRate = $uniqueCustomers > 0 ? round(($repeatCustomers / $uniqueCustomers) * 100, 2) : 0.0;
+
         $metrics = [
             'org_id' => $orgId,
             'total_capacity' => $totalCapacity,
@@ -110,7 +198,18 @@ class AnalyticsController
             'no_shows' => $noShows,
             'no_show_rate_percent' => $noShowRate,
             'revenue_centavos' => $revenueCentavos,
-            'revenue_formatted' => sprintf('$%.2f', $revenueCentavos / 100.0)
+            'revenue_formatted' => sprintf('$%.2f', $revenueCentavos / 100.0),
+            'peak_hours' => $peakHours,
+            'top_items' => $topItems,
+            'unique_customers' => $uniqueCustomers,
+            'customer_bookings' => $customerBookings,
+            'repeat_customers' => $repeatCustomers,
+            'retention_rate_percent' => $retentionRate,
+            'date_from' => $dateFrom,
+            'date_to' => $dateTo,
+            'search' => $search,
+            'sort' => $sortKey,
+            'dir' => $sortDir,
         ];
 
         if ($this->isJsonRequest()) {

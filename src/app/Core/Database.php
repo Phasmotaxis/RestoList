@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+require_once __DIR__ . '/SafePDO.php';
+
 use PDO;
 use PDOException;
 
@@ -49,11 +51,12 @@ class Database
                 $pass = getenv('DB_PASS') ?: '';
 
                 $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
-                self::$pdo = new PDO($dsn, $user, $pass, [
+                self::$pdo = new SafePDO($dsn, $user, $pass, [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                     PDO::ATTR_EMULATE_PREPARES => false,
                     PDO::ATTR_TIMEOUT => 2,
+                    PDO::ATTR_STATEMENT_CLASS => [SafePDOStatement::class],
                 ]);
 
                 self::$isFallback = false;
@@ -92,15 +95,17 @@ class Database
         }
 
         try {
-            self::$pdo = new PDO("sqlite:{$sqlitePath}", null, null, [
+            self::$pdo = new SafePDO("sqlite:{$sqlitePath}", null, null, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_STATEMENT_CLASS => [SafePDOStatement::class],
             ]);
         } catch (\PDOException $e) {
             $tempPath = sys_get_temp_dir() . '/fallback.sqlite';
-            self::$pdo = new PDO("sqlite:{$tempPath}", null, null, [
+            self::$pdo = new SafePDO("sqlite:{$tempPath}", null, null, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_STATEMENT_CLASS => [SafePDOStatement::class],
             ]);
         }
 
@@ -279,6 +284,10 @@ class Database
         self::$isFallback = false;
         putenv('DB_FALLBACK_ACTIVE=false');
         $_ENV['DB_FALLBACK_ACTIVE'] = 'false';
+
+        if (class_exists(\App\Services\FeatureFlagService::class)) {
+            \App\Services\FeatureFlagService::flushAll();
+        }
     }
 
     /**

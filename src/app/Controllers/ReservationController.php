@@ -523,46 +523,66 @@ class ReservationController
         $partySize = (int) ($res['party_size'] ?? 1);
         $billCentavos = (int) ($body['bill_centavos'] ?? ($partySize * 2500));
 
-        // Complete reservation and free table slots
-        TableAllocator::completeReservation($resId);
+        // Atomic checkout: slot release + deposit settlement + loyalty accrual in one transaction.
+        // Nested service calls (TableAllocator, ledger services) join this transaction via inTransaction() guards.
+        $pdo = Database::getConnection();
+        $ownsTransaction = !$pdo->inTransaction();
+        if ($ownsTransaction) {
+            $pdo->beginTransaction();
+        }
 
-        $depositApplied = 0;
-        // If deposits feature enabled, apply held deposit toward the bill
-        if (FeatureFlagService::isEnabled($orgId, 'deposits') || FeatureFlagService::isEnabled($orgId, 'enable_deposits')) {
-            if ($customerId) {
-                $depositBalance = DepositLedgerService::getBalance($orgId, $customerId);
-                if ($depositBalance > 0) {
-                    $depositApplied = min($depositBalance, $billCentavos);
-                    DepositLedgerService::applyDeposit(
+        try {
+            // Complete reservation and free table slots
+            TableAllocator::completeReservation($resId);
+
+            $depositApplied = 0;
+            // If deposits feature enabled, apply held deposit toward the bill
+            if (FeatureFlagService::isEnabled($orgId, 'deposits') || FeatureFlagService::isEnabled($orgId, 'enable_deposits')) {
+                if ($customerId) {
+                    $depositBalance = DepositLedgerService::getBalance($orgId, $customerId);
+                    if ($depositBalance > 0) {
+                        $depositApplied = min($depositBalance, $billCentavos);
+                        DepositLedgerService::applyDeposit(
+                            $orgId,
+                            $customerId,
+                            $depositApplied,
+                            "Applied deposit to reservation {$resId} checkout"
+                        );
+                    }
+                }
+            }
+
+            $pointsAwarded = 0;
+            // If loyalty feature enabled, award points for completed dining
+            if (FeatureFlagService::isEnabled($orgId, 'loyalty') || FeatureFlagService::isEnabled($orgId, 'enable_loyalty')) {
+                if ($customerId) {
+                    $pointsAwarded = max(50, (int) round($billCentavos / 100));
+                    LoyaltyLedgerService::earnPoints(
                         $orgId,
                         $customerId,
-                        $depositApplied,
-                        "Applied deposit to reservation {$resId} checkout"
+                        $pointsAwarded,
+                        "Reservation {$resId} checkout loyalty reward"
                     );
                 }
             }
-        }
 
-        $pointsAwarded = 0;
-        // If loyalty feature enabled, award points for completed dining
-        if (FeatureFlagService::isEnabled($orgId, 'loyalty') || FeatureFlagService::isEnabled($orgId, 'enable_loyalty')) {
-            if ($customerId) {
-                $pointsAwarded = max(50, (int) round($billCentavos / 100));
-                LoyaltyLedgerService::earnPoints(
-                    $orgId,
-                    $customerId,
-                    $pointsAwarded,
-                    "Reservation {$resId} checkout loyalty reward"
-                );
+            Audit::record($orgId, 'CHECKOUT', 'reservations', $resId, json_encode([
+                'status' => 'completed',
+                'bill_centavos' => $billCentavos,
+                'deposit_applied_centavos' => $depositApplied,
+                'loyalty_points_awarded' => $pointsAwarded
+            ]));
+
+            if ($ownsTransaction) {
+                $pdo->commit();
             }
+        } catch (\Throwable $e) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $response->json(['error' => 'Checkout failed', 'details' => $e->getMessage()], 500);
+            return;
         }
-
-        Audit::record($orgId, 'CHECKOUT', 'reservations', $resId, json_encode([
-            'status' => 'completed',
-            'bill_centavos' => $billCentavos,
-            'deposit_applied_centavos' => $depositApplied,
-            'loyalty_points_awarded' => $pointsAwarded
-        ]));
 
         if (!$this->isJsonRequest()) {
             $response->redirect('/admin/reservations');
