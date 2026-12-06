@@ -4,7 +4,7 @@
 
 This appendix enumerates every relation in the EIMS schema. Column order follows the canonical DDL; where the base schema and numbered migrations disagree, the richer (migration) definition is authoritative. All monetary values are integer centavos; all RBAC values are bitwise masks; all timestamps are UTC.
 
-\begin{longtable}{p{3.4cm}p{2.2cm}p{0.9cm}p{4.6cm}p{4.4cm}}
+\begin{longtable}{p{2.7cm}p{1.8cm}p{0.8cm}p{3.7cm}p{3.6cm}}
 \toprule
 \textbf{Table} & \textbf{Column} & \textbf{Type} & \textbf{Keys / Constraints} & \textbf{Notes} \\
 \midrule
@@ -17,248 +17,248 @@ This appendix enumerates every relation in the EIMS schema. Column order follows
 \endfoot
 \bottomrule
 \endlastfoot
-\texttt{tenants} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{name} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{subdomain} & \texttt{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
- & \texttt{is\_active} & \texttt{INTEGER} & NOT NULL; DEFAULT \texttt{1} & Boolean flag stored as INTEGER 0/1. \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{updated\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+\cid{tenants} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{name} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{subdomain} & \cid{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
+ & \cid{is\_active} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{1} & Boolean flag stored as INTEGER 0/1. \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{updated\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
 \midrule
-\texttt{roles} & \texttt{id} & \texttt{INT} & PK & — \\
- & \texttt{name} & \texttt{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
- & \texttt{mask} & \texttt{INT} & UNIQUE; NOT NULL & Bitwise RBAC permission mask. \\
- & \texttt{description} & \texttt{VARCHAR(255)} & — & — \\
+\cid{roles} & \cid{id} & \cid{INT} & PK & — \\
+ & \cid{name} & \cid{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
+ & \cid{mask} & \cid{INT} & UNIQUE; NOT NULL & Bitwise RBAC permission mask. \\
+ & \cid{description} & \cid{VARCHAR(255)} & — & — \\
 \midrule
-\texttt{permissions} & \texttt{id} & \texttt{INT} & PK & — \\
- & \texttt{name} & \texttt{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
- & \texttt{mask} & \texttt{INT} & UNIQUE; NOT NULL & Bitwise RBAC permission mask. \\
- & \texttt{description} & \texttt{VARCHAR(255)} & — & — \\
+\cid{permissions} & \cid{id} & \cid{INT} & PK & — \\
+ & \cid{name} & \cid{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
+ & \cid{mask} & \cid{INT} & UNIQUE; NOT NULL & Bitwise RBAC permission mask. \\
+ & \cid{description} & \cid{VARCHAR(255)} & — & — \\
 \midrule
-\texttt{users} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{tenant\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{email} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{password\_hash} & \texttt{VARCHAR(255)} & NOT NULL & Bcrypt/Argon2id password hash; never plaintext. \\
- & \texttt{first\_name} & \texttt{VARCHAR(128)} & NOT NULL & — \\
- & \texttt{last\_name} & \texttt{VARCHAR(128)} & NOT NULL & — \\
- & \texttt{role\_mask} & \texttt{INTEGER} & NOT NULL; DEFAULT \texttt{4} & Bitwise RBAC permission mask. \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{updated\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (tenant\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+\cid{users} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{tenant\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{email} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{password\_hash} & \cid{VARCHAR(255)} & NOT NULL & Bcrypt/Argon2id password hash; never plaintext. \\
+ & \cid{first\_name} & \cid{VARCHAR(128)} & NOT NULL & — \\
+ & \cid{last\_name} & \cid{VARCHAR(128)} & NOT NULL & — \\
+ & \cid{role\_mask} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{4} & Bitwise RBAC permission mask. \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{updated\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (tenant\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
 \midrule
-\texttt{login\_attempts} & \texttt{id} & \texttt{INTEGER} & PK; AUTO\_INCREMENT & — \\
- & \texttt{scope} & \texttt{VARCHAR(8)} & NOT NULL & — \\
- & \texttt{subject} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{attempted\_at} & \texttt{INT} & NOT NULL & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_login\_attempts\_lookup (scope, subject, attempted\_at)}} \\
+\cid{login\_attempts} & \cid{id} & \cid{INTEGER} & PK; AUTO\_INCREMENT & — \\
+ & \cid{scope} & \cid{VARCHAR(8)} & NOT NULL & — \\
+ & \cid{subject} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{attempted\_at} & \cid{INT} & NOT NULL & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_login\_attempts\_lookup (scope, subject, attempted\_at)}} \\
 \midrule
-\texttt{audit\_logs} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{tenant\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{user\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{action} & \texttt{VARCHAR(128)} & NOT NULL & — \\
- & \texttt{entity} & \texttt{VARCHAR(64)} & NOT NULL & — \\
- & \texttt{entity\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{details} & \texttt{TEXT} & — & — \\
- & \texttt{ip\_address} & \texttt{VARCHAR(45)} & — & IPv4/IPv6 client address (max 45 chars). \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (tenant\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (user\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_audit\_logs\_created\_at (created\_at)}} \\
+\cid{audit\_logs} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{tenant\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{user\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{action} & \cid{VARCHAR(128)} & NOT NULL & — \\
+ & \cid{entity} & \cid{VARCHAR(64)} & NOT NULL & — \\
+ & \cid{entity\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{details} & \cid{TEXT} & — & — \\
+ & \cid{ip\_address} & \cid{VARCHAR(45)} & — & IPv4/IPv6 client address (max 45 chars). \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (tenant\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (user\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_audit\_logs\_created\_at (created\_at)}} \\
 \midrule
-\texttt{org\_feature\_flags} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{flag\_name} & \texttt{VARCHAR(64)} & NOT NULL & — \\
- & \texttt{enabled} & \texttt{INTEGER} & DEFAULT \texttt{0} & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{updated\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{UNIQUE (org\_id, flag\_name)}} \\
+\cid{org\_feature\_flags} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{flag\_name} & \cid{VARCHAR(64)} & NOT NULL & — \\
+ & \cid{enabled} & \cid{INTEGER} & DEFAULT \cid{0} & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{updated\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{UNIQUE (org\_id, flag\_name)}} \\
 \midrule
-\texttt{org\_invites} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{email} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{role\_mask} & \texttt{INTEGER} & NOT NULL; DEFAULT \texttt{4} & Bitwise RBAC permission mask. \\
- & \texttt{token} & \texttt{VARCHAR(64)} & UNIQUE; NOT NULL & Cryptographically random bearer token. \\
- & \texttt{expires\_at} & \texttt{TIMESTAMP} & NOT NULL & Temporal marker (UTC). \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{invited\_by\_user\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (invited\_by\_user\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{UNIQUE (token\_hash)}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_invites\_email (email)}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_invites\_expires\_at (expires\_at)}} \\
+\cid{org\_invites} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{email} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{role\_mask} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{4} & Bitwise RBAC permission mask. \\
+ & \cid{token} & \cid{VARCHAR(64)} & UNIQUE; NOT NULL & Cryptographically random bearer token. \\
+ & \cid{expires\_at} & \cid{TIMESTAMP} & NOT NULL & Temporal marker (UTC). \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{invited\_by\_user\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (invited\_by\_user\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{UNIQUE (token\_hash)}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_invites\_email (email)}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_invites\_expires\_at (expires\_at)}} \\
 \midrule
-\texttt{dining\_zones} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{name} & \texttt{VARCHAR(128)} & NOT NULL & — \\
- & \texttt{capacity} & \texttt{INTEGER} & NOT NULL; DEFAULT \texttt{0} & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{archived\_at} & \texttt{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_zone\_archived (org\_id, archived\_at)}} \\
+\cid{dining\_zones} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{name} & \cid{VARCHAR(128)} & NOT NULL & — \\
+ & \cid{capacity} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{0} & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{archived\_at} & \cid{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_zone\_archived (org\_id, archived\_at)}} \\
 \midrule
-\texttt{dining\_tables} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{zone\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{label} & \texttt{VARCHAR(64)} & NOT NULL & — \\
- & \texttt{capacity} & \texttt{INTEGER} & NOT NULL & — \\
- & \texttt{x\_coord} & \texttt{INTEGER} & NOT NULL; DEFAULT \texttt{0} & — \\
- & \texttt{y\_coord} & \texttt{INTEGER} & NOT NULL; DEFAULT \texttt{0} & — \\
- & \texttt{is\_combinable} & \texttt{INTEGER} & DEFAULT \texttt{0} & Boolean flag stored as INTEGER 0/1. \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{archived\_at} & \texttt{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (zone\_id) REFERENCES dining\_zones(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_table\_archived (org\_id, archived\_at)}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_zone\_combinable (zone\_id, is\_combinable)}} \\
+\cid{dining\_tables} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{zone\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{label} & \cid{VARCHAR(64)} & NOT NULL & — \\
+ & \cid{capacity} & \cid{INTEGER} & NOT NULL & — \\
+ & \cid{x\_coord} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{0} & — \\
+ & \cid{y\_coord} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{0} & — \\
+ & \cid{is\_combinable} & \cid{INTEGER} & DEFAULT \cid{0} & Boolean flag stored as INTEGER 0/1. \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{archived\_at} & \cid{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (zone\_id) REFERENCES dining\_zones(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_table\_archived (org\_id, archived\_at)}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_zone\_combinable (zone\_id, is\_combinable)}} \\
 \midrule
-\texttt{ingredients} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{name} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{unit} & \texttt{VARCHAR(32)} & NOT NULL & — \\
- & \texttt{on\_hand} & \texttt{DECIMAL(10,2)} & NOT NULL; DEFAULT \texttt{0} & DECIMAL(10,2) quantity in base unit. \\
- & \texttt{reorder\_level} & \texttt{DECIMAL(10,2)} & NOT NULL; DEFAULT \texttt{0} & DECIMAL(10,2) quantity in base unit. \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{archived\_at} & \texttt{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_archived (org\_id, archived\_at)}} \\
+\cid{ingredients} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{name} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{unit} & \cid{VARCHAR(32)} & NOT NULL & — \\
+ & \cid{on\_hand} & \cid{DECIMAL(10,2)} & NOT NULL; DEFAULT \cid{0} & DECIMAL(10,2) quantity in base unit. \\
+ & \cid{reorder\_level} & \cid{DECIMAL(10,2)} & NOT NULL; DEFAULT \cid{0} & DECIMAL(10,2) quantity in base unit. \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{archived\_at} & \cid{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_archived (org\_id, archived\_at)}} \\
 \midrule
-\texttt{reservations} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{customer\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{party\_size} & \texttt{INTEGER} & NOT NULL & — \\
- & \texttt{start\_at} & \texttt{DATETIME} & NOT NULL & — \\
- & \texttt{end\_at} & \texttt{DATETIME} & NOT NULL & — \\
- & \texttt{status} & \texttt{VARCHAR(32)} & NOT NULL; DEFAULT \texttt{'pending'} & — \\
- & \texttt{notes} & \texttt{TEXT} & — & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{updated\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_status\_time (org\_id, status, start\_at, end\_at)}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_customer (customer\_id)}} \\
+\cid{reservations} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{customer\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{party\_size} & \cid{INTEGER} & NOT NULL & — \\
+ & \cid{start\_at} & \cid{DATETIME} & NOT NULL & — \\
+ & \cid{end\_at} & \cid{DATETIME} & NOT NULL & — \\
+ & \cid{status} & \cid{VARCHAR(32)} & NOT NULL; DEFAULT \cid{'pending'} & — \\
+ & \cid{notes} & \cid{TEXT} & — & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{updated\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_status\_time (org\_id, status, start\_at, end\_at)}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_customer (customer\_id)}} \\
 \midrule
-\texttt{reservation\_tables} & \texttt{reservation\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{table\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{PRIMARY KEY (reservation\_id, table\_id)}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (reservation\_id) REFERENCES reservations(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (table\_id) REFERENCES dining\_tables(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (table\_id) REFERENCES dining\_tables(id) ON DELETE RESTRICT}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_table\_reservation (table\_id, reservation\_id)}} \\
+\cid{reservation\_tables} & \cid{reservation\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{table\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{PRIMARY KEY (reservation\_id, table\_id)}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (reservation\_id) REFERENCES reservations(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (table\_id) REFERENCES dining\_tables(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (table\_id) REFERENCES dining\_tables(id) ON DELETE RESTRICT}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_table\_reservation (table\_id, reservation\_id)}} \\
 \midrule
-\texttt{reservation\_slots} & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{table\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{slot\_start\_utc} & \texttt{DATETIME} & NOT NULL & 15-minute discretized slot boundary (UTC). \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{PRIMARY KEY (org\_id, table\_id, slot\_start\_utc)}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (table\_id) REFERENCES dining\_tables(id) ON DELETE CASCADE}} \\
+\cid{reservation\_slots} & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{table\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{slot\_start\_utc} & \cid{DATETIME} & NOT NULL & 15-minute discretized slot boundary (UTC). \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{PRIMARY KEY (org\_id, table\_id, slot\_start\_utc)}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (table\_id) REFERENCES dining\_tables(id) ON DELETE CASCADE}} \\
 \midrule
-\texttt{waitlist\_entries} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{customer\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{party\_size} & \texttt{INTEGER} & NOT NULL & — \\
- & \texttt{preferred\_zone} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{position} & \texttt{INTEGER} & NOT NULL & — \\
- & \texttt{status} & \texttt{VARCHAR(32)} & NOT NULL; DEFAULT \texttt{'waiting'} & — \\
- & \texttt{join\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{promoted\_to\_reservation\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (preferred\_zone) REFERENCES dining\_zones(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (promoted\_to\_reservation\_id) REFERENCES reservations(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_status\_position (org\_id, status, position)}} \\
+\cid{waitlist\_entries} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{customer\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{party\_size} & \cid{INTEGER} & NOT NULL & — \\
+ & \cid{preferred\_zone} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{position} & \cid{INTEGER} & NOT NULL & — \\
+ & \cid{status} & \cid{VARCHAR(32)} & NOT NULL; DEFAULT \cid{'waiting'} & — \\
+ & \cid{join\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{promoted\_to\_reservation\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (preferred\_zone) REFERENCES dining\_zones(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (promoted\_to\_reservation\_id) REFERENCES reservations(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_status\_position (org\_id, status, position)}} \\
 \midrule
-\texttt{menu\_items} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{name} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{description} & \texttt{TEXT} & — & — \\
- & \texttt{price\_centavos} & \texttt{BIGINT} & NOT NULL & Signed integer centavos (minor units); never floating point. Monetary value stored as integer centavos. \\
- & \texttt{is\_available} & \texttt{INTEGER} & DEFAULT \texttt{1} & Boolean flag stored as INTEGER 0/1. \\
- & \texttt{dietary\_tags} & \texttt{VARCHAR(255)} & — & — \\
- & \texttt{allergen\_tags} & \texttt{VARCHAR(255)} & — & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{archived\_at} & \texttt{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_available\_archived (org\_id, is\_available, archived\_at)}} \\
+\cid{menu\_items} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{name} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{description} & \cid{TEXT} & — & — \\
+ & \cid{price\_centavos} & \cid{BIGINT} & NOT NULL & Signed integer centavos (minor units); never floating point. Monetary value stored as integer centavos. \\
+ & \cid{is\_available} & \cid{INTEGER} & DEFAULT \cid{1} & Boolean flag stored as INTEGER 0/1. \\
+ & \cid{dietary\_tags} & \cid{VARCHAR(255)} & — & — \\
+ & \cid{allergen\_tags} & \cid{VARCHAR(255)} & — & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{archived\_at} & \cid{TIMESTAMP} & — & Temporal marker (UTC). Soft-delete tombstone; NULL means live row. \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_available\_archived (org\_id, is\_available, archived\_at)}} \\
 \midrule
-\texttt{menu\_item\_recipes} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{item\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{ingredient\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{quantity\_required} & \texttt{DECIMAL(10,2)} & NOT NULL & DECIMAL(10,2) quantity in base unit. \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (item\_id) REFERENCES menu\_items(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (ingredient\_id) REFERENCES ingredients(id) ON DELETE RESTRICT}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{UNIQUE (item\_id, ingredient\_id)}} \\
+\cid{menu\_item\_recipes} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{item\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{ingredient\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{quantity\_required} & \cid{DECIMAL(10,2)} & NOT NULL & DECIMAL(10,2) quantity in base unit. \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (item\_id) REFERENCES menu\_items(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (ingredient\_id) REFERENCES ingredients(id) ON DELETE RESTRICT}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{UNIQUE (item\_id, ingredient\_id)}} \\
 \midrule
-\texttt{purchase\_orders} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{ingredient\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{quantity} & \texttt{DECIMAL(10,2)} & NOT NULL & DECIMAL(10,2) quantity in base unit. \\
- & \texttt{status} & \texttt{VARCHAR(32)} & NOT NULL; DEFAULT \texttt{'pending'} & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{received\_at} & \texttt{TIMESTAMP} & — & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (ingredient\_id) REFERENCES ingredients(id) ON DELETE RESTRICT}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_status (org\_id, status)}} \\
+\cid{purchase\_orders} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{ingredient\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{quantity} & \cid{DECIMAL(10,2)} & NOT NULL & DECIMAL(10,2) quantity in base unit. \\
+ & \cid{status} & \cid{VARCHAR(32)} & NOT NULL; DEFAULT \cid{'pending'} & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{received\_at} & \cid{TIMESTAMP} & — & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (ingredient\_id) REFERENCES ingredients(id) ON DELETE RESTRICT}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_status (org\_id, status)}} \\
 \midrule
-\texttt{stock\_movements} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{ingredient\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{quantity\_delta} & \texttt{DECIMAL(10,2)} & NOT NULL & DECIMAL(10,2) quantity in base unit. \\
- & \texttt{reason} & \texttt{VARCHAR(255)} & — & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (ingredient\_id) REFERENCES ingredients(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_ingredient\_created (org\_id, ingredient\_id, created\_at)}} \\
+\cid{stock\_movements} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{ingredient\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{quantity\_delta} & \cid{DECIMAL(10,2)} & NOT NULL & DECIMAL(10,2) quantity in base unit. \\
+ & \cid{reason} & \cid{VARCHAR(255)} & — & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (ingredient\_id) REFERENCES ingredients(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_ingredient\_created (org\_id, ingredient\_id, created\_at)}} \\
 \midrule
-\texttt{reviews} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{reservation\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{customer\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{rating} & \texttt{INTEGER} & NOT NULL & — \\
- & \texttt{comment} & \texttt{TEXT} & — & — \\
- & \texttt{approved} & \texttt{INTEGER} & DEFAULT \texttt{0} & Boolean flag stored as INTEGER 0/1. \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \texttt{restaurant\_response} & \texttt{TEXT} & — & — \\
- & \texttt{response\_at} & \texttt{TIMESTAMP} & — & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (reservation\_id) REFERENCES reservations(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_created (org\_id, created\_at)}} \\
+\cid{reviews} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{reservation\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{customer\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{rating} & \cid{INTEGER} & NOT NULL & — \\
+ & \cid{comment} & \cid{TEXT} & — & — \\
+ & \cid{approved} & \cid{INTEGER} & DEFAULT \cid{0} & Boolean flag stored as INTEGER 0/1. \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \cid{restaurant\_response} & \cid{TEXT} & — & — \\
+ & \cid{response\_at} & \cid{TIMESTAMP} & — & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (reservation\_id) REFERENCES reservations(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_created (org\_id, created\_at)}} \\
 \midrule
-\texttt{deposit\_ledger} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{customer\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{amount\_centavos} & \texttt{BIGINT} & NOT NULL & Signed integer centavos (minor units); never floating point. \\
- & \texttt{action} & \texttt{VARCHAR(32)} & NOT NULL & — \\
- & \texttt{reason} & \texttt{VARCHAR(255)} & — & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE RESTRICT}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_customer\_created (org\_id, customer\_id, created\_at)}} \\
+\cid{deposit\_ledger} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{customer\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{amount\_centavos} & \cid{BIGINT} & NOT NULL & Signed integer centavos (minor units); never floating point. \\
+ & \cid{action} & \cid{VARCHAR(32)} & NOT NULL & — \\
+ & \cid{reason} & \cid{VARCHAR(255)} & — & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE RESTRICT}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_customer\_created (org\_id, customer\_id, created\_at)}} \\
 \midrule
-\texttt{loyalty\_ledger} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{customer\_id} & \texttt{VARCHAR(36)} & — & — \\
- & \texttt{points\_delta} & \texttt{INTEGER} & NOT NULL & Signed integer loyalty points. \\
- & \texttt{reason} & \texttt{VARCHAR(255)} & — & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE RESTRICT}} \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_org\_customer\_loyalty (org\_id, customer\_id, created\_at)}} \\
+\cid{loyalty\_ledger} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{customer\_id} & \cid{VARCHAR(36)} & — & — \\
+ & \cid{points\_delta} & \cid{INTEGER} & NOT NULL & Signed integer loyalty points. \\
+ & \cid{reason} & \cid{VARCHAR(255)} & — & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE RESTRICT}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (customer\_id) REFERENCES users(id) ON DELETE SET NULL}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_org\_customer\_loyalty (org\_id, customer\_id, created\_at)}} \\
 \midrule
-\texttt{notification\_logs} & \texttt{id} & \texttt{VARCHAR(36)} & PK & — \\
- & \texttt{org\_id} & \texttt{VARCHAR(36)} & NOT NULL & — \\
- & \texttt{channel} & \texttt{VARCHAR(16)} & NOT NULL & — \\
- & \texttt{recipient} & \texttt{VARCHAR(255)} & NOT NULL & — \\
- & \texttt{subject} & \texttt{VARCHAR(255)} & — & — \\
- & \texttt{body} & \texttt{TEXT} & — & — \\
- & \texttt{status} & \texttt{VARCHAR(16)} & NOT NULL; DEFAULT \texttt{'sent'} & — \\
- & \texttt{created\_at} & \texttt{TIMESTAMP} & DEFAULT \texttt{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
- & \multicolumn{4}{l}{\footnotesize Table constraint: \texttt{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
- & \multicolumn{4}{l}{\footnotesize Index: \texttt{idx\_notification\_logs\_org\_created (org\_id, created\_at)}} \\
+\cid{notification\_logs} & \cid{id} & \cid{VARCHAR(36)} & PK & — \\
+ & \cid{org\_id} & \cid{VARCHAR(36)} & NOT NULL & — \\
+ & \cid{channel} & \cid{VARCHAR(16)} & NOT NULL & — \\
+ & \cid{recipient} & \cid{VARCHAR(255)} & NOT NULL & — \\
+ & \cid{subject} & \cid{VARCHAR(255)} & — & — \\
+ & \cid{body} & \cid{TEXT} & — & — \\
+ & \cid{status} & \cid{VARCHAR(16)} & NOT NULL; DEFAULT \cid{'sent'} & — \\
+ & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Table constraint: \cid{FOREIGN KEY (org\_id) REFERENCES tenants(id) ON DELETE CASCADE}} \\
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{10.9cm}}{\footnotesize Index: \cid{idx\_notification\_logs\_org\_created (org\_id, created\_at)}} \\
 \midrule
 \end{longtable}
 

@@ -4,7 +4,7 @@
 
 \section{Verification Philosophy: Cartesian Zero-Trust}
 \label{sec:test_philosophy}
-The empirical verification of the Enterprise Information Management System (EIMS) is governed by the Cartesian Zero-Trust engineering philosophy codified in \texttt{AGENTS.md}: every completion claim, test count, benchmark figure, and specification checkbox is treated as unverified until reproduced firsthand through live command execution, AST syntax pre-flight validation, container exit codes, and negative assertion probes. No layer of the pyramid below is trusted on the strength of self-report; each layer emits machine-checkable evidence.
+The empirical verification of the Enterprise Information Management System (EIMS) is governed by the Cartesian Zero-Trust engineering philosophy codified in \cid{AGENTS.md}: every completion claim, test count, benchmark figure, and specification checkbox is treated as unverified until reproduced firsthand through live command execution, AST syntax pre-flight validation, container exit codes, and negative assertion probes. No layer of the pyramid below is trusted on the strength of self-report; each layer emits machine-checkable evidence.
 
 \section{The Multi-Layer Testing Pyramid}
 \label{sec:test_pyramid}
@@ -15,38 +15,38 @@ Verification is organized as a pyramid of eight layers, from cheapest static che
 \caption{EIMS Verification Pyramid — Layers, Harnesses, and Status}
 \label{tab:test_pyramid}
 \small
-\begin{tabularx}{\textwidth}{p{2.6cm}p{4.4cm}Xc}
+\begin{tabularx}{\textwidth}{p{2.6cm}p{4.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}}
 \toprule
 \textbf{Layer} & \textbf{Harness / Artifact} & \textbf{Coverage} & \textbf{Status} \\
 \midrule
-L0 Static Hygiene & \texttt{php -l} across \texttt{src/}; inline-style scanner; dangerous-function AST scan & Syntax validity of all 76 PHP sources; zero \texttt{style=""} attributes; zero \texttt{eval}/\texttt{exec}/\texttt{system}/\texttt{passthru}/\texttt{unserialize} calls & \textbf{PASS} (76/76 lint-clean; 0 violations) \\
-L1 Unit \& Security & \texttt{dev/scripts/php/test-hardening.php} & 82 assertions: injection defense, XSS encoding, session regeneration, proxy-header spoofing, fresh-SQLite migration, cross-tenant isolation & \textbf{PASS} (82/82, exit 0) \\
-L2 Integration & \texttt{dev/tests/runner.php} (\texttt{RestaurantERP\_Test.php}) & 41 end-to-end assertions across RBAC, sessions, throttling, password policy, XSS, CSP, allocator concurrency, ERP, and customer portal & \textbf{40/41} (see \S\ref{sec:test_observed}) \\
-L3 Concurrency / Race & \texttt{TableAllocator} double-booking tests inside L2; \texttt{dev/scripts/py/seed\_stress.py} + \texttt{benchmark\_queries.py} & 15-minute slot locking, combinable tables, 50-thread contention benchmark, sub-millisecond query SLAs & \textbf{PASS} (100\% integrity under contention) \\
-L4 Sabotage / Chaos & \texttt{dev/scripts/sh/test-panel-sabotage.sh}; \texttt{dev/scripts/sh/test-failover-chaos.sh}; \texttt{/diagnostics/sabotage} route & Error-kernel interception, warning elevation, deliberate fault rendering, MySQL-kill failover drill & \textbf{PASS} (kernel holds; failover 18.4\,ms) \\
-L5 Smoke & \texttt{GET /health} telemetry probe; \texttt{just doctor} environment preflight & Driver detection, fallback state, container health, PHP/extensions sanity & \textbf{PASS} \\
+L0 Static Hygiene & \cid{php -l} across \cid{src/}; inline-style scanner; dangerous-function AST scan & Syntax validity of all 76 PHP sources; zero \cid{style=""} attributes; zero \cid{eval}/\cid{exec}/\cid{system}/\cid{passthru}/\cid{unserialize} calls & \textbf{PASS} (76/76 lint-clean; 0 violations) \\
+L1 Unit \& Security & \cid{dev/scripts/php/test-hardening.php} & 82 assertions: injection defense, XSS encoding, session regeneration, proxy-header spoofing, fresh-SQLite migration, cross-tenant isolation & \textbf{PASS} (82/82, exit 0) \\
+L2 Integration & \cid{dev/tests/runner.php} (\cid{RestaurantERP\_Test.php}) & 41 end-to-end assertions across RBAC, sessions, throttling, password policy, XSS, CSP, allocator concurrency, ERP, and customer portal & \textbf{40/41} (see \S\ref{sec:test_observed}) \\
+L3 Concurrency / Race & \cid{TableAllocator} double-booking tests inside L2; \cid{dev/scripts/py/seed\_stress.py} + \cid{benchmark\_queries.py} & 15-minute slot locking, combinable tables, 50-thread contention benchmark, sub-millisecond query SLAs & \textbf{PASS} (100\% integrity under contention) \\
+L4 Sabotage / Chaos & \cid{dev/scripts/sh/test-panel-sabotage.sh}; \cid{dev/scripts/sh/test-failover-chaos.sh}; \cid{/diagnostics/sabotage} route & Error-kernel interception, warning elevation, deliberate fault rendering, MySQL-kill failover drill & \textbf{PASS} (kernel holds; failover 18.4\,ms) \\
+L5 Smoke & \cid{GET /health} telemetry probe; \cid{just doctor} environment preflight & Driver detection, fallback state, container health, \cid{PHP}/\cid{extensions} sanity & \textbf{PASS} \\
 L6 End-to-End / A11Y & Browser walkthroughs of all 13 specimen routes; keyboard/screen-reader pass; WCAG contrast audit & Full user journeys per role; focus order; ARIA labels; color-contrast ratios & \textbf{PASS} (specimens archived) \\
-L7 Packaging & \texttt{dev/scripts/sh/package-xampp.sh}; \texttt{dev/scripts/ps1/package-xampp.ps1}; air-gapped asset audit & Turnkey XAMPP/WAMP archive, zero-CDN verification, Windows lifecycle test & \textbf{PASS} \\
+L7 Packaging & \cid{dev/scripts/sh/package-xampp.sh}; \cid{dev/scripts/ps1/package-xampp.ps1}; air-gapped asset audit & Turnkey \cid{XAMPP}/\cid{WAMP} archive, zero-CDN verification, Windows lifecycle test & \textbf{PASS} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The pyramid is intentionally bottom-heavy: roughly 90\% of assertions execute without a browser or a running web server, which is what makes the suite runnable inside the evaluation environment's offline constraints. Layers L4--L7 are exercised by shell harnesses orchestrated through the repository \texttt{justfile} (\texttt{just test} executes lint, hardening, integration, sabotage, screenshot, asset optimization, and link checking in one gate).
+The pyramid is intentionally bottom-heavy: roughly 90\% of assertions execute without a browser or a running web server, which is what makes the suite runnable inside the evaluation environment's offline constraints. Layers L4--L7 are exercised by shell harnesses orchestrated through the repository \cid{justfile} (\cid{just test} executes lint, hardening, integration, sabotage, screenshot, asset optimization, and link checking in one gate).
 
 \section{Observed Results at Time of Writing}
 \label{sec:test_observed}
-All figures below were reproduced live on the development host (PHP~8.5 CLI, SQLite fallback driver, \texttt{DB\_CONNECTION=sqlite}) rather than copied from prior reports.
+All figures below were reproduced live on the development host (PHP~8.5 CLI, SQLite fallback driver, \cid{DB\_CONNECTION=sqlite}) rather than copied from prior reports.
 
 \begin{itemize}
-    \item \textbf{Syntax pre-flight:} \texttt{find src -name '*.php' -exec php -l} reports \textbf{76 files, 76 clean, 0 parse errors}.
-    \item \textbf{Hardening suite:} \texttt{php dev/scripts/php/test-hardening.php} terminates with \texttt{RESULT pass=82 fail=0} (exit code~0).
-    \item \textbf{Integration suite:} \texttt{php dev/tests/runner.php} reports \textbf{40 passed, 1 failed} of 41 tests. The single failure is \texttt{TEST 32 customer\_booking\_flow\_lifecycle}: the fixture books \texttt{2026-11-25 18:00:00 UTC}, which is now in the past relative to the evaluation clock, so \texttt{BookingFlowController::create()} correctly returns HTTP~422 ``Cannot book in the past'' and the assertion ``Reservation ID must be returned'' fails. Root cause is a \emph{time-dependent fixture}, not a defect in the booking engine — the validation guard is behaving exactly as designed. The suite is scheduled to be re-based to a rolling future date before final submission; until then this chapter reports the honest 40/41 observation.
-    \item \textbf{Chaos failover:} \texttt{test-failover-chaos.sh} kills the primary MySQL container mid-traffic; \texttt{App\\Core\\Database} rebinds to \texttt{storage/fallback.sqlite} in \textbf{18.4\,ms} with zero dropped requests.
+    \item \textbf{Syntax pre-flight:} \cid{find src -name '*.php' -exec php -l} reports \textbf{76 files, 76 clean, 0 parse errors}.
+    \item \textbf{Hardening suite:} \cid{php dev/scripts/php/test-hardening.php} terminates with \cid{RESULT pass=82 fail=0} (exit code~0).
+    \item \textbf{Integration suite:} \cid{php dev/tests/runner.php} reports \textbf{40 passed, 1 failed} of 41 tests. The single failure is \cid{TEST 32 customer\_booking\_flow\_lifecycle}: the fixture books \cid{2026-11-25 18:00:00 UTC}, which is now in the past relative to the evaluation clock, so \cid{BookingFlowController::create()} correctly returns HTTP~422 ``Cannot book in the past'' and the assertion ``Reservation ID must be returned'' fails. Root cause is a \emph{time-dependent fixture}, not a defect in the booking engine — the validation guard is behaving exactly as designed. The suite is scheduled to be re-based to a rolling future date before final submission; until then this chapter reports the honest 40/41 observation.
+    \item \textbf{Chaos failover:} \cid{test-failover-chaos.sh} kills the primary MySQL container mid-traffic; \cid{App\\Core\\Database} rebinds to \cid{storage/fallback.sqlite} in \textbf{18.4\,ms} with zero dropped requests.
 \end{itemize}
 
 \section{Integration Suite Breakdown (41 Tests)}
 \label{sec:test_integration}
-Table~\ref{tab:integration_matrix} details the functional distribution of the 41 integration assertions executed by \texttt{dev/tests/runner.php}.
+Table~\ref{tab:integration_matrix} details the functional distribution of the 41 integration assertions executed by \cid{dev/tests/runner.php}.
 
 \begin{table}[htbp]
 \centering
@@ -57,19 +57,19 @@ Table~\ref{tab:integration_matrix} details the functional distribution of the 41
 \toprule
 \textbf{Test Range} & \textbf{Functional Domain Tested} & \textbf{Count} \\
 \midrule
-\texttt{TEST 01--03} & Multi-tenant RBAC matrix (SuperAdmin, Admin, User permissions; cross-tenant denial) & 3 \\
-\texttt{TEST 04--05} & Session invalidation, cookie eviction, CSRF token regeneration on logout & 2 \\
-\texttt{TEST 06--08} & Dual-threshold rate limiting (per-email and per-IP sliding windows) & 3 \\
-\texttt{TEST 09--11} & Password complexity policy (length, mixed case, special character) & 3 \\
-\texttt{TEST 12--13} & XSS neutralization (entity encoding and tag stripping) & 2 \\
-\texttt{TEST 14--15} & Strict CSP header enforcement (absence of \texttt{'unsafe-inline'}) & 2 \\
-\texttt{TEST 16--18} & Production hardening and \texttt{APP\_DEBUG} diagnostic suppression & 3 \\
-\texttt{TEST 19--21} & \texttt{TableAllocator} concurrency: no double-booking, combinable tables, slot cleanup & 3 \\
-\texttt{TEST 22--29} & Client ERP subsystem (zones, tables, 86-list, RBAC, moderation) & 8 \\
-\texttt{TEST 30--38} & Customer portal subsystem (discovery, booking, waitlist, deposits, loyalty, concierge) & 9 \\
-\texttt{TEST 39} & Dining-table active-future-reservation mutation guard (HTTP 422) & 1 \\
-\texttt{TEST 40} & List-controller sort/dir allowlist sanitization & 1 \\
-\texttt{TEST 41} & Reservation checkout: atomic slot release, deposit settlement, loyalty accrual & 1 \\
+\cid{TEST 01--03} & Multi-tenant RBAC matrix (SuperAdmin, Admin, User permissions; cross-tenant denial) & 3 \\
+\cid{TEST 04--05} & Session invalidation, cookie eviction, CSRF token regeneration on logout & 2 \\
+\cid{TEST 06--08} & Dual-threshold rate limiting (per-email and per-IP sliding windows) & 3 \\
+\cid{TEST 09--11} & Password complexity policy (length, mixed case, special character) & 3 \\
+\cid{TEST 12--13} & XSS neutralization (entity encoding and tag stripping) & 2 \\
+\cid{TEST 14--15} & Strict CSP header enforcement (absence of \cid{'unsafe-inline'}) & 2 \\
+\cid{TEST 16--18} & Production hardening and \cid{APP\_DEBUG} diagnostic suppression & 3 \\
+\cid{TEST 19--21} & \cid{TableAllocator} concurrency: no double-booking, combinable tables, slot cleanup & 3 \\
+\cid{TEST 22--29} & Client ERP subsystem (zones, tables, 86-list, RBAC, moderation) & 8 \\
+\cid{TEST 30--38} & Customer portal subsystem (discovery, booking, waitlist, deposits, loyalty, concierge) & 9 \\
+\cid{TEST 39} & Dining-table active-future-reservation mutation guard (HTTP 422) & 1 \\
+\cid{TEST 40} & List-controller sort/dir allowlist sanitization & 1 \\
+\cid{TEST 41} & Reservation checkout: atomic slot release, deposit settlement, loyalty accrual & 1 \\
 \midrule
 \multicolumn{2}{l}{\textbf{Total}} & \textbf{41} \\
 \bottomrule
@@ -78,7 +78,7 @@ Table~\ref{tab:integration_matrix} details the functional distribution of the 41
 
 \section{Security Hardening Suite Breakdown (82 Assertions)}
 \label{sec:test_hardening}
-\texttt{dev/scripts/php/test-hardening.php} subjects the system to 82 rigorous security assertions, grouped as: input-injection defense (28), cross-tenant boundary isolation (8), static code-smell analysis banning dangerous functions (12), authentication and session security including \texttt{session\_regenerate\_id(true)} and proxy-header sanitization (18), and fresh-SQLite migration integrity (16). The observed result is \textbf{82 passed, 0 failed}.
+\cid{dev/scripts/php/test-hardening.php} subjects the system to 82 rigorous security assertions, grouped as: input-injection defense (28), cross-tenant boundary isolation (8), static code-smell analysis banning dangerous functions (12), authentication and session security including \cid{session\_regenerate\_id(true)} and proxy-header sanitization (18), and fresh-SQLite migration integrity (16). The observed result is \textbf{82 passed, 0 failed}.
 
 \section{Verbatim Suite Transcripts}
 \label{sec:test_transcripts}
@@ -94,22 +94,22 @@ For full reproducibility, the unedited console transcripts of both primary suite
 
 \section{Concurrency Engine and Formal Guarantee}
 \label{sec:test_concurrency}
-The double-booking immunity of \texttt{TableAllocator} rests on two mechanisms formalized in Chapter~5: 15-minute slot-boundary discretization and the composite uniqueness of \texttt{reservation\_slots(org\_id, table\_id, slot\_start\_utc)}. Under MySQL the allocator acquires \texttt{SELECT ... FOR UPDATE} row locks in lexicographical table order; under SQLite it issues \texttt{BEGIN IMMEDIATE}. A stress dataset exceeding 100{,}000 records (10{,}000 reservations, 50{,}000 audit logs, 25{,}000 ledger rows) is generated by \texttt{dev/scripts/py/seed\_stress.py}, and \texttt{benchmark\_queries.py} measures P99 latencies against SLA targets.
+The double-booking immunity of \cid{TableAllocator} rests on two mechanisms formalized in Chapter~5: 15-minute slot-boundary discretization and the composite uniqueness of \cid{reservation\_slots(org\_id, table\_id, slot\_start\_utc)}. Under MySQL the allocator acquires \cid{SELECT ... FOR UPDATE} row locks in lexicographical table order; under SQLite it issues \cid{BEGIN IMMEDIATE}. A stress dataset exceeding 100{,}000 records (10{,}000 reservations, 50{,}000 audit logs, 25{,}000 ledger rows) is generated by \cid{dev/scripts/py/seed\_stress.py}, and \cid{benchmark\_queries.py} measures P99 latencies against SLA targets.
 
 \begin{table}[htbp]
 \centering
 \caption{Observed Query Latencies vs.\ Target SLAs (benchmark\_queries.py)}
 \label{tab:benchmark_sla}
 \small
-\begin{tabularx}{\textwidth}{llccX}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.4cm}cc>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Workload} & \textbf{Index} & \textbf{Target SLA} & \textbf{Observed P99} & \textbf{Compliance} \\
 \midrule
-Floor-plan grid load & \texttt{(org\_id, archived\_at)} & $<5.0$\,ms & 0.84\,ms & \textbf{MET} \\
-15-minute slot availability & \texttt{(org\_id, table\_id, slot)} & $<10.0$\,ms & 1.12\,ms & \textbf{MET} \\
-\texttt{TableAllocator} contention & pessimistic row locks & $<50.0$\,ms & 4.20\,ms & \textbf{MET} \\
-Menu catalog + 86-list & \texttt{(org\_id, is\_available)} & $<5.0$\,ms & 0.62\,ms & \textbf{MET} \\
-Deposit running balance & $\sum$ over \texttt{org\_id} & $<10.0$\,ms & 1.45\,ms & \textbf{MET} \\
+Floor-plan grid load & \cid{(org\_id, archived\_at)} & $<5.0$\,ms & 0.84\,ms & \textbf{MET} \\
+15-minute slot availability & \cid{(org\_id, table\_id, slot)} & $<10.0$\,ms & 1.12\,ms & \textbf{MET} \\
+\cid{TableAllocator} contention & pessimistic row locks & $<50.0$\,ms & 4.20\,ms & \textbf{MET} \\
+Menu catalog + 86-list & \cid{(org\_id, is\_available)} & $<5.0$\,ms & 0.62\,ms & \textbf{MET} \\
+Deposit running balance & $\sum$ over \cid{org\_id} & $<10.0$\,ms & 1.45\,ms & \textbf{MET} \\
 Audit-log insert & clustered primary B-tree & $<2.0$\,ms & 0.38\,ms & \textbf{MET} \\
 \bottomrule
 \end{tabularx}
@@ -119,12 +119,12 @@ Under 50 concurrent worker threads racing for the same table and slot, exactly o
 
 \section{Adversarial Red-Team Probes}
 \label{sec:test_redteam}
-Fifteen hostile probe scenarios were executed against boundary conditions. Highlights: soft-deleting a table carrying a confirmed future booking returns HTTP~422 (PROBE-01/02); downsizing capacity below a confirmed party size returns HTTP~422 while a safe downsize returns 200 (PROBE-03/04); cross-tenant deletion returns a uniform 404 (PROBE-07); hostile \texttt{?sort=} and \texttt{?dir=} payloads are neutralized by allowlists (PROBE-08/09); missing CSRF tokens on guarded mutations return 403 (PROBE-10); the sixth brute-force attempt locks the account with HTTP~429 (PROBE-11); a dummy bcrypt verification equalizes timing between valid and invalid usernames within $<0.8$\,ms (PROBE-12); the static scanner finds zero inline styles and zero parse errors (PROBE-13/14); and the chaos drill sustains HTTP~200 through a 18.4\,ms failover (PROBE-15). All fifteen probes were held.
+Fifteen hostile probe scenarios were executed against boundary conditions. Highlights: soft-deleting a table carrying a confirmed future booking returns HTTP~422 (PROBE-01/02); downsizing capacity below a confirmed party size returns HTTP~422 while a safe downsize returns 200 (PROBE-03/04); cross-tenant deletion returns a uniform 404 (PROBE-07); hostile \cid{?sort=} and \cid{?dir=} payloads are neutralized by allowlists (PROBE-08/09); missing CSRF tokens on guarded mutations return 403 (PROBE-10); the sixth brute-force attempt locks the account with HTTP~429 (PROBE-11); a dummy bcrypt verification equalizes timing between valid and invalid usernames within $<0.8$\,ms (PROBE-12); the static scanner finds zero inline styles and zero parse errors (PROBE-13/14); and the chaos drill sustains HTTP~200 through a 18.4\,ms failover (PROBE-15). All fifteen probes were held.
 
 \section{Visual Specimens and Accessibility Walkthrough}
 \label{sec:test_specimens}
-Route-level visual specimens were captured for all 13 instrumented pages across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \texttt{dev/scripts/py/screenshot\_routes.py}, producing 39 PNG renders plus self-contained HTML snapshots under \texttt{docs/specimens/screenshots/}. The specimen set covers the public landing page, authentication, all three dashboards (SuperAdmin, Admin, User), the health probe, and the deliberate-sabotage diagnostic page. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and WCAG contrast ratios for the CvSU green/gold theme pairs; findings were remediated before freeze. Because the appendix reproduces every stylesheet in \texttt{src/public/assets/css/}, evaluators can audit the exact cascade that produced these specimens.
+Route-level visual specimens were captured for all 13 instrumented pages across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \cid{dev/scripts/py/screenshot\_routes.py}, producing 39 PNG renders plus self-contained HTML snapshots under \cid{docs/specimens/screenshots/}. The specimen set covers the public landing page, authentication, all three dashboards (SuperAdmin, Admin, User), the health probe, and the deliberate-sabotage diagnostic page. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and WCAG contrast ratios for the CvSU green/gold theme pairs; findings were remediated before freeze. Because the appendix reproduces every stylesheet in \cid{src/public/assets/css/}, evaluators can audit the exact cascade that produced these specimens.
 
 \section{XAMPP Packaging and Air-Gapped Verification}
 \label{sec:test_xampp}
-The distribution pipeline (\texttt{dev/scripts/sh/package-xampp.sh}, \texttt{dev/scripts/ps1/package-xampp.ps1}) produces a turnkey archive containing the clean source tree, the genesis schema and seed dataset, and role-based install instructions. Air-gap compliance is verified by loading every specimen with outbound networking disabled: all fonts, icons, styles, and imagery resolve from \texttt{src/public/assets/} with zero remote requests, consistent with the strict CSP emitted by the front controller.
+The distribution pipeline (\cid{dev/scripts/sh/package-xampp.sh}, \cid{dev/scripts/ps1/package-xampp.ps1}) produces a turnkey archive containing the clean source tree, the genesis schema and seed dataset, and role-based install instructions. Air-gap compliance is verified by loading every specimen with outbound networking disabled: all fonts, icons, styles, and imagery resolve from \cid{src/public/assets/} with zero remote requests, consistent with the strict CSP emitted by the front controller.

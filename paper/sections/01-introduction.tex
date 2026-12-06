@@ -8,7 +8,7 @@ The restaurant industry is, at its core, an information industry that happens to
 
 Modern commercial Software-as-a-Service (SaaS) hospitality platforms promised to solve these problems, and in metropolitan markets they largely have. Yet the dominant architecture of that industry carries its own costs. Mainstream suites are monolithic subscriptions burdened by deep dependencies on third-party backend frameworks, client-side JavaScript runtimes shipped from remote CDNs, telemetry pipelines, and pricing models that assume permanent connectivity to a vendor's cloud \parencite{stonebraker2007end, bezemer2010multitenant, chong2006multi}. For a campus dining commissary, a provincial family restaurant, or an evaluation laboratory behind an air gap, those dependencies are not conveniences --- they are liabilities. They compromise determinism, auditability, portability, and, increasingly, data sovereignty under statutes such as the Philippine Data Privacy Act of 2012 \parencite{ra10173}.
 
-A second, subtler failure haunts the reservation problem specifically: concurrency. Dining tables are not inventory SKUs. They are finite physical assets bound to time intervals, arranged in zones, combinable in adjacency groups, and contested by hundreds of simultaneous booking requests during peak service windows. Naive relational designs that store continuous \texttt{DATETIME} ranges and rely on read-then-write availability checks produce classic race conditions: two transactions read ``table free,'' both commit, and the floor plan now contains an impossible state \parencite{bernstein1987concurrency, papadimitriou1979serializability, gray1993transaction}. The problem compounds when a party of eight requires two adjacent four-tops: the system must allocate a \emph{set} of resources atomically --- all or nothing --- or the reservation is useless.
+A second, subtler failure haunts the reservation problem specifically: concurrency. Dining tables are not inventory SKUs. They are finite physical assets bound to time intervals, arranged in zones, combinable in adjacency groups, and contested by hundreds of simultaneous booking requests during peak service windows. Naive relational designs that store continuous \cid{DATETIME} ranges and rely on read-then-write availability checks produce classic race conditions: two transactions read ``table free,'' both commit, and the floor plan now contains an impossible state \parencite{bernstein1987concurrency, papadimitriou1979serializability, gray1993transaction}. The problem compounds when a party of eight requires two adjacent four-tops: the system must allocate a \emph{set} of resources atomically --- all or nothing --- or the reservation is useless.
 
 The Enterprise Information Management System (EIMS) was conceived as a direct answer to these failures. It is a clean-room, multi-tenant restaurant ERP and reservation platform engineered natively in PHP 8.3, with no external backend or frontend framework, no Composer runtime dependencies, no CDN assets, and no inline styles. More importantly, it is an \emph{argument}: that industrial-grade multi-tenancy, provably correct concurrency control, dual-driver relational resilience, and a defense-in-depth security kernel can be built from first principles on the standard library alone --- and documented rigorously enough that every decision can be audited, questioned, and improved.
 
@@ -27,6 +27,7 @@ We frame the problem space of restaurant information management as five coupled 
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=0.9cm and 1.0cm]
     \node[entroot] (eims) {EIMS Core};
     \node[ent, above left=1.1cm and 1.6cm of eims] (im1) {IM1\\Scheduling};
@@ -41,6 +42,7 @@ We frame the problem space of restaurant information management as five coupled 
     \draw[flowaccent] (im5) -- (eims);
     \node[zone, fit=(im1)(im5), label={[zonelbl]above:Five Coupled Information-Management Concerns}] {};
 \end{tikzpicture}
+\end{adjustbox}
 \caption{The five coupled information-management concerns that define EIMS's problem space. Each concern imposes a distinct correctness obligation on the architecture.}
 \label{fig:intro_problem_space}
 \end{figure}
@@ -53,7 +55,7 @@ These concerns are not independent. A reservation simultaneously consumes time (
 Our evaluation of existing hospitality management and restaurant booking software identified four persistent engineering flaws that compromise operational integrity, data safety, and software longevity.
 
 \begin{enumerate}[label=\textbf{P\arabic*.}]
-    \item \textbf{Vulnerability to Concurrency Race Conditions.} Conventional schemas represent reservations as continuous \texttt{start\_at}/\texttt{end\_at} timestamps and test overlap procedurally. Under standard isolation levels, two concurrent transactions can both observe a table as free and both commit, producing physical double-bookings \parencite{bernstein1987concurrency, kung1981optimistic}.
+    \item \textbf{Vulnerability to Concurrency Race Conditions.} Conventional schemas represent reservations as continuous \cid{start\_at}/\cid{end\_at} timestamps and test overlap procedurally. Under standard isolation levels, two concurrent transactions can both observe a table as free and both commit, producing physical double-bookings \parencite{bernstein1987concurrency, kung1981optimistic}.
     \item \textbf{Single-Point Persistence Failure in Constrained Environments.} Applications coupled exclusively to a centralized database daemon fail completely when that daemon is unreachable --- a routine event in air-gapped labs, container chaos drills, and edge deployments. The absence of an autonomous local fallback persistence engine converts a transient fault into total outage.
     \item \textbf{Relational Corruption via Unguarded Active Mutations.} Administrative edits to dining tables --- soft-deletes, capacity reductions, zone reassignment --- while confirmed future reservations remain linked produce dangling references, impossible party sizes, and floor plans that disagree with the booking ledger.
     \item \textbf{Software Bloat and Security Surface Expansion.} Dependency-heavy stacks introduce supply-chain vectors, inline-style violations that defeat Content Security Policy, and authentication designs vulnerable to account enumeration through response and timing differentials \parencite{owasp2021top10, kocher1996timing}.
@@ -102,14 +104,14 @@ EIMS was developed under a set of codified invariants that we treat as engineeri
 
 \begin{enumerate}[label=\textbf{INV\arabic*.}]
     \item \textbf{Cartesian Zero-Trust Verification.} No completion claim is believed until reproduced empirically: files read, syntax linted, containers queried, tests executed with observed exit codes.
-    \item \textbf{Clean-Room Implementation.} One hundred percent vanilla PHP 8.3 with \texttt{declare(strict\_types=1);} on every source file; every routing, templating, validation, and persistence mechanism implemented natively.
-    \item \textbf{Dual-Driver Relational Resilience.} All persistence flows through \texttt{App\textbackslash Core\textbackslash Database}, abstracting MySQL 8.0 primary and SQLite3 fallback behind ANSI-SQL-compliant queries.
-    \item \textbf{Zero Inline Styles and Strict CSP.} All presentation flows through semantic CSS custom properties; headers enforce \texttt{default-src 'self'} with no \texttt{'unsafe-inline'}.
+    \item \textbf{Clean-Room Implementation.} One hundred percent vanilla PHP 8.3 with \cid{declare(strict\_types=1);} on every source file; every routing, templating, validation, and persistence mechanism implemented natively.
+    \item \textbf{Dual-Driver Relational Resilience.} All persistence flows through \cid{App\textbackslash Core\textbackslash Database}, abstracting MySQL 8.0 primary and SQLite3 fallback behind ANSI-SQL-compliant queries.
+    \item \textbf{Zero Inline Styles and Strict CSP.} All presentation flows through semantic CSS custom properties; headers enforce \cid{default-src 'self'} with no \cid{'unsafe-inline'}.
     \item \textbf{Pessimistic UI Synchronization.} Client interfaces never mutate DOM state optimistically; the database is the single source of truth and the DOM reflects only verified persistence.
-    \item \textbf{Time-Slot Discretization and Driver-Aware Concurrency.} All reservation timestamps snap to 15-minute intervals enforced by a composite unique constraint, with \texttt{FOR UPDATE} on MySQL and \texttt{BEGIN IMMEDIATE} semantics on SQLite3.
-    \item \textbf{Unified Authentication and Zero Auth Salad.} All requests pass through centralized middleware; passwords use memory-hard hashing; all secret comparisons use \texttt{hash\_equals()}; session IDs regenerate on login; errors are uniform to prevent enumeration.
-    \item \textbf{Air-Gapped Self-Sufficiency.} Zero runtime dependence on remote CDNs; every font, style, script, and image asset is served locally from \texttt{src/public/assets/} or bundled into the paper's own build.
-    \item \textbf{Task Centralization and Headless Defaults.} All workflows run non-interactively through the repository \texttt{justfile}; shell execution forbids interactive flags; Git staging uses explicit paths only.
+    \item \textbf{Time-Slot Discretization and Driver-Aware Concurrency.} All reservation timestamps snap to 15-minute intervals enforced by a composite unique constraint, with \cid{FOR UPDATE} on MySQL and \cid{BEGIN IMMEDIATE} semantics on SQLite3.
+    \item \textbf{Unified Authentication and Zero Auth Salad.} All requests pass through centralized middleware; passwords use memory-hard hashing; all secret comparisons use \cid{hash\_equals()}; session IDs regenerate on login; errors are uniform to prevent enumeration.
+    \item \textbf{Air-Gapped Self-Sufficiency.} Zero runtime dependence on remote CDNs; every font, style, script, and image asset is served locally from \cid{src/public/assets/} or bundled into the paper's own build.
+    \item \textbf{Task Centralization and Headless Defaults.} All workflows run non-interactively through the repository \cid{justfile}; shell execution forbids interactive flags; Git staging uses explicit paths only.
     \item \textbf{Adversarial Red-Team QA.} Every positive assertion is paired with an adversarial negative counterpart asserting exact HTTP error codes; chaos and sabotage scripts verify resilience under induced failure.
 \end{enumerate}
 
@@ -131,6 +133,7 @@ This monograph is organized as a progressive argument. \cref{chap:problem_contex
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=0.55cm, every node/.style={font=\small}]
     \node[entroot, text width=3.4cm] (c1) {Ch.~1\\Introduction};
     \node[ent, text width=3.4cm, below=of c1] (c2) {Ch.~2\\Problem Context \\\& Userspaces};
@@ -144,6 +147,7 @@ This monograph is organized as a progressive argument. \cref{chap:problem_contex
         \draw[flow] (\a) -- (\b);
     }
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Monograph roadmap: the theory core (Chapters 1--6) builds the formal foundation; the companion chapters and appendices extend it to features, verification, and annotated source.}
 \label{fig:intro_roadmap}
 \end{figure}

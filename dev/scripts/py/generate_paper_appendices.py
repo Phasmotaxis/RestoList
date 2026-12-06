@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Generate XeLaTeX annotated-source appendix chapters for the EIMS monograph.
+r"""Generate XeLaTeX annotated-source appendix for the EIMS monograph.
 
-Walks src/, dev/tests/, and dev/scripts/ and emits one .tex chapter per source
-file into paper/appendix/. Stdlib only. Idempotent: all generated *.tex files
-are removed and rewritten on every run; handwritten files (ABOUT-APPENDIX.md)
-survive. NOTE: no file named README.md may live in paper/appendix/ — its
-basename collides with the repository-root README.md during kpathsea
-resolution of \VerbatimInput{../README.md} inside generated wrappers.
+Walks the repository source trees and emits a single consolidated
+paper/appendix/00_index.tex: one \chapter per directory group with one
+annotated \section per file, each including the file LIVE at compile time.
+Stdlib only. Idempotent: 00_index.tex is fully regenerated on every run.
+NOTE: no file named README.md may live in paper/appendix/ — its basename
+collides with the repository-root README.md during kpathsea resolution of
+\VerbatimInput{../README.md} inside the generated wrappers.
 
 Usage: python3 dev/scripts/py/generate_paper_appendices.py
 """
@@ -110,10 +111,13 @@ def tex_escape(text: str) -> str:
 
 
 def path_markup(rel: str) -> str:
-    r"""Render a repo-relative path safely inside \path{} (verbatim-ish)."""
-    # \path handles most chars; strip only characters that break the argument.
-    safe = rel.replace("{", "").replace("}", "")
-    return rf"\path{{{safe}}}"
+    r"""Render a repo-relative path so it can break at any character.
+
+    \seqsplit-based \srcpath guarantees zero overfull lines even for paths
+    with long slash-free segments (deep filenames, dotted contract names).
+    """
+    safe = tex_escape(rel.replace("{", "").replace("}", ""))
+    return rf"\srcpath{{{safe}}}"
 
 
 def line_count(path: Path) -> int:
@@ -275,40 +279,74 @@ def chapter_title(rel: str) -> str:
     return rf"Annotated Source: \texttt{{{tex_escape(rel)}}}"
 
 
-# Extensions routed through fancyvrb \VerbatimInput instead of listings:
-# prose/markup files that may contain box-drawing glyphs, emoji, or smart
-# punctuation that listings cannot tokenize safely.
+# Codepoints Fira Code cannot render (verified empirically against the
+# compiled log). Files containing any of them are included via
+# \VerbatimInput[formatcom=\symfont] (Symbola covers the full set) instead of
+# listings, because listings' literate table only intercepts letter-class
+# characters — symbol/emoji codepoints bypass it entirely.
+SYMBOLA_CODEPOINTS = {
+    0x2705, 0x2717, 0x2718, 0x26A0, 0x23F3, 0x2B50, 0x276F, 0x270B,
+    0x20B1, 0xFE0F, 0x1F44D, 0x1F3AF, 0x1F680, 0x1F449, 0x1F517,
+}
+SYMBOLA_RANGES = [(0x1F000, 0x1FAFF)]
+
+
+def needs_symbola(text: str) -> bool:
+    for ch in text:
+        o = ord(ch)
+        if o in SYMBOLA_CODEPOINTS:
+            return True
+        if any(lo <= o <= hi for lo, hi in SYMBOLA_RANGES):
+            return True
+    return False
+
+
+# Prose/markup extensions routed through fvextra \VerbatimInput (breakanywhere)
+# instead of listings: markdown tables, HTML attributes, and long URLs in
+# these files can defeat listings' line breaking.
 VERBATIM_EXTENSIONS = {".md", ".markdown", ".txt", ".html", ".htm"}
 
 
-def emit_file(path: Path, rel: str) -> str:
-    """Emit a lightweight wrapper chapter that includes the file LIVE.
+def emit_file(path: Path, rel: str, group: str = "") -> str:
+    r"""Emit a lightweight wrapper section that includes the file LIVE.
 
     latexmk runs with CWD=paper/, so live-inclusion paths are prefixed with
     '../' to reach repository-root files. Zero source bytes are copied into
-    the .tex output.
+    the .tex output. Sections are nested under per-directory \chapter blocks
+    emitted by emit_index so the whole appendix lives in 00_index.tex.
+
+    The section title shows only the path relative to its group chapter so
+    TOC entries and headings stay short enough to never overflow; the full
+    repository path remains in the walkthrough and listing caption.
     """
     text = path.read_text(encoding="utf-8", errors="replace")
     nlines = line_count(path)
     lang = detect_language(rel)
-    title = chapter_title(rel)
+    # Basename-only titles: TOC entries and running heads must never overflow.
+    # The full repository path remains in the walkthrough and listing caption.
+    display = rel.rsplit("/", 1)[-1]
+    title = rf"Annotated Source: \texttt{{{tex_escape(display)}}}"
     label = "appx:" + slugify(rel)
     live_path = "../" + rel  # resolved relative to paper/ build directory
 
-    if path.suffix.lower() in VERBATIM_EXTENSIONS:
-        listing = (
-            "\\VerbatimInput[fontsize=\\scriptsize, numbers=left, frame=single]"
-            f"{{{live_path}}}"
-        )
+    if needs_symbola(text):
+        # Symbola has full coverage for the emoji/dingbat/peso codepoints that
+        # Fira Code lacks; fvset supplies the shared fontsize/numbering/frame.
+        listing = f"\\VerbatimInput[formatcom=\\symfont]{{{live_path}}}"
+    elif path.suffix.lower() in VERBATIM_EXTENSIONS:
+        # Prose/markup goes through fvextra \VerbatimInput: breakanywhere=true
+        # guarantees zero horizontal overflow on long markdown lines, URLs,
+        # and HTML attributes that listings cannot always break.
+        listing = f"\\VerbatimInput{{{live_path}}}"
     else:
         opts = f"style=dcitcode, language={lang}" if lang else "style=dcitcode"
         listing = (
-            f"\\lstinputlisting[{opts}, caption={{\\texttt{{{tex_escape(rel)}}}}}, "
+            f"\\lstinputlisting[{opts}, caption={{\\nolinkurl{{{tex_escape(rel)}}}}}, "
             f"label={{{label}-src}}]{{{live_path}}}"
         )
 
     out = [
-        f"\\chapter{{{title}}}",
+        f"\\section{{{title}}}",
         f"\\label{{{label}}}",
         "",
         build_walkthrough(rel, path, text, nlines),
@@ -323,6 +361,9 @@ def emit_index(files: list[tuple[Path, str]]) -> str:
     lines = [
         "% Auto-generated by dev/scripts/py/generate_paper_appendices.py",
         "% Do not edit by hand; regenerate with the script.",
+        "% Coverage: every text source file under src/, dev/, tests/, docker/,",
+        "% docs/, .github/, plus the tracked repository-root files listed in the",
+        "% generator's EXTRA_FILES. Each file is included LIVE at compile time.",
         "",
         "% --- Appendix language definitions (custom, collision-free names) ---",
         "\\lstdefinelanguage{EIMPython}{",
@@ -368,7 +409,8 @@ def emit_index(files: list[tuple[Path, str]]) -> str:
         "\\label{appx:index}",
         "",
         "This appendix typesets the complete source tree of the Enterprise Information",
-        "Management System (EIMS), one chapter per file, in the style of an",
+        "Management System (EIMS), grouped into one chapter per repository",
+        "directory with one annotated section per file, in the style of an",
         "annotated code companion. Each chapter opens with a short architectural",
         "walkthrough describing the file's role, its primary declared symbol, and the",
         "invariants it upholds, followed by a live compile-time inclusion of the",
@@ -404,33 +446,118 @@ def emit_index(files: list[tuple[Path, str]]) -> str:
         )
     lines.append("\\end{longtable}")
     lines.append("")
-    lines.append("% --- Chapter inputs (kept in this file so main.tex needs a single \\input) ---")
-    for _, rel in files:
-        lines.append(f"\\input{{appendix/{slugify(rel)}}}")
-    lines.append("")
+
+    # --- Per-directory chapters, each file a \section with live inclusion ---
+    groups = group_files(files)
+    for group, members in groups:
+        gtitle = GROUP_TITLES.get(group, group)
+        glabel = "appx:group-" + slugify(group)
+        lines.append("\\FloatBarrier")
+        lines.append(f"\\chapter{{{tex_escape(gtitle)}}}")
+        lines.append(f"\\label{{{glabel}}}")
+        lines.append("")
+        lines.append(
+            f"This chapter reproduces every repository file under "
+            f"\\texttt{{{tex_escape(group)}}} ({len(members)} files), one section "
+            "per file. Each section opens with an architectural walkthrough and "
+            "then includes the file live at compile time, so the listing can "
+            "never drift from the repository."
+        )
+        lines.append("")
+        for path, rel in members:
+            lines.append(emit_file(path, rel, group).rstrip("\n"))
+            lines.append("")
+
     return "\n".join(lines)
+
+
+# Canonical ordering for the per-directory appendix chapters.
+GROUP_ORDER = [
+    "src/public",
+    "src/app/Core",
+    "src/app/Middleware",
+    "src/app/Controllers",
+    "src/app/Services",
+    "src/app/Views",
+    "src/app",
+    "src",
+    "dev/tests",
+    "dev/scripts",
+    "dev/values",
+    "dev/templates",
+    "dev",
+    "tests",
+    "docker",
+    "docs",
+    ".github",
+    "(root)",
+]
+
+GROUP_TITLES = {
+    "src/public": "Public Web Root and Static Assets",
+    "src/app/Core": "Application Core (Kernel, Router, Database, Security)",
+    "src/app/Middleware": "HTTP Middleware Pipeline",
+    "src/app/Controllers": "HTTP Controllers",
+    "src/app/Services": "Domain Services",
+    "src/app/Views": "Server-Rendered View Templates",
+    "src/app": "Application Layer (miscellaneous)",
+    "src": "Source Tree (miscellaneous)",
+    "dev/tests": "Development Test Suite",
+    "dev/scripts": "Development and Verification Scripts",
+    "dev/values": "Development Configuration Values",
+    "dev/templates": "Development Templates",
+    "dev": "Development Tree (miscellaneous)",
+    "tests": "Top-Level Tests",
+    "docker": "Container and Deployment Definitions",
+    "docs": "Documentation",
+    ".github": "Continuous Integration Workflows",
+    "(root)": "Repository Root Files",
+}
+
+
+def group_key(rel: str) -> str:
+    parts = rel.split("/")
+    if parts[0] == "src":
+        if len(parts) > 2 and parts[1] == "app":
+            return "/".join(parts[:3])
+        if len(parts) > 1:
+            return "/".join(parts[:2])
+        return "src"
+    if parts[0] == "dev" and len(parts) > 1:
+        return "/".join(parts[:2])
+    if "/" in rel:
+        return parts[0]
+    return "(root)"
+
+
+def group_files(files: list[tuple[Path, str]]) -> list[tuple[str, list[tuple[Path, str]]]]:
+    buckets: dict[str, list[tuple[Path, str]]] = {}
+    for path, rel in files:
+        buckets.setdefault(group_key(rel), []).append((path, rel))
+    for members in buckets.values():
+        members.sort(key=lambda item: item[1])
+
+    def order(key: str) -> int:
+        return GROUP_ORDER.index(key) if key in GROUP_ORDER else len(GROUP_ORDER)
+
+    return sorted(buckets.items(), key=lambda item: order(item[0]))
 
 
 def main() -> None:
     files = [(p, rel_posix(p)) for p in iter_source_files()]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Idempotent regeneration: remove previously generated chapters only.
+    # Idempotent regeneration: the appendix is a single consolidated file, so
+    # remove every previously generated .tex wrapper (including the legacy
+    # per-file chapters and the old dashed index name).
     for old in OUT_DIR.glob("*.tex"):
-        if old.name == "00-index.tex":
-            continue
         old.unlink()
 
-    for path, rel in files:
-        out_name = slugify(rel) + ".tex"
-        (OUT_DIR / out_name).write_text(emit_file(path, rel), encoding="utf-8")
-
-    (OUT_DIR / "00-index.tex").write_text(emit_index(files), encoding="utf-8")
+    (OUT_DIR / "00_index.tex").write_text(emit_index(files), encoding="utf-8")
 
     total_lines = sum(line_count(p) for p, _ in files)
-    print(f"[appendix] {len(files)} source files -> {OUT_DIR}")
+    print(f"[appendix] {len(files)} source files -> {OUT_DIR / '00_index.tex'} (single file)")
     print(f"[appendix] {total_lines:,} total source lines referenced (live inclusion)")
-    print(f"[appendix] index: {OUT_DIR / '00-index.tex'}")
 
 
 if __name__ == "__main__":

@@ -50,7 +50,9 @@ def esc(text: str) -> str:
 
 
 def tt(text: str) -> str:
-    return r"\texttt{" + esc(text) + "}"
+    # \cid (seqsplit-based) wraps at any character so long identifiers in
+    # narrow table columns can never protrude past the right margin.
+    return r"\cid{" + esc(text) + "}"
 
 
 # ---------------------------------------------------------------------------
@@ -318,7 +320,7 @@ def emit_data_dictionary() -> str:
         "centavos; all RBAC values are bitwise masks; all timestamps are UTC.")
     out.append("")
     out.append(
-        "\\begin{longtable}{p{3.4cm}p{2.2cm}p{0.9cm}p{4.6cm}p{4.4cm}}")
+        "\\begin{longtable}{p{2.7cm}p{1.8cm}p{0.8cm}p{3.7cm}p{3.6cm}}")
     out.append("\\toprule")
     out.append("\\textbf{Table} & \\textbf{Column} & \\textbf{Type} & \\textbf{Keys / Constraints} & \\textbf{Notes} \\\\")
     out.append("\\midrule")
@@ -354,7 +356,7 @@ def emit_data_dictionary() -> str:
             if "AI" in col["flags"]:
                 keys.append("AUTO\\_INCREMENT")
             if col["default"] != "—":
-                keys.append(r"DEFAULT \texttt{" + esc(col["default"]) + "}")
+                keys.append(r"DEFAULT \cid{" + esc(col["default"]) + "}")
             tcell = tt(tname) if i == 0 else ""
             keys_cell = "; ".join(keys) if keys else "—"
             out.append(
@@ -363,9 +365,9 @@ def emit_data_dictionary() -> str:
         # Table-level constraints
         for c in td["constraints"]:
             cu = re.sub(r"\s+", " ", c).strip()
-            out.append(f" & \\multicolumn{{4}}{{l}}{{\\footnotesize Table constraint: {tt(cu)}}} \\\\")
+            out.append(f" & \\multicolumn{{4}}{{>{{\\raggedright\\arraybackslash}}p{{10.9cm}}}}{{\\footnotesize Table constraint: {tt(cu)}}} \\\\")
         for idx in indexes.get(tname, []):
-            out.append(f" & \\multicolumn{{4}}{{l}}{{\\footnotesize Index: {tt(idx)}}} \\\\")
+            out.append(f" & \\multicolumn{{4}}{{>{{\\raggedright\\arraybackslash}}p{{10.9cm}}}}{{\\footnotesize Index: {tt(idx)}}} \\\\")
         out.append("\\midrule")
     out.append("\\end{longtable}")
     out.append("")
@@ -375,7 +377,7 @@ def emit_data_dictionary() -> str:
         if tname not in major:
             continue
         rows = seeds.get(tname, [])[:3]
-        out.append(f"\\subsection{{Sample Seed Rows: {tt(tname)}}}")
+        out.append(f"\\subsection{{Sample Seed Rows: \\texttt{{{esc(tname)}}}}}")
         out.append(f"\\label{{appx:dd-{tname}}}")
         if not rows:
             out.append("No seed rows are shipped for this relation in the repository.")
@@ -586,14 +588,14 @@ def emit_route_matrix() -> str:
         "Table~\\ref{tab:route_matrix} lists every registered HTTP route. The",
         "\\emph{Access} column reports the bitmask role requirement enforced inside",
         "the controller method (SuperAdmin bypasses all checks); \\emph{CSRF} marks",
-        "state-changing endpoints that call \\texttt{Session::verifyCsrf()};",
-        "\\emph{Feature Flag} lists \\texttt{org\\_feature\\_flags} gates evaluated at",
+        "state-changing endpoints that call \\cid{Session::verifyCsrf()};",
+        "\\emph{Feature Flag} lists \\cid{org\\_feature\\_flags} gates evaluated at",
         "request time. Status codes: 200 OK, 302 redirect, 401 unauthenticated,",
         "403 forbidden, 404 not found, 409 slot conflict, 422 validation/mutation",
         "guard, 429 rate limited, 500 kernel-captured fault.",
         "",
-        "\\begin{longtable}{p{1.15cm}p{4.7cm}p{3.0cm}p{2.7cm}p{1.6cm}p{1.2cm}}",
-        "\\caption{Complete EIMS HTTP Route Registry (method, path, handler, RBAC access, feature flag, CSRF) generated from \\texttt{src/public/index.php}}\\label{tab:route_matrix}\\\\",
+        "\\begin{longtable}{p{1.6cm}p{4.0cm}p{2.6cm}p{2.3cm}p{1.4cm}p{1.1cm}}",
+        "\\caption{Complete EIMS HTTP Route Registry (method, path, handler, RBAC access, feature flag, CSRF) generated from \\nolinkurl{src/public/index.php}}\\label{tab:route_matrix}\\\\",
         "\\toprule",
         "\\textbf{Method} & \\textbf{Path} & \\textbf{Handler} & \\textbf{Access} & \\textbf{Feature Flag} & \\textbf{CSRF} \\\\",
         "\\midrule",
@@ -616,7 +618,7 @@ def emit_route_matrix() -> str:
         out.append(
             f"{r['method']} & {tt(r['path'])} & {handler} & {esc(access)} & {flags} & {csrf} \\\\")
         if notes and notes != "anonymous endpoint":
-            out.append(f" & \\multicolumn{{5}}{{p{{13.5cm}}}}{{\\footnotesize {esc(notes)}}} \\\\")
+            out.append(f" & \\multicolumn{{5}}{{p{{12.8cm}}}}{{\\footnotesize {esc(notes)}}} \\\\")
     out.append("\\end{longtable}")
     out.append("")
     return "\n".join(out), len(routes)

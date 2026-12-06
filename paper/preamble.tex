@@ -29,7 +29,11 @@
 \usepackage{subcaption}
 \usepackage{framed}
 \usepackage{listings}
-\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{seqsplit}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\usepackage[hyphens]{url}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
@@ -133,6 +137,7 @@
 \usepackage{cleveref}
 \hypersetup{
     colorlinks=true,
+    breaklinks=true,
     linkcolor=primaryNavy,
     citecolor=primaryNavy,
     urlcolor=accentBlue,
@@ -176,6 +181,9 @@
 % --- Page furniture ----------------------------------------------------------
 \setlength{\headheight}{22pt}
 \addtolength{\topmargin}{-10pt}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -206,6 +214,17 @@
 
 \captionsetup{font=small, labelfont={bf,color=primaryNavy}, labelsep=period}
 \captionsetup[table]{position=top}
+
+% Breakable code identifier for tables/prose: wraps at any character so long
+% snake_case/camelCase identifiers never protrude past the right margin.
+\DeclareRobustCommand{\cid}[1]{\texttt{\seqsplit{#1}}}
+% Repository paths in prose/tables: breakable at any character (seqsplit).
+\DeclareRobustCommand{\srcpath}[1]{{\ttfamily\seqsplit{#1}}}
+
+% Symbola covers every glyph Fira Code lacks (emoji, dingbats, peso sign).
+% The appendix generator routes files containing those codepoints through
+% \VerbatimInput[formatcom=\symfont] so xelatex emits zero missing-glyph boxes.
+\newfontfamily\symfont{Symbola}[Scale=0.92]
 
 % --- Listings (PHP / SQL / text) ----------------------------------------------
 \lstdefinestyle{phpclean}{
@@ -260,6 +279,18 @@
 
 \lstset{style=phpclean}
 
+% fvextra upgrades fancyvrb: \VerbatimInput can now break long lines anywhere
+% so verbatim inclusions (Markdown/HTML/shell) never overflow the right margin.
+\fvset{
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbolleft=\tiny\ensuremath{\hookrightarrow},
+  fontsize=\scriptsize,
+  numbers=left,
+  numbersep=6pt,
+  xleftmargin=2.2em,
+}
+
 % --- Live-inclusion appendix style (dcitcode) ----------------------------------
 % Used by \lstinputlisting for the annotated-source appendix. Paths are resolved
 % relative to the paper/ build directory (latexmk runs inside paper/).
@@ -268,6 +299,7 @@
     backgroundcolor=\color{codebg},
     breaklines=true,
     breakatwhitespace=false,
+    postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
     captionpos=b,
     frame=leftline,
     framerule=1.2pt,
@@ -283,8 +315,8 @@
     showstringspaces=false,
     columns=flexible,
     keepspaces=true,
-    xleftmargin=1.2em,
-    framexleftmargin=1.2em,
+    xleftmargin=2.2em,
+    framexleftmargin=1.8em,
     literate=
         {—}{{--}}1 {–}{{-}}1 {→}{{$\rightarrow$}}1
         {←}{{$\leftarrow$}}1 {↔}{{$\leftrightarrow$}}1 {⇒}{{$\Rightarrow$}}1
@@ -301,6 +333,10 @@
         {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
         {°}{{$^\circ$}}1 {µ}{{$\mu$}}1 {§}{{$\S$}}1 {©}{{$\copyright$}}1
         {®}{{$\circledR$}}1 {™}{{$^{\text{TM}}$}}1
+        {✅}{{$\checkmark$}}1 {⭐}{{$\star$}}1 {⚠}{{$\triangle$}}1
+        {🔗}{{$\leftrightarrow$}}1 {🚀}{{$\Rightarrow$}}1 {🎯}{{$\boxdot$}}1
+        {⏳}{{$\circlearrowright$}}1 {👉}{{$\rightarrow$}}1 {❯}{\textgreater}1
+        {✋}{[hand]}1 {👍}{[like]}1 {₱}{{\texttt{PHP}\,}}1 {️}{{\ }}1
 }
 
 % --- Formal mathematics -------------------------------------------------------

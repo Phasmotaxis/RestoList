@@ -9,10 +9,10 @@ EIMS handles four asset classes that an attacker would value: \emph{credentials}
 \begin{invariantbox}[title={Security Invariants}]
 \begin{enumerate}
     \item \textbf{SI-1 Authentication uniformity.} Login responses, timing, and status codes are identical for unknown users, wrong passwords, and throttled attempts --- no oracle for account enumeration.
-    \item \textbf{SI-2 Authorization completeness.} Every state-changing and tenant-scoped route passes \texttt{AuthMiddleware} and \texttt{RoleMiddleware}; no route reaches a controller unauthenticated unless explicitly public.
-    \item \textbf{SI-3 CSRF coverage.} Every POST handler verifies a per-session token with \texttt{hash\_equals()}.
-    \item \textbf{SI-4 Injection immunity.} All SQL flows through prepared statements with \texttt{EMULATE\_PREPARES = false}; all output is escaped; CSP forbids inline script.
-    \item \textbf{SI-5 Auditability.} Authentication events and administrative mutations append to \texttt{audit\_logs} with actor, entity, and IP.
+    \item \textbf{SI-2 Authorization completeness.} Every state-changing and tenant-scoped route passes \cid{AuthMiddleware} and \cid{RoleMiddleware}; no route reaches a controller unauthenticated unless explicitly public.
+    \item \textbf{SI-3 CSRF coverage.} Every POST handler verifies a per-session token with \cid{hash\_equals()}.
+    \item \textbf{SI-4 Injection immunity.} All SQL flows through prepared statements with \cid{EMULATE\_PREPARES = false}; all output is escaped; CSP forbids inline script.
+    \item \textbf{SI-5 Auditability.} Authentication events and administrative mutations append to \cid{audit\_logs} with actor, entity, and IP.
     \item \textbf{SI-6 Session hygiene.} Cookies are HttpOnly, SameSite=Strict, Secure-on-HTTPS; session IDs regenerate on login.
 \end{enumerate}
 \end{invariantbox}
@@ -27,20 +27,20 @@ Table~\ref{tab:sec_stride} applies STRIDE per trust boundary. The pattern to not
 \caption{STRIDE Threat Model for EIMS Trust Boundaries}
 \label{tab:sec_stride}
 \small
-\begin{tabularx}{\textwidth}{l l X}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Boundary} & \textbf{STRIDE Threat} & \textbf{Mitigation in EIMS} \\
 \midrule
-Internet $\to$ Login & Spoofing (credential theft) & Bcrypt hashes, \texttt{password\_verify()}, throttling, uniform errors \\
-Internet $\to$ Login & Information disclosure (enumeration) & \texttt{DUMMY\_HASH} constant-time verify; identical 401 body \\
-Session cookie & Tampering / theft & HttpOnly + SameSite=Strict + Secure; \texttt{session\_regenerate\_id(true)} \\
-Authenticated POST & Tampering (CSRF) & Per-session token + \texttt{hash\_equals()} on every POST \\
-Any route & Elevation of privilege & Bitmask \texttt{RoleMiddleware}; SuperAdmin bit checked first \\
-DB layer & Tampering (SQLi) & Native prepares, \texttt{EMULATE\_PREPARES=false}, bound params only \\
-View layer & Tampering (XSS) & Output escaping + CSP \texttt{script-src 'self'}, no inline \\
-Audit trail & Repudiation & Append-only \texttt{audit\_logs} with IP and actor \\
+Internet $\to$ Login & Spoofing (credential theft) & Bcrypt hashes, \cid{password\_verify()}, throttling, uniform errors \\
+Internet $\to$ Login & Information disclosure (enumeration) & \cid{DUMMY\_HASH} constant-time verify; identical 401 body \\
+Session cookie & Tampering / theft & HttpOnly + SameSite=Strict + Secure; \cid{session\_regenerate\_id(true)} \\
+Authenticated POST & Tampering (CSRF) & Per-session token + \cid{hash\_equals()} on every POST \\
+Any route & Elevation of privilege & Bitmask \cid{RoleMiddleware}; SuperAdmin bit checked first \\
+DB layer & Tampering (SQLi) & Native prepares, \cid{EMULATE\_PREPARES=false}, bound params only \\
+View layer & Tampering (XSS) & Output escaping + CSP \cid{script-src 'self'}, no inline \\
+Audit trail & Repudiation & Append-only \cid{audit\_logs} with IP and actor \\
 DB daemon & Denial of service & SQLite fallback; 2s connect timeout; 429 throttle \\
-All tenants & Information disclosure (IDOR) & \texttt{org\_id} scoping on every query; FK containment \\
+All tenants & Information disclosure (IDOR) & \cid{org\_id} scoping on every query; FK containment \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -51,42 +51,43 @@ All tenants & Information disclosure (IDOR) & \texttt{org\_id} scoping on every 
 \subsection{Credential Verification}
 \label{sec:sec_passwords}
 
-Passwords are stored as bcrypt hashes (\texttt{\$2y\$10\$...}, cost factor 10) produced by \texttt{password\_hash()} and verified exclusively through \texttt{password\_verify()} \parencite{php-password, owasp-password-storage}. We deliberately did not roll our own KDF: bcrypt's work factor is tuned into the hash string itself, verification is constant-time relative to hash structure, and the algorithm is maintained by the PHP Group rather than by us. Argon2id remains an acceptable upgrade path; the call sites already isolate the algorithm inside the hash string.
+Passwords are stored as bcrypt hashes (\cid{\$2y\$10\$...}, cost factor 10) produced by \cid{password\_hash()} and verified exclusively through \cid{password\_verify()} \parencite{php-password, owasp-password-storage}. We deliberately did not roll our own KDF: bcrypt's work factor is tuned into the hash string itself, verification is constant-time relative to hash structure, and the algorithm is maintained by the PHP Group rather than by us. Argon2id remains an acceptable upgrade path; the call sites already isolate the algorithm inside the hash string.
 
 \subsection{Timing-Safe, Enumeration-Resistant Login}
 \label{sec:sec_timing}
 
-The login handler in \texttt{AuthController::login()} implements two anti-enumeration devices:
+The login handler in \cid{AuthController::login()} implements two anti-enumeration devices:
 
 \begin{enumerate}
-    \item \textbf{Dummy-hash verification.} When the submitted email matches no user, the code verifies the password against a precomputed bcrypt hash of a random unknown string (\texttt{DUMMY\_HASH}). Both the found and not-found paths therefore execute one \texttt{password\_verify()} of identical cost, collapsing the timing differential that would otherwise reveal registered emails \parencite{kocher1996timing}.
+    \item \textbf{Dummy-hash verification.} When the submitted email matches no user, the code verifies the password against a precomputed bcrypt hash of a random unknown string (\cid{DUMMY\_HASH}). Both the found and not-found paths therefore execute one \cid{password\_verify()} of identical cost, collapsing the timing differential that would otherwise reveal registered emails \parencite{kocher1996timing}.
     \item \textbf{Uniform failure response.} Wrong password, unknown email, and malformed input all render the same view with the same generic message (``Invalid email or password.'') and the same HTTP 401. Throttled attempts return HTTP 429 with a distinct but non-revealing message --- the throttle state is per-(IP,email) and does not confirm account existence.
 \end{enumerate}
 
 \subsection{Session Lifecycle and Fixation Defense}
 \label{sec:sec_session}
 
-\texttt{Session::start()} configures PHP sessions with \texttt{cookie\_httponly}, \texttt{cookie\_samesite = 'Strict'}, \texttt{cookie\_secure} when HTTPS is detected, and \texttt{use\_strict\_mode} (rejecting attacker-supplied session IDs). On successful authentication, \texttt{Session::regenerate()} calls \texttt{session\_regenerate\_id(true)} and clears the CSRF token, so any session ID an attacker might have planted pre-login is invalidated --- the canonical defense against session fixation \parencite{owasp-session}. Logout destroys the session server-side after writing an audit record.
+\cid{Session::start()} configures PHP sessions with \cid{cookie\_httponly}, \cid{cookie\_samesite = 'Strict'}, \cid{cookie\_secure} when HTTPS is detected, and \cid{use\_strict\_mode} (rejecting attacker-supplied session IDs). On successful authentication, \cid{Session::regenerate()} calls \cid{session\_regenerate\_id(true)} and clears the CSRF token, so any session ID an attacker might have planted pre-login is invalidated --- the canonical defense against session fixation \parencite{owasp-session}. Logout destroys the session server-side after writing an audit record.
 
 \subsection{LoginThrottle: Dual-Scope Sliding Window}
 \label{sec:sec_throttle}
 
-\texttt{LoginThrottle} maintains a sliding 15-minute window (900s) over the \texttt{login\_attempts} table with two independent scopes:
+\cid{LoginThrottle} maintains a sliding 15-minute window (900s) over the \cid{login\_attempts} table with two independent scopes:
 
 \begin{itemize}
     \item \textbf{Per-email:} 5 failures / 15 min --- throttles brute force against a specific account.
     \item \textbf{Per-IP:} 10 failures / 15 min --- throttles credential stuffing across accounts from one source.
 \end{itemize}
 
-Each failure writes two rows (one per scope); a successful login clears only the email scope, preserving IP-level protection against the legitimate user being used as a pivot. Client IP resolution honors \texttt{X-Forwarded-For} \emph{only} when the direct peer is in the configured \texttt{trusted\_proxies} list and the forwarded value passes \texttt{FILTER\_VALIDATE\_IP} --- preventing header spoofing from evading the IP throttle. This dual-scope design follows NIST SP 800-63B's guidance on throttling authentication attempts \parencite{nist800-63b} while avoiding the self-inflicted denial of service that pure IP-throttling causes behind NAT.
+Each failure writes two rows (one per scope); a successful login clears only the email scope, preserving IP-level protection against the legitimate user being used as a pivot. Client IP resolution honors \cid{X-Forwarded-For} \emph{only} when the direct peer is in the configured \cid{trusted\_proxies} list and the forwarded value passes \cid{FILTER\_VALIDATE\_IP} --- preventing header spoofing from evading the IP throttle. This dual-scope design follows NIST SP 800-63B's guidance on throttling authentication attempts \parencite{nist800-63b} while avoiding the self-inflicted denial of service that pure IP-throttling causes behind NAT.
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=0.6cm and 1.2cm, every node/.style={font=\scriptsize}]
     \node[entroot, text width=2.4cm] (start) {POST /login};
-    \node[ent, text width=2.8cm, right=of start] (csrf) {CSRF verify\\(\texttt{hash\_equals})};
+    \node[ent, text width=2.8cm, right=of start] (csrf) {CSRF verify\\(\cid{hash\_equals})};
     \node[ent, text width=2.8cm, right=of csrf] (thr) {Throttle check\\IP $\le$10, email $\le$5 / 15min};
-    \node[ent, text width=2.8cm, right=of thr] (ver) {User lookup +\\\texttt{password\_verify} (or DUMMY\_HASH)};
+    \node[ent, text width=2.8cm, right=of thr] (ver) {User lookup +\\\cid{password\_verify} (or DUMMY\_HASH)};
     \node[ent, text width=2.6cm, right=of ver, fill=cvsuGreen!10, draw=cvsuGreen] (ok) {Regenerate session,\\set context, audit, redirect};
     \node[ent, draw=dangerRed, text width=2.6cm, below=0.9cm of thr] (no) {Record failure(s),\\401/429 uniform};
     \draw[flow] (start) -- (csrf);
@@ -96,6 +97,7 @@ Each failure writes two rows (one per scope); a successful login clears only the
     \draw[flowdanger] (thr) -- (no);
     \draw[flowdanger] (ver.south) |- (no.east);
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Login pipeline. Every rejection path converges on uniform responses; timing is equalized by the dummy-hash verify.}
 \label{fig:sec_loginflow}
 \end{figure}
@@ -106,7 +108,7 @@ Each failure writes two rows (one per scope); a successful login clears only the
 \subsection{Mask Algebra}
 \label{sec:sec_mask}
 
-EIMS implements RBAC as bitmask evaluation rather than role-name comparison. Each role is a single bit; a user's \texttt{role\_mask} is the bitwise OR of their roles; a permission check is a bitwise test. The role lattice is:
+EIMS implements RBAC as bitmask evaluation rather than role-name comparison. Each role is a single bit; a user's \cid{role\_mask} is the bitwise OR of their roles; a permission check is a bitwise test. The role lattice is:
 
 \begin{center}
 \small
@@ -114,41 +116,42 @@ EIMS implements RBAC as bitmask evaluation rather than role-name comparison. Eac
 \toprule
 \textbf{Bit} & \textbf{Constant} & \textbf{Value} & \textbf{Scope} \\
 \midrule
-0 & \texttt{ROLE\_SUPERADMIN} & $1$  & Cross-tenant platform governance \\
-1 & \texttt{ROLE\_ADMIN}       & $2$  & Tenant administration \\
-2 & \texttt{ROLE\_USER}        & $4$  & Standard staff member \\
-3 & \texttt{ROLE\_FRONTOFHOUSE}& $8$  & Floor operations \\
-4 & \texttt{ROLE\_KITCHEN}     & $16$ & Kitchen \& inventory \\
-5 & \texttt{ROLE\_CUSTOMER}    & $32$ & Customer portal \\
+0 & \cid{ROLE\_SUPERADMIN} & $1$  & Cross-tenant platform governance \\
+1 & \cid{ROLE\_ADMIN}       & $2$  & Tenant administration \\
+2 & \cid{ROLE\_USER}        & $4$  & Standard staff member \\
+3 & \cid{ROLE\_FRONTOFHOUSE}& $8$  & Floor operations \\
+4 & \cid{ROLE\_KITCHEN}     & $16$ & Kitchen \& inventory \\
+5 & \cid{ROLE\_CUSTOMER}    & $32$ & Customer portal \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-A user holding bits $\{\text{ADMIN}, \text{FRONTOFHOUSE}\}$ has mask $2 \lor 8 = 10$. Permission checks compose naturally: \texttt{checkPermission(10, ROLE\_ADMIN)} tests $(10 \mathbin{\&} 2) = 2$, true.
+A user holding bits $\{\text{ADMIN}, \text{FRONTOFHOUSE}\}$ has mask $2 \lor 8 = 10$. Permission checks compose naturally: \cid{checkPermission(10, ROLE\_ADMIN)} tests $(10 \mathbin{\&} 2) = 2$, true.
 
 \subsection{Permission Evaluation}
 \label{sec:sec_eval}
 
-\texttt{RoleMiddleware::checkPermission(\$userMask, \$requiredMask)} implements:
+\cid{RoleMiddleware::checkPermission(\$userMask, \$requiredMask)} implements:
 \[
 \text{permit}(u, r) \;=\;
 \begin{cases}
-\texttt{true} & \text{if } (u \mathbin{\&} 1) = 1 \quad\text{(SuperAdmin bypass)}\\[2pt]
+\cid{true} & \text{if } (u \mathbin{\&} 1) = 1 \quad\text{(SuperAdmin bypass)}\\[2pt]
 (u \mathbin{\&} r) = r & \text{otherwise}
 \end{cases}
 \]
 
-Two subtleties deserve comment. First, the SuperAdmin bypass is checked \emph{first} and unconditionally: bit~0 is a deliberate skeleton key for platform operators, audited separately through \texttt{audit\_logs}. Second, the check is \emph{mask containment}, not equality: a user with mask 10 satisfies a requirement of 2 because they hold the Admin bit among others. This is what makes roles composable --- a host who is also a floor manager needs no bespoke ``HostManager'' role.
+Two subtleties deserve comment. First, the SuperAdmin bypass is checked \emph{first} and unconditionally: bit~0 is a deliberate skeleton key for platform operators, audited separately through \cid{audit\_logs}. Second, the check is \emph{mask containment}, not equality: a user with mask 10 satisfies a requirement of 2 because they hold the Admin bit among others. This is what makes roles composable --- a host who is also a floor manager needs no bespoke ``HostManager'' role.
 
-\texttt{checkAnyPermission()} extends the same algebra to disjunctive requirements (``Admin OR FrontOfHouse''), again with SuperAdmin short-circuit. \texttt{RoleMiddleware::handle()} wraps evaluation in the request path: it calls \texttt{AuthMiddleware::handle()} first (authentication precedes authorization --- no checking permissions for anonymous callers), reads \texttt{role\_mask} from the session, and on denial emits HTTP 403 as JSON for API clients or the styled 403 view for browsers. Denial terminates the request; there is no fall-through to the controller.
+\cid{checkAnyPermission()} extends the same algebra to disjunctive requirements (``Admin OR FrontOfHouse''), again with SuperAdmin short-circuit. \cid{RoleMiddleware::handle()} wraps evaluation in the request path: it calls \cid{AuthMiddleware::handle()} first (authentication precedes authorization --- no checking permissions for anonymous callers), reads \cid{role\_mask} from the session, and on denial emits HTTP 403 as JSON for API clients or the styled 403 view for browsers. Denial terminates the request; there is no fall-through to the controller.
 
 \subsection{Why Bitmask over Role Tables}
 \label{sec:sec_why_bitmask}
 
-A normalized \texttt{user\_roles} join table with per-request joins is the textbook RBAC design \parencite{sandhu1996role, sandhu2000nist}. We chose bitmask evaluation for three reasons: (1)~\textbf{O(1) cost} --- permission checks are two CPU instructions, no query, no cache layer; at host-console request rates this is irrelevant but free; (2)~\textbf{session locality} --- the mask travels in the session, so authorization survives database unavailability in fallback mode (a degraded SQLite store still enforces roles correctly); (3)~\textbf{simplicity of audit} --- a single integer column is trivially loggable and diffable. The cost is real and we state it: adding a role requires allocating a new bit and updating the constant registry, and masks wider than 32 roles would require \texttt{BIGINT} --- currently we use 6 of 32 bits. For this system's role lattice, the trade is clearly correct.
+A normalized \cid{user\_roles} join table with per-request joins is the textbook RBAC design \parencite{sandhu1996role, sandhu2000nist}. We chose bitmask evaluation for three reasons: (1)~\textbf{O(1) cost} --- permission checks are two CPU instructions, no query, no cache layer; at host-console request rates this is irrelevant but free; (2)~\textbf{session locality} --- the mask travels in the session, so authorization survives database unavailability in fallback mode (a degraded SQLite store still enforces roles correctly); (3)~\textbf{simplicity of audit} --- a single integer column is trivially loggable and diffable. The cost is real and we state it: adding a role requires allocating a new bit and updating the constant registry, and masks wider than 32 roles would require \cid{BIGINT} --- currently we use 6 of 32 bits. For this system's role lattice, the trade is clearly correct.
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[every node/.style={font=\scriptsize}]
     % bit cells for user mask example = ADMIN|FOH|KITCHEN = 2+8+16=26
     \def\cellw{0.62}
@@ -166,9 +169,10 @@ A normalized \texttt{user\_roles} join table with per-request joins is the textb
         \draw[slateGray] (\x,0) rectangle ++(\cellw-0.06,0.7);
         \node[font=\tiny, below=0.12cm] at ({\x+\cellw/2-0.03},0) {\name};
     }
-    \node[lbl, above=0.45cm of {(0.5*\cellw,0.7)}] {Example user mask: Admin $+$ FOH $+$ Kitchen $=$ 26};
-    \node[lbl, right=0.4cm of {(5*\cellw+\cellw,0.35)}] {unused bits};
+    \node[lbl] at ({0.5*\cellw},1.15) {Example user mask: Admin $+$ FOH $+$ Kitchen $=$ 26};
+    \node[lbl] at ({6*\cellw+0.4},0.35) {unused bits};
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Bitmask RBAC visualization. Each role is one bit; composite users hold multiple bits; permission checks are bitwise containment tests.}
 \label{fig:sec_bitmask}
 \end{figure}
@@ -176,22 +180,23 @@ A normalized \texttt{user\_roles} join table with per-request joins is the textb
 \section{CSRF, CSP, and Output Safety}
 \label{sec:sec_csrf}
 
-\texttt{Session::csrfToken()} lazily issues a 128-bit random token (\texttt{bin2hex(random\_bytes(32))}) stored in \texttt{\$\_SESSION['\_csrf']}; \texttt{csrfField()} renders it into every POST form; \texttt{verifyCsrf()} compares submitted vs.\ expected with \texttt{hash\_equals()} --- constant-time, so token-guessing attacks cannot exploit comparison timing. SameSite=Strict cookies provide a second, independent CSRF layer: even a forged cross-site POST would not carry the session cookie. This is the double-submit-plus-cookie-binding pattern recommended by OWASP \parencite{owasp-csrf}.
+\cid{Session::csrfToken()} lazily issues a 128-bit random token (\cid{bin2hex(random\_bytes(32))}) stored in \cid{\$\_SESSION['\_csrf']}; \cid{csrfField()} renders it into every POST form; \cid{verifyCsrf()} compares submitted vs.\ expected with \cid{hash\_equals()} --- constant-time, so token-guessing attacks cannot exploit comparison timing. SameSite=Strict cookies provide a second, independent CSRF layer: even a forged cross-site POST would not carry the session cookie. This is the double-submit-plus-cookie-binding pattern recommended by OWASP \parencite{owasp-csrf}.
 
-On the output side, the CSP header set of \cref{lst:arch_headers} permits only same-origin script, style, font, and image sources (with \texttt{data:} images for inline SVG icons), forbids framing entirely, and disables plugins. Combined with server-side escaping in views and \texttt{htmlspecialchars()} on all interpolated values, the XSS surface is reduced to CSP-compliant self-XSS at worst.
+On the output side, the CSP header set of \cref{lst:arch_headers} permits only same-origin script, style, font, and image sources (with \cid{data:} images for inline SVG icons), forbids framing entirely, and disables plugins. Combined with server-side escaping in views and \cid{htmlspecialchars()} on all interpolated values, the XSS surface is reduced to CSP-compliant self-XSS at worst.
 
 \section{Audit Trail}
 \label{sec:sec_audit}
 
-Every authentication event (login success/failure context, logout) and every administrative mutation writes an \texttt{audit\_logs} row: UUID id, \texttt{tenant\_id}, \texttt{user\_id}, action verb (\texttt{AUTH\_LOGIN}, \texttt{AUTH\_LOGOUT}, entity mutations), entity type and id, human-readable details, client IP, and UTC timestamp. The table is append-only by policy --- the only deletes are tenant-cascade lifecycle events, and the \texttt{RESTRICT} patterns elsewhere protect referential meaning. For RA~10173 purposes, the audit trail supplies the accountability and record-of-processing evidence the Data Privacy Act expects of information controllers \parencite{ra10173}.
+Every authentication event (login success/failure context, logout) and every administrative mutation writes an \cid{audit\_logs} row: UUID id, \cid{tenant\_id}, \cid{user\_id}, action verb (\cid{AUTH\_LOGIN}, \cid{AUTH\_LOGOUT}, entity mutations), entity type and id, human-readable details, client IP, and UTC timestamp. The table is append-only by policy --- the only deletes are tenant-cascade lifecycle events, and the \cid{RESTRICT} patterns elsewhere protect referential meaning. For RA~10173 purposes, the audit trail supplies the accountability and record-of-processing evidence the Data Privacy Act expects of information controllers \parencite{ra10173}.
 
 \section{Error Handling as a Security Control}
 \label{sec:sec_errorkernel}
 
-\texttt{ErrorHandler::register()} installs global exception, error, and shutdown handlers that intercept every runtime disruption --- including the deliberate \texttt{/diagnostics/sabotage} fault used to verify the shield. Its security function is information containment: production errors render a generic error view with no stack trace, file path, SQL, or environment detail, while the full diagnostic goes to \texttt{error\_log}. A system that leaks \texttt{PDOException} messages to the browser hands attackers schema and path intelligence for free; EIMS does not. Parse-level disruptions are likewise intercepted so a malformed request cannot produce a white screen of death or partial output.
+\cid{ErrorHandler::register()} installs global exception, error, and shutdown handlers that intercept every runtime disruption --- including the deliberate \cid{/diagnostics/sabotage} fault used to verify the shield. Its security function is information containment: production errors render a generic error view with no stack trace, file path, SQL, or environment detail, while the full diagnostic goes to \cid{error\_log}. A system that leaks \cid{PDOException} messages to the browser hands attackers schema and path intelligence for free; EIMS does not. Parse-level disruptions are likewise intercepted so a malformed request cannot produce a white screen of death or partial output.
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=0.7cm, every node/.style={font=\scriptsize}]
     \node[ent, text width=2.8cm, fill=accentBlue!8, draw=accentBlue] (l1) {\textbf{Layer 1: Edge}\\CSP, XFO, nosniff,\\Referrer-Policy};
     \node[ent, text width=2.8cm, below=of l1, fill=cvsuGreen!8, draw=cvsuGreen] (l2) {\textbf{Layer 2: Session}\\HttpOnly, SameSite=Strict,\\Secure, regenerate-on-login};
@@ -203,6 +208,7 @@ Every authentication event (login success/failure context, logout) and every adm
     \draw[flow] (l3) -- (l4);
     \draw[flow] (l4) -- (l5);
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Defense-in-depth layering. An attacker must defeat every layer independently; no single control is load-bearing alone.}
 \label{fig:sec_defense}
 \end{figure}
@@ -214,7 +220,7 @@ We close with what the kernel does \emph{not} yet do, because a security chapter
 
 \begin{itemize}
     \item \textbf{No MFA.} Authentication is single-factor. NIST 800-63B anticipates this for the assurance level we target, but it is the largest honest gap.
-    \item \textbf{No distributed rate-limit state.} \texttt{login\_attempts} is per-deployment; an attacker rotating across instances would see multiplied budgets. Acceptable for single-node deployment.
+    \item \textbf{No distributed rate-limit state.} \cid{login\_attempts} is per-deployment; an attacker rotating across instances would see multiplied budgets. Acceptable for single-node deployment.
     \item \textbf{CSRF is per-session, not per-form-nonce.} Token rotation happens on login, not per request; SameSite=Strict compensates.
     \item \textbf{No automated secret scanning in CI beyond review.} Secrets live in environment variables, never in the repo --- enforced by policy and the clean-room audit, not by tooling.
     \item \textbf{bcrypt cost 10 is adequate, not maximal.} Raising to 12 is a one-line change; we chose 10 to keep login latency imperceptible on the lab hardware.

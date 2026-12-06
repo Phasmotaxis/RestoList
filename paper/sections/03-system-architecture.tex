@@ -9,14 +9,15 @@ EIMS adopts a layered, framework-free Model-View-Controller architecture impleme
 The system is organized into four cooperating layers, shown in \cref{fig:arch_layers}:
 
 \begin{enumerate}
-    \item \textbf{Edge layer} --- \texttt{src/public/index.php}: the single HTTP entry point. It registers security headers, instantiates the router, and dispatches requests.
-    \item \textbf{Middleware layer} --- \texttt{AuthMiddleware}, \texttt{RoleMiddleware}: gate requests by authentication state and bitmask permission before any controller executes.
-    \item \textbf{Application layer} --- controllers (one per feature vertical) and services (\texttt{TableAllocator}, ledger services, feature flags).
-    \item \textbf{Persistence layer} --- \texttt{App\textbackslash Core\textbackslash Database}: the sole gateway to storage, abstracting MySQL 8.0 and SQLite3 behind one PDO contract.
+    \item \textbf{Edge layer} --- \cid{src/public/index.php}: the single HTTP entry point. It registers security headers, instantiates the router, and dispatches requests.
+    \item \textbf{Middleware layer} --- \cid{AuthMiddleware}, \cid{RoleMiddleware}: gate requests by authentication state and bitmask permission before any controller executes.
+    \item \textbf{Application layer} --- controllers (one per feature vertical) and services (\cid{TableAllocator}, ledger services, feature flags).
+    \item \textbf{Persistence layer} --- \cid{App\textbackslash Core\textbackslash Database}: the sole gateway to storage, abstracting MySQL 8.0 and SQLite3 behind one PDO contract.
 \end{enumerate}
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[
     layer/.style={rectangle, draw=primaryNavy, rounded corners=3pt, minimum width=11cm,
                   minimum height=1.5cm, align=center, font=\small},
@@ -24,19 +25,19 @@ The system is organized into four cooperating layers, shown in \cref{fig:arch_la
 ]
     \node[layer, fill=accentBlue!8] (edge) {
     \textbf{Edge Layer}\\[1pt]
-    \texttt{index.php} --- security headers, route registry, dispatcher};
+    \cid{index.php} --- security headers, route registry, dispatcher};
 
     \node[layer, fill=cvsuGreen!8, below=0.55cm of edge] (mw) {
     \textbf{Middleware Layer}\\[1pt]
-    \texttt{AuthMiddleware} \,$\cdot$\, \texttt{RoleMiddleware} \,$\cdot$\, \texttt{Session::verifyCsrf()}};
+    \cid{AuthMiddleware} \,$\cdot$\, \cid{RoleMiddleware} \,$\cdot$\, \cid{Session::verifyCsrf()}};
 
     \node[layer, fill=accentViolet!8, below=0.55cm of mw] (app) {
     \textbf{Application Layer}\\[1pt]
-    Controllers (25+) \,$\cdot$\, Services: \texttt{TableAllocator}, \texttt{DepositLedgerService}, \texttt{LoyaltyLedgerService}, \texttt{StockLedgerService}};
+    Controllers (25+) \,$\cdot$\, Services: \cid{TableAllocator}, \cid{DepositLedgerService}, \cid{LoyaltyLedgerService}, \cid{StockLedgerService}};
 
     \node[layer, fill=warningAmber!10, below=0.55cm of app] (db) {
     \textbf{Persistence Layer}\\[1pt]
-    \texttt{App\textbackslash Core\textbackslash Database} --- MySQL 8.0 primary \,$\vert$\, SQLite3 fallback};
+    \cid{App\textbackslash Core\textbackslash Database} --- MySQL 8.0 primary \,$\vert$\, SQLite3 fallback};
 
     \draw[flow] (edge) -- (mw);
     \draw[flow] (mw) -- (app);
@@ -46,12 +47,13 @@ The system is organized into four cooperating layers, shown in \cref{fig:arch_la
     \node[sub, right=0.35cm of app, anchor=west] {business logic};
     \node[sub, right=0.35cm of db, anchor=west] {PDO contract};
 \end{tikzpicture}
+\end{adjustbox}
 \caption{EIMS layered architecture. Every request descends through the same four layers; no controller touches PDO directly.}
 \label{fig:arch_layers}
 \end{figure}
 
 \begin{invariantbox}[title={Engineering Invariant: Single Persistence Gateway}]
-No class outside \texttt{App\textbackslash Core\textbackslash Database} may instantiate a PDO connection or embed driver-specific SQL. Every query flows through \texttt{Database::executeQuery()} or a service that does. This is what makes the MySQL$\leftrightarrow$SQLite failover transparent: swap the driver and the application layer cannot tell.
+No class outside \cid{App\textbackslash Core\textbackslash Database} may instantiate a PDO connection or embed driver-specific SQL. Every query flows through \cid{Database::executeQuery()} or a service that does. This is what makes the MySQL$\leftrightarrow$SQLite failover transparent: swap the driver and the application layer cannot tell.
 \end{invariantbox}
 
 \section{Request Lifecycle}
@@ -61,6 +63,7 @@ Every HTTP request traverses an identical lifecycle, illustrated in \cref{fig:ar
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=0.5cm, every node/.style={font=\scriptsize}]
     \node[entroot, text width=2.2cm] (req) {HTTP Request};
     \node[ent, text width=2.6cm, right=1.3cm of req] (hdr) {1.~Security headers\\(CSP, XFO, nosniff)};
@@ -75,11 +78,12 @@ Every HTTP request traverses an identical lifecycle, illustrated in \cref{fig:ar
     \node[font=\tiny\color{dangerRed}, below=0.25cm of mw] {403 / 401 / 429 on failure};
     \node[font=\tiny\color{slateGray}, below=0.25cm of svc] {422 on guard violation};
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Uniform request lifecycle. Security decisions occur before controller dispatch; persistence errors surface as structured status codes, not stack traces.}
 \label{fig:arch_lifecycle}
 \end{figure}
 
-The edge file \texttt{src/public/index.php} performs three duties before routing: it registers the \texttt{ErrorHandler} defense kernel (\cref{sec:sec_errorkernel}), emits the strict header set shown in \cref{lst:arch_headers}, and builds the \texttt{Router} with the full route registry. Route registration itself is declarative and greppable --- a reviewer can audit the entire attack surface of the application by reading one file.
+The edge file \cid{src/public/index.php} performs three duties before routing: it registers the \cid{ErrorHandler} defense kernel (\cref{sec:sec_errorkernel}), emits the strict header set shown in \cref{lst:arch_headers}, and builds the \cid{Router} with the full route registry. Route registration itself is declarative and greppable --- a reviewer can audit the entire attack surface of the application by reading one file.
 
 \begin{lstlisting}[language=PHPStrict, caption={Security headers emitted on every response in \texttt{index.php}. The CSP forbids inline script and style, all external origins, and framing.}, label={lst:arch_headers}]
 header("Content-Security-Policy: default-src 'self'; script-src 'self';
@@ -97,13 +101,13 @@ header('Referrer-Policy: same-origin');
 \subsection{Connection Contract}
 \label{sec:arch_db_contract}
 
-\texttt{App\textbackslash Core\textbackslash Database} is a static singleton managing one PDO instance. Its contract, distilled from the implementation, is:
+\cid{App\textbackslash Core\textbackslash Database} is a static singleton managing one PDO instance. Its contract, distilled from the implementation, is:
 
 \begin{itemize}
-    \item \textbf{Primary path:} when \texttt{DB\_CONNECTION=mysql}, connect to MySQL 8.0 with \texttt{ERRMODE\_EXCEPTION}, \texttt{FETCH\_ASSOC}, \texttt{EMULATE\_PREPARES = false} (native server-side prepares --- real protection against SQL injection), and a 2-second \texttt{ATTR\_TIMEOUT} so a hung daemon fails fast into fallback.
-    \item \textbf{Fallback path:} on any \texttt{PDOException} during primary connect, or when \texttt{DB\_CONNECTION=sqlite}, initialize SQLite3 at \texttt{DB\_SQLITE\_PATH} (default \texttt{/var/www/html/storage/fallback.sqlite}), auto-creating the directory and bootstrapping the full schema from \texttt{database/dcit24\_resto\_erp.sql} on first use.
-    \item \textbf{Runtime awareness:} the fallback sets \texttt{DB\_FALLBACK\_ACTIVE=true} in both \texttt{putenv()} and \texttt{\$\_ENV}, and \texttt{/health} reports \texttt{driver} and \texttt{fallback\_active} so operators and tests can observe degraded mode programmatically.
-    \item \textbf{Schema portability:} the SQLite bootstrap strips MySQL-only statements (\texttt{FOREIGN\_KEY\_CHECKS}, \texttt{AUTO\_INCREMENT} $\to$ \texttt{AUTOINCREMENT}) and splits the master DDL from the seed dataset so tests get clean tables.
+    \item \textbf{Primary path:} when \cid{DB\_CONNECTION=mysql}, connect to MySQL 8.0 with \cid{ERRMODE\_EXCEPTION}, \cid{FETCH\_ASSOC}, \cid{EMULATE\_PREPARES = false} (native server-side prepares --- real protection against SQL injection), and a 2-second \cid{ATTR\_TIMEOUT} so a hung daemon fails fast into fallback.
+    \item \textbf{Fallback path:} on any \cid{PDOException} during primary connect, or when \cid{DB\_CONNECTION=sqlite}, initialize SQLite3 at \cid{DB\_SQLITE\_PATH} (default \cid{/var/www/html/storage/fallback.sqlite}), auto-creating the directory and bootstrapping the full schema from \cid{database/dcit24\_resto\_erp.sql} on first use.
+    \item \textbf{Runtime awareness:} the fallback sets \cid{DB\_FALLBACK\_ACTIVE=true} in both \cid{putenv()} and \cid{\$\_ENV}, and \cid{/health} reports \cid{driver} and \cid{fallback\_active} so operators and tests can observe degraded mode programmatically.
+    \item \textbf{Schema portability:} the SQLite bootstrap strips MySQL-only statements (\cid{FOREIGN\_KEY\_CHECKS}, \cid{AUTO\_INCREMENT} $\to$ \cid{AUTOINCREMENT}) and splits the master DDL from the seed dataset so tests get clean tables.
 \end{itemize}
 
 \subsection{Failover State Machine}
@@ -113,16 +117,18 @@ The failover logic is a two-state machine with a one-way transition per process 
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=2.6cm, every node/.style={font=\small}]
     \node[entroot, text width=3cm] (init) {Cold start};
-    \node[ent, text width=3.2cm, right=of init, fill=cvsuGreen!10, draw=cvsuGreen] (mysql) {MySQL primary\\(\texttt{DB\_FALLBACK\_ACTIVE=false})};
-    \node[ent, text width=3.2cm, right=of mysql, fill=warningAmber!12, draw=warningAmber] (sqlite) {SQLite3 fallback\\(\texttt{DB\_FALLBACK\_ACTIVE=true})};
-    \node[ent, draw=dangerRed, text width=3cm, below=of mysql] (err) {\texttt{PDOException}\\on connect};
-    \draw[flow] (init) -- node[lbl, above]{\texttt{DB\_CONNECTION=mysql}} (mysql);
+    \node[ent, text width=3.2cm, right=of init, fill=cvsuGreen!10, draw=cvsuGreen] (mysql) {MySQL primary\\(\cid{DB\_FALLBACK\_ACTIVE=false})};
+    \node[ent, text width=3.2cm, right=of mysql, fill=warningAmber!12, draw=warningAmber] (sqlite) {SQLite3 fallback\\(\cid{DB\_FALLBACK\_ACTIVE=true})};
+    \node[ent, draw=dangerRed, text width=3cm, below=of mysql] (err) {\cid{PDOException}\\on connect};
+    \draw[flow] (init) -- node[lbl, above]{\cid{DB\_CONNECTION=mysql}} (mysql);
     \draw[flow] (mysql) -- node[lbl, above]{connect fails} (err);
     \draw[flowdanger] (err.east) -| (sqlite.north);
-    \draw[flow] (init.south) |- node[lbl, pos=0.25, below]{\texttt{DB\_CONNECTION=sqlite}} (sqlite.south);
+    \draw[flow] (init.south) |- node[lbl, pos=0.25, below]{\cid{DB\_CONNECTION=sqlite}} (sqlite.south);
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Database failover state machine. The transition to fallback is automatic and logged; return to primary requires process restart (deliberate scope boundary).}
 \label{fig:arch_failover}
 \end{figure}
@@ -140,12 +146,12 @@ self::$pdo = new PDO($dsn, $user, $pass, [
 
 \subsection{ANSI-SQL Portability Rules}
 \label{sec:arch_ansi}
-Because two engines must execute the same schema and queries, we enforce a portability contract: no MySQL-only functions in shared paths, \texttt{INSERT OR IGNORE} replaced by portable patterns where needed, boolean columns as \texttt{INTEGER}/\texttt{BOOLEAN} with $1/0$ semantics, and UUIDv4 \texttt{VARCHAR(36)} keys instead of engine-specific auto-increment for domain entities (the few auto-increment columns, e.g.\ \texttt{login\_attempts.id}, are engine-branching DDL handled inside the bootstrap). Where engines genuinely diverge --- row locking --- the divergence is isolated to \texttt{TableAllocator} and documented in \cref{chap:concurrency}.
+Because two engines must execute the same schema and queries, we enforce a portability contract: no MySQL-only functions in shared paths, \cid{INSERT OR IGNORE} replaced by portable patterns where needed, boolean columns as \cid{INTEGER}/\cid{BOOLEAN} with $1/0$ semantics, and UUIDv4 \cid{VARCHAR(36)} keys instead of engine-specific auto-increment for domain entities (the few auto-increment columns, e.g.\ \cid{login\_attempts.id}, are engine-branching DDL handled inside the bootstrap). Where engines genuinely diverge --- row locking --- the divergence is isolated to \cid{TableAllocator} and documented in \cref{chap:concurrency}.
 
 \section{Concurrency Architecture: Driver-Aware Locking}
 \label{sec:arch_concurrency}
 
-Reservation correctness cannot be expressed portably in SQL because the two engines disagree on locking semantics. MySQL 8.0/InnoDB supports row-level \texttt{SELECT ... FOR UPDATE} within a transaction; SQLite3 serializes writers at the database level, where \texttt{BEGIN IMMEDIATE} acquires the write lock up front. EIMS therefore branches on driver identity at exactly one place --- \texttt{TableAllocator::allocateReservation()} --- and treats the difference as an implementation detail of Layer~1 locking (\cref{sec:cc_two_layer}). The schema-level guarantee (the composite unique key) is identical on both engines, which is what makes the proof in \cref{chap:concurrency} driver-independent.
+Reservation correctness cannot be expressed portably in SQL because the two engines disagree on locking semantics. MySQL 8.0/InnoDB supports row-level \cid{SELECT ... FOR UPDATE} within a transaction; SQLite3 serializes writers at the database level, where \cid{BEGIN IMMEDIATE} acquires the write lock up front. EIMS therefore branches on driver identity at exactly one place --- \cid{TableAllocator::allocateReservation()} --- and treats the difference as an implementation detail of Layer~1 locking (\cref{sec:cc_two_layer}). The schema-level guarantee (the composite unique key) is identical on both engines, which is what makes the proof in \cref{chap:concurrency} driver-independent.
 
 \section{Component Catalog}
 \label{sec:arch_components}
@@ -157,22 +163,22 @@ Table~\ref{tab:arch_components} catalogs the core classes. The catalog is intent
 \caption{Core Component Catalog}
 \label{tab:arch_components}
 \small
-\begin{tabularx}{\textwidth}{l l X}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Class} & \textbf{Layer} & \textbf{Responsibility} \\
 \midrule
-\texttt{Router} & Edge & Method+path dispatch, \texttt{:param} extraction, 404 handling \\
-\texttt{Request} / \texttt{Response} & Edge & HTTP abstraction: body parsing, headers, JSON, redirects, status codes \\
-\texttt{Session} & Edge & Hardened session lifecycle, CSRF token issue/verify, ID regeneration \\
-\texttt{AuthMiddleware} & Middleware & Authentication gate; uniform redirect to \texttt{/login} \\
-\texttt{RoleMiddleware} & Middleware & Bitmask permission evaluation, 403 enforcement, JSON/HTML split \\
-\texttt{Validator} & App & Input validation primitives shared by controllers \\
-\texttt{ListQuery} & App & Allowlisted sort/filter/pagination for admin grids \\
-\texttt{Audit} / \texttt{AuditLogger} & App & Append-only audit trail writes \\
-\texttt{ErrorHandler} & Edge & Global exception/parse-error shield; sabotage interception \\
-\texttt{Database} & Persistence & Dual-driver PDO singleton, failover, schema bootstrap \\
-\texttt{Config} & App & Environment-driven configuration with safe defaults \\
-\texttt{LoginThrottle} & App & Dual-scope (IP + email) sliding-window brute-force defense \\
+\cid{Router} & Edge & Method+path dispatch, \cid{:param} extraction, 404 handling \\
+\cid{Request} / \cid{Response} & Edge & HTTP abstraction: body parsing, headers, JSON, redirects, status codes \\
+\cid{Session} & Edge & Hardened session lifecycle, CSRF token issue/verify, ID regeneration \\
+\cid{AuthMiddleware} & Middleware & Authentication gate; uniform redirect to \cid{/login} \\
+\cid{RoleMiddleware} & Middleware & Bitmask permission evaluation, 403 enforcement, JSON/HTML split \\
+\cid{Validator} & App & Input validation primitives shared by controllers \\
+\cid{ListQuery} & App & Allowlisted sort/filter/pagination for admin grids \\
+\cid{Audit} / \cid{AuditLogger} & App & Append-only audit trail writes \\
+\cid{ErrorHandler} & Edge & Global exception/parse-error shield; sabotage interception \\
+\cid{Database} & Persistence & Dual-driver PDO singleton, failover, schema bootstrap \\
+\cid{Config} & App & Environment-driven configuration with safe defaults \\
+\cid{LoginThrottle} & App & Dual-scope (IP + email) sliding-window brute-force defense \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -184,17 +190,19 @@ EIMS deploys as a standard PHP 8.3 application behind any PSR-7-compatible or bu
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=1.0cm and 1.4cm, every node/.style={font=\scriptsize}]
     \node[ent, text width=2.4cm] (client) {Browser /\\Client};
-    \node[entroot, text width=3.0cm, right=of client] (php) {PHP 8.3\\\texttt{index.php}};
+    \node[entroot, text width=3.0cm, right=of client] (php) {PHP 8.3\\\cid{index.php}};
     \node[ent, text width=2.6cm, above right=1.0cm and 1.2cm of php, draw=cvsuGreen] (mysql) {MySQL 8.0\\(primary)};
     \node[ent, text width=2.6cm, below right=1.0cm and 1.2cm of php, draw=warningAmber] (lite) {SQLite3 file\\(fallback)};
-    \node[ent, text width=2.4cm, right=1.4cm of php] (disk) {\texttt{storage/}\\assets \& sessions};
+    \node[ent, text width=2.4cm, right=1.4cm of php] (disk) {\cid{storage/}\\assets \& sessions};
     \draw[flow] (client) -- (php);
     \draw[flowaccent] (php) -- node[lbl, above left]{primary} (mysql);
     \draw[flow] (php) -- node[lbl, below left]{fallback} (lite);
     \draw[flow] (php) -- (disk);
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Deployment topology. In the minimal mode the MySQL node is simply absent; \texttt{DB\_CONNECTION=sqlite} selects the file-backed store directly.}
 \label{fig:arch_deployment}
 \end{figure}
@@ -213,21 +221,21 @@ We record the pivotal decisions in ADR form --- context, decision, alternatives,
 
 \begin{adrbox}[title={ADR-002: Dual-Driver PDO with SQLite3 Fallback}]
 \textbf{Context.} Evaluation and demonstration environments suffer routine database-daemon failures; total outage is unacceptable.
-\textbf{Decision.} Abstract all persistence behind \texttt{Database} with automatic MySQL$\to$SQLite3 failover and schema bootstrap.
+\textbf{Decision.} Abstract all persistence behind \cid{Database} with automatic MySQL$\to$SQLite3 failover and schema bootstrap.
 \textbf{Alternatives.} External queue/retry layer (rejected: new infrastructure dependency); read replicas (rejected: out of scope, no divergence handling).
-\textbf{Consequences.} Degraded mode is first-class; the \texttt{/health} endpoint exposes driver truth; divergence between stores is bounded by process lifetime.
+\textbf{Consequences.} Degraded mode is first-class; the \cid{/health} endpoint exposes driver truth; divergence between stores is bounded by process lifetime.
 \end{adrbox}
 
 \begin{adrbox}[title={ADR-004/ADR-008: Zero Inline Styles, Strict CSP}]
 \textbf{Context.} Inline styles and remote assets defeat CSP and expand XSS surface.
-\textbf{Decision.} Semantic CSS custom properties only; \texttt{style-src 'self'}, \texttt{script-src 'self'}, no \texttt{'unsafe-inline'} anywhere.
+\textbf{Decision.} Semantic CSS custom properties only; \cid{style-src 'self'}, \cid{script-src 'self'}, no \cid{'unsafe-inline'} anywhere.
 \textbf{Alternatives.} Utility CSS frameworks (rejected: violate zero-dependency and air-gap invariants).
 \textbf{Consequences.} The view layer is fully auditable; CSP is maximal-strength; restyling requires discipline.
 \end{adrbox}
 
 \begin{adrbox}[title={ADR-010: 15-Minute Slot Discretization}]
 \textbf{Context.} Continuous timestamp ranges cannot be cheaply constrained against overlap races at the storage layer.
-\textbf{Decision.} Snap all reservation bounds to 15-minute UTC buckets and enforce occupancy via \texttt{UNIQUE(org\_id, table\_id, slot\_start\_utc)}.
+\textbf{Decision.} Snap all reservation bounds to 15-minute UTC buckets and enforce occupancy via \cid{UNIQUE(org\_id, table\_id, slot\_start\_utc)}.
 \textbf{Alternatives.} GiST/exclusion constraints (rejected: not portable across MySQL and SQLite); application-only checks (rejected: race-prone, as \cref{chap:concurrency} proves).
 \textbf{Consequences.} Double-booking becomes a storage-engine constraint violation; granularity is 15 minutes, which matches real hospitality seating practice.
 \end{adrbox}

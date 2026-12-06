@@ -6,14 +6,14 @@
 The Enterprise Information Management System (EIMS) provides native multi-tenancy engineered according to the Shared Database, Shared Schema architectural pattern \parencite{chong2006multi, bezemer2010multitenant}. Multiple commercial restaurant organizations operate within a single deployment instance while maintaining absolute logical data isolation.
 
 \subsection{Subdomain Dispatch Architecture}
-Tenant identification is executed deterministically during early request bootstrapping within the Front Controller (\texttt{src/public/index.php}):
+Tenant identification is executed deterministically during early request bootstrapping within the Front Controller (\cid{src/public/index.php}):
 \begin{enumerate}
-    \item The incoming HTTP \texttt{Host} header (e.g., \texttt{hiraya-bistro.domain.local}) is inspected, and the leading subdomain slug is extracted.
-    \item The system queries the \texttt{tenants} table:
+    \item The incoming HTTP \cid{Host} header (e.g., \cid{hiraya-bistro.domain.local}) is inspected, and the leading subdomain slug is extracted.
+    \item The system queries the \cid{tenants} table:
     \begin{lstlisting}[language=SQLANSI]
     SELECT id, name, is_active FROM tenants WHERE subdomain = :subdomain LIMIT 1;
     \end{lstlisting}
-    \item If the tenant is active (\texttt{is\_active = 1}), its UUID is stored in the request context and session as the active \texttt{org\_id}.
+    \item If the tenant is active (\cid{is\_active = 1}), its UUID is stored in the request context and session as the active \cid{org\_id}.
     \item If the subdomain does not match any registered tenant or the tenant is marked as suspended, the request pipeline halts immediately, emitting an HTTP 404 Not Found or HTTP 403 Forbidden error response before executing any controller logic.
     \item In local offline testing or XAMPP environments where local DNS wildcards are unavailable, tenant switching is supported via session parameters, enabling seamless multi-tenant evaluation on localhost.
 \end{enumerate}
@@ -23,7 +23,7 @@ To eliminate Insecure Direct Object Reference (IDOR) vulnerabilities, every data
 \begin{lstlisting}[language=SQLANSI]
 SELECT * FROM dining_tables WHERE org_id = :org_id AND archived_at IS NULL;
 \end{lstlisting}
-Even if a malicious user attempts to forge a primary key belonging to another organization (e.g., requesting \texttt{/api/tables/delete?id=TABLE\_BETA} while authenticated under Tenant Alpha), the composite query evaluates zero matching rows, safely returning HTTP 404 without leaking cross-tenant records.
+Even if a malicious user attempts to forge a primary key belonging to another organization (e.g., requesting \cid{/api/tables/delete?id=TABLE\_BETA} while authenticated under Tenant Alpha), the composite query evaluates zero matching rows, safely returning HTTP 404 without leaking cross-tenant records.
 
 \section{Mathematical Bitmask Role-Based Access Control}
 \label{sec:feat_rbac}
@@ -51,7 +51,7 @@ User roles represent bitwise unions (logical OR) of these atomic privileges:
 \end{align}
 
 \subsection{\texorpdfstring{$\mathcal{O}(1)$}{O(1)} Middleware Authorization Evaluation}
-Upon user authentication, the composite bitmask is stored in the secure PHP session. When an incoming request targets a protected route, \texttt{RoleMiddleware} validates access in $\mathcal{O}(1)$ CPU instruction cycles via the bitwise conjunction operator:
+Upon user authentication, the composite bitmask is stored in the secure PHP session. When an incoming request targets a protected route, \cid{RoleMiddleware} validates access in $\mathcal{O}(1)$ CPU instruction cycles via the bitwise conjunction operator:
 \begin{lstlisting}[language=PHPStrict, caption={Bitwise access evaluation in \texttt{src/app/Middleware/RoleMiddleware.php}}, label={lst:rbac_eval}]
 public function handle(Request $request, int $requiredMask): bool
 {
@@ -71,6 +71,7 @@ Restaurant dining room layouts are modeled as an interactive 12x8 two-dimensiona
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[scale=0.85]
     % Draw Grid Lines
     \draw[step=1.0cm, border, very thin] (0,0) grid (12,8);
@@ -113,20 +114,21 @@ Restaurant dining room layouts are modeled as an interactive 12x8 two-dimensiona
     \node[font=\scriptsize\bfseries] at (4,2.3) {T-04 + T-05 (Combined)};
     \node[font=\tiny] at (4,1.7) {Party of 10 Seated};
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Visual Floor Plan Grid Model across Multiple Dining Zones}
 \label{fig:floor_plan_grid}
 \end{figure}
 
 Key floor plan capabilities include:
 \begin{itemize}
-    \item \textbf{Exact Coordinate Mapping:} Each physical dining table records discrete coordinates (\texttt{x\_coord} $\in [0, 11]$, \texttt{y\_coord} $\in [0, 7]$) within \texttt{dining\_tables}, rendered natively via CSS Grid \texttt{grid-column} and \texttt{grid-row} properties without external diagramming libraries.
+    \item \textbf{Exact Coordinate Mapping:} Each physical dining table records discrete coordinates (\cid{x\_coord} $\in [0, 11]$, \cid{y\_coord} $\in [0, 7]$) within \cid{dining\_tables}, rendered natively via CSS Grid \cid{grid-column} and \cid{grid-row} properties without external diagramming libraries.
     \item \textbf{Color-Coded Dynamic Seating Status:} Real-time queries dynamically assign visual status indicators: \textbf{Available} (Vacant, ready for walk-in or booking), \textbf{Reserved} (Future booking confirmed within upcoming window), \textbf{Seated} (Guests currently dining), and \textbf{Blocked} (Archived or under maintenance).
-    \item \textbf{Combinable Table Linking:} Physical tables can declare combinability flags (\texttt{is\_combinable = 1}) and neighbor relationships, enabling front-of-house staff to merge adjacent tables into atomic seating configurations for large groups.
+    \item \textbf{Combinable Table Linking:} Physical tables can declare combinability flags (\cid{is\_combinable = 1}) and neighbor relationships, enabling front-of-house staff to merge adjacent tables into atomic seating configurations for large groups.
 \end{itemize}
 
 \section{\texorpdfstring{\texttt{TableAllocator}}{TableAllocator} Concurrency Engine}
 \label{sec:feat_table_allocator}
-At the core of EIMS is the \texttt{TableAllocator} domain service, which resolves concurrent booking contention through a two-layer transactional locking mechanism:
+At the core of EIMS is the \cid{TableAllocator} domain service, which resolves concurrent booking contention through a two-layer transactional locking mechanism:
 
 \begin{enumerate}
     \item \textbf{Layer 1: Deterministic Lexicographical Row Locking:} To eliminate deadlocks during concurrent multi-table allocation, all candidate table identifiers are ordered lexicographically:
@@ -152,11 +154,11 @@ At the core of EIMS is the \texttt{TableAllocator} domain service, which resolve
         return $slots;
     }
     \end{lstlisting}
-    The service iterates across every table in $T_{\text{sorted}}$ and every slot in the discretized set, inserting allocation rows into \texttt{reservation\_slots}:
+    The service iterates across every table in $T_{\text{sorted}}$ and every slot in the discretized set, inserting allocation rows into \cid{reservation\_slots}:
     \begin{lstlisting}[language=SQLANSI]
     INSERT INTO reservation_slots (org_id, table_id, slot_start_utc) VALUES (?, ?, ?);
     \end{lstlisting}
-    If another transaction has already acquired any slot in the requested window, the database engine raises a composite unique constraint violation (SQLState 23000 / error code 1062). \texttt{TableAllocator} catches the exception, immediately triggers an atomic transactional rollback (\texttt{\$pdo->rollBack()}), and throws a concurrency collision error.
+    If another transaction has already acquired any slot in the requested window, the database engine raises a composite unique constraint violation (SQLState 23000 / error code 1062). \cid{TableAllocator} catches the exception, immediately triggers an atomic transactional rollback (\cid{\$pdo->rollBack()}), and throws a concurrency collision error.
 \end{enumerate}
 
 \section{Real-Time Reservation Booking and Lifecycle Management}
@@ -165,19 +167,20 @@ EIMS manages reservation lifecycles through a deterministic Finite State Machine
 
 \begin{figure}[htbp]
 \centering
+\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[
     node distance=1.5cm and 1.8cm,
     state/.style={rectangle, draw=primaryNavy, fill=codebg, rounded corners, minimum width=2.4cm, minimum height=0.8cm, text centered, font=\small\bfseries},
     termstate/.style={rectangle, draw=slateGray, fill=codebg, rounded corners, minimum width=2.4cm, minimum height=0.8cm, text centered, font=\small},
     arrow/.style={-{Latex[length=2.5mm]}, thick, color=primaryNavy}
 ]
-    \node (pending) [state] {\texttt{pending}};
-    \node (confirmed) [state, right=of pending] {\texttt{confirmed}};
-    \node (seated) [state, right=of confirmed] {\texttt{seated}};
-    \node (completed) [termstate, right=of seated] {\texttt{completed}};
+    \node (pending) [state] {\cid{pending}};
+    \node (confirmed) [state, right=of pending] {\cid{confirmed}};
+    \node (seated) [state, right=of confirmed] {\cid{seated}};
+    \node (completed) [termstate, right=of seated] {\cid{completed}};
 
-    \node (cancelled) [termstate, below=of confirmed] {\texttt{cancelled}};
-    \node (noshow) [termstate, below=of seated] {\texttt{no\_show}};
+    \node (cancelled) [termstate, below=of confirmed] {\cid{cancelled}};
+    \node (noshow) [termstate, below=of seated] {\cid{no\_show}};
 
     \draw [arrow] (pending) -- node[above, font=\scriptsize] {Deposit Hold} (confirmed);
     \draw [arrow] (confirmed) -- node[above, font=\scriptsize] {Guest Check-in} (seated);
@@ -187,6 +190,7 @@ EIMS manages reservation lifecycles through a deterministic Finite State Machine
     \draw [arrow] (confirmed) -- node[right, font=\scriptsize] {Customer Cancel} (cancelled);
     \draw [arrow] (confirmed) -- node[right, font=\scriptsize] {Grace Timeout} (noshow);
 \end{tikzpicture}
+\end{adjustbox}
 \caption{Reservation State Machine Transitions and Operational Triggers}
 \label{fig:reservation_fsm}
 \end{figure}
@@ -194,26 +198,26 @@ EIMS manages reservation lifecycles through a deterministic Finite State Machine
 The booking workflow operates as follows:
 \begin{enumerate}
     \item \textbf{Patron Slot Selection:} Diners specify party size, date, and preferred dining time. Availability queries snap continuous time to 15-minute slot buckets, querying for unreserved tables whose capacity satisfies party size.
-    \item \textbf{Deposit Hold Acquisition:} If booking deposits are enabled, a temporary hold is placed on customer funds in \texttt{deposit\_ledger}, and the reservation is persisted with status \texttt{'confirmed'}.
-    \item \textbf{FOH Reception and Check-In:} When guests arrive, front-of-house staff mark the reservation as \texttt{'seated'}, transitioning the table's visual color on the 12x8 floor plan.
-    \item \textbf{Checkout and Slot Release:} Upon dining completion, the reservation transitions to \texttt{'completed'}, releasing slot locks in \texttt{reservation\_slots}, settling the deposit capture, and accruing customer loyalty reward points.
+    \item \textbf{Deposit Hold Acquisition:} If booking deposits are enabled, a temporary hold is placed on customer funds in \cid{deposit\_ledger}, and the reservation is persisted with status \cid{'confirmed'}.
+    \item \textbf{FOH Reception and Check-In:} When guests arrive, front-of-house staff mark the reservation as \cid{'seated'}, transitioning the table's visual color on the 12x8 floor plan.
+    \item \textbf{Checkout and Slot Release:} Upon dining completion, the reservation transitions to \cid{'completed'}, releasing slot locks in \cid{reservation\_slots}, settling the deposit capture, and accruing customer loyalty reward points.
 \end{enumerate}
 
 \section{Waitlist Queue Management and Auto-Promotion}
 \label{sec:feat_waitlist}
-When all physical dining tables are fully committed, prospective patrons can register on the digital FIFO waitlist queue (\texttt{waitlist\_entries}):
+When all physical dining tables are fully committed, prospective patrons can register on the digital FIFO waitlist queue (\cid{waitlist\_entries}):
 \begin{itemize}
     \item Each queue entry captures party size, preferred dining zone, customer contact details, and a sequential queue position.
-    \item \textbf{Cancellation Backfill Heuristic:} When a confirmed booking is cancelled, \texttt{ReservationController} triggers a backfill scan. The engine queries \texttt{waitlist\_entries} for the highest-ranking waiting party whose party size matches the newly vacant table's capacity ($\text{TableCapacity} \ge \text{PartySize} \ge \text{TableMinCapacity}$).
-    \item The eligible patron's entry transitions to \texttt{'notified'} or \texttt{'promoted'}, and an internal reservation draft is reserved for a 10-minute claim window, preventing table idle time.
+    \item \textbf{Cancellation Backfill Heuristic:} When a confirmed booking is cancelled, \cid{ReservationController} triggers a backfill scan. The engine queries \cid{waitlist\_entries} for the highest-ranking waiting party whose party size matches the newly vacant table's capacity ($\text{TableCapacity} \ge \text{PartySize} \ge \text{TableMinCapacity}$).
+    \item The eligible patron's entry transitions to \cid{'notified'} or \cid{'promoted'}, and an internal reservation draft is reserved for a 10-minute claim window, preventing table idle time.
 \end{itemize}
 
 \section{Menu Catalog and Kitchen 86-List Synchronization}
 \label{sec:feat_kitchen_86}
 Maintaining real-time synchronization between the culinary kitchen line and front-of-house customer menus is vital:
 \begin{itemize}
-    \item \textbf{Dynamic 86-List Toggling:} Kitchen staff with the \texttt{Kitchen} role can access the dedicated kitchen view and toggle dish availability (\texttt{is\_available} in \texttt{menu\_items}) with a single action. Sold-out dishes immediately reflect as unavailable on public customer menus, preventing servers from taking invalid orders.
-    \item \textbf{Bill of Materials (BOM) Recipe Integration:} Menu items are linked to raw inventory ingredients via \texttt{menu\_item\_recipes}. When orders are processed, inventory stock levels in \texttt{ingredients} are decremented automatically. When an ingredient's \texttt{on\_hand} quantity drops below its \texttt{reorder\_level}, the system generates replenishment alerts in \texttt{purchase\_orders}.
+    \item \textbf{Dynamic 86-List Toggling:} Kitchen staff with the \cid{Kitchen} role can access the dedicated kitchen view and toggle dish availability (\cid{is\_available} in \cid{menu\_items}) with a single action. Sold-out dishes immediately reflect as unavailable on public customer menus, preventing servers from taking invalid orders.
+    \item \textbf{Bill of Materials (BOM) Recipe Integration:} Menu items are linked to raw inventory ingredients via \cid{menu\_item\_recipes}. When orders are processed, inventory stock levels in \cid{ingredients} are decremented automatically. When an ingredient's \cid{on\_hand} quantity drops below its \cid{reorder\_level}, the system generates replenishment alerts in \cid{purchase\_orders}.
 \end{itemize}
 
 \section{Dual-Ledger Accounting: Signed Centavos and Loyalty Points}
@@ -221,7 +225,7 @@ Maintaining real-time synchronization between the culinary kitchen line and fron
 EIMS implements an immutable, double-entry financial ledger architecture that eliminates numeric inaccuracies:
 
 \subsection{Signed 64-Bit Integer Centavo Ledgers}
-Standard floating-point types (\texttt{FLOAT}, \texttt{DOUBLE}) introduce cumulative rounding errors under IEEE-754 arithmetic. EIMS stores all monetary figures in \texttt{deposit\_ledger} and \texttt{menu\_items} as signed 64-bit integers (\texttt{BIGINT}) denominated in Philippine centavos ($\frac{1}{100}$ PHP):
+Standard floating-point types (\cid{FLOAT}, \cid{DOUBLE}) introduce cumulative rounding errors under IEEE-754 arithmetic. EIMS stores all monetary figures in \cid{deposit\_ledger} and \cid{menu\_items} as signed 64-bit integers (\cid{BIGINT}) denominated in Philippine centavos ($\frac{1}{100}$ PHP):
 \begin{equation}
     \text{Value in PHP} = \frac{\text{amount\_centavos}}{100}
 \end{equation}
@@ -233,12 +237,12 @@ WHERE org_id = :org_id AND customer_id = :customer_id;
 \end{lstlisting}
 
 \subsection{Customer Loyalty Rewards Ledger}
-In parallel, customer loyalty points are governed by \texttt{loyalty\_ledger}, which records signed point deltas (\texttt{points\_delta}) earned through completed reservations or redeemed for dining discounts. Running point totals are computed dynamically through aggregate summation ($\sum \texttt{points\_delta}$), ensuring complete auditability and consistency.
+In parallel, customer loyalty points are governed by \cid{loyalty\_ledger}, which records signed point deltas (\cid{points\_delta}) earned through completed reservations or redeemed for dining discounts. Running point totals are computed dynamically through aggregate summation ($\sum \texttt{points\_delta}$), ensuring complete auditability and consistency.
 
 \section{Deterministic SQL Concierge and Sabotage Diagnostic Kernel}
 \label{sec:feat_defense_kernel}
 To guarantee uninterrupted service resilience and transparent failure recovery:
 \begin{itemize}
-    \item \textbf{Centralized Defense Kernel (\texttt{App\textbackslash Core\textbackslash ErrorHandler}):} Intercepts all native PHP runtime disruptions, converting E\_NOTICE, E\_WARNING, and E\_DEPRECATED into catchable \texttt{ErrorException} instances. In production mode (\texttt{APP\_DEBUG = false}), raw stack traces are suppressed, logging diagnostic details securely to disk while emitting standardized HTTP 500 error pages to protect against system reconnaissance.
-    \item \textbf{Dual-Driver Relational Failover Engine:} In \texttt{App\textbackslash Core\textbackslash Database}, if the primary MySQL 8.0 connection fails (due to container termination, network partition, or socket timeout), the driver catches the PDOException, initiates autonomous dialect adaptation, and transparently routes queries to \texttt{storage/fallback.sqlite} in under 20\,ms, maintaining unbroken HTTP 200 availability for ongoing operations.
+    \item \textbf{Centralized Defense Kernel (\cid{App\textbackslash Core\textbackslash ErrorHandler}):} Intercepts all native PHP runtime disruptions, converting E\_NOTICE, E\_WARNING, and E\_DEPRECATED into catchable \cid{ErrorException} instances. In production mode (\cid{APP\_DEBUG = false}), raw stack traces are suppressed, logging diagnostic details securely to disk while emitting standardized HTTP 500 error pages to protect against system reconnaissance.
+    \item \textbf{Dual-Driver Relational Failover Engine:} In \cid{App\textbackslash Core\textbackslash Database}, if the primary MySQL 8.0 connection fails (due to container termination, network partition, or socket timeout), the driver catches the PDOException, initiates autonomous dialect adaptation, and transparently routes queries to \cid{storage/fallback.sqlite} in under 20\,ms, maintaining unbroken HTTP 200 availability for ongoing operations.
 \end{itemize}
