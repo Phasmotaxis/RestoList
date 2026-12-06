@@ -29,6 +29,7 @@
 \usepackage{subcaption}
 \usepackage{framed}
 \usepackage{listings}
+\usepackage{fancyvrb}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
@@ -258,6 +259,49 @@
 }
 
 \lstset{style=phpclean}
+
+% --- Live-inclusion appendix style (dcitcode) ----------------------------------
+% Used by \lstinputlisting for the annotated-source appendix. Paths are resolved
+% relative to the paper/ build directory (latexmk runs inside paper/).
+\lstdefinestyle{dcitcode}{
+    basicstyle=\ttfamily\scriptsize,
+    backgroundcolor=\color{codebg},
+    breaklines=true,
+    breakatwhitespace=false,
+    captionpos=b,
+    frame=leftline,
+    framerule=1.2pt,
+    rulecolor=\color{accentBlue},
+    keywordstyle=\color{keywordPurple}\bfseries,
+    stringstyle=\color{stringGreen},
+    commentstyle=\color{commentGray}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{commentGray},
+    stepnumber=1,
+    numbersep=8pt,
+    tabsize=2,
+    showstringspaces=false,
+    columns=flexible,
+    keepspaces=true,
+    xleftmargin=1.2em,
+    framexleftmargin=1.2em,
+    literate=
+        {—}{{--}}1 {–}{{-}}1 {→}{{$\rightarrow$}}1
+        {←}{{$\leftarrow$}}1 {↔}{{$\leftrightarrow$}}1 {⇒}{{$\Rightarrow$}}1
+        {⇐}{{$\Leftarrow$}}1 {✓}{{$\checkmark$}}1 {✔}{{$\checkmark$}}1
+        {✗}{{$\times$}}1 {✘}{{$\times$}}1 {•}{{$\bullet$}}1
+        {…}{{$\dots$}}1 { }{{\ }}1 { }{{\ }}1 { }{{\ }}1
+        {‘}{{`}}1 {’}{{'}}1 {‚}{{`}}1 {‛}{{'}}1
+        {“}{{``}}1 {”}{{''}}1 {„}{{``}}1 {‟}{{''}}1
+        {«}{{<<}}1 {»}{{>>}}1 {‹}{{<}}1 {›}{{>}}1
+        {×}{{$\times$}}1 {÷}{{$\div$}}1 {±}{{$\pm$}}1 {≈}{{$\approx$}}1
+        {≠}{{$\neq$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {∞}{{$\infty$}}1
+        {∈}{{$\in$}}1 {∉}{{$\notin$}}1 {⊂}{{$\subset$}}1 {∪}{{$\cup$}}1
+        {∩}{{$\cap$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1
+        {∨}{{$\vee$}}1 {¬}{{$\neg$}}1
+        {°}{{$^\circ$}}1 {µ}{{$\mu$}}1 {§}{{$\S$}}1 {©}{{$\copyright$}}1
+        {®}{{$\circledR$}}1 {™}{{$^{\text{TM}}$}}1
+}
 
 % --- Formal mathematics -------------------------------------------------------
 \theoremstyle{definition}
