@@ -1,5 +1,5 @@
 # ==============================================================================
-# DICT24 Restaurant ERP: Windows PowerShell XAMPP Distribution Packaging Script
+# DCIT24 Restaurant ERP: Windows PowerShell XAMPP Distribution Packaging Script
 # ==============================================================================
 
 [CmdletBinding()]
@@ -11,10 +11,10 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Resolve-Path "$ScriptDir\..\..\.."
 $DistDir = "$RepoRoot\dist"
 $StageDir = "$RepoRoot\dev\tmp\xampp-build"
-$ZipTarget = "$DistDir\dict24-resto-erp-xampp.zip"
-$SqlSource = "$RepoRoot\database\dict24_resto_erp.sql"
+$ZipTarget = "$DistDir\dcit24-resto-erp-xampp.zip"
+$SqlSource = "$RepoRoot\database\dcit24_resto_erp.sql"
 
-Write-Host "[INFO] === Starting DICT24 Restaurant ERP XAMPP Packaging (PowerShell) ===" -ForegroundColor Cyan
+Write-Host "[INFO] === Starting DCIT24 Restaurant ERP XAMPP Packaging (PowerShell) ===" -ForegroundColor Cyan
 
 # 1. Ensure target directories
 New-Item -ItemType Directory -Force -Path $DistDir | Out-Null
@@ -34,18 +34,18 @@ Copy-Item -Recurse -Force "$RepoRoot\src\app\*" "$StageDir\app\"
 Copy-Item -Recurse -Force "$RepoRoot\src\public\*" "$StageDir\public\"
 
 if (Test-Path $SqlSource) {
-    Copy-Item -Force $SqlSource "$StageDir\database\dict24_resto_erp.sql"
+    Copy-Item -Force $SqlSource "$StageDir\database\dcit24_resto_erp.sql"
 } else {
     Write-Warning "SQL schema $SqlSource not found; creating placeholder."
-    Set-Content -Path "$StageDir\database\dict24_resto_erp.sql" -Value "-- Run migrations via database/migrations/*.sql"
+    Set-Content -Path "$StageDir\database\dcit24_resto_erp.sql" -Value "-- Run migrations via database/migrations/*.sql"
 }
 
 # 3. Create .env configuration
 @"
-# DICT24 Restaurant ERP - XAMPP Configuration
+# DCIT24 Restaurant ERP - XAMPP Configuration
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=http://localhost/dict24-resto-erp/public
+APP_URL=http://localhost/dcit24-resto-erp/public
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1

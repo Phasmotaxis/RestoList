@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# DICT24 Restaurant ERP: XAMPP Distribution Packaging Script
+# DCIT24 Restaurant ERP: XAMPP Distribution Packaging Script
 # Packages application source, SQL bootstrap schema, and runtime config
 # into a production-ready, air-gapped zip file for Apache/MySQL (XAMPP).
 # ==============================================================================
@@ -10,10 +10,10 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 DIST_DIR="${REPO_ROOT}/dist"
 STAGE_DIR="${REPO_ROOT}/dev/tmp/xampp-build"
-ZIP_TARGET="${DIST_DIR}/dict24-resto-erp-xampp.zip"
-SQL_SOURCE="${REPO_ROOT}/database/dict24_resto_erp.sql"
+ZIP_TARGET="${DIST_DIR}/dcit24-resto-erp-xampp.zip"
+SQL_SOURCE="${REPO_ROOT}/database/dcit24_resto_erp.sql"
 
-echo "[INFO] === Starting DICT24 Restaurant ERP XAMPP Packaging ==="
+echo "[INFO] === Starting DCIT24 Restaurant ERP XAMPP Packaging ==="
 
 # 1. Ensure target directories
 mkdir -p "${DIST_DIR}" "${STAGE_DIR}"
@@ -36,14 +36,14 @@ cp -R "${REPO_ROOT}/src/public/"* "${STAGE_DIR}/public/"
 cp "${REPO_ROOT}/src/public/.htaccess" "${STAGE_DIR}/public/.htaccess"
 cp "${REPO_ROOT}/.htaccess" "${STAGE_DIR}/.htaccess"
 cp "${REPO_ROOT}/README.md" "${STAGE_DIR}/README.md"
-cp "${SQL_SOURCE}" "${STAGE_DIR}/database/dict24_resto_erp.sql"
+cp "${SQL_SOURCE}" "${STAGE_DIR}/database/dcit24_resto_erp.sql"
 
 # 4. Generate XAMPP-ready .env configuration
 cat << 'EOF' > "${STAGE_DIR}/.env"
-# DICT24 Restaurant ERP - XAMPP Configuration
+# DCIT24 Restaurant ERP - XAMPP Configuration
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=http://localhost/dict24-resto-erp/public
+APP_URL=http://localhost/dcit24-resto-erp/public
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -59,7 +59,7 @@ cp "${STAGE_DIR}/.env" "${STAGE_DIR}/.env.example"
 # 5. Create XAMPP Setup Runbook
 cat << 'EOF' > "${STAGE_DIR}/README-XAMPP.txt"
 ================================================================================
-DICT24 Multi-Tenant Restaurant ERP & Reservation Platform - XAMPP Setup
+DCIT24 Multi-Tenant Restaurant ERP & Reservation Platform - XAMPP Setup
 ================================================================================
 
 PREREQUISITES:
@@ -68,13 +68,13 @@ PREREQUISITES:
 
 INSTALLATION INSTRUCTIONS:
 1. Extract this zip archive into your XAMPP htdocs folder:
-   - Windows: C:\xampp\htdocs\dict24-resto-erp
-   - Linux:   /opt/lampp/htdocs/dict24-resto-erp
+   - Windows: C:\xampp\htdocs\dcit24-resto-erp
+   - Linux:   /opt/lampp/htdocs/dcit24-resto-erp
 
 2. Open phpMyAdmin (http://localhost/phpmyadmin/):
    - Create a new database named: eims_db
    - Collation: utf8mb4_unicode_ci
-   - Import the SQL file: database/dict24_resto_erp.sql
+   - Import the SQL file: database/dcit24_resto_erp.sql
 
 3. Review configuration in .env:
    - DB_HOST=127.0.0.1
@@ -84,7 +84,7 @@ INSTALLATION INSTRUCTIONS:
    - DB_PASS= (leave empty if default XAMPP root without password)
 
 4. Access the application in your browser:
-   - http://localhost/dict24-resto-erp/public/
+   - http://localhost/dcit24-resto-erp/public/
 
 DEFAULT DEMO CREDENTIALS:
 - SuperAdmin:   superadmin@cvsu.edu.ph / Password123!
