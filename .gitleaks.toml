@@ -1,0 +1,38 @@
+title = "DCIT24 Resto ERP secret & personal-identifier gate"
+
+# Extend the built-in gitleaks rule set (AWS keys, GitHub tokens, private keys,
+# generic API keys, etc.) and add project-specific rules on top.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-identifier"
+description = "Real-name / personal-handle patterns restricted to role pseudonyms (see .pii-denylist.txt)"
+regex = '''(?i)(whinee|whi~nyaan|phasma|whinee|81570596\+whinee)'''
+keywords = ["whinee", "whi~nyaan", "phasma", "whinee", "81570596"]
+
+[[rules]]
+id = "hardcoded-credential-assignment"
+description = "Obvious hardcoded credentials in config or source (password/secret/token = literal)"
+regex = '''(?i)(password|passwd|secret|api[_-]?key|access[_-]?token|private[_-]?key)[\s]*[=:][\s]*["'][^"'\s]{8,}["']'''
+keywords = ["password", "passwd", "secret", "api_key", "apikey", "access_token", "private_key"]
+
+[allowlist]
+description = "Gate configuration files and synthetic test fixtures"
+paths = [
+  '''\.gitleaks\.toml''',
+  '''\.pii-denylist\.txt''',
+  '''dev/scripts/sh/test-static-hygiene\.sh''',
+  '''tests/''',
+  '''dev/tests/''',
+  '''dev/scripts/php/test-hardening\.php''',
+]
+regexes = [
+  '''Password123!''',
+  '''RedTeamPass!2026''',
+  '''RedR3Pass!2026''',
+  '''RedR3Admin!2026''',
+  '''SecondPassword!456''',
+  '''FirstPassword!123''',
+  '''Ab1!xxxxxxxx''',
+]
