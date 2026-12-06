@@ -52,6 +52,14 @@ check_port_collision() {
                 proc_info="system-service [privileged]"
             fi
         fi
+
+        # Unprivileged ss cannot see container process names; when Docker is
+        # active and publishes this port, attribute the listener to Docker.
+        if [ "$proc_info" = "system-service [privileged]" ] \
+            && docker info >/dev/null 2>&1 \
+            && docker ps --format '{{.Ports}}' 2>/dev/null | grep -qE ":${port}->"; then
+            proc_info="docker-proxy"
+        fi
         if [ -z "$proc_info" ] && command -v fuser >/dev/null 2>&1; then
             local fuser_out
             fuser_out=$(fuser "$port/tcp" 2>/dev/null || true)
