@@ -101,7 +101,7 @@ header('Referrer-Policy: same-origin');
 
 \begin{itemize}
     \item \textbf{Primary path:} when \texttt{DB\_CONNECTION=mysql}, connect to MySQL 8.0 with \texttt{ERRMODE\_EXCEPTION}, \texttt{FETCH\_ASSOC}, \texttt{EMULATE\_PREPARES = false} (native server-side prepares --- real protection against SQL injection), and a 2-second \texttt{ATTR\_TIMEOUT} so a hung daemon fails fast into fallback.
-    \item \textbf{Fallback path:} on any \texttt{PDOException} during primary connect, or when \texttt{DB\_CONNECTION=sqlite}, initialize SQLite3 at \texttt{DB\_SQLITE\_PATH} (default \texttt{/var/www/html/storage/fallback.sqlite}), auto-creating the directory and bootstrapping the full schema from \texttt{database/dict24\_resto\_erp.sql} on first use.
+    \item \textbf{Fallback path:} on any \texttt{PDOException} during primary connect, or when \texttt{DB\_CONNECTION=sqlite}, initialize SQLite3 at \texttt{DB\_SQLITE\_PATH} (default \texttt{/var/www/html/storage/fallback.sqlite}), auto-creating the directory and bootstrapping the full schema from \texttt{database/dcit24\_resto\_erp.sql} on first use.
     \item \textbf{Runtime awareness:} the fallback sets \texttt{DB\_FALLBACK\_ACTIVE=true} in both \texttt{putenv()} and \texttt{\$\_ENV}, and \texttt{/health} reports \texttt{driver} and \texttt{fallback\_active} so operators and tests can observe degraded mode programmatically.
     \item \textbf{Schema portability:} the SQLite bootstrap strips MySQL-only statements (\texttt{FOREIGN\_KEY\_CHECKS}, \texttt{AUTO\_INCREMENT} $\to$ \texttt{AUTOINCREMENT}) and splits the master DDL from the seed dataset so tests get clean tables.
 \end{itemize}
