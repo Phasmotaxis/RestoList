@@ -442,40 +442,53 @@ class BookingFlowController
         $partySize = (int) ($booking['party_size'] ?? 1);
         $billCentavos = (int) ($body['bill_centavos'] ?? ($partySize * 2500));
 
-        try {
-            TableAllocator::completeReservation($token);
-        } catch (\Throwable $e) {
-            $response->json(['error' => 'Failed to complete reservation', 'details' => $e->getMessage()], 500);
-            return;
+        // Atomic checkout: slot release + deposit settlement + loyalty accrual in one transaction.
+        $ownsTransaction = !$pdo->inTransaction();
+        if ($ownsTransaction) {
+            $pdo->beginTransaction();
         }
 
-        $depositApplied = 0;
-        if (FeatureFlagService::isEnabled($orgId, 'deposits') || FeatureFlagService::isEnabled($orgId, 'enable_deposits')) {
-            if ($customerId) {
-                $depositBalance = DepositLedgerService::getBalance($orgId, $customerId);
-                if ($depositBalance > 0) {
-                    $depositApplied = min($depositBalance, $billCentavos);
-                    DepositLedgerService::applyDeposit(
+        try {
+            TableAllocator::completeReservation($token);
+
+            $depositApplied = 0;
+            if (FeatureFlagService::isEnabled($orgId, 'deposits') || FeatureFlagService::isEnabled($orgId, 'enable_deposits')) {
+                if ($customerId) {
+                    $depositBalance = DepositLedgerService::getBalance($orgId, $customerId);
+                    if ($depositBalance > 0) {
+                        $depositApplied = min($depositBalance, $billCentavos);
+                        DepositLedgerService::applyDeposit(
+                            $orgId,
+                            $customerId,
+                            $depositApplied,
+                            "Applied deposit to reservation {$token} checkout"
+                        );
+                    }
+                }
+            }
+
+            $pointsAwarded = 0;
+            if (FeatureFlagService::isEnabled($orgId, 'loyalty') || FeatureFlagService::isEnabled($orgId, 'enable_loyalty')) {
+                if ($customerId) {
+                    $pointsAwarded = max(50, (int) round($billCentavos / 100));
+                    LoyaltyLedgerService::earnPoints(
                         $orgId,
                         $customerId,
-                        $depositApplied,
-                        "Applied deposit to reservation {$token} checkout"
+                        $pointsAwarded,
+                        "Reservation {$token} checkout loyalty reward"
                     );
                 }
             }
-        }
 
-        $pointsAwarded = 0;
-        if (FeatureFlagService::isEnabled($orgId, 'loyalty') || FeatureFlagService::isEnabled($orgId, 'enable_loyalty')) {
-            if ($customerId) {
-                $pointsAwarded = max(50, (int) round($billCentavos / 100));
-                LoyaltyLedgerService::earnPoints(
-                    $orgId,
-                    $customerId,
-                    $pointsAwarded,
-                    "Reservation {$token} checkout loyalty reward"
-                );
+            if ($ownsTransaction) {
+                $pdo->commit();
             }
+        } catch (\Throwable $e) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $response->json(['error' => 'Checkout failed', 'details' => $e->getMessage()], 500);
+            return;
         }
 
         Audit::log(

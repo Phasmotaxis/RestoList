@@ -207,11 +207,14 @@ class DepositLedgerService
     ): string {
         $pdo = Database::getConnection();
         $isDriverSqlite = (Database::getDriverName() === 'sqlite');
+        $ownsTransaction = !$pdo->inTransaction();
 
-        if ($isDriverSqlite) {
-            $pdo->exec('BEGIN IMMEDIATE');
-        } else {
-            $pdo->beginTransaction();
+        if ($ownsTransaction) {
+            if ($isDriverSqlite) {
+                $pdo->exec('BEGIN IMMEDIATE');
+            } else {
+                $pdo->beginTransaction();
+            }
         }
 
         try {
@@ -225,7 +228,7 @@ class DepositLedgerService
 
             $currentBalance = self::getBalance($orgId, $customerId);
             if ($amountCentavos > $currentBalance) {
-                if ($pdo->inTransaction()) {
+                if ($ownsTransaction && $pdo->inTransaction()) {
                     $pdo->rollBack();
                 }
                 throw new InvalidArgumentException(
@@ -234,10 +237,12 @@ class DepositLedgerService
             }
 
             $ledgerId = self::recordLedgerEntry($orgId, $customerId, -$amountCentavos, $action, $reason);
-            $pdo->commit();
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
             return $ledgerId;
         } catch (\Throwable $e) {
-            if ($pdo->inTransaction()) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
             throw $e;

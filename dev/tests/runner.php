@@ -1203,8 +1203,8 @@ registerTest(
         $controller = new \App\Controllers\BookingFlowController();
         $_SERVER['HTTP_ACCEPT'] = 'application/json';
 
-        // 1. Create reservation
-        $startUtc = '2026-11-25 18:00:00';
+        // 1. Create reservation (dynamic future date: fixed calendar dates rot into the past)
+        $startUtc = gmdate('Y-m-d H:i:s', strtotime('+4 days 18:00 UTC'));
         $payload = [
             'restaurant_id' => 'rest-1',
             'customer_email' => 'diner@example.com',
