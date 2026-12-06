@@ -21,8 +21,8 @@ grep -r "TODO\|FIXME\|stub\|not implemented" src/ | grep -v ".git"
 
 **Observed Result**:
 - ✅ **0 findings**: No TODOs, FIXMEs, or stubs in:
-  - `src/app/Services/AuditLogger.php` (immutable append-only, fully implemented)
-  - `src/app/Services/Wave1CoreServices.php` (TableAllocator, FeatureFlagService, DepositLedgerService, StockLedgerService all complete)
+  - `src/app/Core/Audit.php` (immutable append-only audit trail via `App\Core\Audit`, fully implemented)
+  - `src/app/Services/TableAllocator.php`, `FeatureFlagService.php`, `DepositLedgerService.php`, `StockLedgerService.php` (all complete)
   - `src/app/Controllers/SuperAdminController.php` (all 8 endpoints implemented, CSRF + audit logging)
   - Phase 6 handoff controllers (RestaurantController, SupplierController, InventoryController, InvoiceController, ShiftController present)
 
@@ -34,7 +34,7 @@ grep -r "TODO\|FIXME\|stub\|not implemented" src/ | grep -v ".git"
 
 **Test**: Two simultaneous booking requests for same table, overlapping 15-minute window
 
-**Code Review** (src/app/Services/Wave1CoreServices.php, TableAllocator::allocateTables):
+**Code Review** (src/app/Services/TableAllocator.php, TableAllocator::allocateTables):
 ```php
 BEGIN IMMEDIATE;
 SELECT...FOR UPDATE (lock rows)
