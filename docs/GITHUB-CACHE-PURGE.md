@@ -38,7 +38,7 @@ If any pre-rewrite commit URL was ever visited, shared, or indexed:
 
 ```bash
 # Local gates (must all report clean)
-git grep -i 'dict24' | wc -l          # only '+DICT24' course-path refs allowed
+git grep -iE 'dict.?24' | wc -l       # must be 0 (legacy brand fully purged)
 gitleaks git --config .gitleaks.toml --verbose
 gitleaks dir . --config .gitleaks.toml --verbose
 ```

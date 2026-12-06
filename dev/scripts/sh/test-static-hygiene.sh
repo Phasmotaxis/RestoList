@@ -5,7 +5,7 @@ set -euo pipefail
 #  1. php -l across src/ and tests/
 #  2. declare(strict_types=1) in every src PHP file (src/app/Views/** exempt)
 #  3. Zero inline style="..." attributes in src/app/Views/** and src/public/** (comments excluded)
-#  4. Zero legacy 'dict24' brand residue except allowed '+DICT24' course-path refs
+#  4. Zero legacy brand residue (DCIT24 rebrand; pattern built without literal)
 #  5. Zero dangerous function calls in src/app (eval/assert/system/exec/shell_exec/passthru/unserialize; ->exec( PDO allowed)
 #  6. gitleaks secret scan via .gitleaks.toml (extends default rules + personal-identifier rule)
 #  7. Zero personal emails outside the PII allowlist (role accounts, example.*, users.noreply.github.com, fixture domains)
@@ -77,16 +77,17 @@ else
 fi
 
 # --- Gate 4: legacy brand residue --------------------------------------------
-echo "[GATE 4/8] Legacy 'dict24' brand residue scan (allowed: '+DICT24' course-path refs)..."
+echo "[GATE 4/8] Legacy brand residue scan (zero tolerance)..."
+LEGACY_BRAND='dict'"24"
 BRAND_HITS=0
 while IFS= read -r line; do
     echo "  [BRAND-RESIDUE] $line"
     BRAND_HITS=$((BRAND_HITS + 1))
-done < <(git grep -in 'dict24' 2>/dev/null | grep -v '+DICT24' | grep -v 'test-static-hygiene\.sh' || true)
+done < <(git grep -in "$LEGACY_BRAND" 2>/dev/null | grep -v 'test-static-hygiene\.sh' || true)
 if [ "$BRAND_HITS" -eq 0 ]; then
-    pass "No 'dict24' residue outside allowed '+DICT24' path references."
+    pass "Zero legacy brand residue (DCIT24 rebrand complete)."
 else
-    fail "$BRAND_HITS 'dict24' reference(s) remain outside '+DICT24' path refs (DCIT24 rebrand incomplete)."
+    fail "$BRAND_HITS legacy brand reference(s) remain (DCIT24 rebrand incomplete)."
 fi
 
 # --- Gate 5: dangerous function calls -----------------------------------------

@@ -5,9 +5,9 @@ User prompt: @Orca CSN MCP Bridge can you check orca rn and see if the PHP proje
 would like to modify smth on it... thankieees!!
 Response: Yep, Orca (v1.4.261) and the MCP bridge (v0.3.6) are live and connected, and your PHP project
 is open and accessible right now :3
-●​ Project / Worktree: +DICT24 Information Management/61 Finals (refs/heads/main)
+●​ Project / Worktree: +DCIT24 Information Management/61 Finals (refs/heads/main)
 ●​ Path: ~/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal
-Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information
+Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DCIT24 Information
 Management/61 Finals
 ●​ Status: Connected & writable
 
@@ -29,7 +29,7 @@ written in the PHP project, and tell me which one of these is a good idea, and w
 improve on. Full on Descartes mode on us. doubt until you see smth to believe on. thankieees!!
 Response: Alright bestie, full Descartes mode engaged: dubito, ergo sum — we are doubting every
 buzzword in this doc until it proves it deserves to survive your DCIT24 Information Management defense :3
-I checked the actual state of your PHP project (+DICT24 Information Management/61 Finals) alongside your
+I checked the actual state of your PHP project (+DCIT24 Information Management/61 Finals) alongside your
 Restaurant Reservation System requirements doc. Right now, your codebase is a hardened PHP 8.3 +
 
 PDO (MySQL/SQLite) multi-tenant core (eims_app) with a strict 3-tier actor model (SuperAdmin, org Admin,
@@ -618,7 +618,7 @@ Response:
 
 User prompt: if its not working, just give me the master prompt for the orchestrator. thank you!!
 Response: Here is your ready-to-paste Master Orchestrator Prompt for your Orca Claude session
-(omniroute run claude --dangerously-skip-permissions) in +DICT24 Information Management/61 Finals :3
+(omniroute run claude --dangerously-skip-permissions) in +DCIT24 Information Management/61 Finals :3
 (Quick cleanup note before you paste: if you still see the empty dcit24-inspect-docs-and-orca tab
 term_b05aaf4b-b9cc-4290-bb5c-d43137b6d283 from that failed codex spawn, you can close it—and check
 term_d26e3d23-2eae-42d6-a184-442888442adf where Green R5 paused on an upstream HTTP 400 so
@@ -626,7 +626,7 @@ Wave 0 finishes those 5 hardening fixes cleanly first.)
 You are the **Master Orchestrator** for the DCIT24 Information Management Finals project (**Multi-Tenant
 Restaurant ERP & Reservation Platform**) located at:​
 `/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal
-Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information
+Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DCIT24 Information
 Management/61 Finals`​
 ​
 Your job is to lock the consolidated specification in `docs/`, enforce all architectural and security invariants,
