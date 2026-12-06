@@ -46,7 +46,8 @@ ROUTES = [
     {"path": "/user/dashboard", "name": "10_user_dashboard", "auth": "user", "expected_status": 200},
     {"path": "/user/export", "name": "11_user_export", "auth": "user", "expected_status": 200},
     {"path": "/health", "name": "12_health_probe", "auth": None, "expected_status": 200},
-    {"path": "/diagnostics/sabotage", "name": "13_diagnostics_sabotage", "auth": None, "expected_status": 500},
+    # Sabotage route is gated behind APP_DEBUG: 500 in debug, 404 in production.
+    {"path": "/diagnostics/sabotage", "name": "13_diagnostics_sabotage", "auth": None, "expected_statuses": [404, 500]},
 ]
 
 CREDENTIALS = {
@@ -170,7 +171,7 @@ def run_specimen_pipeline():
         path = route["path"]
         name = route["name"]
         role = route.get("auth")
-        expected_status = route["expected_status"]
+        expected_status = route["expected_statuses"] if "expected_statuses" in route else [route["expected_status"]]
         method = route.get("method", "GET")
 
         opener, _ = sessions.get(role, (urllib.request.build_opener(), None))
@@ -202,7 +203,7 @@ def run_specimen_pipeline():
             failures += 1
             continue
 
-        if status != expected_status and not (path == "/logout" and status in (200, 302)):
+        if status not in expected_status and not (path == "/logout" and status in (200, 302)):
             print(f"[FAIL] {path} -> Expected {expected_status}, got {status}")
             failures += 1
         else:
