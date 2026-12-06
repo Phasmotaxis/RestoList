@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper,oneside]{report}
+\documentclass[11pt,a4paper,oneside]{book}
 
 \input{preamble}
 
@@ -52,8 +52,8 @@
 % -----------------------------------------------------------------------------
 % Frontmatter
 % -----------------------------------------------------------------------------
+\frontmatter
 \pagenumbering{roman}
-\setcounter{page}{1}
 
 \begin{abstract}
 \noindent This academic monograph and comprehensive project documentation presents the system architecture, theoretical foundations, mathematical formalization, relational database design, and empirical verification of the \textbf{Enterprise Information Management System (EIMS)}. Developed as the capstone deliverable for DCIT 24 (Information Management) at Cavite State University (CvSU) - Main Campus, EIMS provides a multi-tenant restaurant Enterprise Resource Planning (ERP) and high-concurrency table reservation scheduling engine engineered under strict clean-room invariants: native PHP 8.3 standard library with zero external backend frameworks, zero external composer packages, zero runtime JavaScript frameworks, zero remote CDN dependencies, and zero inline CSS styles.
@@ -72,26 +72,28 @@ Empirical evaluation demonstrates sub-millisecond query resolution across primar
 \newpage
 
 % -----------------------------------------------------------------------------
-% Mainmatter: The 9 Mandatory Rubric Content Sections
+% Mainmatter: Core Theory Chapters (this worker) + Feature/Testing Chapters
 % -----------------------------------------------------------------------------
-\pagenumbering{arabic}
-\setcounter{page}{1}
+\mainmatter
 
 \input{sections/01-introduction}
-\input{sections/02-project-objectives}
-\input{sections/03-scope-and-limitations}
-\input{sections/04-system-requirements}
-\input{sections/05-entity-relationship-diagram}
-\input{sections/06-database-design}
-\input{sections/07-system-features}
-\input{sections/08-testing-and-results}
-\input{sections/09-conclusion}
-\input{sections/10-individual-member-reflections}
+\input{sections/02-problem-context}
+\input{sections/03-system-architecture}
+\input{sections/04-relational-design}
+\input{sections/05-concurrency-tableallocator}
+\input{sections/06-security-rbac}
+
+% Chapters 07--10 are owned by the companion worker; inputs are guarded so this
+% branch compiles standalone while the merge reconciles the full monograph.
+\IfFileExists{sections/07-system-features.tex}{\input{sections/07-system-features}}{}
+\IfFileExists{sections/08-testing-and-results.tex}{\input{sections/08-testing-and-results}}{}
+\IfFileExists{sections/09-conclusion.tex}{\input{sections/09-conclusion}}{}
+\IfFileExists{sections/10-individual-member-reflections.tex}{\input{sections/10-individual-member-reflections}}{}
 
 % -----------------------------------------------------------------------------
 % Backmatter
 % -----------------------------------------------------------------------------
-\newpage
+\backmatter
 \printbibliography[heading=bibintoc, title={References}]
 
 \end{document}

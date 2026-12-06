@@ -1,0 +1,253 @@
+\chapter{Relational Design}
+\label{chap:relational_design}
+\label{chap:database_design}
+
+\section{Design Methodology}
+\label{sec:rd_methodology}
+
+The EIMS schema was designed top-down from the userspace analysis of \cref{chap:problem_context} and bottom-up from the concurrency requirements of \cref{chap:concurrency}. Two commitments governed every table: (1)~the schema must enforce correctness at the storage engine, not in application code --- constraints are the last line of defense and the first line of the proof; (2)~the schema must execute identically on MySQL 8.0 and SQLite3, so we restrict ourselves to the ANSI-SQL intersection plus the documented portability shims of \cref{sec:arch_ansi}.
+
+The resulting model contains 22 production tables organized into five domains (the 18 core tables plus four ERP inventory tables added in the extended schema). Multi-tenancy is expressed relationally: nearly every entity carries an \texttt{org\_id} discriminator referencing \texttt{tenants.id}, so isolation is a query predicate enforced at the application boundary and a foreign-key boundary at the storage layer.
+
+\section{Entity-Relationship Architecture}
+\label{sec:rd_erd}
+
+\subsection{Domain Overview}
+\label{sec:rd_domains}
+
+The five functional domains and their constituent entities are:
+
+\begin{enumerate}
+    \item \textbf{Tenant Core \& Governance:} \texttt{tenants}, \texttt{roles}, \texttt{permissions}, \texttt{users}, \texttt{login\_attempts}, \texttt{audit\_logs}, \texttt{org\_feature\_flags}, \texttt{org\_invites}.
+    \item \textbf{Dining Operations \& Floor Plan:} \texttt{dining\_zones}, \texttt{dining\_tables}, \texttt{reservations}, \texttt{reservation\_tables}, \texttt{reservation\_slots}, \texttt{waitlist\_entries}.
+    \item \textbf{Menu \& Reviews:} \texttt{menu\_items}, \texttt{menu\_item\_recipes}, \texttt{reviews}.
+    \item \textbf{Financial Ledgers:} \texttt{deposit\_ledger}, \texttt{loyalty\_ledger}.
+    \item \textbf{ERP Inventory Lifecycle:} \texttt{ingredients}, \texttt{purchase\_orders}, \texttt{stock\_movements}.
+\end{enumerate}
+
+\subsection{ERD Diagram}
+\label{sec:rd_erd_fig}
+
+Figure~\ref{fig:erd_full} presents the complete relationship topology. Junction entities (\texttt{reservation\_tables}, \texttt{menu\_item\_recipes}) resolve the schema's two true many-to-many associations; the concurrency quantum \texttt{reservation\_slots} hangs off \texttt{dining\_tables} as a temporal child.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.0cm,
+    every node/.style={font=\scriptsize}
+]
+    % ---- Domain 1: Governance (top band) ----
+    \node[entroot] (tenants) {\texttt{tenants}};
+    \node[ent, right=1.5cm of tenants] (users) {\texttt{users}};
+    \node[ent, above=0.9cm of users] (roles) {\texttt{roles}};
+    \node[ent, right=1.0cm of roles] (perms) {\texttt{permissions}};
+    \node[ent, below=0.9cm of tenants] (audit) {\texttt{audit\_logs}};
+    \node[ent, left=1.3cm of tenants] (flags) {\texttt{org\_feature\_flags}};
+    \node[ent, above=0.9cm of flags] (invites) {\texttt{org\_invites}};
+    \node[ent, right=1.0cm of perms] (login) {\texttt{login\_attempts}};
+
+    % ---- Domain 2: Dining (center) ----
+    \node[ent, below right=1.1cm and 0.2cm of tenants] (zones) {\texttt{dining\_zones}};
+    \node[ent, below=0.9cm of zones] (tables) {\texttt{dining\_tables}};
+    \node[entjunction, right=1.6cm of tables] (res) {\texttt{reservations}};
+    \node[entjunction, below=0.8cm of res] (rt) {\texttt{reservation\_tables}};
+    \node[entjunction, below=0.8cm of tables] (slots) {\texttt{reservation\_slots}};
+    \node[ent, below=0.9cm of audit] (waitlist) {\texttt{waitlist\_entries}};
+
+    % ---- Domain 3: Menu ----
+    \node[ent, above left=1.0cm and 1.3cm of tenants] (menu) {\texttt{menu\_items}};
+    \node[entjunction, below=0.8cm of menu] (recipes) {\texttt{menu\_item\_recipes}};
+    \node[ent, right=1.4cm of res] (reviews) {\texttt{reviews}};
+
+    % ---- Domain 4: Ledgers ----
+    \node[ent, right=1.0cm of users] (dep) {\texttt{deposit\_ledger}};
+    \node[ent, below=0.8cm of dep] (loy) {\texttt{loyalty\_ledger}};
+
+    % ---- Domain 5: Inventory ----
+    \node[ent, right=1.4cm of menu] (ing) {\texttt{ingredients}};
+    \node[ent, below=0.8cm of ing] (po) {\texttt{purchase\_orders}};
+    \node[ent, below=0.8cm of recipes] (sm) {\texttt{stock\_movements}};
+
+    % ---- Relationships ----
+    \draw[flow] (tenants) -- node[lbl, above]{1:N} (users);
+    \draw[flow] (tenants) -- node[lbl, left]{1:N} (audit);
+    \draw[flow] (tenants) -- node[lbl, above]{1:N} (flags);
+    \draw[flow] (tenants) -- node[lbl, above left]{1:N} (zones);
+    \draw[flow] (tenants) -- node[lbl, above left]{1:N} (menu);
+    \draw[flow] (tenants) -- node[lbl, left]{1:N} (ing);
+    \draw[flow] (zones) -- node[lbl, left]{1:N} (tables);
+    \draw[flow] (users) -- node[lbl, above]{1:N} (res);
+    \draw[flow] (tenants) -- node[lbl, above right]{1:N} (res);
+    \draw[flow] (res) -- node[lbl, right]{1:N} (rt);
+    \draw[flow] (tables) -- node[lbl, below]{1:N} (rt);
+    \draw[flow] (tables) -- node[lbl, left]{1:N} (slots);
+    \draw[flow] (tenants) -- node[lbl, left]{1:N} (waitlist);
+    \draw[flow] (res) -- node[lbl, above]{1:1} (reviews);
+    \draw[flow] (users) -- node[lbl, above]{1:N} (dep);
+    \draw[flow] (users) -- node[lbl, right]{1:N} (loy);
+    \draw[flow] (menu) -- node[lbl, left]{1:N} (recipes);
+    \draw[flow] (ing) -- node[lbl, above]{1:N} (recipes);
+    \draw[flow] (ing) -- node[lbl, right]{1:N} (po);
+    \draw[flow] (ing) -- node[lbl, right]{1:N} (sm);
+    \draw[flow] (tenants) -- node[lbl, above]{1:N} (invites);
+    \draw[flow] (users) -- node[lbl, above]{1:N} (invites);
+
+    % Domain bands
+    \begin{scope}[on background layer]
+        \node[zone, fit=(tenants)(users)(roles)(perms)(audit)(flags)(invites)(login)(dep)(loy), label={[zonelbl]above:Governance \& Ledgers}] {};
+        \node[zone, fit=(zones)(tables)(res)(rt)(slots)(waitlist), label={[zonelbl]below:Dining Operations}] {};
+        \node[zone, fit=(menu)(recipes)(reviews)(ing)(po)(sm), label={[zonelbl]below:Menu \& Inventory}] {};
+    \end{scope}
+\end{tikzpicture}
+\caption{EIMS entity-relationship architecture. Solid arrows denote identifying foreign-key relationships; junction entities (teal) resolve $M:N$ associations; \texttt{reservation\_slots} is the temporal concurrency quantum keyed by \texttt{(org\_id, table\_id, slot\_start\_utc)}.}
+\label{fig:erd_full}
+\end{figure}
+
+\subsection{Referential Action Policies}
+\label{sec:rd_fk_policies}
+
+Foreign-key delete behavior is chosen per relationship semantics, summarized in \cref{tab:rd_fk}. The governing principle: \emph{cascade where the child has no independent existence; restrict where deletion would corrupt an audit or financial trail; set-null where the relationship is optional provenance.}
+
+\begin{table}[htbp]
+\centering
+\caption{Referential Action Policy by Relationship Class}
+\label{tab:rd_fk}
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Policy} & \textbf{Applied To} & \textbf{Rationale} \\
+\midrule
+\texttt{CASCADE} & Tenant $\to$ all sub-resources; reservation $\to$ junctions/slots; menu item $\to$ recipes & Children are existentially dependent; orphaning them is meaningless \\
+\texttt{SET NULL} & Zone $\to$ tables; reservation $\to$ reviews; user $\to$ reservations/invites & Relationship is optional provenance; the entity survives its referent \\
+\texttt{RESTRICT} & User $\to$ ledgers; ingredient $\to$ recipes/POs & Deleting the referent would destroy audit or financial reconstructability \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Normalization: The Reservation Subschema}
+\label{sec:rd_normalization}
+
+We now demonstrate the normalization discipline on the subschema that carries the system's hardest requirements: reservations, their table assignments, and their time-slot locks. The argument proceeds from an unnormalized relation through 1NF, 2NF, and 3NF, with functional-dependency proofs at each step.
+
+\subsection{The Unnormalized Starting Point}
+\label{sec:rd_unnormalized}
+
+Consider the naive design a first draft might produce --- a single \texttt{bookings} relation repeating reservation, customer, table, and slot facts:
+
+\begin{center}
+\small
+\begin{tabular}{llllll}
+\toprule
+\texttt{res\_id} & \texttt{customer\_email} & \texttt{cust\_name} & \texttt{table\_id} & \texttt{slot\_start} & \texttt{party\_size} \\
+\midrule
+R1 & a@x.com & Alice & T1 & 18:00 & 4 \\
+R1 & a@x.com & Alice & T2 & 18:00 & 4 \\
+R1 & a@x.com & Alice & T1 & 18:15 & 4 \\
+R2 & b@y.com & Bob & T1 & 18:30 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent This relation $U(\texttt{res\_id}, \texttt{customer\_email}, \texttt{cust\_name}, \texttt{table\_id}, \texttt{slot\_start}, \texttt{party\_size})$ is unnormalized: one reservation occupies many rows (one per table per slot), and customer attributes repeat across every row --- update anomalies are guaranteed.
+
+\subsection{First Normal Form}
+\label{sec:rd_1nf}
+
+\begin{definition}[1NF]
+A relation is in First Normal Form iff every attribute contains only atomic (indivisible) values and there are no repeating groups.
+\end{definition}
+
+Our decomposition treats the reservation's table set and slot set as separate relations rather than embedded collections, which is the standard relational resolution of repeating groups. Let:
+
+\begin{align*}
+R_{\text{res}} &: \text{reservation header (atomic scalar attributes only)}\\
+R_{\text{rt}} &: \text{reservation--table assignment (atomic pairs)}\\
+R_{\text{slot}} &: \text{per-table time quantum (atomic triples)}
+\end{align*}
+
+With atomic attributes throughout, $R_{\text{res}}$, $R_{\text{rt}}$, $R_{\text{slot}}$ are each in 1NF. The repeating groups have been lifted into their own relations --- the relational analogue of replacing a spreadsheet column of comma-lists with a junction table.
+
+\subsection{Second Normal Form}
+\label{sec:rd_2nf}
+
+\begin{definition}[2NF]
+A relation in 1NF is in Second Normal Form iff every non-key attribute is fully functionally dependent on the \emph{whole} primary key --- no partial dependency on a key component.
+\end{definition}
+
+The junction relations are the instructive cases. $R_{\text{rt}}$ has composite key $(\texttt{res\_id}, \texttt{table\_id})$ and no other attributes; there is nothing to partially depend, so it is trivially 2NF. $R_{\text{slot}}$ has composite key $(\texttt{org\_id}, \texttt{table\_id}, \texttt{slot\_start})$ --- the concurrency quantum --- and again no non-key attributes. The header relation $R_{\text{res}}$ has a single-attribute surrogate key \texttt{res\_id}; single-attribute keys cannot have partial dependencies, so 2NF holds vacuously.
+
+The subtlety worth noting: if we had kept \texttt{customer\_email} and \texttt{cust\_name} inside $R_{\text{res}}$, then \texttt{cust\_name} would depend on \texttt{customer\_id}, not on \texttt{res\_id} --- a transitive, not partial, dependency, which is a 3NF concern we handle next.
+
+\subsection{Third Normal Form}
+\label{sec:rd_3nf}
+
+\begin{definition}[3NF]
+A relation in 2NF is in Third Normal Form iff for every non-trivial functional dependency $X \to A$, either $X$ is a superkey, or $A$ is prime (part of some candidate key).
+\end{definition}
+
+Consider the customer attributes. In our schema, \texttt{users} holds $(\texttt{id}, \texttt{email}, \texttt{first\_name}, \texttt{last\_name}, \ldots)$ with candidate key \texttt{id}. Within \texttt{users}, \texttt{email} $\to$ \texttt{id} does not hold (many ids could share structure), but \texttt{id} $\to$ all attributes holds and \texttt{id} is a superkey --- 3NF satisfied. In \texttt{reservations}, \texttt{customer\_id} is a foreign key, not a determinant of customer attributes: customer name and email are \emph{not} repeated in \texttt{reservations}. This is the critical normalization move --- the dependency \texttt{customer\_id} $\to$ \{name, email\} lives entirely inside \texttt{users}, so no transitive dependency crosses the reservation boundary.
+
+\begin{proofbox}[title={Proof: Reservation Subschema is in 3NF}]
+\textbf{Claim.} The relations $R_{\text{res}} = \texttt{reservations}$, $R_{\text{rt}} = \texttt{reservation\_tables}$, and $R_{\text{slot}} = \texttt{reservation\_slots}$ are in Third Normal Form.
+
+\textbf{Proof.}
+\begin{enumerate}
+    \item \emph{1NF.} Every attribute in all three relations is atomic: identifiers are scalars, timestamps are scalars, statuses are enumerated strings, integers are scalars. No attribute contains sets, lists, or composite values. \hfill$\square_{1NF}$
+    \item \emph{2NF.} $R_{\text{rt}}$ and $R_{\text{slot}}$ have only key attributes (their non-key attribute set is empty), so no partial dependencies exist. $R_{\text{res}}$ has the single-attribute key \texttt{id}; partial dependency requires a proper subset of the key to determine a non-key attribute, and the only proper subset of a singleton is empty, which determines nothing. \hfill$\square_{2NF}$
+    \item \emph{3NF.} For $R_{\text{rt}}$ and $R_{\text{slot}}$: every functional dependency has the full composite key on the left (by construction, the key is the only determinant) and the left side is a superkey, so all dependencies satisfy the 3NF condition. For $R_{\text{res}}$: the only non-trivial dependencies are \texttt{id} $\to$ each attribute (superkey determinant) and foreign-key references which are not functional dependencies at all (a \texttt{customer\_id} value does not determine reservation attributes; it merely references them). No non-key attribute determines another non-key attribute --- e.g., \texttt{party\_size} does not determine \texttt{status}, \texttt{start\_at} does not determine \texttt{end\_at}. Hence no transitive dependency exists. \hfill$\square_{3NF}$
+\end{enumerate}
+Therefore the reservation subschema is in 3NF (and, since no non-trivial dependencies other than superkey ones exist anywhere, in BCNF as well). \hfill$\blacksquare$
+\end{proofbox}
+
+\begin{remark}
+The proof's real content is negative space: 3NF is easy to satisfy when you refuse to denormalize ``for convenience.'' Every tempting shortcut --- storing customer email on the reservation, caching table capacity on the slot row, embedding party details in notes --- would introduce exactly the transitive or partial dependencies this proof excludes. We document the discipline because the discipline is the design.
+\end{remark}
+
+\subsection{Why Slots Are a Separate Relation}
+\label{sec:rd_why_slots}
+
+A natural alternative design stores occupied intervals directly on \texttt{reservations} and tests overlap procedurally. We reject it for two formal reasons developed fully in \cref{chap:concurrency}: (1)~overlap of continuous intervals is not expressible as a uniqueness constraint, so the storage engine cannot arbitrate races; (2)~per-slot rows make occupancy a \emph{set membership} question --- ``is \texttt{(org, table, slot)} present?'' --- which both engines answer identically and atomically. The cost is storage amplification: a 2-hour reservation writes 8 slot rows per table. At restaurant scale (hundreds of tables $\times$ hundreds of slots/day) this is trivially small, and cancelled/completed reservations delete their slot rows transactionally.
+
+\section{Core Table Specifications}
+\label{sec:rd_tables}
+
+We present condensed specifications for the tables that carry the system's correctness obligations. The full data dictionary for all 22 tables appears in the appendix volumes; here we focus on structure and constraint rationale.
+
+\subsection{Identity and Tenancy}
+\label{sec:rd_identity}
+
+\texttt{tenants} is the isolation root: UUIDv4 \texttt{id}, unique \texttt{subdomain} for host-based routing, \texttt{is\_active} lifecycle flag. \texttt{users} binds credentials to a tenant via \texttt{tenant\_id} (FK \texttt{CASCADE}) and carries \texttt{role\_mask} as a single \texttt{INTEGER} --- the bitmask evaluated in \cref{chap:security}. UUIDv4 keys are deliberate: they are unguessable (resisting enumeration), portable across engines, and merge-safe across distributed authoring.
+
+\subsection{Dining Topology}
+\label{sec:rd_dining}
+
+\texttt{dining\_zones} partitions a restaurant's floor into named areas with aggregate capacity. \texttt{dining\_tables} carries the spatial and temporal-relevant attributes: \texttt{zone\_id} (FK \texttt{SET NULL} --- a table survives its zone's deletion), \texttt{capacity}, \texttt{x\_coord}/\texttt{y\_coord} on the 12\,$\times$\,8 grid, \texttt{is\_combinable} for adjacency grouping, and \texttt{archived\_at} for soft-delete lifecycle guarded by the active-state mutation rules of \cref{sec:cc_mutation_guards}.
+
+\subsection{Reservations and Slots}
+\label{sec:rd_reservations}
+
+\texttt{reservations} is the booking header: UUID \texttt{id}, \texttt{org\_id}, nullable \texttt{customer\_id} (walk-ins allowed), \texttt{party\_size}, \texttt{start\_at}/\texttt{end\_at} UTC datetimes, lifecycle \texttt{status}, notes, and timestamps. \texttt{reservation\_tables} is the $M:N$ junction with composite PK \texttt{(reservation\_id, table\_id)}. \texttt{reservation\_slots} is the concurrency quantum with composite PK \texttt{(org\_id, table\_id, slot\_start\_utc)} --- the constraint that makes double-booking a storage-level impossibility rather than an application hope.
+
+\subsection{Ledgers and Inventory}
+\label{sec:rd_ledgers}
+
+\texttt{deposit\_ledger} and \texttt{loyalty\_ledger} are append-only: rows record signed deltas (\texttt{amount\_centavos BIGINT}, \texttt{points\_delta INTEGER}) with action/reason provenance; balances are computed, never stored mutable. \texttt{stock\_movements} plays the same role for inventory. \texttt{menu\_item\_recipes} links dishes to ingredients with \texttt{UNIQUE(item\_id, ingredient\_id)} preventing duplicate BOM lines. The \texttt{RESTRICT} policies on ledger and ingredient parents guarantee these trails can never be orphaned by deletion.
+
+\section{Key Design Properties}
+\label{sec:rd_properties}
+
+We close with the invariant-level properties the schema guarantees, each of which is exercised by a test in the verification suite:
+
+\begin{invariantbox}[title={Schema Invariants}]
+\begin{enumerate}
+    \item \textbf{Tenant containment:} every tenant-scoped row's \texttt{org\_id} references an existing \texttt{tenants.id}; cross-tenant references are structurally impossible through FK enforcement.
+    \item \textbf{Slot uniqueness:} no two rows in \texttt{reservation\_slots} share \texttt{(org\_id, table\_id, slot\_start\_utc)}; combined with full slot coverage of each reservation interval, this implies no overlapping active reservations on a table.
+    \item \textbf{Ledger immutability:} ledger tables are append-only by convention and \texttt{RESTRICT} FK policy; corrections are compensating entries, never updates or deletes.
+    \item \textbf{Exact money:} all monetary quantities are \texttt{BIGINT} centavos; no \texttt{FLOAT}/\texttt{DOUBLE}/\texttt{DECIMAL} participates in money arithmetic.
+    \item \textbf{Archive-not-delete:} floor-plan and catalog entities use \texttt{archived\_at} soft-delete so historical reservations and reviews retain referential meaning.
+\end{enumerate}
+\end{invariantbox}
+
+\begin{tradeoffbox}
+Storing \texttt{party\_size} on the reservation rather than computing it from assigned table capacities is a deliberate denormalization-adjacent choice we defend: party size is a \emph{request} fact (what the customer asked for), while capacity is a \emph{resource} fact (what was allocated). Keeping them separate preserves the mutation-guard check ``requested party size $\le$ allocated capacity'' as a first-class invariant rather than an emergent one. The guard itself is enforced in \texttt{DiningTablesController} and returns HTTP 422 on violation.
+\end{tradeoffbox}
