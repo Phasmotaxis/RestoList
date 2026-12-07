@@ -97,7 +97,7 @@ If Docker is not running or socket permissions are restricted, EIMS automaticall
 - **Linux**: Start daemon with `sudo systemctl start docker` or add user to group via `sudo usermod -aG docker $USER`. Fix socket ACL with `just fix-docker` or `just fix-perms`.
 - **macOS**: Auto-launches Docker Desktop (`open -a Docker`), Colima (`colima start`), or OrbStack (`orb start`) with a 20-second socket initialization poll.
 - **Windows / WSL2**: Launch Docker Desktop from the Start Menu or via PowerShell (`Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"`). In Docker Desktop Settings -> General, ensure "Use the WSL 2 based engine" is enabled, and under Settings -> Resources -> WSL Integration, enable your Linux distro. Alternatively run `sudo service docker start` inside WSL.
-- **Offline Fallback**: When Docker cannot be started, `just test` automatically falls back to host PHP (`tests/runner.php` and `dev/scripts/php/test-hardening.php`) with 100% test pass rates against local SQLite.
+- **Offline Fallback**: When Docker cannot be started, `just test` automatically falls back to host PHP (`dev/tests/runner.php` and `dev/scripts/php/test-hardening.php`) with 100% test pass rates against local SQLite.
 
 ### XAMPP Environment (Windows / Mac / Linux Standalone)
 1. **Extract**: Extract `dist/dcit24-resto-erp-xampp.zip` into your XAMPP web root:

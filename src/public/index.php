@@ -16,12 +16,8 @@ declare(strict_types=1);
  * - Referrer-Policy: same-origin (leaks no referrer to external sites)
  */
 
-require_once __DIR__ . '/../app/Core/ErrorHandler.php';
-require_once __DIR__ . '/../app/Core/Config.php';
-require_once __DIR__ . '/../app/Core/Database.php';
-require_once __DIR__ . '/../app/Core/Session.php';
-require_once __DIR__ . '/../app/Core/Request.php';
-require_once __DIR__ . '/../app/Core/Response.php';
+// PSR-4-style autoloader for the whole App\ namespace — add a class file and it just works.
+require_once __DIR__ . '/../app/autoload.php';
 
 if (!function_exists('url')) {
     /**
@@ -31,46 +27,6 @@ if (!function_exists('url')) {
         return \App\Core\Request::url($path);
     }
 }
-require_once __DIR__ . '/../app/Core/Router.php';
-require_once __DIR__ . '/../app/Core/Audit.php';
-require_once __DIR__ . '/../app/Core/ListQuery.php';
-require_once __DIR__ . '/../app/Core/Validator.php';
-require_once __DIR__ . '/../app/Core/LoginThrottle.php';
-require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
-require_once __DIR__ . '/../app/Middleware/RoleMiddleware.php';
-require_once __DIR__ . '/../app/Middleware/CsrfMiddleware.php';
-require_once __DIR__ . '/../app/Controllers/AuthController.php';
-require_once __DIR__ . '/../app/Controllers/SuperAdminController.php';
-require_once __DIR__ . '/../app/Controllers/AdminController.php';
-require_once __DIR__ . '/../app/Controllers/UserController.php';
-require_once __DIR__ . '/../app/Services/TableAllocator.php';
-require_once __DIR__ . '/../app/Services/FeatureFlagService.php';
-
-// Userspace 2: Restaurant Client ERP Controllers
-require_once __DIR__ . '/../app/Controllers/DiningZonesController.php';
-require_once __DIR__ . '/../app/Controllers/DiningTablesController.php';
-require_once __DIR__ . '/../app/Controllers/ReservationController.php';
-require_once __DIR__ . '/../app/Controllers/WaitlistController.php';
-require_once __DIR__ . '/../app/Controllers/MenuItemController.php';
-require_once __DIR__ . '/../app/Controllers/StaffRBACController.php';
-require_once __DIR__ . '/../app/Controllers/AnalyticsController.php';
-require_once __DIR__ . '/../app/Controllers/ReviewModerationController.php';
-require_once __DIR__ . '/../app/Controllers/RestaurantController.php';
-require_once __DIR__ . '/../app/Controllers/InventoryController.php';
-require_once __DIR__ . '/../app/Controllers/PurchaseOrderController.php';
-
-// Userspace 3: Customer Portal Controllers
-require_once __DIR__ . '/../app/Controllers/DiscoveryController.php';
-require_once __DIR__ . '/../app/Controllers/RestaurantDiscoveryController.php';
-require_once __DIR__ . '/../app/Controllers/SlotAvailabilityController.php';
-require_once __DIR__ . '/../app/Controllers/BookingFlowController.php';
-require_once __DIR__ . '/../app/Controllers/MenuSyncController.php';
-require_once __DIR__ . '/../app/Controllers/WaitlistPortalController.php';
-require_once __DIR__ . '/../app/Controllers/ReviewSubmissionController.php';
-require_once __DIR__ . '/../app/Controllers/DepositPortalController.php';
-require_once __DIR__ . '/../app/Controllers/LoyaltyPortalController.php';
-require_once __DIR__ . '/../app/Controllers/ConciergeController.php';
-require_once __DIR__ . '/../app/Controllers/CustomerController.php';
 
 use App\Core\Config;
 use App\Core\Database;

@@ -217,7 +217,7 @@ test-static:
 
 # Unit test suite: plain PHP asserts against SQLite file DB (no framework)
 test-unit:
-    @php tests/unit/run_unit.php
+    @php dev/tests/unit/run_unit.php
 
 # Concurrency stress: N parallel PHP processes race to allocate the same table+slot
 test-concurrency:

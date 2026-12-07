@@ -17,7 +17,7 @@ declare(strict_types=1);
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
-$root = dirname(__DIR__, 2);
+$root = dirname(__DIR__, 3);
 $srcDir = $root . '/src';
 if (!is_dir($srcDir . '/app')) {
     // Container layout fallback: /var/www/html is the src root.
@@ -30,17 +30,8 @@ $unitDbPath = (is_dir('/dev/shm') ? '/dev/shm' : sys_get_temp_dir()) . '/unit_' 
 putenv('DB_SQLITE_PATH=' . $unitDbPath);
 $_ENV['DB_SQLITE_PATH'] = $unitDbPath;
 
-require_once $srcDir . '/app/Core/Config.php';
-require_once $srcDir . '/app/Core/Database.php';
-require_once $srcDir . '/app/Core/Session.php';
-require_once $srcDir . '/app/Core/ListQuery.php';
-require_once $srcDir . '/app/Core/LoginThrottle.php';
-require_once $srcDir . '/app/Core/Validator.php';
-require_once $srcDir . '/app/Services/FeatureFlagService.php';
-require_once $srcDir . '/app/Services/TableAllocator.php';
-require_once $srcDir . '/app/Services/DepositLedgerService.php';
-require_once $srcDir . '/app/Services/LoyaltyLedgerService.php';
-require_once $srcDir . '/app/Services/StockLedgerService.php';
+
+require_once $srcDir . '/app/autoload.php';
 
 use App\Core\Database;
 use App\Core\ListQuery;

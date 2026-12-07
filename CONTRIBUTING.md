@@ -90,7 +90,7 @@ Before pushing to GitHub, you must verify that all three local checks succeed:
 find src/ -name "*.php" -exec php -l {} \; | grep -v "No syntax errors detected" || echo "All PHP files have valid syntax!"
 
 # 2. Execute full integration test suite
-php tests/runner.php
+php dev/tests/runner.php
 
 # 3. Verify zero inline styles
 grep -rn "style=" src/app/Views/ || echo "Zero inline styles confirmed!"

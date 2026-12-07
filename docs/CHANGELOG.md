@@ -23,8 +23,15 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 - Gated `/diagnostics/sabotage` behind `APP_DEBUG === 'true'`; the route now returns HTTP 404 in production builds.
 - Removed the dead duplicate Wave-1 services bundle and unused `AuditLogger` service (audit logging consolidated onto `App\Core\Audit`).
 
+### Fixed
+
+- Fixed double-rollback bug in `DepositLedgerService` and `LoyaltyLedgerService`: after an overdraw/insufficient-funds path rolled back an exec-begun SQLite transaction, the catch block rolled back again because `$beganViaExec` was never reset, producing `PDOException: cannot rollback - no transaction is active` that masked the real `InvalidArgumentException`/`RuntimeException`. The transaction closures now reset the flag after COMMIT/ROLLBACK.
+
 ### Added
 
+- Added `src/app/autoload.php`, a single PSR-4-style autoloader for the entire `App\` namespace (`App\Core\X` → `app/Core/X.php`, etc.). Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php`) now requires it once, replacing ~70 manual `require_once` lines — adding a new class requires zero registration anywhere.
+- Consolidated the test tree: deleted the stale root `tests/` mirror (`tests/runner.php`, `tests/integration/RestaurantERP_Test.php` were older duplicates of `dev/tests/`); moved `tests/unit/run_unit.php` to `dev/tests/unit/run_unit.php`. `dev/tests/` is now the single test tree.
+- Removed `docker-compose.example.yaml` (stale hardcoded-credential duplicate of `docker-compose.yaml`).
 - Added comprehensive teammate onboarding documentation suite: `docs/AI-BRIEFING.md` (single agent-orientation doc with copy-paste prompt for any AI coding agent), `docs/CODE-MAP.md` (annotated inventory of every repository file, directory, and the end-to-end request lifecycle), `docs/MODIFICATION-GUIDES.md` (task-based "I want to change X → edit Y" recipes covering front-of-house views/themes, backend routing and middleware, dual-driver database work, services, testing, and justfile automation), and `docs/AI-TOOLING.md` (Devin CLI sign-up/install/usage guide plus Orca multi-agent orchestration instructions with Linux `/usr/bin/orca` screen-reader collision warning).
 - Added `docs/GROUPMATE-START-HERE.md`, a five-step quickstart table-of-contents for new teammates covering AI tool install, app boot, agent briefing, task selection, and golden rules.
 - Added "Chapter 0: AI-First Setup" to `docs/TEAM-ONBOARDING-GUIDE.md` instructing every teammate (and their AI agent) to install Devin CLI and Orca first, launch Devin in bypass mode (`devin --permission-mode bypass` / `/bypass`), and follow the Golden Git Workflow.

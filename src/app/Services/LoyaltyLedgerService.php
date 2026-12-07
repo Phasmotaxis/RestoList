@@ -85,16 +85,18 @@ class LoyaltyLedgerService
             }
         }
 
-        $commitTxn = static function () use ($pdo, $beganViaExec): void {
+        $commitTxn = static function () use ($pdo, &$beganViaExec): void {
             if ($beganViaExec) {
                 $pdo->exec('COMMIT');
+                $beganViaExec = false;
             } else {
                 $pdo->commit();
             }
         };
-        $rollbackTxn = static function () use ($pdo, $beganViaExec): void {
+        $rollbackTxn = static function () use ($pdo, &$beganViaExec): void {
             if ($beganViaExec) {
                 $pdo->exec('ROLLBACK');
+                $beganViaExec = false;
             } else {
                 $pdo->rollBack();
             }

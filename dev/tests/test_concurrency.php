@@ -55,9 +55,8 @@ if ($driver === 'mysql') {
     $_ENV['DB_SQLITE_PATH'] = $dbPath;
 }
 
-require_once $srcDir . '/app/Core/Config.php';
-require_once $srcDir . '/app/Core/Database.php';
-require_once $srcDir . '/app/Services/TableAllocator.php';
+
+require_once $srcDir . '/app/autoload.php';
 
 use App\Core\Database;
 use App\Services\TableAllocator;

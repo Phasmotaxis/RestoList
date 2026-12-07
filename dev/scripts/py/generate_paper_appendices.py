@@ -26,7 +26,6 @@ SCAN_ROOTS = [
     REPO_ROOT / "dev" / "scripts",
     REPO_ROOT / "dev" / "values",
     REPO_ROOT / "dev" / "templates",
-    REPO_ROOT / "tests",
     REPO_ROOT / "docker",
     REPO_ROOT / "docs",
     REPO_ROOT / ".github",
@@ -36,7 +35,6 @@ SCAN_ROOTS = [
 EXTRA_FILES = [
     "justfile",
     "docker-compose.yaml",
-    "docker-compose.example.yaml",
     ".env.example",
     ".htaccess",
     "pyproject.toml",
@@ -165,8 +163,6 @@ def detect_role(rel: str) -> str:
         return "Helm-Style Values Configuration"
     if parts[:2] == ["dev", "templates"]:
         return "Configuration / Documentation Template"
-    if parts[0] == "tests":
-        return "Integration Test Suite"
     if parts[0] == "docker":
         return "Container / Infrastructure Configuration"
     if parts[0] == "docs":
@@ -488,7 +484,6 @@ GROUP_ORDER = [
     "dev/values",
     "dev/templates",
     "dev",
-    "tests",
     "docker",
     "docs",
     ".github",
@@ -509,7 +504,6 @@ GROUP_TITLES = {
     "dev/values": "Development Configuration Values",
     "dev/templates": "Development Templates",
     "dev": "Development Tree (miscellaneous)",
-    "tests": "Top-Level Tests",
     "docker": "Container and Deployment Definitions",
     "docs": "Documentation",
     ".github": "Continuous Integration Workflows",

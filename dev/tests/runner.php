@@ -21,6 +21,9 @@ define('TESTS_DIR', __DIR__);
 define('SRC_DIR', is_dir('/var/www/html/app') ? '/var/www/html' : (is_dir(dirname(__DIR__) . '/src') ? dirname(__DIR__) . '/src' : (is_dir(dirname(dirname(__DIR__)) . '/src') ? dirname(dirname(__DIR__)) . '/src' : (is_dir('/src/app') ? '/src' : (is_dir('/app/src') ? '/app/src' : '/var/www/html')))));
 define('ROOT_DIR', dirname(SRC_DIR));
 
+// PSR-4-style autoloader for the whole App\ namespace (replaces per-test require lists).
+require_once SRC_DIR . '/app/autoload.php';
+
 $testCount = 0;
 $passCount = 0;
 $failCount = 0;
@@ -410,12 +413,6 @@ registerTest(
 
 function setupTableAllocatorTestDb(): \PDO {
     $srcDir = defined('SRC_DIR') && is_dir(SRC_DIR . '/app') ? SRC_DIR : (is_dir('/src/app') ? '/src' : (is_dir(__DIR__ . '/../src/app') ? realpath(__DIR__ . '/../src') : (is_dir(__DIR__ . '/../../src/app') ? realpath(__DIR__ . '/../../src') : '/var/www/html')));
-    require_once $srcDir . '/app/Core/Config.php';
-    require_once $srcDir . '/app/Core/Database.php';
-    require_once $srcDir . '/app/Core/Session.php';
-    require_once $srcDir . '/app/Core/Request.php';
-    require_once $srcDir . '/app/Core/Response.php';
-    require_once $srcDir . '/app/Services/TableAllocator.php';
 
     putenv('DB_CONNECTION=sqlite');
     putenv('DB_SQLITE_PATH=:memory:');
@@ -795,7 +792,6 @@ registerTest(
         \App\Services\TableAllocator::cancelReservation($resId);
 
         // Run autoBackfill
-        require_once SRC_DIR . '/app/Controllers/WaitlistController.php';
         $backfilled = \App\Controllers\WaitlistController::autoBackfill($orgId, 4, ['tbl-1']);
 
         assert_equal(!empty($backfilled), 'Waitlist auto-backfill failed to promote waiting party');
@@ -840,7 +836,6 @@ registerTest(
 registerTest(
     'client_erp_staff_rbac_boundaries',
     function(): bool {
-        require_once SRC_DIR . '/app/Middleware/RoleMiddleware.php';
 
         // Bitwise role masks
         $roleSuperAdmin = \App\Middleware\RoleMiddleware::ROLE_SUPERADMIN; // 1
@@ -932,26 +927,6 @@ registerTest(
 
 function setupCustomerPortalTestDb(): \PDO {
     $srcDir = defined('SRC_DIR') && is_dir(SRC_DIR . '/app') ? SRC_DIR : (is_dir('/src/app') ? '/src' : (is_dir(__DIR__ . '/../src/app') ? realpath(__DIR__ . '/../src') : (is_dir(__DIR__ . '/../../src/app') ? realpath(__DIR__ . '/../../src') : '/var/www/html')));
-    require_once $srcDir . '/app/Core/Config.php';
-    require_once $srcDir . '/app/Core/Database.php';
-    require_once $srcDir . '/app/Core/Session.php';
-    require_once $srcDir . '/app/Core/Request.php';
-    require_once $srcDir . '/app/Core/Response.php';
-    require_once $srcDir . '/app/Core/Audit.php';
-    require_once $srcDir . '/app/Core/Validator.php';
-    require_once $srcDir . '/app/Services/TableAllocator.php';
-    require_once $srcDir . '/app/Services/FeatureFlagService.php';
-    require_once $srcDir . '/app/Services/DepositLedgerService.php';
-    require_once $srcDir . '/app/Services/LoyaltyLedgerService.php';
-    require_once $srcDir . '/app/Controllers/DiscoveryController.php';
-    require_once $srcDir . '/app/Controllers/SlotAvailabilityController.php';
-    require_once $srcDir . '/app/Controllers/BookingFlowController.php';
-    require_once $srcDir . '/app/Controllers/MenuSyncController.php';
-    require_once $srcDir . '/app/Controllers/WaitlistPortalController.php';
-    require_once $srcDir . '/app/Controllers/ReviewSubmissionController.php';
-    require_once $srcDir . '/app/Controllers/DepositPortalController.php';
-    require_once $srcDir . '/app/Controllers/LoyaltyPortalController.php';
-    require_once $srcDir . '/app/Controllers/ConciergeController.php';
 
     putenv('DB_CONNECTION=sqlite');
     putenv('DB_SQLITE_PATH=:memory:');
@@ -1615,8 +1590,6 @@ registerTest(
         $orgId = 'org-1';
         $tableId = 'tbl-guard-1';
 
-        require_once SRC_DIR . '/app/Middleware/RoleMiddleware.php';
-        require_once SRC_DIR . '/app/Controllers/DiningTablesController.php';
 
         // 1. Create test table
         $pdo->prepare('INSERT INTO dining_tables (id, org_id, zone_id, label, capacity, is_combinable) VALUES (?, ?, ?, ?, ?, ?)')
@@ -1730,13 +1703,6 @@ registerTest(
         $pdo = setupTableAllocatorTestDb();
         $orgId = 'org-1';
 
-        require_once SRC_DIR . '/app/Controllers/ReservationController.php';
-        require_once SRC_DIR . '/app/Controllers/DiningTablesController.php';
-        require_once SRC_DIR . '/app/Controllers/WaitlistController.php';
-        require_once SRC_DIR . '/app/Controllers/MenuItemController.php';
-        require_once SRC_DIR . '/app/Controllers/ReviewModerationController.php';
-        require_once SRC_DIR . '/app/Controllers/DiscoveryController.php';
-        require_once SRC_DIR . '/app/Controllers/RestaurantDiscoveryController.php';
 
         \App\Core\Session::set('user_id', 'admin-sort');
         \App\Core\Session::set('role_mask', \App\Middleware\RoleMiddleware::ROLE_ADMIN | \App\Middleware\RoleMiddleware::ROLE_SUPERADMIN);
@@ -1924,12 +1890,6 @@ registerTest(
         $tableId = 'tbl-chk-1';
         $customerId = 'cust-chk-1';
 
-        require_once SRC_DIR . '/app/Middleware/RoleMiddleware.php';
-        require_once SRC_DIR . '/app/Controllers/ReservationController.php';
-        require_once SRC_DIR . '/app/Controllers/BookingFlowController.php';
-        require_once SRC_DIR . '/app/Services/DepositLedgerService.php';
-        require_once SRC_DIR . '/app/Services/LoyaltyLedgerService.php';
-        require_once SRC_DIR . '/app/Services/FeatureFlagService.php';
 
         // 1. Seed tenant, dining table, and customer user
         $pdo->prepare('INSERT INTO tenants (id, name, subdomain, is_active) VALUES (?, ?, ?, ?)')
@@ -2047,7 +2007,6 @@ registerTest(
 // Deterministic CSRF token pair for direct controller invocations.
 // The global CsrfMiddleware is bypassed when tests call handlers in-process,
 // so Session::verifyCsrf() inside controllers needs a matching session/POST token.
-require_once SRC_DIR . '/app/Core/Session.php';
 \App\Core\Session::set('_csrf', 'test-runner-csrf-token');
 $_POST['_csrf'] = 'test-runner-csrf-token';
 

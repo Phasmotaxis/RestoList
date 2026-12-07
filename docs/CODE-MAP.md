@@ -22,7 +22,7 @@ Browser ──► Nginx (:8080) ──► src/public/index.php  ──► App\Co
 
 1. `ErrorHandler::register()` — global safety net for crashes.
 2. Security headers emitted (CSP, X-Frame-Options, nosniff, Referrer-Policy).
-3. ~70 `require_once` statements load every Core class, Middleware, Controller, and Service (this file IS the autoloader — there is no Composer).
+3. `src/app/autoload.php` registers a PSR-4-style autoloader for the whole `App\` namespace (there is no Composer — this one file replaces the old ~70 manual `require_once` lines).
 4. Routes are registered on `App\Core\Router` via `$router->get(...)` / `$router->post(...)`.
 5. `CsrfMiddleware::handle()` runs — rejects non-safe methods without a valid token.
 6. `$router->resolve($request, $response)` matches the path (exact match first, then `:param` patterns) and calls the controller.
@@ -40,7 +40,7 @@ Browser ──► Nginx (:8080) ──► src/public/index.php  ──► App\Co
 
 | Path | What it is | Edit when… |
 |---|---|---|
-| `src/public/index.php` | **THE front controller.** Security headers, all `require_once`s, the entire route table (~70 routes), `/health` and `/diagnostics/sabotage` endpoints, CSRF gate, dispatch. | You want a new URL, a new route, or to change what loads at boot. **This is the backend routing file.** |
+| `src/public/index.php` | **THE front controller.** Security headers, one autoload require, the entire route table (~90 routes), `/health` and `/diagnostics/sabotage` endpoints, CSRF gate, dispatch. | You want a new URL, a new route, or to change what loads at boot. **This is the backend routing file.** |
 | `.htaccess` (root) + `src/public/.htaccess` | Apache rewrite rules so the app works under XAMPP subfolders and `public/` docroot. | Apache/XAMPP deployments break or routes 404 under a subdirectory. |
 | `justfile` | All build/test/deploy commands (`just up`, `just test`, `just lint`, `just paper`…). **Never run docker/test commands directly — use `just`.** | You need a new automation recipe. See [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md) §9. |
 | `.env` / `.env.example` | Environment variables: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_CONNECTION`, `APP_DEBUG`, `DB_SQLITE_PATH`. `.env` is gitignored — never commit it. | Changing DB credentials or toggling debug/fallback behavior. |
@@ -220,19 +220,18 @@ Views are **not** auto-escaped by a framework — every dynamic value MUST be wr
 | `dev/scripts/py/extract_paper_specs.py`, `generate_paper_appendices.py` | Paper tooling: extract specs, generate LaTeX appendices. | Thesis automation. |
 | `dev/scripts/php/test-hardening.php` | `just test-hardening` — security suite (injection, XSS, CSP, auth edge cases). | Security tests. |
 | `dev/scripts/ps1/*.ps1` | Windows helpers (`ensure-docker.ps1`, `package-xampp.ps1`). | Windows-only flows. |
-| `dev/tests/runner.php` | `just test-integration` — 41 consolidated integration tests (RBAC, CSRF, ledgers, checkout, failover). | Integration tests. **Canonical location is `dev/tests/`; `tests/` is a legacy mirror.** |
-| `dev/tests/integration/RestaurantERP_Test.php`, `dev/tests/unit/`, `dev/tests/fixtures/` | Test suites/fixtures. | Test assets. |
-| `dev/tests/test_concurrency.php` | `just test-concurrency` — N parallel processes race `TableAllocator` on the same slot; proves the UNIQUE constraint holds. | Concurrency tests. |
+| `dev/tests/runner.php` | `just test-integration` — 41 consolidated integration tests (RBAC, CSRF, ledgers, checkout, failover). | Integration tests. Boots `src/app/autoload.php` once — no per-test `require` lists. |
+| `dev/tests/integration/RestaurantERP_Test.php`, `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php` | Test suites (`just test-unit`, `just test-concurrency`). | Test assets. **`dev/tests/` is the ONLY test tree** — the old root `tests/` mirror was removed. |
 | `dev/values/constants/main.yaml` | **Runtime config source** read by `Config.php` (site name, domain, theme metadata). | Branding/config changes that must reach the app. |
 | `dev/values/config/*.yaml`, `dev/values/{dependencies,dependents}/`, `dev/templates/` | Helm-chart-style values/templates kept for documentation parity (jsonnet/mustache/mako). Not loaded at runtime. | Rarely; treat as reference artifacts. |
 
 ---
 
-## 6. `tests/` — Legacy Mirror
+## 6. Class Loading — `src/app/autoload.php`
 
-| Path | Note |
-|---|---|
-| `tests/runner.php`, `tests/unit/run_unit.php`, `tests/integration/RestaurantERP_Test.php`, `tests/fixtures/` | Mirror of `dev/tests/`. Prefer editing `dev/tests/`; the justfile runs `dev/tests/` when containerized and `tests/`-era paths only via host fallback in some recipes — when in doubt, update BOTH or check `justfile` first. |
+Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php`) requires `app/autoload.php` **once**. It registers a PSR-4-style autoloader mapping `App\<Subdir>\<Class>` → `app/<Subdir>/<Class>.php`.
+
+**Rule: never add `require_once` lines for `App\` classes.** Create the file in the right directory and the autoloader finds it. Views (`app/Views/*.php`) are templates, not classes — controllers still `require` them by path. The old root `tests/` mirror directory was deleted; `dev/tests/` is the single test tree.
 
 ---
 

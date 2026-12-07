@@ -156,7 +156,7 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 |---|---|---|
 | `php -l <file>` | Syntax check one file | After EVERY PHP edit (invariant #10) |
 | `just lint` | `php -l` across all of `src/` | Before committing |
-| `just test-unit` | `tests/unit/run_unit.php` (SQLite-backed) | Fast domain-logic check |
+| `just test-unit` | `dev/tests/unit/run_unit.php` (SQLite-backed) | Fast domain-logic check |
 | `just test-integration` | `dev/tests/runner.php` (41 tests) | After controller/service changes |
 | `just test-hardening` | Security suite | After auth/CSRF/SQL changes |
 | `just test-static` | Hygiene gates (strict_types, inline styles, dangerous fns) | Before every PR |
