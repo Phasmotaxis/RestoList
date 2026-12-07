@@ -7,63 +7,76 @@ use App\Core\Session;
 $title = 'Tenant Administration - EIMS';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-<section class="card">
-    <h2>Tenant Administration: <?= htmlspecialchars($tenant['name'] ?? 'Organization', ENT_QUOTES, 'UTF-8') ?></h2>
+<section class="hero-banner">
+    <h1>Tenant Administration: <?= htmlspecialchars($tenant['name'] ?? 'Organization', ENT_QUOTES, 'UTF-8') ?></h1>
     <p class="subtitle">Subdomain: <code><?= htmlspecialchars($tenant['subdomain'] ?? 'default', ENT_QUOTES, 'UTF-8') ?></code></p>
+    <p>Manage this organization's restaurant ERP modules, staff access, reservations, and audit activity from one workspace.</p>
 </section>
 
-<div class="specimen-grid-cards">
-    <div class="card specimen-card-tight">
-        <h3>Scoped Users</h3>
-        <p class="specimen-stat-primary"><?= (int) ($userCount ?? 0) ?></p>
-        <p class="subtitle">Users within this organization</p>
+<div class="grid-stats">
+    <div class="stat-card">
+        <span class="stat-label">Scoped Users</span>
+        <span class="stat-number"><?= (int) ($userCount ?? 0) ?></span>
+        <span class="subtitle">Users within this organization</span>
     </div>
-    <div class="card specimen-card-tight">
-        <h3>Organization Status</h3>
-        <p class="specimen-status-active"><?= !empty($tenant['is_active']) ? 'ACTIVE' : 'SUSPENDED' ?></p>
-        <p class="subtitle">Tenant operational status</p>
+    <div class="stat-card">
+        <span class="stat-label">Organization Status</span>
+        <span class="stat-number">
+            <?php if (!empty($tenant['is_active'])): ?>
+                <span class="pill-badge status-pill--success">Active</span>
+            <?php else: ?>
+                <span class="pill-badge status-pill--error">Suspended</span>
+            <?php endif; ?>
+        </span>
+        <span class="subtitle">Tenant operational status</span>
     </div>
 </div>
 
 <section class="card">
-    <h3>Restaurant ERP Operations & Modules</h3>
+    <div class="card-header">
+        <h3>Restaurant ERP Operations &amp; Modules</h3>
+        <span class="pill-badge status-pill--info">Module Hub</span>
+    </div>
     <ul class="specimen-action-list">
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Tables & Floor Plan &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Tables &amp; Floor Plan &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Zones Management &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Reservation Bookings & Covers &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Reservation Bookings &amp; Covers &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Live Walk-in Waitlist Queue &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Menu Catalog & 86-List Toggle &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Staff Access & RBAC Assignments &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Business Analytics & Revenue Reports &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Menu Catalog &amp; 86-List Toggle &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Staff Access &amp; RBAC Assignments &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Business Analytics &amp; Revenue Reports &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Customer Review Moderation &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Tenant Users & Accounts &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Tenant Users &amp; Accounts &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
         <li><form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-inline-form"><?= Session::csrfField() ?><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
     </ul>
 </section>
 
 <section class="card">
-    <h3>Recent Tenant Audit Activity</h3>
+    <div class="card-header">
+        <h3>Recent Tenant Audit Activity</h3>
+        <span class="pill-badge status-pill--accent">Live Feed</span>
+    </div>
     <?php if (empty($recentLogs)): ?>
         <p class="subtitle">No recent audit logs for this organization.</p>
     <?php else: ?>
-        <div class="specimen-table-scroll">
-            <table class="specimen-table-spaced">
+        <div class="table-wrapper">
+            <table class="data-table">
                 <thead>
-                    <tr class="specimen-row-header">
-                        <th class="specimen-cell">Action</th>
-                        <th class="specimen-cell">Entity</th>
-                        <th class="specimen-cell">Details</th>
-                        <th class="specimen-cell">Timestamp</th>
+                    <tr>
+                        <th>Action</th>
+                        <th>Entity</th>
+                        <th>Details</th>
+                        <th>Timestamp</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($recentLogs as $log): ?>
-                        <tr class="specimen-row">
-                            <td class="specimen-cell"><code><?= htmlspecialchars($log['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
-                            <td class="specimen-cell"><?= htmlspecialchars($log['entity'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td class="specimen-cell"><?= htmlspecialchars($log['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                            <td class="specimen-cell"><?= htmlspecialchars($log['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <tr>
+                            <td><code><?= htmlspecialchars($log['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
+                            <td><?= htmlspecialchars($log['entity'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars($log['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars($log['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

@@ -13,13 +13,13 @@ $currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'name'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Menu Catalog & 86-List</h2>
+            <h1>Menu Catalog &amp; 86-List</h1>
             <p class="subtitle">Real-time dish availability toggle for kitchen and front-of-house coordination</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -112,9 +112,9 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                             <td><?= htmlspecialchars((string)($item['dietary_tags'] ?? $item['allergen_tags'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                                 <?php if ((int)$item['is_available'] === 1): ?>
-                                    <span class="badge badge-success">Available</span>
+                                    <span class="pill-badge status-pill--success">Available</span>
                                 <?php else: ?>
-                                    <span class="badge badge-danger">86-ed (Sold Out)</span>
+                                    <span class="pill-badge status-pill--error">86-ed (Sold Out)</span>
                                 <?php endif; ?>
                             </td>
                             <td>

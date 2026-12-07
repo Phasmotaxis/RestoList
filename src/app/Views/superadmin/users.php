@@ -2,17 +2,19 @@
 $title = 'Global User Directory - SuperAdmin';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-<section class="card">
-    <div class="header-actions">
-        <div>
-            <h2>Global User Directory</h2>
-            <p class="subtitle">Cross-tenant visibility across all organization administrators and users</p>
-        </div>
-        <a href="/superadmin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+<section class="hero-banner">
+    <h1>Global User Directory</h1>
+    <p class="subtitle">Cross-tenant visibility across all organization administrators and users</p>
+    <div class="action-group">
+        <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
 <section class="card">
+    <div class="card-header">
+        <h3>Search &amp; Filter</h3>
+        <span class="pill-badge status-pill--info">Directory Tools</span>
+    </div>
     <form method="GET" action="/superadmin/users" class="form-grid-admin" role="search">
         <div>
             <label for="q" class="form-label">Search email or name</label>
@@ -43,15 +45,19 @@ require_once __DIR__ . '/../layouts/header.php';
             </select>
         </div>
         <div>
-            <button type="submit" class="btn-secondary">Apply</button>
+            <button type="submit" class="btn-primary">Apply</button>
         </div>
     </form>
 </section>
 
 <section class="card">
     <?php if (empty($users)): ?>
-        <p class="subtitle">No users match the current search or filter.</p>
+        <div class="empty-state">No users match the current search or filter.</div>
     <?php else: ?>
+    <div class="card-header">
+        <h3>Accounts</h3>
+        <span class="pill-badge status-pill--accent"><?= count($users) ?> shown</span>
+    </div>
     <div class="table-wrapper">
         <table class="data-table">
             <thead>
@@ -60,7 +66,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     <th>Name</th>
                     <th>Email</th>
                     <th>Tenant Organization</th>
-                    <th>Role Mask</th>
+                    <th>Role</th>
                     <th>Created</th>
                 </tr>
             </thead>
@@ -69,13 +75,14 @@ require_once __DIR__ . '/../layouts/header.php';
                     <?php
                     $mask = (int) ($u['role_mask'] ?? 4);
                     $roleLabel = ($mask & 1) ? 'SuperAdmin' : (($mask & 2) ? 'Admin' : 'User');
+                    $rolePill = ($mask & 1) ? 'status-pill--accent' : (($mask & 2) ? 'status-pill--info' : 'status-pill--success');
                     ?>
                     <tr>
                         <td><code><?= htmlspecialchars($u['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
                         <td class="text-bold"><?= htmlspecialchars($u['first_name'] . ' ' . $u['last_name'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($u['tenant_name'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><span class="badge-role"><?= $roleLabel ?> (<?= $mask ?>)</span></td>
+                        <td><span class="pill-badge status-pill--info"><?= htmlspecialchars($u['tenant_name'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></span></td>
+                        <td><span class="pill-badge <?= $rolePill ?>"><?= $roleLabel ?> (<?= $mask ?>)</span></td>
                         <td><?= htmlspecialchars($u['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
                     </tr>
                 <?php endforeach; ?>

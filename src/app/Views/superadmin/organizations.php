@@ -7,18 +7,19 @@ $errors = $errors ?? [];
 $old = $old ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
-    <div class="header-actions">
-        <div>
-            <h2>Tenant Organizations</h2>
-            <p class="subtitle">Global multi-tenant provisioning and quota management</p>
-        </div>
-        <a href="/superadmin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+<section class="hero-banner">
+    <h1>Tenant Organizations</h1>
+    <p class="subtitle">Global multi-tenant provisioning and quota management</p>
+    <div class="action-group">
+        <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
 <section class="card">
-    <h3>Provision New Tenant Organization</h3>
+    <div class="card-header">
+        <h3>Provision New Tenant Organization</h3>
+        <span class="pill-badge status-pill--accent">Onboarding</span>
+    </div>
     <form method="POST" action="/superadmin/organizations" class="form-grid-org" novalidate>
         <?= Session::csrfField() ?>
         <div>
@@ -38,7 +39,10 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
 </section>
 
 <section class="card">
-    <h3>Existing Tenant Organizations</h3>
+    <div class="card-header">
+        <h3>Existing Tenant Organizations</h3>
+        <span class="pill-badge status-pill--info">Directory</span>
+    </div>
     <div class="table-wrapper">
         <table class="data-table">
             <thead>
@@ -57,9 +61,15 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
                         <td><code><?= htmlspecialchars($t['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
                         <td class="text-bold"><?= htmlspecialchars($t['name'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><code><?= htmlspecialchars($t['subdomain'], ENT_QUOTES, 'UTF-8') ?></code></td>
-                        <td><span class="<?= !empty($t['is_active']) ? 'badge-status-active' : 'badge-status-danger' ?>"><?= !empty($t['is_active']) ? 'Active' : 'Disabled' ?></span></td>
+                        <td>
+                            <?php if (!empty($t['is_active'])): ?>
+                                <span class="pill-badge status-pill--success">Active</span>
+                            <?php else: ?>
+                                <span class="pill-badge status-pill--error">Disabled</span>
+                            <?php endif; ?>
+                        </td>
                         <td><?= htmlspecialchars($t['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><a href="/superadmin/organizations/edit?id=<?= urlencode($t['id']) ?>" class="link-nav">Edit</a></td>
+                        <td><a href="/superadmin/organizations/edit?id=<?= urlencode($t['id']) ?>" class="btn-sm">Edit</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

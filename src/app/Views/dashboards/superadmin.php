@@ -7,36 +7,40 @@ use App\Core\Session;
 $title = 'SuperAdmin Console - EIMS';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-<section class="card">
-    <h2>Global Deployment Control Plane</h2>
+<section class="hero-banner">
+    <h1>Global Deployment Control Plane</h1>
     <p class="subtitle">Complete visibility across all tenant organizations, organization admins, and active users.</p>
+    <p>Provision tenants, audit cross-organization activity, and manage the global user directory from this console.</p>
 </section>
 
-<div class="specimen-grid-cards">
-    <div class="card specimen-card-tight">
-        <h3>Tenant Organizations</h3>
-        <p class="specimen-stat-primary"><?= (int) ($tenantsCount ?? 0) ?></p>
-        <p class="subtitle">Active enterprise tenants</p>
+<div class="grid-stats">
+    <div class="stat-card">
+        <span class="stat-label">Tenant Organizations</span>
+        <span class="stat-number"><?= (int) ($tenantsCount ?? 0) ?></span>
+        <span class="subtitle">Active enterprise tenants</span>
     </div>
-    <div class="card specimen-card-tight">
-        <h3>Organization Admins</h3>
-        <p class="specimen-stat-accent"><?= (int) ($adminsCount ?? 0) ?></p>
-        <p class="subtitle">Scoped tenant administrators</p>
+    <div class="stat-card">
+        <span class="stat-label">Organization Admins</span>
+        <span class="stat-number stat-value-accent"><?= (int) ($adminsCount ?? 0) ?></span>
+        <span class="subtitle">Scoped tenant administrators</span>
     </div>
-    <div class="card specimen-card-tight">
-        <h3>Total Users</h3>
-        <p class="specimen-stat-primary"><?= (int) ($usersCount ?? 0) ?></p>
-        <p class="subtitle">Global user accounts across tenants</p>
+    <div class="stat-card">
+        <span class="stat-label">Total Users</span>
+        <span class="stat-number"><?= (int) ($usersCount ?? 0) ?></span>
+        <span class="subtitle">Global user accounts across tenants</span>
     </div>
-    <div class="card specimen-card-tight">
-        <h3>Audit Records</h3>
-        <p class="specimen-stat-muted"><?= (int) ($logsCount ?? 0) ?></p>
-        <p class="subtitle">Total captured system actions</p>
+    <div class="stat-card">
+        <span class="stat-label">Audit Records</span>
+        <span class="stat-number stat-value-muted"><?= (int) ($logsCount ?? 0) ?></span>
+        <span class="subtitle">Total captured system actions</span>
     </div>
 </div>
 
 <section class="card">
-    <h3>SuperAdmin Operations</h3>
+    <div class="card-header">
+        <h3>SuperAdmin Operations</h3>
+        <span class="pill-badge status-pill--warning">Privileged Access</span>
+    </div>
     <ul class="specimen-action-list">
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Organizations &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">All Users Directory &rarr;</a></li>

@@ -38,8 +38,17 @@
     --font-family: 'Playfair Display', 'Cormorant Garamond', 'Baskerville', 'Georgia', 'Times New Roman', serif;
 
     /* Dimensions & Geometry */
-    --radius-sm: 4px;
-    --radius-md: 8px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --pill-radius: 999px;
+    --shadow-sm: 0 1px 2px rgba(36, 22, 14, 0.07);
+    --shadow-md: 0 8px 24px rgba(36, 22, 14, 0.09);
+    --shadow-lg: 0 18px 48px rgba(36, 22, 14, 0.14);
     --spacing-unit: 1rem;
     --max-width: 1200px;
+
+    /* Hero & Decorative */
+    --hero-gradient: linear-gradient(110deg, #3a2418, #6d4a2e);
+    --hero-text-muted: #ead9c4;
 }

@@ -2,26 +2,12 @@
 $title = $title ?? 'Restaurant Details - Customer Portal';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-<section class="card">
-    <div class="card-header">
-        <h2><?= htmlspecialchars($restaurantData['name'] ?? 'Restaurant Details', ENT_QUOTES, 'UTF-8') ?></h2>
-        <span class="badge badge-accent"><?= htmlspecialchars($restaurantData['cuisine'] ?? 'Contemporary', ENT_QUOTES, 'UTF-8') ?></span>
-    </div>
+<section class="hero-banner">
+    <h1><?= htmlspecialchars($restaurantData['name'] ?? 'Restaurant Details', ENT_QUOTES, 'UTF-8') ?></h1>
     <p class="subtitle"><?= htmlspecialchars($restaurantData['location'] ?? '', ENT_QUOTES, 'UTF-8') ?> &bull; Phone: <?= htmlspecialchars($restaurantData['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
-    <div class="grid-features">
-        <div class="card card-stat">
-            <h4>Operating Hours</h4>
-            <p><?= htmlspecialchars($restaurantData['operating_hours'] ?? '11:00 - 22:00 UTC', ENT_QUOTES, 'UTF-8') ?></p>
-        </div>
-        <div class="card card-stat">
-            <h4>Parking Facilities</h4>
-            <p><?= htmlspecialchars($restaurantData['parking'] ?? 'Available on-site', ENT_QUOTES, 'UTF-8') ?></p>
-        </div>
-        <div class="card card-stat">
-            <h4>Diner Rating</h4>
-            <p class="stat-value-accent"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733;</p>
-            <p class="subtitle"><?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews</p>
-        </div>
+    <div class="tags-group">
+        <span class="pill-badge status-pill--accent"><?= htmlspecialchars($restaurantData['cuisine'] ?? 'Contemporary', ENT_QUOTES, 'UTF-8') ?></span>
+        <span class="pill-badge status-pill--info"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733; (<?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews)</span>
     </div>
     <div class="action-group">
         <a href="<?= htmlspecialchars(\App\Core\Request::url('/bookings/new?restaurant_id=' . urlencode($restaurantData['id'])), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Book a Table &rarr;</a>
@@ -30,8 +16,27 @@ require_once __DIR__ . '/../layouts/header.php';
     </div>
 </section>
 
+<div class="grid-stats">
+    <div class="stat-card">
+        <span class="stat-label">Operating Hours</span>
+        <span class="stat-number"><?= htmlspecialchars($restaurantData['operating_hours'] ?? '11:00 - 22:00 UTC', ENT_QUOTES, 'UTF-8') ?></span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Parking Facilities</span>
+        <span class="stat-number"><?= htmlspecialchars($restaurantData['parking'] ?? 'Available on-site', ENT_QUOTES, 'UTF-8') ?></span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Diner Rating</span>
+        <span class="stat-number stat-value-accent"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733;</span>
+        <span class="subtitle"><?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews</span>
+    </div>
+</div>
+
 <section class="card">
-    <h3>Live Menu</h3>
+    <div class="card-header">
+        <h3>Live Menu</h3>
+        <span class="pill-badge status-pill--success">Real-time Inventory</span>
+    </div>
     <p class="subtitle">Real-time menu synchronized with kitchen inventory. Items 86'd by kitchen staff are labeled unavailable.</p>
 
     <?php if (empty($restaurantData['menu_preview'])): ?>
@@ -55,18 +60,18 @@ require_once __DIR__ . '/../layouts/header.php';
                             <td><?= htmlspecialchars($item['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                                 <?php if (!empty($item['dietary_tags'])): ?>
-                                    <span class="badge badge-info"><?= htmlspecialchars($item['dietary_tags'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="pill-badge status-pill--info"><?= htmlspecialchars($item['dietary_tags'], ENT_QUOTES, 'UTF-8') ?></span>
                                 <?php endif; ?>
                                 <?php if (!empty($item['allergen_tags'])): ?>
-                                    <span class="badge badge-danger"><?= htmlspecialchars($item['allergen_tags'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="pill-badge status-pill--error"><?= htmlspecialchars($item['allergen_tags'], ENT_QUOTES, 'UTF-8') ?></span>
                                 <?php endif; ?>
                             </td>
                             <td>$<?= number_format(((int) $item['price_centavos']) / 100.0, 2) ?></td>
                             <td>
                                 <?php if ((int) $item['is_available'] === 1): ?>
-                                    <span class="badge badge-success">Available</span>
+                                    <span class="pill-badge status-pill--success">Available</span>
                                 <?php else: ?>
-                                    <span class="badge badge-danger">86'd (Sold Out)</span>
+                                    <span class="pill-badge status-pill--error">86'd (Sold Out)</span>
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -78,16 +83,19 @@ require_once __DIR__ . '/../layouts/header.php';
 </section>
 
 <section class="card">
-    <h3>Diner Reviews</h3>
+    <div class="card-header">
+        <h3>Diner Reviews</h3>
+        <span class="rating-bar"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733; average</span>
+    </div>
     <?php if (empty($restaurantData['reviews'])): ?>
         <p class="subtitle">No reviews submitted yet. Be the first to leave a review after your meal!</p>
     <?php else: ?>
         <div class="reviews-list">
             <?php foreach ($restaurantData['reviews'] as $rev): ?>
-                <div class="card card-review">
+                <article class="card card-review">
                     <div class="review-header">
                         <strong><?= htmlspecialchars($rev['first_name'] ?? 'Verified Diner', ENT_QUOTES, 'UTF-8') ?></strong>
-                        <span class="stat-value-accent"><?= (int) $rev['rating'] ?> / 5 &#9733;</span>
+                        <span class="pill-badge status-pill--info"><?= (int) $rev['rating'] ?> / 5 &#9733;</span>
                         <span class="subtitle"><?= htmlspecialchars($rev['created_at'], ENT_QUOTES, 'UTF-8') ?></span>
                     </div>
                     <p><?= htmlspecialchars($rev['comment'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
@@ -97,7 +105,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             <p><?= htmlspecialchars($rev['restaurant_response'], ENT_QUOTES, 'UTF-8') ?></p>
                         </div>
                     <?php endif; ?>
-                </div>
+                </article>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
@@ -110,11 +118,11 @@ require_once __DIR__ . '/../layouts/header.php';
         <input type="hidden" name="org_id" value="<?= htmlspecialchars($restaurantData['id'], ENT_QUOTES, 'UTF-8') ?>">
         <div class="grid-form">
             <div class="form-group">
-                <label for="rev-email">Your Email (required)</label>
+                <label for="rev-email" class="form-label">Your Email (required)</label>
                 <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
             </div>
             <div class="form-group">
-                <label for="rev-rating">Rating</label>
+                <label for="rev-rating" class="form-label">Rating</label>
                 <select id="rev-rating" name="rating" required class="form-control">
                     <option value="5">5 - Exceptional</option>
                     <option value="4">4 - Very Good</option>
@@ -125,7 +133,7 @@ require_once __DIR__ . '/../layouts/header.php';
             </div>
         </div>
         <div class="form-group">
-            <label for="rev-comment">Review Comments (minimum 10 characters)</label>
+            <label for="rev-comment" class="form-label">Review Comments (minimum 10 characters)</label>
             <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
         </div>
         <button type="submit" class="btn-primary">Submit Review</button>

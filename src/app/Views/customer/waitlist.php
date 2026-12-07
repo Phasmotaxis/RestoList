@@ -5,50 +5,51 @@ require_once __DIR__ . '/../layouts/header.php';
 <section class="card">
     <div class="card-header">
         <h2>Live Waitlist Queue</h2>
-        <p class="subtitle">Remote queue registration and live position tracking.</p>
+        <span class="pill-badge status-pill--info">Remote Queue Tracking</span>
     </div>
+    <p class="subtitle">Remote queue registration and live position tracking.</p>
 
     <?php if (isset($entry)): ?>
-        <div class="grid-features">
-            <div class="card card-stat">
-                <h4>Queue Position</h4>
-                <p class="stat-value-accent">#<?= (int) ($livePos ?? $entry['position']) ?></p>
-                <p class="subtitle">Status: <?= htmlspecialchars(strtoupper($entry['status']), ENT_QUOTES, 'UTF-8') ?></p>
+        <div class="grid-stats">
+            <div class="stat-card">
+                <span class="stat-label">Queue Position</span>
+                <span class="stat-number stat-value-accent">#<?= (int) ($livePos ?? $entry['position']) ?></span>
+                <span class="pill-badge status-pill--warning">Status: <?= htmlspecialchars(strtoupper($entry['status']), ENT_QUOTES, 'UTF-8') ?></span>
             </div>
-            <div class="card card-stat">
-                <h4>Party Size</h4>
-                <p class="stat-value"><?= (int) $entry['party_size'] ?> Guests</p>
-                <p class="subtitle"><?= htmlspecialchars($entry['restaurant_name'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+            <div class="stat-card">
+                <span class="stat-label">Party Size</span>
+                <span class="stat-number"><?= (int) $entry['party_size'] ?> Guests</span>
+                <span class="subtitle"><?= htmlspecialchars($entry['restaurant_name'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
             </div>
-            <div class="card card-stat">
-                <h4>Est. Wait Time</h4>
-                <p class="stat-value-success"><?= max(5, ((int) ($livePos ?? $entry['position'])) * 15) ?> mins</p>
-                <p class="subtitle">Joined: <?= htmlspecialchars($entry['join_at'], ENT_QUOTES, 'UTF-8') ?></p>
+            <div class="stat-card">
+                <span class="stat-label">Est. Wait Time</span>
+                <span class="stat-number stat-value-success"><?= max(5, ((int) ($livePos ?? $entry['position'])) * 15) ?> mins</span>
+                <span class="subtitle">Joined: <?= htmlspecialchars($entry['join_at'], ENT_QUOTES, 'UTF-8') ?></span>
             </div>
         </div>
 
         <div class="action-group">
-            <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/waitlist/' . urlencode($entry['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" onsubmit="return confirm('Leave waitlist queue?');">
-                <?= \App\Core\Session::csrfField() ?>
-                <button type="submit" class="btn-secondary link-danger">Leave Queue</button>
-            </form>
             <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Other Restaurants</a>
+            <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/waitlist/' . urlencode($entry['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" onsubmit="return confirm('Leave waitlist queue?');" class="inline-form">
+                <?= \App\Core\Session::csrfField() ?>
+                <button type="submit" class="btn-danger-outline">Leave Queue</button>
+            </form>
         </div>
     <?php else: ?>
         <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/waitlist/' . urlencode($restaurant['id'] ?? '') . '/join'), ENT_QUOTES, 'UTF-8') ?>" class="waitlist-form">
             <?= \App\Core\Session::csrfField() ?>
             <div class="grid-form">
                 <div class="form-group">
-                    <label for="wl-email">Email Address</label>
+                    <label for="wl-email" class="form-label">Email Address</label>
                     <input type="email" id="wl-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
                 </div>
                 <div class="form-group">
-                    <label for="wl-party">Party Size</label>
+                    <label for="wl-party" class="form-label">Party Size</label>
                     <input type="number" id="wl-party" name="party_size" min="1" max="20" required value="2" class="form-control">
                 </div>
                 <?php if (!empty($zones)): ?>
                     <div class="form-group">
-                        <label for="wl-zone">Preferred Seating Zone (Optional)</label>
+                        <label for="wl-zone" class="form-label">Preferred Seating Zone (Optional)</label>
                         <select id="wl-zone" name="preferred_zone" class="form-control">
                             <option value="">Any Zone</option>
                             <?php foreach ($zones as $zone): ?>

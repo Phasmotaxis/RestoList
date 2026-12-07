@@ -7,13 +7,13 @@ $staff = $staff ?? [];
 $pendingInvites = $pendingInvites ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Staff Roster & Permissions (RBAC)</h2>
+            <h1>Staff Roster &amp; Permissions (RBAC)</h1>
             <p class="subtitle">Assign operational roles: Manager, Front of House, and Kitchen</p>
         </div>
-        <a href="/admin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -62,7 +62,7 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
                         <tr>
                             <td><strong><?= htmlspecialchars(trim((string)$member['first_name'] . ' ' . (string)$member['last_name']), ENT_QUOTES, 'UTF-8') ?: 'Unnamed' ?></strong></td>
                             <td><?= htmlspecialchars((string)$member['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><span class="badge"><?= htmlspecialchars((string)($member['role_label'] ?? 'User'), ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td><span class="pill-badge status-pill--accent"><?= htmlspecialchars((string)($member['role_label'] ?? 'User'), ENT_QUOTES, 'UTF-8') ?></span></td>
                             <td>
                                 <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8') ?>/staff/<?= htmlspecialchars((string)$member['id'], ENT_QUOTES, 'UTF-8') ?>/revoke" class="inline-form">
                                     <?= Session::csrfField() ?>

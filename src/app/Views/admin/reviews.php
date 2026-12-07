@@ -6,13 +6,13 @@ require_once __DIR__ . '/../layouts/header.php';
 $reviews = $reviews ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Review Moderation & Feedback</h2>
+            <h1>Review Moderation &amp; Feedback</h1>
             <p class="subtitle">Moderation queue for verified guest reviews and official responses</p>
         </div>
-        <a href="/admin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -44,7 +44,7 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
                             <td>
                                 <?= htmlspecialchars((string)($rev['comment'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                                 <?php if (!empty($rev['is_spam_suspect'])): ?>
-                                    <span class="badge badge-danger">⚠️ Suspect</span>
+                                    <span class="pill-badge status-pill--error">Suspect</span>
                                 <?php endif; ?>
                             </td>
                             <td>

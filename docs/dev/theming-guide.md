@@ -15,7 +15,7 @@ EIMS presentation implements a zero-dependency, modular CSS Custom Property (CSS
 - `src/public/assets/css/themes/lyra.css`: Personal Platform Theme (`lyra`) featuring a cutesy, elegant blurple and neon pink aesthetic with sans-serif system font stack.
 - `src/public/assets/css/themes/hiraya.css`: Filipiniana Tenant Theme (`hiraya` - Hiraya Bistro) featuring authentic Philippine heritage styling (warm ivory capiz, parian parchment, burnished Manila gold, Vigan terracotta, and roasted barako serif typography).
 - `src/public/assets/css/themes/katipunan.css`: Grill Tenant Theme (`katipunan` - Katipunan Grill) featuring rustic charcoal, cast iron skillet slate, bamboo green, and blazing ember orange.
-- `src/public/assets/css/themes/default.css`: Default high-contrast neutral theme with automatic `prefers-color-scheme` dark mode support.
+- `src/public/assets/css/themes/default.css`: Default "Tablely" warm-neutral theme (terracotta accent, paper backgrounds, soft rounded cards) — now the platform baseline — with automatic `prefers-color-scheme` dark mode support.
 - `src/public/assets/css/theme-engine.js`: Vanilla JS theme engine toggling `data-theme="<theme-slug>"` on `<html>`, persisting selection across `localStorage` and HTTP cookies (`theme`, `eims_theme`) for instant live stage switching.
 
 ---
@@ -87,7 +87,7 @@ When any request arrives at the application gateway (`src/app/Views/layouts/head
 1. **User / Evaluation Override**: If `$_COOKIE['theme']` or `$_COOKIE['eims_theme']` is present and matches the allowlist (`lyra`, `hiraya`, `katipunan`, `default`), the cookie selection takes precedence. This allows an evaluator or instructor to test different brandings live on any screen.
 2. **Tenant Session Context**: If the authenticated user belongs to `tenant-hiraya-001`, the system defaults to `hiraya`. If the user belongs to `tenant-katipunan-002`, the system defaults to `katipunan`.
 3. **Route & Resource Context**: If the request URI matches `hiraya` (e.g. `/discover/hiraya-bistro`, `/menu/tenant-hiraya-001`, `/bookings/new?restaurant_id=tenant-hiraya-001`) or the controller provides `$restaurantData` matching Hiraya Bistro, the default is `hiraya`. If the URI matches `katipunan`, the default is `katipunan`.
-4. **Platform Baseline**: All administrative dashboards (`/superadmin/*`, `/admin/*`), user dashboards (`/user/*`), authentication (`/login`), and public landing pages default to `lyra`.
+4. **Platform Baseline**: All administrative dashboards (`/superadmin/*`, `/admin/*`), user dashboards (`/user/*`), authentication (`/login`), and public landing pages default to `default` (the warm "Tablely" neutral theme). The `lyra` neon theme remains available via the header theme switcher or the `theme`/`eims_theme` cookie.
 
 ---
 

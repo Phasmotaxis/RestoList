@@ -10,13 +10,13 @@ $errors = $errors ?? [];
 $zones = $zones ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Dining Zones Management</h2>
+            <h1>Dining Zones Management</h1>
             <p class="subtitle">Configure restaurant floor zones and capacities</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 

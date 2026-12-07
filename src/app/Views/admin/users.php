@@ -7,13 +7,13 @@ $errors = $errors ?? [];
 $old = $old ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Tenant User Management</h2>
+            <h1>Tenant User Management</h1>
             <p class="subtitle">Scoped user provisioning and roster for your organization</p>
         </div>
-        <a href="/admin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -118,7 +118,7 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
                         <td><code><?= htmlspecialchars($u['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
                         <td class="text-bold"><?= htmlspecialchars($u['first_name'] . ' ' . $u['last_name'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><span class="badge-role"><?= $roleLabel ?> (<?= $mask ?>)</span></td>
+                        <td><span class="pill-badge <?= ($mask & 2) ? 'status-pill--info' : 'status-pill--accent' ?>"><?= htmlspecialchars($roleLabel, ENT_QUOTES, 'UTF-8') ?> (<?= $mask ?>)</span></td>
                         <td><?= htmlspecialchars($u['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><a href="/admin/users/edit?id=<?= urlencode($u['id']) ?>" class="link-nav">Edit</a></td>
                     </tr>

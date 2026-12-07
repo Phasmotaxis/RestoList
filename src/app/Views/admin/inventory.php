@@ -22,13 +22,13 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     return '<a href="' . htmlspecialchars($basePath . '?' . $qs, ENT_QUOTES, 'UTF-8') . '">' . $label . $arrow . '</a>';
 };
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Inventory Management</h2>
+            <h1>Inventory Management</h1>
             <p class="subtitle">Ingredients, stock on hand, and reorder alerts</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 

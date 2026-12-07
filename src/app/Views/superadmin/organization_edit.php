@@ -7,17 +7,19 @@ $errors = $errors ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 $v = static fn (string $field): string => htmlspecialchars((string) ($tenant[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
-    <div class="header-actions">
-        <div>
-            <h2>Edit Tenant Organization</h2>
-            <p class="subtitle">Subdomain is fixed after provisioning. Changes are recorded in the audit log.</p>
-        </div>
-        <a href="/superadmin/organizations" class="link-nav">&larr; Back to Organizations</a>
+<section class="hero-banner">
+    <h1>Edit Tenant Organization</h1>
+    <p class="subtitle">Subdomain is fixed after provisioning. Changes are recorded in the audit log.</p>
+    <div class="action-group">
+        <a href="/superadmin/organizations" class="btn-secondary">&larr; Back to Organizations</a>
     </div>
 </section>
 
 <section class="card">
+    <div class="card-header">
+        <h3>Organization Details</h3>
+        <span class="pill-badge status-pill--accent"><?= $v('subdomain') ?></span>
+    </div>
     <form method="POST" action="/superadmin/organizations/update" class="form-grid-org" novalidate>
         <?= Session::csrfField() ?>
         <input type="hidden" name="id" value="<?= $v('id') ?>">

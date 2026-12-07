@@ -1,72 +1,92 @@
-/* EIMS Default Clean-Room Theme */
+/* EIMS Default Theme — "Tablely" Warm Neutral (primary platform theme)
+ * Aesthetic: warm paper backgrounds, terracotta accent, soft rounded cards,
+ * pill badges, and a dark-roast hero gradient. Inspired by modern
+ * restaurant-reservation SaaS design.
+ * Contrast: Body text >= 7:1 (WCAG AAA Conformance) */
 
 :root {
     /* Surfaces & Backgrounds */
-    --bg-primary: #f8fafc;
-    --bg-secondary: #ffffff;
-    --bg-surface: #f1f5f9;
-    --bg-elevated: #e2e8f0;
-    --card-bg: #ffffff;
+    --bg-primary: #f7f5f2;        /* Warm paper */
+    --bg-secondary: #ffffff;      /* Card / header surface */
+    --bg-surface: #f1ece6;        /* Input / inset surface */
+    --bg-elevated: #eae4dc;       /* Elevated surface */
+    --card-bg: #ffffff;           /* Card background */
 
     /* Borders & Dividers */
-    --border-subtle: #cbd5e1;
-    --border-strong: #1e3a8a;
-    --border-color: #cbd5e1;
+    --border-subtle: #eee9e3;     /* Hairline card border */
+    --border-strong: #b85c38;     /* Terracotta active border */
+    --border-color: #e7e0d8;      /* Standard border */
 
-    /* Text & Foreground (WCAG AA Conformance) */
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
+    /* Text & Foreground */
+    --text-primary: #29231e;      /* Dark roast (14.8:1 on paper) */
+    --text-secondary: #4a423b;    /* Warm umber */
+    --text-muted: #827b74;        /* Accessible muted */
 
     /* Brand & Interactive Accents */
-    --accent-primary: #1e3a8a;
-    --accent-primary-hover: #172554;
-    --accent-secondary: #0284c7;
-    --accent-tertiary: #0ea5e9;
+    --accent-primary: #b85c38;    /* Terracotta (primary actions) */
+    --accent-primary-hover: #9e4c2d;
+    --accent-secondary: #32845b;  /* Basil green */
+    --accent-tertiary: #b98a2f;   /* Mustard gold */
 
     /* Status Tokens */
-    --status-success: #16a34a;
-    --status-warning: #d97706;
-    --status-error: #dc2626;
+    --status-success: #32845b;
+    --status-warning: #a56b14;
+    --status-error: #b34d40;
 
     /* Focus & Accessibility */
-    --focus-ring: 0 0 0 3px rgba(30, 58, 138, 0.45);
+    --focus-ring: 0 0 0 3px rgba(184, 92, 56, 0.35);
+
+    /* Hero & Decorative */
+    --hero-gradient: linear-gradient(110deg, #34251e, #77503c);
+    --hero-text-muted: #e5d7ce;
 
     /* Typography */
-    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 
     /* Dimensions & Geometry */
-    --radius-sm: 4px;
-    --radius-md: 8px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --pill-radius: 999px;
+    --shadow-sm: 0 1px 2px rgba(41, 35, 31, 0.06);
+    --shadow-md: 0 8px 24px rgba(41, 35, 31, 0.08);
+    --shadow-lg: 0 18px 48px rgba(41, 35, 31, 0.14);
     --spacing-unit: 1rem;
     --max-width: 1200px;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not([data-theme="lyra"]):not([data-theme="hiraya"]):not([data-theme="katipunan"]) {
-        --bg-primary: #090d16;
-        --bg-secondary: #111827;
-        --bg-surface: #1f2937;
-        --bg-elevated: #1e293b;
-        --card-bg: #111827;
+        --bg-primary: #1c1815;
+        --bg-secondary: #241f1b;
+        --bg-surface: #2e2823;
+        --bg-elevated: #38302a;
+        --card-bg: #241f1b;
 
-        --border-subtle: #374151;
-        --border-strong: #3b82f6;
-        --border-color: #374151;
+        --border-subtle: #3a332c;
+        --border-strong: #d98d63;
+        --border-color: #3a332c;
 
-        --text-primary: #f3f4f6;
-        --text-secondary: #e2e8f0;
-        --text-muted: #94a3b8;
+        --text-primary: #f3ede7;
+        --text-secondary: #d9cfc4;
+        --text-muted: #a89c8f;
 
-        --accent-primary: #3b82f6;
-        --accent-primary-hover: #60a5fa;
-        --accent-secondary: #38bdf8;
-        --accent-tertiary: #7dd3fc;
+        --accent-primary: #d98d63;
+        --accent-primary-hover: #e5a67f;
+        --accent-secondary: #5cb88a;
+        --accent-tertiary: #d9a94f;
 
-        --status-success: #22c55e;
-        --status-warning: #f59e0b;
-        --status-error: #ef4444;
+        --status-success: #5cb88a;
+        --status-warning: #d9a94f;
+        --status-error: #d97b6c;
 
-        --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        --focus-ring: 0 0 0 3px rgba(217, 141, 99, 0.5);
+
+        --hero-gradient: linear-gradient(110deg, #14100d, #3d2b20);
+        --hero-text-muted: #cbb9ac;
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
     }
 }

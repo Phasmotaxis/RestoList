@@ -16,13 +16,13 @@ $currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'start_at'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Reservations & Table Bookings</h2>
+            <h1>Reservations &amp; Table Bookings</h1>
             <p class="subtitle">Real-time booking ledger with atomic 15-minute slot allocation</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -133,9 +133,17 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                             <td><strong><?= htmlspecialchars((string)($res['table_labels'] ?? 'TBD'), ENT_QUOTES, 'UTF-8') ?></strong></td>
                             <td><?= (int)$res['party_size'] ?> guests</td>
                             <td>
-                                <span class="badge badge-<?= htmlspecialchars((string)$res['status'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars((string)$res['status'], ENT_QUOTES, 'UTF-8') ?>
-                                </span>
+                                <?php
+                                $resStatus = (string)$res['status'];
+                                $resPillClass = match ($resStatus) {
+                                    'confirmed' => 'status-pill--info',
+                                    'seated' => 'status-pill--warning',
+                                    'completed' => 'status-pill--success',
+                                    'cancelled', 'no_show' => 'status-pill--error',
+                                    default => 'status-pill--accent',
+                                };
+                                ?>
+                                <span class="pill-badge <?= $resPillClass ?>"><?= htmlspecialchars(str_replace('_', ' ', $resStatus), ENT_QUOTES, 'UTF-8') ?></span>
                             </td>
                             <td><?= htmlspecialchars((string)($res['notes'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>

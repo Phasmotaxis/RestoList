@@ -25,6 +25,12 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 
 ### Changed
 
+- **Frontend redesign ("Tablely" warm SaaS aesthetic)**: adopted a warm-neutral design language inspired by modern restaurant-reservation SaaS — warm paper backgrounds (`#f7f5f2`), terracotta accent (`#b85c38`), white cards with 18px radius + hairline borders + soft shadows, pill buttons/badges, dark gradient hero banners, tinted status pills, and a sticky top navbar.
+  - `themes/default.css` rewritten as the new "Tablely" warm theme and is now the **platform default theme** (previously `lyra`); all four themes gained new tokens (`--radius-lg`, `--pill-radius`, `--shadow-*`, `--hero-gradient`, `--hero-text-muted`).
+  - `base.css` fully restyled (all existing selectors preserved for backward compatibility) and gained new component classes: `.hero-banner`, `.stat-card`, `.pill-badge`, `.status-pill--*`, `.tabs`/`.tab`, `.sidebar-nav`, `.table-wrap`, `.badge-warning`, plus styles for previously-unstyled view classes.
+  - `app.css` floor-plan statuses moved to theme-token tinted pills; nav items are now pill-style with active states; added `.floor-plan-legend` styles.
+  - `layouts/header.php` rebuilt as a sticky brand navbar (brand wordmark + theme switcher + pill nav); `layouts/footer.php` modernized; `theme-engine.js` fallback theme changed to `default`.
+  - Deleted dead `src/public/assets/css/style.css` (unreferenced duplicate stylesheet).
 - Rewrote `docs/TEAM-TASK-QUEUE.md` from 54 hyper-detailed step-by-step tickets into 24 broad outcome-based tickets across 9 epics. Tickets now state a Goal, Scope areas, Definition of Done, and Deliverable Path instead of scripted steps. Added dedicated epics for smoke testing & automated QA (TSK-08–TSK-10), manual cross-platform QA (TSK-11–TSK-13), and UI/UX polish (TSK-14–TSK-16), plus final integration/submission tickets (TSK-23–TSK-24). Updated all "54-ticket" references and ticket-ID examples in `TEAM-ONBOARDING-GUIDE.md`, `TEAM-ALLOCATION.md`, `TEAM-ALLOCATION-TASKS.md`, `GROUPMATE-START-HERE.md`, and `README.md`.
 
 ### Fixed

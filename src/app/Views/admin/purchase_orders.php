@@ -22,13 +22,13 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     return '<a href="' . htmlspecialchars($basePath . '?' . $qs, ENT_QUOTES, 'UTF-8') . '">' . $label . $arrow . '</a>';
 };
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Purchase Orders</h2>
+            <h1>Purchase Orders</h1>
             <p class="subtitle">Supplier orders and ingredient receiving for inventory</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -102,7 +102,17 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
                             <td><?= htmlspecialchars(substr((string) $po['created_at'], 0, 16), ENT_QUOTES, 'UTF-8') ?></td>
                             <td><strong><?= htmlspecialchars((string) $po['ingredient_name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
                             <td><?= htmlspecialchars((string) $po['quantity'], ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars((string) ($po['ingredient_unit'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars(ucfirst((string) $po['status']), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td>
+                                <?php
+                                $poStatus = (string) $po['status'];
+                                $poPillClass = match ($poStatus) {
+                                    'received' => 'status-pill--success',
+                                    'cancelled' => 'status-pill--error',
+                                    default => 'status-pill--warning',
+                                };
+                                ?>
+                                <span class="pill-badge <?= $poPillClass ?>"><?= htmlspecialchars(ucfirst($poStatus), ENT_QUOTES, 'UTF-8') ?></span>
+                            </td>
                             <td><?= htmlspecialchars((string) ($po['received_at'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                                 <?php if ($po['status'] === 'pending'): ?>

@@ -44,8 +44,10 @@ if (in_array($cookieTheme, ['lyra', 'hiraya', 'katipunan', 'default'], true)) {
     ) {
         $activeTheme = 'katipunan';
     } else {
-        // SuperAdmin/Admin and general portal default to lyra
-        $activeTheme = 'lyra';
+        // Platform default: warm "Tablely" neutral theme. Tenant themes still
+        // resolve above by session tenant / request URI; lyra remains available
+        // via the theme switcher for users who prefer the neon platform skin.
+        $activeTheme = 'default';
     }
 }
 
@@ -58,18 +60,18 @@ require __DIR__ . '/../partials/header.php';
 ?>
 <body>
     <header class="site-header">
-        <div class="container site-header-content">
-            <div>
-                <h1><a href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($sys['name'] ?? 'Enterprise Information Management System', ENT_QUOTES, 'UTF-8') ?></a></h1>
-                <p class="subtitle"><?= htmlspecialchars(($sys['institution'] ?? 'Cavite State University') . ' - ' . ($sys['academic_term'] ?? 'DCIT24 Information Management'), ENT_QUOTES, 'UTF-8') ?></p>
-            </div>
+        <div class="container site-header-top">
+            <a class="brand" href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
+                <?= htmlspecialchars($sys['short_name'] ?? 'EIMS', ENT_QUOTES, 'UTF-8') ?>
+                <span class="brand-tag"><?= htmlspecialchars($sys['name'] ?? 'Enterprise Information Management System', ENT_QUOTES, 'UTF-8') ?></span>
+            </a>
             <div class="theme-switcher-container">
                 <label for="theme-select" class="theme-switcher-label">Theme:</label>
                 <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                    <option value="default"<?= $activeTheme === 'default' ? ' selected' : '' ?>>Tablely (Warm)</option>
                     <option value="lyra"<?= $activeTheme === 'lyra' ? ' selected' : '' ?>>Lyra (Platform Neon)</option>
                     <option value="hiraya"<?= $activeTheme === 'hiraya' ? ' selected' : '' ?>>Hiraya Bistro (Filipiniana)</option>
                     <option value="katipunan"<?= $activeTheme === 'katipunan' ? ' selected' : '' ?>>Katipunan Grill (Rustic Smokehouse)</option>
-                    <option value="default"<?= $activeTheme === 'default' ? ' selected' : '' ?>>Default (Neutral)</option>
                 </select>
             </div>
         </div>

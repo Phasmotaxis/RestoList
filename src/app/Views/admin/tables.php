@@ -14,13 +14,13 @@ $currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'code'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Dining Tables & Floor Plan</h2>
+            <h1>Dining Tables &amp; Floor Plan</h1>
             <p class="subtitle">Table allocation, layout grid, and live occupancy status</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -30,6 +30,8 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
         <span class="legend-item"><span class="legend-badge status-available"></span> Available</span>
         <span class="legend-item"><span class="legend-badge status-reserved"></span> Reserved</span>
         <span class="legend-item"><span class="legend-badge status-occupied"></span> Occupied</span>
+        <span class="legend-item"><span class="legend-badge status-cleaning"></span> Cleaning</span>
+        <span class="legend-item"><span class="legend-badge status-blocked"></span> Blocked</span>
     </div>
     <div class="floor-plan-grid">
         <?php foreach ($tables as $t):
@@ -143,7 +145,19 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                             <td><?= (int)$table['capacity'] ?> seats</td>
                             <td><?= !empty($table['is_combinable']) ? 'Yes' : 'No' ?></td>
                             <td>(<?= (int)$table['x_coord'] ?>, <?= (int)$table['y_coord'] ?>)</td>
-                            <td><span class="status-badge <?= htmlspecialchars((string)($table['status_class'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string)($table['occupancy_status'] ?? 'available'), ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td>
+                                <?php
+                                $tableStatusClass = (string)($table['status_class'] ?? 'status-available');
+                                $tablePillClass = match ($tableStatusClass) {
+                                    'status-reserved' => 'status-pill--warning',
+                                    'status-occupied' => 'status-pill--error',
+                                    'status-blocked' => 'status-pill--info',
+                                    'status-cleaning' => 'status-pill--accent',
+                                    default => 'status-pill--success',
+                                };
+                                ?>
+                                <span class="pill-badge <?= $tablePillClass ?>"><?= htmlspecialchars((string)($table['occupancy_status'] ?? 'available'), ENT_QUOTES, 'UTF-8') ?></span>
+                            </td>
                             <td>
                                 <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/tables/' . urlencode((string)$table['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
                                     <?= Session::csrfField() ?>

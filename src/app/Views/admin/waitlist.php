@@ -14,13 +14,13 @@ $currentStatus = htmlspecialchars((string)($_GET['status'] ?? ''), ENT_QUOTES, '
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'position'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Waitlist & Walk-in Queue</h2>
+            <h1>Waitlist &amp; Walk-in Queue</h1>
             <p class="subtitle">Live queue management with automatic backfill on table release</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">&larr; Back to Dashboard</a>
+        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -107,9 +107,16 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                             <td><?= htmlspecialchars(substr((string)$entry['join_at'], 11, 5), ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars((string)($entry['zone_name'] ?? $entry['preferred_zone'] ?? 'Any'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
-                                <span class="badge badge-<?= htmlspecialchars((string)$entry['status'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars((string)$entry['status'], ENT_QUOTES, 'UTF-8') ?>
-                                </span>
+                                <?php
+                                $wlStatus = (string)$entry['status'];
+                                $wlPillClass = match ($wlStatus) {
+                                    'waiting' => 'status-pill--info',
+                                    'notified' => 'status-pill--warning',
+                                    'cancelled' => 'status-pill--error',
+                                    default => 'status-pill--accent',
+                                };
+                                ?>
+                                <span class="pill-badge <?= $wlPillClass ?>"><?= htmlspecialchars($wlStatus, ENT_QUOTES, 'UTF-8') ?></span>
                             </td>
                             <td>
                                 <?php if ($entry['status'] === 'waiting'): ?>

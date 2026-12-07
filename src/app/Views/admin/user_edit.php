@@ -7,13 +7,13 @@ $errors = $errors ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 $v = static fn (string $field): string => htmlspecialchars((string) ($user[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="card">
+<section class="hero-banner">
     <div class="header-actions">
         <div>
-            <h2>Edit Tenant User</h2>
+            <h1>Edit Tenant User</h1>
             <p class="subtitle">Email is fixed after provisioning. Changes are recorded in the audit log.</p>
         </div>
-        <a href="/admin/users" class="link-nav">&larr; Back to Roster</a>
+        <a href="/admin/users" class="btn-secondary">&larr; Back to Roster</a>
     </div>
 </section>
 

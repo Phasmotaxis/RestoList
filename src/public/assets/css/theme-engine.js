@@ -1,7 +1,7 @@
 /**
  * EIMS Dynamic Multi-Tenant Theme Engine
  * Toggles data-theme="<theme-slug>" on <html>, persists preference in localStorage and cookie.
- * Supports: lyra (Platform Neon), hiraya (Filipiniana), katipunan (Rustic Smokehouse), default (Neutral Clean-Room).
+ * Supports: default (Tablely Warm Neutral — platform default), lyra (Platform Neon), hiraya (Filipiniana), katipunan (Rustic Smokehouse).
  * Fully accessible with zero third-party dependencies.
  */
 (function () {
@@ -30,12 +30,12 @@
             return serverTheme;
         }
 
-        return 'lyra';
+        return 'default';
     }
 
     function applyTheme(theme) {
         if (!theme || VALID_THEMES.indexOf(theme) === -1) {
-            theme = 'lyra';
+            theme = 'default';
         }
 
         document.documentElement.setAttribute('data-theme', theme);

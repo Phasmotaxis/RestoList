@@ -3,7 +3,10 @@ $title = 'Login - EIMS';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
 <section class="card card-auth">
-    <h2>Authentication</h2>
+    <div class="card-header text-center">
+        <h2>Authentication</h2>
+        <p class="subtitle">Sign in to the staff and administration portal.</p>
+    </div>
     <?php if (!empty($error)): ?>
         <div class="alert-error" role="alert">
             <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
@@ -19,8 +22,9 @@ require_once __DIR__ . '/../layouts/header.php';
             <label for="password" class="form-label">Password</label>
             <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
         </div>
-        <button type="submit" class="btn-primary">Sign In</button>
+        <button type="submit" class="btn-primary form-full">Sign In</button>
     </form>
+    <p class="subtitle text-center">Customers can browse and reserve without an account via <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="link-nav">Restaurant Discovery</a>.</p>
 </section>
 <?php
 require_once __DIR__ . '/../layouts/footer.php';

@@ -1,14 +1,15 @@
 <?php
+
+declare(strict_types=1);
+
 $title = 'Global Audit Logs - SuperAdmin';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-<section class="card">
-    <div class="header-actions">
-        <div>
-            <h2>Global Security Audit Stream</h2>
-            <p class="subtitle">System-wide immutable security and administrative event ledger</p>
-        </div>
-        <a href="/superadmin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+<section class="hero-banner">
+    <h1>Global Security Audit Stream</h1>
+    <p class="subtitle">System-wide immutable security and administrative event ledger</p>
+    <div class="action-group">
+        <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
 </section>
 
@@ -31,7 +32,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     <tr>
                         <td><code><?= htmlspecialchars($log['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
                         <td><code class="code-action"><?= htmlspecialchars($log['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
-                        <td><?= htmlspecialchars($log['tenant_name'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><span class="pill-badge status-pill--info"><?= htmlspecialchars($log['tenant_name'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></span></td>
                         <td><?= htmlspecialchars($log['entity'] . ':' . ($log['entity_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($log['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                         <td><code><?= htmlspecialchars($log['ip_address'] ?? '127.0.0.1', ENT_QUOTES, 'UTF-8') ?></code></td>
