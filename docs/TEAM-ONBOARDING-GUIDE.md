@@ -11,6 +11,7 @@
 ---
 
 ## Table of Contents
+0. [Chapter 0: AI-First Setup — Install Devin & Orca Before Anything Else](#chapter-0-ai-first-setup--install-devin--orca-before-anything-else) ⭐ START HERE
 1. [Chapter 1: The Big Picture & Architectural Context](#chapter-1-the-big-picture--architectural-context)
 2. [Chapter 2: Getting Started & Local Environment](#chapter-2-getting-started--local-environment)
 3. [Chapter 3: The Golden Workflow (Issue -> Branch -> Atomic Commit -> PR -> Review)](#chapter-3-the-golden-workflow-issue---branch---atomic-commit---pr---review)
@@ -18,6 +19,56 @@
 5. [Chapter 5: Social Workflow & Messenger Protocol (For Non-Git / Beginner Members)](#chapter-5-social-workflow--messenger-protocol-for-non-git--beginner-members)
 6. [Chapter 6: Teammate AI Companion Prompt](#chapter-6-teammate-ai-companion-prompt)
 7. [Appendix: FAQ & Common Troubleshooting for College Students](#appendix-faq--common-troubleshooting-for-college-students)
+
+---
+
+## Chapter 0: AI-First Setup — Install Devin & Orca Before Anything Else ⭐
+
+> **READ THIS FIRST. This repository is developed WITH AI agents. You are expected to use one.** Every rule in this handbook, every file header, and `AGENTS.md` are written so an AI agent (Devin CLI, or agents orchestrated through Orca) can navigate, modify, and verify this codebase safely. Do not try to hold the whole architecture in your head — let the agent carry that load while you carry the judgment.
+
+### 0.1 What you must install (one time, ~15 minutes)
+
+| Tool | Purpose | Install |
+|---|---|---|
+| **Devin CLI** | Your AI pair-programmer — reads `AGENTS.md`, `docs/AI-BRIEFING.md`, `docs/CODE-MAP.md`, `docs/MODIFICATION-GUIDES.md` automatically | Linux/macOS: `curl -fsSL https://cli.devin.ai/install.sh \| bash` · Windows PowerShell: `irm https://static.devin.ai/cli/setup.ps1 \| iex` |
+| **Orca** *(optional)* | Multi-agent orchestrator — run several agents on separate git worktrees in parallel | Get the installer/org invite from your team lead |
+
+Full step-by-step with troubleshooting tables: **[docs/AI-TOOLING.md](AI-TOOLING.md)**. Stuck on literally any step? Paste this into any AI chat (or into `devin` once installed): *"Read docs/AI-TOOLING.md and walk me through installing Devin CLI on my machine step by step."*
+
+### 0.2 First-run ritual (do this every time you sit down to code)
+
+```bash
+cd <repo-root>
+devin --permission-mode bypass    # bypass mode = no permission prompts; /bypass inside a session works too
+```
+
+Then paste **the agent one-liner** from [AI-BRIEFING.md §9](AI-BRIEFING.md):
+
+```
+Read AGENTS.md, then docs/AI-BRIEFING.md, docs/CODE-MAP.md, and docs/MODIFICATION-GUIDES.md in this repo — they explain the full architecture, every file's purpose, and how to modify anything safely. Follow the Golden Git Workflow in docs/TEAM-ONBOARDING-GUIDE.md (feature branch, atomic conventional commits, PR — never commit to main). Then help me with: <YOUR TASK>
+```
+
+The agent now knows the whole repo. Describe what you want in plain English — "add a business-hours editor to the admin panel", "restyle the Hiraya theme", "write a test for waitlist backfill" — and it will find the right files via `CODE-MAP.md`, follow the rules, and verify with `just` commands.
+
+### 0.3 How the AI must work on this repo (Golden Workflow — enforced)
+
+Any agent working here MUST follow Chapter 3's Golden Workflow exactly:
+
+1. **Never touch `main`** — every change happens on a feature branch (`feat/`, `fix/`, `docs/`, `test/` prefix + short slug).
+2. **Atomic commits** — one logical change per commit, explicit file paths (`git add <file>` — NEVER `git add .` or `git commit -a`), Conventional Commit messages (`type(scope): summary`, no ticket numbers in the title).
+3. **Verify empirically** — `php -l` every touched PHP file, run the relevant `just` recipe (`just lint`, `just test`, `just test-all` before merging). Exit code 0 or it isn't done.
+4. **Update the documentation triad** — architecture change → `docs/dev/specifications/architecture.md`; contract/schema → `docs/dev/specifications/contracts/` + `docs/dev/ai/tasks.md`; anything shipped → `docs/CHANGELOG.md` `[Unreleased]`.
+5. **PR + review** — push the branch, open a PR, get a teammate review, merge. The agent can draft the PR description but YOU approve the merge.
+
+If your agent tries to skip any of these (commits to main, bulk staging, claims done without tests), correct it — the rules exist in `AGENTS.md` and the agent has read them.
+
+### 0.4 What the AI should NOT do
+
+- Don't let it invent frameworks, ORMs, or npm packages — clean-room vanilla PHP 8.3 only.
+- Don't let it add inline `style="..."` or external CDN links — zero inline styles, fully air-gapped.
+- Don't let it write SQL with string concatenation or skip `org_id`/`tenant_id` filters.
+- Don't let it commit teammates' real names/emails anywhere (DPA 2012 — handles only).
+- Don't let it claim completion without running verification commands you can see exit 0.
 
 ---
 

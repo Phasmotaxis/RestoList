@@ -30,6 +30,23 @@ just doctor
 ```
 `just doctor` audits 16 critical dependencies across your system (Docker daemon, Docker Compose, port collisions on 80/8080/3306, host PHP 8.3+ extensions, Python/uv, Just, and LaTeX monograph toolchains). If Docker is offline or permissions are restricted, `just fix-docker` provides automatic escalation and diagnosis. In offline environments without Docker, `just test` automatically activates the host PHP runner with SQLite3 relational fallback (ADR-002).
 
+## AI-Assisted Development Tools (Install First)
+
+This repository is designed to be developed **with AI agents**. Before platform setup, install the agent toolchain — full instructions in [AI Tooling Guide](../AI-TOOLING.md):
+
+| Tool | What it is | Install | Verify |
+|---|---|---|---|
+| **Devin CLI** | Local AI coding agent — reads `AGENTS.md`/`docs/` automatically | `curl -fsSL https://cli.devin.ai/install.sh \| bash` (Linux/macOS) · `irm https://static.devin.ai/cli/setup.ps1 \| iex` (Windows PowerShell) | `devin --version` then `devin auth login` |
+| **Orca** | Multi-agent orchestrator (parallel worktrees + agents) — get installer from team lead | per team lead | `orca --version` (Linux: use `orca-ide`, NEVER `/usr/bin/orca` — that's the GNOME screen reader) |
+
+**Recommended launch (bypass mode, no permission prompts):**
+```bash
+cd <repo> && devin --permission-mode bypass
+# or inside a session: /bypass
+```
+
+Then paste the agent one-liner from [AI-BRIEFING.md](../AI-BRIEFING.md) §9 so the agent learns the whole repo before your first task.
+
 ## Platform Guides
 
 ### Linux Onboarding
