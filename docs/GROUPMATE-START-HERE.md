@@ -57,7 +57,7 @@ That's it. The agent now knows: vanilla PHP 8.3, no framework, dual MySQL/SQLite
 
 | You want to… | Go to |
 |---|---|
-| See all 54 claimable tasks | [TEAM-TASK-QUEUE.md](TEAM-TASK-QUEUE.md) |
+| See all 24 claimable tasks | [TEAM-TASK-QUEUE.md](TEAM-TASK-QUEUE.md) |
 | See tasks grouped by role | [TEAM-ALLOCATION-TASKS.md](TEAM-ALLOCATION-TASKS.md) |
 | Understand git workflow, commits, PRs, merge conflicts | [TEAM-ONBOARDING-GUIDE.md](TEAM-ONBOARDING-GUIDE.md) |
 | Change a specific thing (page, theme, route, DB, test) | [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md) |

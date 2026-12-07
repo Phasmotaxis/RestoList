@@ -5,7 +5,7 @@
 - **Project**: Enterprise Information Management System (EIMS) - Multi-Tenant Restaurant ERP & Reservation Engine
 - **Target Deliverables**: Non-Kernel Course Deliverables (Video, Manual QA, Cultural Food Assets, User Documentation, Oral Defense, SQL Artifacts)
 - **Document Status**: APPROVED & ACTIVE FOR TEAMMATE ONBOARDING
-- **Cross-References**: [Team Onboarding & Messenger Guide](TEAM-ONBOARDING-GUIDE.md) | [54-Ticket Task Queue](TEAM-TASK-QUEUE.md) | [Team Technical Allocation](TEAM-ALLOCATION.md) | [Project Overview](../README.md) | [Evaluator Demonstration Runbook](DEMO-RUNBOOK.md) | [Academic Paper](../paper/main.pdf)
+- **Cross-References**: [Team Onboarding & Messenger Guide](TEAM-ONBOARDING-GUIDE.md) | [24-Ticket Task Queue](TEAM-TASK-QUEUE.md) | [Team Technical Allocation](TEAM-ALLOCATION.md) | [Project Overview](../README.md) | [Evaluator Demonstration Runbook](DEMO-RUNBOOK.md) | [Academic Paper](../paper/main.pdf)
 
 ---
 

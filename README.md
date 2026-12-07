@@ -27,7 +27,7 @@ A high-assurance, multi-tenant restaurant operations management platform enginee
 - **Evaluator Demonstration Runbook**: [Demo Runbook](docs/DEMO-RUNBOOK.md)
 - **Academic Defense LaTeX Data Pack**: [LaTeX Telemetry & Data Pack](docs/LATEX-DATA-PACK.md)
 - **Teammate Task Allocation Matrix (30 Tasks, 6 Roles)**: [Team Workload Delegation Matrix](docs/TEAM-ALLOCATION-TASKS.md)
-- **54-Ticket Atomic Volunteer Task Queue (8 Members)**: [Team Task Queue](docs/TEAM-TASK-QUEUE.md)
+- **24-Ticket Volunteer Task Queue (8 Members)**: [Team Task Queue](docs/TEAM-TASK-QUEUE.md)
 - **Deployment & Operations**: [Getting Started Runbook](docs/GETTING-STARTED.md)
 - **Architectural Rationale (WHY)**: [Architecture Decision Records](docs/dev/specifications/architecture.md)
 - **Active System Contracts (WHAT IS)**:

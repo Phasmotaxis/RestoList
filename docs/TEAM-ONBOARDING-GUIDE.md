@@ -6,7 +6,7 @@
 - **Target Audience**: All 8 Project Team Members (from absolute beginners to core kernel contributors)
 - **Document Status**: OFFICIAL OPERATIONAL STANDARD FOR TEAM COLLABORATION & CODE HYGIENE
 - **Project Status**: FEATURE COMPLETE — engineering kernel, test suites, and academic monograph all finalized; this guide remains the onboarding reference for presentation & defense preparation
-- **Companion Documents**: [Project README](../README.md) | [Root Contributing Guide](../CONTRIBUTING.md) | [54-Ticket Atomic Volunteer Task Queue](TEAM-TASK-QUEUE.md) | [Department Role Backlog](TEAM-ALLOCATION-TASKS.md) | [Technical Architecture Overview](TEAM-ALLOCATION.md) | [Evaluator Demo Runbook](DEMO-RUNBOOK.md)
+- **Companion Documents**: [Project README](../README.md) | [Root Contributing Guide](../CONTRIBUTING.md) | [24-Ticket Volunteer Task Queue](TEAM-TASK-QUEUE.md) | [Department Role Backlog](TEAM-ALLOCATION-TASKS.md) | [Technical Architecture Overview](TEAM-ALLOCATION.md) | [Evaluator Demo Runbook](DEMO-RUNBOOK.md)
 
 ---
 
@@ -158,7 +158,7 @@ RestoList/
 │   ├── TEAM-ALLOCATION.md     # Technical orchestration overview
 │   ├── TEAM-ALLOCATION-TASKS.md # Department role backlog
 │   ├── TEAM-ONBOARDING-GUIDE.md # This onboarding handbook
-│   └── TEAM-TASK-QUEUE.md     # 54-ticket atomic volunteer backlog
+│   └── TEAM-TASK-QUEUE.md     # 24-ticket broad volunteer backlog
 ├── paper/                     # Academic monograph (XeLaTeX source and figures)
 ├── src/                       # Application source code
 │   ├── app/
@@ -266,7 +266,7 @@ To maintain software quality across all 8 teammates, we follow a strict six-step
 **Never push directly to `main`.** Direct pushes to `main` are blocked. All code must arrive on `main` through a reviewed and approved Pull Request.
 
 ### Step 1: Pick an Atomic Ticket
-- Open `docs/TEAM-TASK-QUEUE.md` and choose an unassigned ticket (e.g., `TSK-DOC-01`, `TSK-MEN-02`, `TSK-SLD-03`).
+- Open `docs/TEAM-TASK-QUEUE.md` and choose an unassigned ticket (e.g., `TSK-17`, `TSK-05`, `TSK-04`).
 - Alternatively, check the GitHub Issues tab for available tickets.
 - Follow the Messenger Claiming Protocol (see Chapter 5) before starting.
 
@@ -281,7 +281,7 @@ git checkout main
 git pull origin main
 
 # 3. Create and switch to your feature branch
-git checkout -b feat/TSK-MEN-01-filipino-appetizers
+git checkout -b feat/TSK-05-menu-copywriting
 ```
 
 #### Branch Naming Conventions:
@@ -292,9 +292,9 @@ Use a clear prefix, your ticket ID, and a 2-4 word hyphenated description:
 - `test/TSK-xxx-short-description` (New automated tests, QA verification scripts)
 
 *Good Examples:*
-- `feat/TSK-MEN-01-filipino-appetizers`
-- `docs/TSK-DOC-02-admin-user-manual`
-- `fix/TSK-QA-03-chrome-form-alignment`
+- `feat/TSK-05-menu-copywriting`
+- `docs/TSK-17-user-guides`
+- `fix/TSK-11-desktop-browser-qa`
 
 *Bad Examples:*
 - `my-branch` (Meaningless name)
@@ -355,7 +355,7 @@ type(scope): imperative summary
 *Examples of Bad Commits:*
 - `git commit -m "wip"` (Vague, incomplete)
 - `git commit -m "fixed bugs and added stuff and edited css"` (Lacks atomicity; should be 3 separate commits)
-- `git commit -m "TSK-MEN-01 completed"` (Ticket pollution; describes task metadata instead of code change)
+- `git commit -m "TSK-05 completed"` (Ticket pollution; describes task metadata instead of code change)
 
 ### Step 4: Pre-Push Local Quality Gate
 Before pushing your branch to GitHub, run this 3-step verification check:
@@ -378,15 +378,15 @@ Once your local checks pass, push your branch to GitHub:
 
 ```bash
 # Push your branch and set upstream tracking
-git push -u origin feat/TSK-MEN-01-filipino-appetizers
+git push -u origin feat/TSK-05-menu-copywriting
 ```
 
 Then open GitHub in your browser:
 1. Navigate to the repository: `https://github.com/Phasmotaxis/RestoList`
-2. You will see a yellow banner: *"feat/TSK-MEN-01-filipino-appetizers had recent pushes"*. Click **Compare & pull request**.
+2. You will see a yellow banner: *"feat/TSK-05-menu-copywriting had recent pushes"*. Click **Compare & pull request**.
 3. Ensure the base branch is `main` and the compare branch is your feature branch.
 4. Fill out the Pull Request template completely:
-   - Link the Ticket ID (e.g., `Resolves TSK-MEN-01`).
+   - Link the Ticket ID (e.g., `Resolves TSK-05`).
    - Summarize what you changed.
    - Check the quality gate verification boxes.
    - Attach screenshots or command outputs as visual evidence.
@@ -396,9 +396,9 @@ Then open GitHub in your browser:
 Opening a PR is a collaborative milestone:
 1. **Notify the Team in Messenger**: Drop your PR link in our Messenger group chat:
    ```text
-   🚀 PR OPEN FOR REVIEW: feat/TSK-MEN-01-filipino-appetizers
+   🚀 PR OPEN FOR REVIEW: feat/TSK-05-menu-copywriting
    PR Link: https://github.com/Phasmotaxis/RestoList/pull/12
-   Ticket: TSK-MEN-01 (Filipino Appetizers Menu Data)
+   Ticket: TSK-05 (Menu Copywriting & Pricing)
    Please review and leave feedback or approval! 👍
    ```
 2. **Review Etiquette**:
@@ -515,7 +515,7 @@ Not every task requires writing PHP or touching Git commands. For copywriting, s
 Post this exact message in the group chat:
 
 ```text
-🎯 CLAIMING TICKET: [TICKET-ID] (e.g. TSK-MEN-01)
+🎯 CLAIMING TICKET: [TICKET-ID] (e.g. TSK-05)
 Task Title: [Task Title]
 Estimated Completion: [e.g., Today 8:00 PM / Tomorrow 2:00 PM]
 React 👍 to confirm!
@@ -586,12 +586,12 @@ The entire backend engine (database schemas, TableAllocator concurrency engine, 
 If Apache or MySQL fails to start in XAMPP:
 1. **Port 80/443 Conflict (Apache)**: World Wide Web Publishing Service (IIS) or Skype might be occupying port 80. In Windows Services (`services.msc`), find "World Wide Web Publishing Service", stop it, and set its Startup Type to "Manual". Alternatively, configure Apache to listen on port `8080` in `httpd.conf`.
 2. **Port 3306 Conflict (MySQL)**: If you previously installed a standalone MySQL Server or MariaDB, it might already be holding port 3306. Stop the existing MySQL service in Windows Services before clicking "Start" in the XAMPP Control Panel.
-3. **The 15-Minute Rule**: If you cannot resolve XAMPP issues within 15 minutes, **do not waste your afternoon getting frustrated**. Switch immediately to a non-XAMPP ticket! Claim a copywriting ticket (`TSK-MEN-01` to `06`), slide deck ticket (`TSK-SLD-01` to `06`), video script ticket (`TSK-VID-01` to `08`), or documentation ticket (`TSK-DOC-01` to `08`).
+3. **The 15-Minute Rule**: If you cannot resolve XAMPP issues within 15 minutes, **do not waste your afternoon getting frustrated**. Switch immediately to a non-XAMPP ticket! Claim a data ticket (`TSK-05` to `TSK-07`), slide deck ticket (`TSK-04`), QA ticket (`TSK-08` to `TSK-13`), or documentation ticket (`TSK-17` to `TSK-19`).
 
 ### Q3: What if I am shy about speaking in the demonstration video?
 **We have your back!**
 - Every member's speaking role is only **1.5 to 2 minutes** long.
-- Complete, word-for-word scripts are pre-written in Epic 1 (`TSK-VID-01` to `TSK-VID-08`). You do not need to improvise or guess what to say.
+- Epic 1 (`TSK-01` to `TSK-03`) covers the full video pipeline — script, recording, and post-production. The script ticket defines what every member must say.
 - You do **not** need to show your face on camera if you are uncomfortable. The video consists of clean screen recordings of our running software with voiceover narration.
 - You can record your voiceover privately in your room using your smartphone's voice recorder or OBS Studio, take as many takes as you need until you are happy with it, and send the audio file to the Video Lead for editing.
 
@@ -607,5 +607,5 @@ Most tickets can be completed comfortably in a single evening.
 ### Q6: What if I get stuck, get busy with other subjects, or make a mistake?
 **Communicate early in our Messenger group chat!**
 College life is hectic and unexpected family or academic emergencies happen. If you realize you cannot complete a claimed ticket within your estimated time, simply send a message in chat:
-*"Hey team, got caught up with another class exam. Unclaiming TSK-MEN-03 so someone else can pick it up!"*
+*"Hey team, got caught up with another class exam. Unclaiming TSK-05 so someone else can pick it up!"*
 There is zero penalty or judgment for communicating. Transparent communication keeps the team moving forward smoothly!

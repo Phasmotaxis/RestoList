@@ -23,6 +23,10 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 - Gated `/diagnostics/sabotage` behind `APP_DEBUG === 'true'`; the route now returns HTTP 404 in production builds.
 - Removed the dead duplicate Wave-1 services bundle and unused `AuditLogger` service (audit logging consolidated onto `App\Core\Audit`).
 
+### Changed
+
+- Rewrote `docs/TEAM-TASK-QUEUE.md` from 54 hyper-detailed step-by-step tickets into 24 broad outcome-based tickets across 9 epics. Tickets now state a Goal, Scope areas, Definition of Done, and Deliverable Path instead of scripted steps. Added dedicated epics for smoke testing & automated QA (TSK-08–TSK-10), manual cross-platform QA (TSK-11–TSK-13), and UI/UX polish (TSK-14–TSK-16), plus final integration/submission tickets (TSK-23–TSK-24). Updated all "54-ticket" references and ticket-ID examples in `TEAM-ONBOARDING-GUIDE.md`, `TEAM-ALLOCATION.md`, `TEAM-ALLOCATION-TASKS.md`, `GROUPMATE-START-HERE.md`, and `README.md`.
+
 ### Fixed
 
 - Fixed double-rollback bug in `DepositLedgerService` and `LoyaltyLedgerService`: after an overdraw/insufficient-funds path rolled back an exec-begun SQLite transaction, the catch block rolled back again because `$beganViaExec` was never reset, producing `PDOException: cannot rollback - no transaction is active` that masked the real `InvalidArgumentException`/`RuntimeException`. The transaction closures now reset the flag after COMMIT/ROLLBACK.
