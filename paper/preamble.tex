@@ -179,6 +179,31 @@
 \DefineBibliographyStrings{english}{urlseen = {Retrieved}}
 
 % --- Page furniture ----------------------------------------------------------
+\makeatletter
+% Appendix section numbers (A14.142) exceed book's default 2.3em TOC numwidth;
+% widen so \numberline boxes never protrude past the right margin.
+\renewcommand{\l@section}{\@dottedtocline{1}{1.5em}{3.6em}}
+% Four-digit folios (pages 1000+) exceed the default 1.55em page-number box.
+\renewcommand{\@pnumwidth}{2.6em}
+% Chapter numbers A10..A17 in bold exceed the hardcoded 1.5em numberline indent.
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{2.2em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil
+      \nobreak\hb@xt@\@pnumwidth{\hss #2%
+                                 \kern-\p@\kern\p@}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\makeatother
 \setlength{\headheight}{22pt}
 \addtolength{\topmargin}{-10pt}
 \emergencystretch=3em

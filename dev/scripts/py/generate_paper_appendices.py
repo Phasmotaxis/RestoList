@@ -325,7 +325,7 @@ def emit_file(path: Path, rel: str, group: str = "") -> str:
     # Basename-only titles: TOC entries and running heads must never overflow.
     # The full repository path remains in the walkthrough and listing caption.
     display = rel.rsplit("/", 1)[-1]
-    title = rf"Annotated Source: \texttt{{{tex_escape(display)}}}"
+    title = rf"Annotated Source: \texorpdfstring{{\cid{{{tex_escape(display)}}}}}{{{tex_escape(display)}}}"
     label = "appx:" + slugify(rel)
     live_path = "../" + rel  # resolved relative to paper/ build directory
 

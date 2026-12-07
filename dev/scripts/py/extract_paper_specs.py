@@ -320,7 +320,7 @@ def emit_data_dictionary() -> str:
         "centavos; all RBAC values are bitwise masks; all timestamps are UTC.")
     out.append("")
     out.append(
-        "\\begin{longtable}{p{2.7cm}p{1.8cm}p{0.8cm}p{3.7cm}p{3.6cm}}")
+        "\\begin{longtable}{p{2.7cm}p{1.8cm}p{1.0cm}p{3.6cm}p{3.4cm}}")
     out.append("\\toprule")
     out.append("\\textbf{Table} & \\textbf{Column} & \\textbf{Type} & \\textbf{Keys / Constraints} & \\textbf{Notes} \\\\")
     out.append("\\midrule")
