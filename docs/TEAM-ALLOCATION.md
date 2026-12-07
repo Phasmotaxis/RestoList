@@ -1,8 +1,8 @@
-# DCIT24 Restaurant ERP: Layer 2 Worker Team Allocation
+# DCIT 24 Restaurant ERP: Layer 2 Worker Team Allocation
 
 **Date**: 2026-11-20  
 **Phase**: Wave 0.2 Team Allocation  
-**Status**: LOCKED for parallel Layer 2 worker dispatch (Wave 2)  
+**Status**: COMPLETED — all waves merged to `main`; kernel, tests, packaging, and monograph finalized  
 **Revision**: Final  
 **Human Teammate Backlog**: [Team Onboarding Guide & Developer Handbook](TEAM-ONBOARDING-GUIDE.md) | [Comprehensive Teammate Task Allocation Matrix (30 Tasks, 6 Roles)](TEAM-ALLOCATION-TASKS.md) | [54-Ticket Atomic Volunteer Task Queue (8 Members)](TEAM-TASK-QUEUE.md)
 
@@ -575,7 +575,7 @@ $router->get('/discover', ...);
 - ✓ Both workers report `worker_done outcome: succeeded`
 - ✓ Merge conflicts resolved
 - ✓ `git status --short` clean after merge
-- ✓ `just test` runs full suite: 200+ tests, exit code 0
+- ✓ `just test` runs full suite: 41 integration + 82 hardening assertions plus sabotage, chaos, lint, and screenshot checks — exit code 0
 - ✓ Proceed to Wave 3 (seed, XAMPP package, Red Team audit)
 
 ---
@@ -599,3 +599,16 @@ $router->get('/discover', ...);
 **Wave 2 Start**: Immediate (post-Wave 1 completion)  
 **Wave 2 Duration**: 90 minutes (parallel workers)  
 **Wave 3 Merge**: upon both workers' completion
+
+---
+
+## 7. Post-Completion Addendum (Final State)
+
+All waves completed and merged to `main`. Verified final state:
+
+- **Schema**: 22-table ANSI-SQL schema (`database/dcit24_resto_erp.sql`) with dual-driver MySQL 8.0 / SQLite3 fallback via `App\Core\Database`.
+- **Verification**: `just test` exit 0 — 41/41 integration assertions (PHP 8.3 container), 82/82 hardening checks, sabotage-panel, failover-chaos, PHP lint, static-hygiene, screenshot (13/13), asset optimization, and link checks.
+- **Concurrency fix**: `PDO::exec('BEGIN IMMEDIATE')` transaction tracking corrected in `LoyaltyLedgerService` and `DepositLedgerService` (PHP 8.3 `commit()` no longer throws `PDOException`).
+- **Academic monograph**: `paper/main.pdf` — XeLaTeX, single-file live-inclusion appendix (`paper/appendix/00_index.tex`, zero pasted source), Mermaid-rendered ERD (Figure 4.1), author-year citations, hyphenation disabled, zero overfull/missing-glyph warnings.
+- **Privacy (RA 10173)**: Git history rewritten via `git filter-repo`; all attribution uses pseudonyms only (Lyra Phasma / `@lyraphasma`, Yani, arezione, eyaa_b, Shiella, zylin, xxza, chyi). See `docs/GITHUB-CACHE-PURGE.md`.
+- **Distribution**: `dist/dcit24-resto-erp-xampp.zip` air-gapped XAMPP package via `dev/scripts/sh/package-xampp.sh`.

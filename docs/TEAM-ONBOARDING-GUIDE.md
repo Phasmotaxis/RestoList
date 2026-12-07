@@ -5,6 +5,7 @@
 - **Project**: Enterprise Information Management System (EIMS) - Multi-Tenant Restaurant ERP & Reservation Engine
 - **Target Audience**: All 8 Project Team Members (from absolute beginners to core kernel contributors)
 - **Document Status**: OFFICIAL OPERATIONAL STANDARD FOR TEAM COLLABORATION & CODE HYGIENE
+- **Project Status**: FEATURE COMPLETE — engineering kernel, test suites, and academic monograph all finalized; this guide remains the onboarding reference for presentation & defense preparation
 - **Companion Documents**: [Project README](../README.md) | [Root Contributing Guide](../CONTRIBUTING.md) | [54-Ticket Atomic Volunteer Task Queue](TEAM-TASK-QUEUE.md) | [Department Role Backlog](TEAM-ALLOCATION-TASKS.md) | [Technical Architecture Overview](TEAM-ALLOCATION.md) | [Evaluator Demo Runbook](DEMO-RUNBOOK.md)
 
 ---
@@ -44,12 +45,12 @@ Every technology choice in EIMS was selected deliberately to maximize reliabilit
 | **Frontend Architecture** | **Clean-Room Semantic CSS3 & HTML5** | Zero NPM build tools, zero Node.js daemon dependencies, and zero Tailwind/Bootstrap CSS bloat. Interfaces use native CSS Custom Properties, CSS Grid, and flexbox. Guaranteed air-gapped performance that renders perfectly even if venue internet fails. |
 | **Academic Monograph** | **XeLaTeX & latexmk** | A 60+ page academic monograph typeset in XeLaTeX with Biber bibliographies. Generates publication-grade PDF documentation reflecting true computer science research standards. |
 
-### 1.4 The 18-Table Data Model at a Glance
+### 1.4 The 22-Table Data Model at a Glance
 Our database schema is structured into 5 cohesive functional domains:
 
 ```
 +---------------------------------------------------------------------------------------------------+
-|                                 EIMS 18-TABLE RELATIONAL DATA MODEL                               |
+|                                 EIMS 22-TABLE RELATIONAL DATA MODEL                               |
 +---------------------------------------------------------------------------------------------------+
 |  1. IDENTITY & RBAC       2. FLOOR & SPATIAL      3. RESERVATION ENGINE   4. KITCHEN & INVENTORY  |
 |  - tenants                - dining_zones          - reservations          - ingredients           |
@@ -86,14 +87,14 @@ Our database schema is structured into 5 cohesive functional domains:
 Clone the project from GitHub and navigate to the project directory:
 
 ```bash
-git clone https://github.com/whinee/dcit24-resto-erp.git
-cd dcit24-resto-erp
+git clone https://github.com/Phasmotaxis/RestoList.git
+cd RestoList
 ```
 
 Here is how the project repository is organized:
 
 ```
-dcit24-resto-erp/
+RestoList/
 ├── .github/                   # GitHub workflows, Issue and PR templates
 │   ├── ISSUE_TEMPLATE/        # Task ticket issue templates
 │   └── PULL_REQUEST_TEMPLATE.md
@@ -118,7 +119,8 @@ dcit24-resto-erp/
 │   ├── database/              # Schema definitions and seed SQL
 │   └── public/                # Public document root (index.php, assets)
 │       └── assets/css/        # Pure CSS design system and themes
-├── tests/                     # Test runner entrypoint (tests/runner.php)
+├── dev/tests/                 # Canonical test harness (runner.php, integration/, unit/)
+├── tests/                     # Legacy mirror — prefer dev/tests/
 ├── justfile                   # Task runner commands
 ├── CONTRIBUTING.md            # Root contributor guidelines
 └── README.md                  # Main project landing page
@@ -175,7 +177,7 @@ Before making any changes, verify that the existing codebase passes all checks:
 just test
 
 # Method 2: Running test runner directly with PHP
-php tests/runner.php
+php dev/tests/runner.php
 ```
 
 You should see all integration tests pass with `[SUCCESS] All integration tests passed (exit code 0)`.
@@ -312,7 +314,7 @@ Before pushing your branch to GitHub, run this 3-step verification check:
 find src/ -name "*.php" -exec php -l {} \; | grep -v "No syntax errors detected" || echo "All PHP files have valid syntax!"
 
 # 2. Run the Full Integration Test Suite (Must exit code 0)
-php tests/runner.php
+php dev/tests/runner.php
 
 # 3. Check for Zero Inline Styles (Must return zero matches)
 grep -rn "style=" src/app/Views/ || echo "Zero inline styles confirmed!"
@@ -329,7 +331,7 @@ git push -u origin feat/TSK-MEN-01-filipino-appetizers
 ```
 
 Then open GitHub in your browser:
-1. Navigate to the repository: `https://github.com/whinee/dcit24-resto-erp`
+1. Navigate to the repository: `https://github.com/Phasmotaxis/RestoList`
 2. You will see a yellow banner: *"feat/TSK-MEN-01-filipino-appetizers had recent pushes"*. Click **Compare & pull request**.
 3. Ensure the base branch is `main` and the compare branch is your feature branch.
 4. Fill out the Pull Request template completely:
@@ -344,7 +346,7 @@ Opening a PR is a collaborative milestone:
 1. **Notify the Team in Messenger**: Drop your PR link in our Messenger group chat:
    ```text
    🚀 PR OPEN FOR REVIEW: feat/TSK-MEN-01-filipino-appetizers
-   PR Link: https://github.com/whinee/dcit24-resto-erp/pull/12
+   PR Link: https://github.com/Phasmotaxis/RestoList/pull/12
    Ticket: TSK-MEN-01 (Filipino Appetizers Menu Data)
    Please review and leave feedback or approval! 👍
    ```
@@ -412,7 +414,7 @@ git add src/app/Views/customer/booking.php
 git commit -m "merge: resolve conflicts with main"
 
 # Step 7: Run verification tests to ensure nothing broke
-php tests/runner.php
+php dev/tests/runner.php
 
 # Step 8: Push the resolved branch back to GitHub
 git push origin feat/your-branch

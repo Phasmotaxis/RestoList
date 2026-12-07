@@ -5,7 +5,8 @@
 - **Project**: Enterprise Information Management System (EIMS) - Multi-Tenant Restaurant ERP & Reservation Engine
 - **Target Roster**: 8 Members (1 Project Lead / Kernel Architect + 7 Dedicated Teammates)
 - **Queue Model**: Kanban / Volunteer Pull Model (Self-Assigned Atomic Tasks)
-- **Status**: OPEN FOR CLAIMING (Wave 3 Presentation, QA, Multimedia & Documentation Sprint)
+- **Status**: ENGINEERING COMPLETE — remaining tickets cover presentation, QA, multimedia & documentation deliverables only
+- **Engineering Baseline**: `just test` green (41 integration + 82 hardening assertions, sabotage/chaos/lint/screenshot suites), 22-table dual-driver schema, ~940-page XeLaTeX monograph at `paper/main.pdf`, Mermaid ERD at `paper/figures/fig_erd_full.pdf`
 - **Companion Documents**: [Project README](../README.md) | [Team Onboarding Guide & Developer Handbook](TEAM-ONBOARDING-GUIDE.md) | [Team Technical Allocation](TEAM-ALLOCATION.md) | [30-Task Role Backlog](TEAM-ALLOCATION-TASKS.md) | [Evaluator Demonstration Runbook](DEMO-RUNBOOK.md)
 
 ---
@@ -35,7 +36,7 @@ Every ticket in this backlog is completely atomic, self-contained, bounded, and 
 | **TSK-VID-01** | Speaking Script: Member 1 (Introduction & High-Assurance Context) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
 | **TSK-VID-02** | Speaking Script: Member 2 (Problem Statement & Academic Objectives) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
 | **TSK-VID-03** | Speaking Script: Member 3 (Requirements & Clean-Room Architecture) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
-| **TSK-VID-04** | Speaking Script: Member 4 (18-Table ERD & Relational Concurrency) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
+| **TSK-VID-04** | Speaking Script: Member 4 (22-Table ERD & Relational Concurrency) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
 | **TSK-VID-05** | Speaking Script: Member 5 (SuperAdmin Governance & Audit Trail) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
 | **TSK-VID-06** | Speaking Script: Member 6 (Hiraya Bistro ERP & 12x8 Floor Plan) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
 | **TSK-VID-07** | Speaking Script: Member 7 (Customer Diner Booking & Waitlist Sync) | Epic 1: Video | 45 min | Easy | `[ ] Unassigned (Volunteer)` |
@@ -46,7 +47,7 @@ Every ticket in this backlog is completely atomic, self-contained, bounded, and 
 | **TSK-VID-12** | Video Assembly, Chapter Markers & YouTube/Drive Upload | Epic 1: Video | 2.5 hr | Medium | `[ ] Unassigned (Volunteer)` |
 | **TSK-SLD-01** | Canva / PPT Master Template in CvSU Green & Gold Palette | Epic 2: Slides | 1.5 hr | Easy | `[ ] Unassigned (Volunteer)` |
 | **TSK-SLD-02** | Title, Roster & Project Overview Slides (Slides 1-4) | Epic 2: Slides | 1.0 hr | Easy | `[ ] Unassigned (Volunteer)` |
-| **TSK-SLD-03** | Relational Architecture & 18-Table ERD Diagram Slide (Slides 5-8) | Epic 2: Slides | 1.5 hr | Medium | `[ ] Unassigned (Volunteer)` |
+| **TSK-SLD-03** | Relational Architecture & 22-Table ERD Diagram Slide (Slides 5-8) | Epic 2: Slides | 1.5 hr | Medium | `[ ] Unassigned (Volunteer)` |
 | **TSK-SLD-04** | Multi-Tenant Feature Walkthrough & UI Callout Slides (Slides 9-14) | Epic 2: Slides | 1.5 hr | Medium | `[ ] Unassigned (Volunteer)` |
 | **TSK-SLD-05** | Testing, Hardening & Sabotage Defense Slides (Slides 15-18) | Epic 2: Slides | 1.5 hr | Medium | `[ ] Unassigned (Volunteer)` |
 | **TSK-SLD-06** | Complete Presenter Speaker Notes Compilation | Epic 2: Slides | 1.0 hr | Easy | `[ ] Unassigned (Volunteer)` |
@@ -151,7 +152,7 @@ zero silent pauses, live UI click-throughs, and crisp audio leveling).
 
 ---
 
-### TSK-VID-04: Speaking Script: Member 4 (18-Table ERD & Relational Concurrency)
+### TSK-VID-04: Speaking Script: Member 4 (22-Table ERD & Relational Concurrency)
 - **Target Assignee**: `[ ] Unassigned (Volunteer)`
 - **Estimated Effort**: 45 min
 - **Prerequisites / Tools Needed**: Text editor, review of `docs/dev/specifications/contracts/database.contract.md`
@@ -345,12 +346,12 @@ relational schema, and security defense in oral panel defense.
 
 ---
 
-### TSK-SLD-03: Relational Architecture & 18-Table ERD Diagram Slide (Slides 5-8)
+### TSK-SLD-03: Relational Architecture & 22-Table ERD Diagram Slide (Slides 5-8)
 - **Target Assignee**: `[ ] Unassigned (Volunteer)`
 - **Estimated Effort**: 1.5 hr
 - **Prerequisites / Tools Needed**: PowerPoint / Canva, `docs/dev/specifications/contracts/database.contract.md`
 - **Step-by-Step Instructions ("How to Do It")**:
-  1. Slide 5 (Relational Data Model Overview): Explain the 18 tables grouped into 5 logical clusters (Governance, Tenant Hierarchy, Table Allocation, Financial Ledger, Audit Trail).
+  1. Slide 5 (Relational Data Model Overview): Explain the 22 tables grouped into the 5 logical domains shown in Figure 4.1 of the monograph (Identity/RBAC & Governance, Floor Plan & Spatial Layout, Reservation Engine, Menu/Inventory ERP, Customer & Financial Ledgers).
   2. Slide 6 (Crow's Foot ERD Diagram): Clean, high-resolution rendering of the complete entity-relationship model with primary and foreign key indicators.
   3. Slide 7 (Mathematical Concurrency Engine): Visual diagram explaining 15-minute slot boundary snapping and the `reservation_slots` unique compound index preventing double bookings.
   4. Slide 8 (Dual-Driver Persistence Engine): Infographic showing seamless runtime failover from MySQL 8.0 Primary to local SQLite3 Fallback.
@@ -1089,7 +1090,7 @@ before the Cavite State University faculty evaluation panel.
      - Complete source repository with `.git` history
      - Standalone XAMPP 8.2+ Windows installer (`xampp-windows-x64-8.2.12-0-VS16-installer.exe`)
      - Google Chrome offline standalone installer
-     - 63-page compiled academic paper (`paper/main.pdf`)
+     - 940+-page compiled academic monograph (`paper/main.pdf`)
      - Presentation slide deck (`.pptx` and `.pdf`)
      - Demonstration video MP4
   4. Write a setup runbook on the flash drive root at `docs/dev/usb-backup-runbook.md`.

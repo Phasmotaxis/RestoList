@@ -32,76 +32,8 @@ Figure~\ref{fig:erd_full} presents the complete relationship topology. Junction 
 
 \begin{figure}[p]
 \centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[
-    node distance=0.85cm and 1.0cm,
-    every node/.style={font=\scriptsize}
-]
-    % ---- Domain 1: Governance (top band) ----
-    \node[entroot] (tenants) {\cid{tenants}};
-    \node[ent, right=1.5cm of tenants] (users) {\cid{users}};
-    \node[ent, above=0.9cm of users] (roles) {\cid{roles}};
-    \node[ent, right=1.0cm of roles] (perms) {\cid{permissions}};
-    \node[ent, below=0.9cm of tenants] (audit) {\cid{audit\_logs}};
-    \node[ent, left=1.3cm of tenants] (flags) {\cid{org\_feature\_flags}};
-    \node[ent, above=0.9cm of flags] (invites) {\cid{org\_invites}};
-    \node[ent, right=1.0cm of perms] (login) {\cid{login\_attempts}};
-
-    % ---- Domain 2: Dining (center) ----
-    \node[ent, below right=1.1cm and 0.2cm of tenants] (zones) {\cid{dining\_zones}};
-    \node[ent, below=0.9cm of zones] (tables) {\cid{dining\_tables}};
-    \node[entjunction, right=1.6cm of tables] (res) {\cid{reservations}};
-    \node[entjunction, below=0.8cm of res] (rt) {\cid{reservation\_tables}};
-    \node[entjunction, below=0.8cm of tables] (slots) {\cid{reservation\_slots}};
-    \node[ent, below=0.9cm of audit] (waitlist) {\cid{waitlist\_entries}};
-
-    % ---- Domain 3: Menu ----
-    \node[ent, above left=1.0cm and 1.3cm of tenants] (menu) {\cid{menu\_items}};
-    \node[entjunction, below=0.8cm of menu] (recipes) {\cid{menu\_item\_recipes}};
-    \node[ent, right=1.4cm of res] (reviews) {\cid{reviews}};
-
-    % ---- Domain 4: Ledgers ----
-    \node[ent, right=1.0cm of users] (dep) {\cid{deposit\_ledger}};
-    \node[ent, below=0.8cm of dep] (loy) {\cid{loyalty\_ledger}};
-
-    % ---- Domain 5: Inventory ----
-    \node[ent, right=1.4cm of menu] (ing) {\cid{ingredients}};
-    \node[ent, below=0.8cm of ing] (po) {\cid{purchase\_orders}};
-    \node[ent, below=0.8cm of recipes] (sm) {\cid{stock\_movements}};
-
-    % ---- Relationships ----
-    \draw[flow] (tenants) -- node[lbl, above]{1:N} (users);
-    \draw[flow] (tenants) -- node[lbl, left]{1:N} (audit);
-    \draw[flow] (tenants) -- node[lbl, above]{1:N} (flags);
-    \draw[flow] (tenants) -- node[lbl, above left]{1:N} (zones);
-    \draw[flow] (tenants) -- node[lbl, above left]{1:N} (menu);
-    \draw[flow] (tenants) -- node[lbl, left]{1:N} (ing);
-    \draw[flow] (zones) -- node[lbl, left]{1:N} (tables);
-    \draw[flow] (users) -- node[lbl, above]{1:N} (res);
-    \draw[flow] (tenants) -- node[lbl, above right]{1:N} (res);
-    \draw[flow] (res) -- node[lbl, right]{1:N} (rt);
-    \draw[flow] (tables) -- node[lbl, below]{1:N} (rt);
-    \draw[flow] (tables) -- node[lbl, left]{1:N} (slots);
-    \draw[flow] (tenants) -- node[lbl, left]{1:N} (waitlist);
-    \draw[flow] (res) -- node[lbl, above]{1:1} (reviews);
-    \draw[flow] (users) -- node[lbl, above]{1:N} (dep);
-    \draw[flow] (users) -- node[lbl, right]{1:N} (loy);
-    \draw[flow] (menu) -- node[lbl, left]{1:N} (recipes);
-    \draw[flow] (ing) -- node[lbl, above]{1:N} (recipes);
-    \draw[flow] (ing) -- node[lbl, right]{1:N} (po);
-    \draw[flow] (ing) -- node[lbl, right]{1:N} (sm);
-    \draw[flow] (tenants) -- node[lbl, above]{1:N} (invites);
-    \draw[flow] (users) -- node[lbl, above]{1:N} (invites);
-
-    % Domain bands
-    \begin{scope}[on background layer]
-        \node[zone, fit=(tenants)(users)(roles)(perms)(audit)(flags)(invites)(login)(dep)(loy), label={[zonelbl]above:Governance \& Ledgers}] {};
-        \node[zone, fit=(zones)(tables)(res)(rt)(slots)(waitlist), label={[zonelbl]below:Dining Operations}] {};
-        \node[zone, fit=(menu)(recipes)(reviews)(ing)(po)(sm), label={[zonelbl]below:Menu \& Inventory}] {};
-    \end{scope}
-\end{tikzpicture}
-\end{adjustbox}
-\caption{EIMS entity-relationship architecture. Solid arrows denote identifying foreign-key relationships; junction entities (teal) resolve $M:N$ associations; \texttt{reservation\_slots} is the temporal concurrency quantum keyed by \texttt{(org\_id, table\_id, slot\_start\_utc)}.}
+\includegraphics[width=\linewidth]{figures/fig_erd_full.pdf}
+\caption{EIMS entity-relationship architecture (rendered from the Mermaid ERD source via \texttt{mmdc}). Entity boxes enumerate primary keys (PK) and foreign keys (FK); identifying relationships are labeled with their key columns. Junction entities (\texttt{reservation\_tables}, \texttt{menu\_item\_recipes}) resolve the schema's two true many-to-many associations; \texttt{reservation\_slots} is the temporal concurrency quantum keyed by \texttt{(org\_id, table\_id, slot\_start\_utc)}.}
 \label{fig:erd_full}
 \end{figure}
 
@@ -114,7 +46,7 @@ Foreign-key delete behavior is chosen per relationship semantics, summarized in 
 \centering
 \caption{Referential Action Policy by Relationship Class}
 \label{tab:rd_fk}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Policy} & \textbf{Applied To} & \textbf{Rationale} \\
@@ -137,7 +69,7 @@ We now demonstrate the normalization discipline on the subschema that carries th
 Consider the naive design a first draft might produce --- a single \cid{bookings} relation repeating reservation, customer, table, and slot facts:
 
 \begin{center}
-\small
+\scriptsize
 \begin{tabularx}{\textwidth}{*{6}{>{\raggedright\arraybackslash}X}}
 \toprule
 \cid{res\_id} & \cid{customer\_email} & \cid{cust\_name} & \cid{table\_id} & \cid{slot\_start} & \cid{party\_size} \\

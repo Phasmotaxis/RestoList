@@ -163,8 +163,7 @@
 % --- BibLaTeX ---------------------------------------------------------------
 \usepackage[%
   backend=biber,
-  style=apa,
-  citestyle=authoryear,
+  style=authoryear,
   sorting=nyt,
   sortcites=true,
   giveninits=true,
@@ -209,12 +208,18 @@
 \addtolength{\topmargin}{-10pt}
 \emergencystretch=3em
 \hfuzz=0.5pt
+% Hyphenation fully disabled document-wide (prose, tables, captions, nodes):
+% words break only at natural spaces; emergencies stretch via emergencystretch.
+% \exhyphenpenalty stays at its default so \discretionary/\seqsplit/\url
+% breakpoints inside \cid{...}, \nolinkurl{...}, and listings keep working.
+\hyphenpenalty=10000
+\tolerance=2000
 \raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{border}\leaders\hrule height \headrulewidth\hfill}}
-\fancyhead[L]{\small\color{slateGray}\textsf{CvSU DCIT 24 $\cdot$ Enterprise Information Management System}}
+\fancyhead[L]{\small\color{slateGray}\textsf{DCIT 24}}
 \fancyhead[R]{\small\color{slateGray}\textit{\leftmark}}
 \fancyfoot[C]{\thepage}
 

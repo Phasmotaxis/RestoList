@@ -26,7 +26,7 @@ Table~\ref{tab:sec_stride} applies STRIDE per trust boundary. The pattern to not
 \centering
 \caption{STRIDE Threat Model for EIMS Trust Boundaries}
 \label{tab:sec_stride}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Boundary} & \textbf{STRIDE Threat} & \textbf{Mitigation in EIMS} \\
@@ -111,7 +111,7 @@ Each failure writes two rows (one per scope); a successful login clears only the
 EIMS implements RBAC as bitmask evaluation rather than role-name comparison. Each role is a single bit; a user's \cid{role\_mask} is the bitwise OR of their roles; a permission check is a bitwise test. The role lattice is:
 
 \begin{center}
-\small
+\footnotesize
 \begin{tabular}{clll}
 \toprule
 \textbf{Bit} & \textbf{Constant} & \textbf{Value} & \textbf{Scope} \\

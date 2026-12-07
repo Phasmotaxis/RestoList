@@ -205,7 +205,7 @@ def detect_language(rel: str) -> str:
         return "EIMJavaScript"
     if ext == ".svg":
         return "EIMXML"
-    if ext in {".json", ".yaml", ".yml", ".xml"}:
+    if ext in {".json", ".yaml", ".yml", ".xml", ".html", ".htm"}:
         return "EIMXML"
     return ""  # plain listings (no language)
 
@@ -299,12 +299,13 @@ def needs_symbola(text: str) -> bool:
     return False
 
 
-# Prose/markup extensions routed through fvextra \VerbatimInput (breakanywhere)
-# instead of listings: long URLs and HTML attributes in these files can defeat
-# listings' line breaking. Markdown is never reproduced in the appendix:
-# *.md / *.markdown files are synthesized into the paper's prose chapters
-# instead of dumped verbatim.
-VERBATIM_EXTENSIONS = {".txt", ".html", ".htm"}
+# Only plain-text files stay on fvextra \VerbatimInput. Empirically, fvextra's
+# breakanywhere fails on entity/attribute-dense lines (e.g. HTML specimen
+# dumps with long &quot;-laden <td> cells), while listings' breaklines handles
+# every extension cleanly — so .html/.htm route through \lstinputlisting.
+# Markdown is never reproduced in the appendix: *.md / *.markdown files are
+# synthesized into the paper's prose chapters instead of dumped verbatim.
+VERBATIM_EXTENSIONS = {".txt"}
 
 
 def emit_file(path: Path, rel: str, group: str = "") -> str:

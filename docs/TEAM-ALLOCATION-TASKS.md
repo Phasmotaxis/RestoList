@@ -17,7 +17,7 @@ The course rubric mandates individual accountability, requiring that every group
 
 | Rubric Component | Weight | Kernel State | Team Delegation Focus Area | Primary Lead Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Database Design & Implementation** | 25% | Complete (18 tables, ANSI SQL dual-driver migrations) | Live schema verification, ERD Crow's Foot diagramming, query optimization documentation | Role F: Relational Model & SQL Lead |
+| **Database Design & Implementation** | 25% | Complete (22 tables, ANSI SQL dual-driver migrations) | Live schema verification, ERD Crow's Foot diagramming, query optimization documentation | Role F: Relational Model & SQL Lead |
 | **System Functionality & CRUD Operations** | 30% | Complete (41 integration tests, 82 security tests) | Cross-role manual validation, edge-case boundary verification, live demo flow execution | Role B: Manual QA & Device Lead |
 | **User Interface & Usability** | 15% | Complete (CSS3 semantic custom properties, zero inline styles) | Multi-tenant theme evaluation (Hiraya, Katipunan, Lyra), mobile viewport ergonomics, typography | Role C: Cultural Assets & Data Lead |
 | **Source Code & Project Documentation** | 10% | Complete (Clean-room PHP 8.3 standard library) | Illustrated end-user manual, installation infographic, spiral-bound academic monograph formatting | Role D: Technical Documentation Lead |
@@ -124,7 +124,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 - **Prerequisites**: Review `paper/main.pdf` and project architecture diagrams.
 - **Execution Steps**:
   1. Author slides in Canva, PowerPoint, or Google Slides using official typography (Inter, Fira Code, Serif headings).
-  2. Slide Breakdown: Title & Group Member Roster, Problem Domain & Cavite Food Culture, Clean-Room Philosophy (Zero Frameworks), 18-Table Relational Schema Architecture, TableAllocator Concurrency Mathematical Proof, SuperAdmin Multi-Tenant Isolation, Client ERP Floor Plan & 86-List Engine, Diner Booking & Waitlist Engine, Signed Centavo Financial Ledger, Live Sabotage Diagnostic Kernel, Dual-Driver MySQL/SQLite Failover, Automated Test Suite Metrics (41 Integration, 82 Hardening), Compliance with RA 10173 Data Privacy, Live Demonstration Roadmap, Conclusion & Future Work.
+  2. Slide Breakdown: Title & Group Member Roster, Problem Domain & Cavite Food Culture, Clean-Room Philosophy (Zero Frameworks), 22-Table Relational Schema Architecture, TableAllocator Concurrency Mathematical Proof, SuperAdmin Multi-Tenant Isolation, Client ERP Floor Plan & 86-List Engine, Diner Booking & Waitlist Engine, Signed Centavo Financial Ledger, Live Sabotage Diagnostic Kernel, Dual-Driver MySQL/SQLite Failover, Automated Test Suite Metrics (41 Integration, 82 Hardening), Compliance with RA 10173 Data Privacy, Live Demonstration Roadmap, Conclusion & Future Work.
   3. Export presentation to vector PDF (`docs/media/defense-presentation.pdf`) and editable `.pptx`.
 - **Verification & Acceptance Criteria**: Slide deck committed; zero default template cliches; high-contrast readable diagrams; CvSU official seals and green/gold styling applied.
 
@@ -223,7 +223,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 
 ##### TSK-DAT-01: Hiraya Bistro Filipino Heritage Menu Expansion (25 Dishes)
 - **Objective**: Curate 25 authentic regional Filipino dishes with accurate descriptions, realistic peso pricing in centavos, dietary badges, and allergen flags.
-- **Prerequisites**: Review database table schema `menu_items` in `paper/sections/06-database-design.tex`.
+- **Prerequisites**: Review database table schema `menu_items` in `paper/sections/04-relational-design.tex` and `paper/sections/07-data-dictionary.tex`.
 - **Execution Steps**:
   1. Author SQL insert statements for 25 authentic dishes across 5 categories: Appetizers/Pampagana (Kinilaw na Tanigue sa Dayap, Lumpiang Ubod Sariwa, Tokwa't Baboy Crispy, Chicharon Bulaklak with Spiced Sinamak), Soups/Sabaw (Sinigang na Baboy sa Sampalok, Bulalo Batangas Supreme, Sinampalukang Manok Bisaya, Suam na Mais at Hipon), Main Specialties/Ulam (Kare-Kareng Buntot ng Baka sa Sariwang Mani, Crispy Pata Special Indang, Bistek Tagalog sa Calamansi, Chicken Inasal sa Annatto Butter, Adobong Manoc sa Gata at Dilaw, Pinakbet sa Bagnet, Bicol Express Creamy Spicy), Rice & Noodles/Pansit (Garlic Pandan Rice, Aligue Crab Rice, Pancit Luglug Caviteño, Pancit Canton Especial), Desserts/Panghimagas (Halo-Halo de Hiraya with Leche Flan & Ube Halaya, Bibingka Galapong sa Dahon ng Saging, Turon Con Leche with Langka, Sorbetes Trio: Ube, Queso, Mangga).
   2. Calculate exact centavo integer values (e.g., PHP 480.00 = 48000 centavos, PHP 850.00 = 85000 centavos).
@@ -318,7 +318,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 - **Prerequisites**: Review `paper/sections/` and SQL migration files.
 - **Execution Steps**:
   1. Author Appendix A: Mathematical Notation Index defining all symbols used in the TableAllocator concurrency proofs ($\mathcal{T}$, $\mathcal{S}$, $\mathcal{R}$, $\sigma$, $\Delta t$).
-  2. Author Appendix B: Complete DDL Catalog containing verbatim SQL `CREATE TABLE` statements for all 18 tables.
+  2. Author Appendix B: Complete DDL Catalog containing verbatim SQL `CREATE TABLE` statements for all 22 tables.
   3. Author Appendix C: Environment Configuration Key Dictionary detailing every key in `.env.example` and its security implications.
 - **Verification & Acceptance Criteria**: `docs/dev/specifications/appendix-glossary.md` authored, cross-linked in main documentation, and verified for accuracy.
 
@@ -401,12 +401,12 @@ The workload scales dynamically based on actual group roster size. Every team me
 ---
 
 ### Role F: Relational Model & SQL Documentation Assistant
-**Mission**: Validate, document, and illustrate the 18-table relational schema, verifying every foreign key, constraint, and data type against the live database, and producing publication-grade ERD diagrams.
+**Mission**: Validate, document, and illustrate the 22-table relational schema, verifying every foreign key, constraint, and data type against the live database, and producing publication-grade ERD diagrams.
 
 | Task ID | Task Title | Target Member | Est. Hours | Rubric Area | Deliverable Output |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **TSK-SQL-01** | Live Schema Data Dictionary Verification & Discrepancy Audit | Member 6 / Member 3 | 4.0 hrs | Database Design (25%) | `docs/dev/specifications/data-dictionary.md` |
-| **TSK-SQL-02** | Publication-Grade Crow's Foot ERD Diagram Generation | Member 6 | 4.5 hrs | Database Design (25%), Visual | `docs/media/erd-diagram.png` & `.pdf` |
+| **TSK-SQL-02** | Publication-Grade Crow's Foot ERD Diagram Generation | Member 6 | 4.5 hrs | Database Design (25%), Visual | `paper/figures/erd_full.mmd` & `paper/figures/fig_erd_full.pdf` |
 | **TSK-SQL-03** | Core SQL Query Optimization & Relational Algebra Proofs | Member 6 | 3.5 hrs | Database (25%), Code (10%) | `docs/dev/specifications/sql-query-catalog.md` |
 | **TSK-SQL-04** | Formal Normalization Monograph (1NF through BCNF Proofs) | Member 6 / Lead | 4.0 hrs | Database Design (25%) | `docs/dev/specifications/normalization-proofs.md` |
 | **TSK-SQL-05** | Dual-Driver ANSI SQL DDL Syntax & Migration Compatibility Check | Member 6 | 3.0 hrs | Database (25%), Robustness | `docs/dev/specifications/migration-compatibility.md` |
@@ -414,24 +414,24 @@ The workload scales dynamically based on actual group roster size. Every team me
 #### Detailed Task Specifications for Role F
 
 ##### TSK-SQL-01: Live Schema Data Dictionary Verification & Discrepancy Audit
-- **Objective**: Conduct an exhaustive audit comparing every table, column, data type, default value, and foreign key constraint described in `paper/sections/06-database-design.tex` against the actual live database schema.
+- **Objective**: Conduct an exhaustive audit comparing every table, column, data type, default value, and foreign key constraint described in `paper/sections/04-relational-design.tex` and `paper/sections/07-data-dictionary.tex` against the actual live database schema (`database/dcit24_resto_erp.sql`, `src/database/migrations/`).
 - **Prerequisites**: Access to MySQL information schema or SQLite table info (`PRAGMA table_info`).
 - **Execution Steps**:
-  1. Inspect all 18 tables: `organizations`, `users`, `audit_logs`, `login_attempts`, `sessions`, `dining_zones`, `dining_tables`, `reservations`, `reservation_slots`, `waitlist`, `menu_items`, `menu_86_log`, `reviews`, `deposit_ledger`, `loyalty_ledger`, `inventory_items`, `recipe_ingredients`, `table_combinations`.
+  1. Inspect all 22 tables: `tenants`, `roles`, `permissions`, `users`, `login_attempts`, `audit_logs`, `org_feature_flags`, `org_invites`, `dining_zones`, `dining_tables`, `ingredients`, `reservations`, `reservation_tables`, `reservation_slots`, `waitlist_entries`, `menu_items`, `menu_item_recipes`, `purchase_orders`, `stock_movements`, `reviews`, `deposit_ledger`, `loyalty_ledger`.
   2. Tabulate exact column definitions: Column Name, SQL Data Type, Nullability, Primary/Foreign Key, Default Value, Domain Description.
   3. Validate that all foreign keys have matching parent types and appropriate `ON DELETE` rules (`CASCADE` or `RESTRICT`).
   4. Flag and fix any discrepancy between documentation and SQL scripts.
 - **Verification & Acceptance Criteria**: Complete verified data dictionary committed to `docs/dev/specifications/data-dictionary.md`; 100% alignment across paper, SQL seeds, and live database.
 
 ##### TSK-SQL-02: Publication-Grade Crow's Foot ERD Diagram Generation
-- **Objective**: Model the entire 18-table relational schema into a high-resolution Crow's Foot Entity-Relationship Diagram (ERD) using dbdiagram.io, draw.io, or PlantUML.
+- **Objective**: Model the entire 22-table relational schema into a high-resolution Entity-Relationship Diagram. A Mermaid `erDiagram` source lives at `paper/figures/erd_full.mmd` and renders to `paper/figures/fig_erd_full.pdf` (Figure~4.1 in the monograph); regenerate with `mmdc -i paper/figures/erd_full.mmd -o paper/figures/fig_erd_full.pdf -p paper/puppeteer-config.json -c paper/mermaid-config.json`.
 - **Prerequisites**: Completed data dictionary from TSK-SQL-01.
 - **Execution Steps**:
   1. Group the 18 entities visually into the 5 core functional clusters: (1) Core Governance & Auth (Navy), (2) Dining Topology & Scheduling (Green), (3) Menu Catalog & Reviews (Gold), (4) Financial Ledgers (Purple), (5) ERP Inventory & Recipes (Teal).
   2. Draw explicit Crow's Foot relationship connectors with proper cardinality indicators (1-to-1, 1-to-many, many-to-many through junction tables).
   3. Label all Primary Keys (PK) with key icons and Foreign Keys (FK) with relationship lines.
-  4. Export vector PDF (`docs/media/erd-diagram.pdf`) and high-resolution 300 DPI PNG (`docs/media/erd-diagram.png`) for inclusion in the defense slide deck and printed paper.
-- **Verification & Acceptance Criteria**: High-resolution ERD committed; diagram is legible when zoomed; all 18 tables and relationships accurately depicted.
+  4. Export vector PDF (`paper/figures/fig_erd_full.pdf`) and high-resolution 300 DPI PNG (`paper/figures/fig_erd_full.pdf`) for inclusion in the defense slide deck and printed paper.
+- **Verification & Acceptance Criteria**: High-resolution ERD committed; diagram is legible when zoomed; all 22 tables and relationships accurately depicted.
 
 ##### TSK-SQL-03: Core SQL Query Optimization & Relational Algebra Proofs
 - **Objective**: Document and analyze the top 15 critical ANSI SQL queries executed by the application, including table joins, aggregations, and concurrency locking statements.
@@ -443,7 +443,7 @@ The workload scales dynamically based on actual group roster size. Every team me
 - **Verification & Acceptance Criteria**: Query catalog committed to `docs/dev/specifications/sql-query-catalog.md` with execution plans demonstrating index hits.
 
 ##### TSK-SQL-04: Formal Normalization Monograph (1NF through BCNF Proofs)
-- **Objective**: Author a formal mathematical monograph proving that the 18-table schema satisfies First, Second, Third, and Boyce-Codd Normal Forms.
+- **Objective**: Author a formal mathematical monograph proving that the 22-table schema satisfies First, Second, Third, and Boyce-Codd Normal Forms.
 - **Prerequisites**: Relational database normalization theory (Codd, Date).
 - **Execution Steps**:
   1. 1NF Proof: Demonstrate atomicity of all attributes (no repeating groups, no comma-separated arrays; note on structured JSON attributes).
@@ -552,7 +552,7 @@ To ensure timely submission before the strict December 18, 2026 deadline, the te
 Before marking any task complete in `docs/TEAM-ALLOCATION-TASKS.md`, the task owner and role lead must verify compliance against this quality gate:
 
 1. **Empirical Existence**: Every task output must produce an actual committed file in the repository (e.g., Markdown document, SQL seed file, WebP asset, PDF artifact).
-2. **Strict Non-Interactive Verification**: All code and scripts must pass non-interactive pre-flight linting (`php -l`) and test execution (`php tests/runner.php`).
+2. **Strict Non-Interactive Verification**: All code and scripts must pass non-interactive pre-flight linting (`php -l`) and test execution (`php dev/tests/runner.php`).
 3. **No Ticket/Issue Pollution**: In accordance with project standards, never inject ticket numbers or issue tracking references into source code or commit messages.
 4. **Data Privacy & Sanitization**: Ensure all created documentation and seed records use generic team identifiers ("EIMS Development Team", `team@eims-cvsu.edu.ph`) and contain zero personal student names or real personal email addresses.
 5. **No Hard-Wrapping**: All authored markdown files must adhere to the repository's absolute no-word-wrapping policy.

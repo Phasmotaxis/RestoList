@@ -1,0 +1,15 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Manrope, Helvetica, Arial, sans-serif",
+    "fontSize": "14px",
+    "primaryColor": "#ffffff",
+    "primaryTextColor": "#17202a",
+    "primaryBorderColor": "#0b3d2e",
+    "lineColor": "#5a6472",
+    "tertiaryColor": "#f2f5f4",
+    "edgeLabelBackground": "#ffffff",
+    "attributeBackgroundColorOdd": "#f7f9f8",
+    "attributeBackgroundColorEven": "#ffffff"
+  }
+}

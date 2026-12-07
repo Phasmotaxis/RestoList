@@ -1,0 +1,186 @@
+%% EIMS Entity-Relationship Diagram — generated via mermaid-cli (mmdc)
+%% Source of truth: src/database/dcit24_resto_erp.sql (22 tables, dual-driver DDL)
+%% Render: mmdc -p dev/scripts/mermaid/puppeteer-config.json -c dev/scripts/mermaid/mermaid-config.json \
+%%         -i paper/figures/erd_full.mmd -o paper/figures/fig_erd_full.pdf -b white
+
+erDiagram
+    TENANTS {
+        string id PK
+        string name
+        string subdomain UK
+        string status
+    }
+    USERS {
+        string id PK
+        string tenant_id FK
+        string email
+        int role_mask
+        string password_hash
+    }
+    ROLES {
+        int id PK
+        string name UK
+        int mask UK
+    }
+    PERMISSIONS {
+        int id PK
+        string name UK
+        int mask UK
+    }
+    LOGIN_ATTEMPTS {
+        int id PK
+        string scope
+        string subject
+        int attempted_at
+    }
+    AUDIT_LOGS {
+        string id PK
+        string tenant_id FK
+        string user_id FK
+        string action
+        string target_entity
+    }
+    ORG_FEATURE_FLAGS {
+        string id PK
+        string org_id FK
+        int enable_floor_plan
+        int enable_inventory_erp
+        int enable_deposits
+        int enable_loyalty
+    }
+    ORG_INVITES {
+        string id PK
+        string org_id FK
+        string email
+        int role_mask
+        string invited_by_user_id FK
+    }
+    DINING_ZONES {
+        string id PK
+        string org_id FK
+        string name
+    }
+    DINING_TABLES {
+        string id PK
+        string org_id FK
+        string zone_id FK
+        string code
+        int capacity
+        int is_active
+    }
+    RESERVATIONS {
+        string id PK
+        string org_id FK
+        string customer_id FK
+        int party_size
+        string status
+        timestamp start_at_utc
+        timestamp end_at_utc
+    }
+    RESERVATION_TABLES {
+        string reservation_id PK,FK
+        string table_id PK,FK
+    }
+    RESERVATION_SLOTS {
+        string org_id PK,FK
+        string table_id PK,FK
+        timestamp slot_start_utc PK
+    }
+    WAITLIST_ENTRIES {
+        string id PK
+        string org_id FK
+        string customer_id FK
+        int party_size
+        int position
+        string status
+    }
+    MENU_ITEMS {
+        string id PK
+        string org_id FK
+        string name
+        bigint price_centavos
+        int is_available
+    }
+    MENU_ITEM_RECIPES {
+        string id PK
+        string item_id FK
+        string ingredient_id FK
+        decimal quantity_required
+    }
+    INGREDIENTS {
+        string id PK
+        string org_id FK
+        string name
+        string unit
+        decimal on_hand
+    }
+    PURCHASE_ORDERS {
+        string id PK
+        string org_id FK
+        string ingredient_id FK
+        decimal quantity
+        string status
+    }
+    STOCK_MOVEMENTS {
+        string id PK
+        string org_id FK
+        string ingredient_id FK
+        decimal quantity_delta
+        string reason
+    }
+    REVIEWS {
+        string id PK
+        string org_id FK
+        string reservation_id FK
+        string customer_id FK
+        int rating
+        int is_approved
+    }
+    DEPOSIT_LEDGER {
+        string id PK
+        string org_id FK
+        string customer_id FK
+        bigint amount_centavos
+        string action
+    }
+    LOYALTY_LEDGER {
+        string id PK
+        string org_id FK
+        string customer_id FK
+        int points_delta
+        string reason
+    }
+
+    TENANTS ||--o{ USERS : "tenant_id"
+    TENANTS ||--o{ AUDIT_LOGS : "tenant_id"
+    TENANTS ||--o{ ORG_FEATURE_FLAGS : "org_id"
+    TENANTS ||--o{ ORG_INVITES : "org_id"
+    TENANTS ||--o{ DINING_ZONES : "org_id"
+    TENANTS ||--o{ INGREDIENTS : "org_id"
+    TENANTS ||--o{ RESERVATIONS : "org_id"
+    TENANTS ||--o{ WAITLIST_ENTRIES : "org_id"
+    TENANTS ||--o{ MENU_ITEMS : "org_id"
+    TENANTS ||--o{ PURCHASE_ORDERS : "org_id"
+    TENANTS ||--o{ STOCK_MOVEMENTS : "org_id"
+    TENANTS ||--o{ REVIEWS : "org_id"
+    TENANTS ||--o{ DEPOSIT_LEDGER : "org_id"
+    TENANTS ||--o{ LOYALTY_LEDGER : "org_id"
+
+    USERS ||--o{ AUDIT_LOGS : "user_id"
+    USERS ||--o{ ORG_INVITES : "invited_by"
+    USERS ||--o{ REVIEWS : "customer_id"
+    USERS ||--o{ DEPOSIT_LEDGER : "customer_id"
+    USERS ||--o{ LOYALTY_LEDGER : "customer_id"
+
+    DINING_ZONES ||--o{ DINING_TABLES : "zone_id"
+
+    RESERVATIONS ||--o{ RESERVATION_TABLES : "reservation_id"
+    RESERVATIONS ||--o{ RESERVATION_SLOTS : "org+table"
+    RESERVATIONS ||--o{ REVIEWS : "reservation_id"
+    DINING_TABLES ||--o{ RESERVATION_TABLES : "table_id"
+    DINING_TABLES ||--o{ RESERVATION_SLOTS : "table_id"
+
+    MENU_ITEMS ||--o{ MENU_ITEM_RECIPES : "item_id"
+    INGREDIENTS ||--o{ MENU_ITEM_RECIPES : "ingredient_id"
+    INGREDIENTS ||--o{ PURCHASE_ORDERS : "ingredient_id"
+    INGREDIENTS ||--o{ STOCK_MOVEMENTS : "ingredient_id"

@@ -25,247 +25,247 @@ guard, 429 rate limited, 500 kernel-captured fault.
 \endfoot
 \bottomrule
 \endlastfoot
-GET & \cid{/login} & \cid{AuthController::showLogin} & Public / session-checked & — & No \\
-POST & \cid{/login} & \cid{AuthController::login} & Public / session-checked & — & Yes \\
+GET & \cid{/login} & \cid{AuthController::showLogin} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/login} & \cid{AuthController::login} & \seqsplit{Public / session-checked} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize login throttle / rate limit} \\
-POST & \cid{/logout} & \cid{AuthController::logout} & Public / session-checked & — & Yes \\
-GET & \cid{/superadmin/dashboard} & \cid{SuperAdminController::dashboard} & SuperAdmin & — & No \\
-GET & \cid{/superadmin/organizations} & \cid{SuperAdminController::organizations} & SuperAdmin & — & No \\
-POST & \cid{/superadmin/organizations} & \cid{SuperAdminController::createOrganizat...} & SuperAdmin & — & Yes \\
-GET & \cid{/superadmin/organizations/edit} & \cid{SuperAdminController::editOrganization} & SuperAdmin & — & No \\
-POST & \cid{/superadmin/organizations/update} & \cid{SuperAdminController::updateOrganizat...} & SuperAdmin & — & Yes \\
-GET & \cid{/superadmin/users} & \cid{SuperAdminController::users} & SuperAdmin & — & No \\
-GET & \cid{/superadmin/audit-logs} & \cid{SuperAdminController::auditLogs} & SuperAdmin & — & No \\
-GET & \cid{/admin/dashboard} & \cid{AdminController::dashboard} & Admin & — & No \\
-GET & \cid{/admin/users} & \cid{AdminController::users} & Admin & — & No \\
-POST & \cid{/admin/users} & \cid{AdminController::createUser} & Admin & — & Yes \\
-GET & \cid{/admin/users/edit} & \cid{AdminController::editUser} & Admin & — & No \\
-POST & \cid{/admin/users/update} & \cid{AdminController::updateUser} & Admin & — & Yes \\
-POST & \cid{/admin/users/delete} & \cid{AdminController::deleteUser} & Admin & — & Yes \\
-GET & \cid{/user/dashboard} & \cid{UserController::dashboard} & User & — & No \\
-GET & \cid{/user/export} & \cid{UserController::exportData} & User & — & No \\
-GET & \cid{/admin/restaurants} & \cid{RestaurantController::index} & Any of: SuperAdmin + Admin & — & No \\
-GET & \cid{/admin/restaurants/create} & \cid{RestaurantController::create} & SuperAdmin & — & No \\
-POST & \cid{/admin/restaurants} & \cid{RestaurantController::store} & SuperAdmin & — & Yes \\
-GET & \cid{/admin/restaurants/:id} & \cid{RestaurantController::show} & Any of: SuperAdmin + Admin & — & No \\
-GET & \cid{/admin/restaurants/:id/edit} & \cid{RestaurantController::edit} & Any of: SuperAdmin + Admin & — & No \\
-POST & \cid{/admin/restaurants/:id/update} & \cid{RestaurantController::update} & Any of: SuperAdmin + Admin & — & Yes \\
-POST & \cid{/admin/restaurants/:id/delete} & \cid{RestaurantController::delete} & SuperAdmin & — & Yes \\
-GET & \cid{/admin/zones} & \cid{DiningZonesController::index} & Any of: Admin + FrontOfHouse & — & No \\
+POST & \cid{/logout} & \cid{AuthController::logout} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/superadmin/dashboard} & \cid{SuperAdminController::dashboard} & \seqsplit{SuperAdmin} & — & No \\
+GET & \cid{/superadmin/organizations} & \cid{SuperAdminController::organizations} & \seqsplit{SuperAdmin} & — & No \\
+POST & \cid{/superadmin/organizations} & \cid{SuperAdminController::createOrganizat...} & \seqsplit{SuperAdmin} & — & Yes \\
+GET & \cid{/superadmin/organizations/edit} & \cid{SuperAdminController::editOrganization} & \seqsplit{SuperAdmin} & — & No \\
+POST & \cid{/superadmin/organizations/update} & \cid{SuperAdminController::updateOrganizat...} & \seqsplit{SuperAdmin} & — & Yes \\
+GET & \cid{/superadmin/users} & \cid{SuperAdminController::users} & \seqsplit{SuperAdmin} & — & No \\
+GET & \cid{/superadmin/audit-logs} & \cid{SuperAdminController::auditLogs} & \seqsplit{SuperAdmin} & — & No \\
+GET & \cid{/admin/dashboard} & \cid{AdminController::dashboard} & \seqsplit{Admin} & — & No \\
+GET & \cid{/admin/users} & \cid{AdminController::users} & \seqsplit{Admin} & — & No \\
+POST & \cid{/admin/users} & \cid{AdminController::createUser} & \seqsplit{Admin} & — & Yes \\
+GET & \cid{/admin/users/edit} & \cid{AdminController::editUser} & \seqsplit{Admin} & — & No \\
+POST & \cid{/admin/users/update} & \cid{AdminController::updateUser} & \seqsplit{Admin} & — & Yes \\
+POST & \cid{/admin/users/delete} & \cid{AdminController::deleteUser} & \seqsplit{Admin} & — & Yes \\
+GET & \cid{/user/dashboard} & \cid{UserController::dashboard} & \seqsplit{User} & — & No \\
+GET & \cid{/user/export} & \cid{UserController::exportData} & \seqsplit{User} & — & No \\
+GET & \cid{/admin/restaurants} & \cid{RestaurantController::index} & \seqsplit{Any of: SuperAdmin + Admin} & — & No \\
+GET & \cid{/admin/restaurants/create} & \cid{RestaurantController::create} & \seqsplit{SuperAdmin} & — & No \\
+POST & \cid{/admin/restaurants} & \cid{RestaurantController::store} & \seqsplit{SuperAdmin} & — & Yes \\
+GET & \cid{/admin/restaurants/:id} & \cid{RestaurantController::show} & \seqsplit{Any of: SuperAdmin + Admin} & — & No \\
+GET & \cid{/admin/restaurants/:id/edit} & \cid{RestaurantController::edit} & \seqsplit{Any of: SuperAdmin + Admin} & — & No \\
+POST & \cid{/admin/restaurants/:id/update} & \cid{RestaurantController::update} & \seqsplit{Any of: SuperAdmin + Admin} & — & Yes \\
+POST & \cid{/admin/restaurants/:id/delete} & \cid{RestaurantController::delete} & \seqsplit{SuperAdmin} & — & Yes \\
+GET & \cid{/admin/zones} & \cid{DiningZonesController::index} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/zones} & \cid{DiningZonesController::store} & Admin & — & Yes \\
+POST & \cid{/admin/zones} & \cid{DiningZonesController::store} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/zones/:zone\_id/update} & \cid{DiningZonesController::update} & Admin & — & Yes \\
+POST & \cid{/admin/zones/:zone\_id/update} & \cid{DiningZonesController::update} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/zones/:zone\_id/delete} & \cid{DiningZonesController::delete} & Admin & — & Yes \\
+POST & \cid{/admin/zones/:zone\_id/delete} & \cid{DiningZonesController::delete} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/zones} & \cid{DiningZonesController::index} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/restaurants/:id/zones} & \cid{DiningZonesController::index} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/zones/create} & \cid{DiningZonesController::create} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/zones/create} & \cid{DiningZonesController::create} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/zones} & \cid{DiningZonesController::store} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/zones} & \cid{DiningZonesController::store} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/zones/:zone\_id/edit} & \cid{DiningZonesController::edit} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/zones/:zone\_id/edit} & \cid{DiningZonesController::edit} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/zones/:zone\_id/update} & \cid{DiningZonesController::update} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/zones/:zone\_id/update} & \cid{DiningZonesController::update} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/zones/:zone\_id/delete} & \cid{DiningZonesController::delete} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/zones/:zone\_id/delete} & \cid{DiningZonesController::delete} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/tables} & \cid{DiningTablesController::index} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/tables} & \cid{DiningTablesController::index} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/tables} & \cid{DiningTablesController::store} & Admin & — & Yes \\
+POST & \cid{/admin/tables} & \cid{DiningTablesController::store} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/tables/:table\_id/update} & \cid{DiningTablesController::update} & Admin & — & Yes \\
+POST & \cid{/admin/tables/:table\_id/update} & \cid{DiningTablesController::update} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/tables/:table\_id/delete} & \cid{DiningTablesController::delete} & Admin & — & Yes \\
+POST & \cid{/admin/tables/:table\_id/delete} & \cid{DiningTablesController::delete} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/tables} & \cid{DiningTablesController::index} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/restaurants/:id/tables} & \cid{DiningTablesController::index} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/tables/create} & \cid{DiningTablesController::create} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/tables/create} & \cid{DiningTablesController::create} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/tables} & \cid{DiningTablesController::store} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/tables} & \cid{DiningTablesController::store} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/tables/:table\_id/edit} & \cid{DiningTablesController::edit} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/tables/:table\_id/edit} & \cid{DiningTablesController::edit} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/tables/:table\_id/update} & \cid{DiningTablesController::update} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/tables/:table\_id/update} & \cid{DiningTablesController::update} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/tables/:table\_id/delete} & \cid{DiningTablesController::delete} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/tables/:table\_id/delete} & \cid{DiningTablesController::delete} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/tables/:table\_id/coordinates} & \cid{DiningTablesController::getCoordinates} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/restaurants/:id/tables/:table\_id/coordinates} & \cid{DiningTablesController::getCoordinates} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/tables/:table\_id/coordinates} & \cid{DiningTablesController::updateCoordin...} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/tables/:table\_id/coordinates} & \cid{DiningTablesController::updateCoordin...} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/reservations} & \cid{ReservationController::index} & Any of: Admin + FrontOfHouse + Kitchen & — & No \\
+GET & \cid{/admin/reservations} & \cid{ReservationController::index} & \seqsplit{Any of: Admin + FrontOfHouse + Kitchen} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/reservations} & \cid{ReservationController::store} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/reservations} & \cid{ReservationController::store} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
-GET & \cid{/admin/restaurants/:id/reservations} & \cid{ReservationController::index} & Any of: Admin + FrontOfHouse + Kitchen & — & No \\
+GET & \cid{/admin/restaurants/:id/reservations} & \cid{ReservationController::index} & \seqsplit{Any of: Admin + FrontOfHouse + Kitchen} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/reservations/create} & \cid{ReservationController::create} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/restaurants/:id/reservations/create} & \cid{ReservationController::create} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reservations} & \cid{ReservationController::store} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/restaurants/:id/reservations} & \cid{ReservationController::store} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
-GET & \cid{/admin/restaurants/:id/reservations/:res\_id/edit} & \cid{ReservationController::edit} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/restaurants/:id/reservations/:res\_id/edit} & \cid{ReservationController::edit} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reservations/:res\_id/update} & \cid{ReservationController::update} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/restaurants/:id/reservations/:res\_id/update} & \cid{ReservationController::update} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reservations/:res\_id/cancel} & \cid{ReservationController::cancel} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/restaurants/:id/reservations/:res\_id/cancel} & \cid{ReservationController::cancel} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
-POST & \cid{/admin/restaurants/:id/reservations/:res\_id/confirm} & \cid{ReservationController::confirm} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/restaurants/:id/reservations/:res\_id/confirm} & \cid{ReservationController::confirm} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reservations/:res\_id/checkout} & \cid{ReservationController::checkout} & Any of: Admin + FrontOfHouse & \cid{deposits}, \cid{loyalty} & — \\
+POST & \cid{/admin/restaurants/:id/reservations/:res\_id/checkout} & \cid{ReservationController::checkout} & \seqsplit{Any of: Admin + FrontOfHouse} & \cid{deposits}, \cid{loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine; append-only ledger service} \\
-POST & \cid{/admin/restaurants/:id/reservations/:res\_id/no-show} & \cid{ReservationController::noShow} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/restaurants/:id/reservations/:res\_id/no-show} & \cid{ReservationController::noShow} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
-POST & \cid{/admin/reservations/:res\_id/cancel} & \cid{ReservationController::cancel} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/reservations/:res\_id/cancel} & \cid{ReservationController::cancel} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
-POST & \cid{/admin/reservations/:res\_id/confirm} & \cid{ReservationController::confirm} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/reservations/:res\_id/confirm} & \cid{ReservationController::confirm} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/reservations/:res\_id/checkout} & \cid{ReservationController::checkout} & Any of: Admin + FrontOfHouse & \cid{deposits}, \cid{loyalty} & — \\
+POST & \cid{/admin/reservations/:res\_id/checkout} & \cid{ReservationController::checkout} & \seqsplit{Any of: Admin + FrontOfHouse} & \cid{deposits}, \cid{loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine; append-only ledger service} \\
-POST & \cid{/admin/reservations/:res\_id/no-show} & \cid{ReservationController::noShow} & Any of: Admin + FrontOfHouse & — & — \\
+POST & \cid{/admin/reservations/:res\_id/no-show} & \cid{ReservationController::noShow} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
-GET & \cid{/admin/waitlist} & \cid{WaitlistController::index} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/waitlist} & \cid{WaitlistController::index} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/waitlist} & \cid{WaitlistController::add} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/waitlist} & \cid{WaitlistController::add} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/waitlist/:entry\_id/notify} & \cid{WaitlistController::notify} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/waitlist/:entry\_id/notify} & \cid{WaitlistController::notify} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/waitlist/:entry\_id/remove} & \cid{WaitlistController::remove} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/waitlist/:entry\_id/remove} & \cid{WaitlistController::remove} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/waitlist/:entry\_id/position} & \cid{WaitlistController::updatePosition} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/waitlist/:entry\_id/position} & \cid{WaitlistController::updatePosition} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/waitlist} & \cid{WaitlistController::index} & Any of: Admin + FrontOfHouse & — & No \\
+GET & \cid{/admin/restaurants/:id/waitlist} & \cid{WaitlistController::index} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/waitlist} & \cid{WaitlistController::add} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/restaurants/:id/waitlist} & \cid{WaitlistController::add} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/waitlist/:entry\_id/position} & \cid{WaitlistController::updatePosition} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/restaurants/:id/waitlist/:entry\_id/position} & \cid{WaitlistController::updatePosition} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/waitlist/:entry\_id/notify} & \cid{WaitlistController::notify} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/restaurants/:id/waitlist/:entry\_id/notify} & \cid{WaitlistController::notify} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/waitlist/:entry\_id/remove} & \cid{WaitlistController::remove} & Any of: Admin + FrontOfHouse & — & Yes \\
+POST & \cid{/admin/restaurants/:id/waitlist/:entry\_id/remove} & \cid{WaitlistController::remove} & \seqsplit{Any of: Admin + FrontOfHouse} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/menu} & \cid{MenuItemController::index} & Any of: Admin + FrontOfHouse + Kitchen & — & No \\
+GET & \cid{/admin/menu} & \cid{MenuItemController::index} & \seqsplit{Any of: Admin + FrontOfHouse + Kitchen} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/menu} & \cid{MenuItemController::store} & Admin & — & Yes \\
+POST & \cid{/admin/menu} & \cid{MenuItemController::store} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/menu/86} & \cid{MenuItemController::list86} & Any of: Admin + FrontOfHouse + Kitchen & — & No \\
+GET & \cid{/admin/menu/86} & \cid{MenuItemController::list86} & \seqsplit{Any of: Admin + FrontOfHouse + Kitchen} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/menu/:item\_id/toggle-86} & \cid{MenuItemController::toggle86} & Any of: Admin + Kitchen & — & Yes \\
+POST & \cid{/admin/menu/:item\_id/toggle-86} & \cid{MenuItemController::toggle86} & \seqsplit{Any of: Admin + Kitchen} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/menu/:item\_id/delete} & \cid{MenuItemController::delete} & Admin & — & Yes \\
+POST & \cid{/admin/menu/:item\_id/delete} & \cid{MenuItemController::delete} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/menu} & \cid{MenuItemController::index} & Any of: Admin + FrontOfHouse + Kitchen & — & No \\
+GET & \cid{/admin/restaurants/:id/menu} & \cid{MenuItemController::index} & \seqsplit{Any of: Admin + FrontOfHouse + Kitchen} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/menu} & \cid{MenuItemController::store} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/menu} & \cid{MenuItemController::store} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/menu/86} & \cid{MenuItemController::list86} & Any of: Admin + FrontOfHouse + Kitchen & — & No \\
+GET & \cid{/admin/restaurants/:id/menu/86} & \cid{MenuItemController::list86} & \seqsplit{Any of: Admin + FrontOfHouse + Kitchen} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/menu/:item\_id/toggle-86} & \cid{MenuItemController::toggle86} & Any of: Admin + Kitchen & — & Yes \\
+POST & \cid{/admin/restaurants/:id/menu/:item\_id/toggle-86} & \cid{MenuItemController::toggle86} & \seqsplit{Any of: Admin + Kitchen} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/menu/:item\_id/delete} & \cid{MenuItemController::delete} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/menu/:item\_id/delete} & \cid{MenuItemController::delete} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/inventory} & \cid{InventoryController::index} & Public / session-checked & — & No \\
+GET & \cid{/admin/inventory} & \cid{InventoryController::index} & \seqsplit{Public / session-checked} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/admin/inventory} & \cid{InventoryController::store} & Public / session-checked & — & Yes \\
-GET & \cid{/admin/inventory/low-stock} & \cid{InventoryController::lowStock} & Public / session-checked & — & No \\
+POST & \cid{/admin/inventory} & \cid{InventoryController::store} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/admin/inventory/low-stock} & \cid{InventoryController::lowStock} & \seqsplit{Public / session-checked} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/admin/inventory/:ingredient\_id/update} & \cid{InventoryController::update} & Public / session-checked & — & Yes \\
-POST & \cid{/admin/inventory/:ingredient\_id/delete} & \cid{InventoryController::delete} & Public / session-checked & — & Yes \\
-POST & \cid{/admin/inventory/:ingredient\_id/movements} & \cid{InventoryController::recordMovement} & Public / session-checked & — & Yes \\
+POST & \cid{/admin/inventory/:ingredient\_id/update} & \cid{InventoryController::update} & \seqsplit{Public / session-checked} & — & Yes \\
+POST & \cid{/admin/inventory/:ingredient\_id/delete} & \cid{InventoryController::delete} & \seqsplit{Public / session-checked} & — & Yes \\
+POST & \cid{/admin/inventory/:ingredient\_id/movements} & \cid{InventoryController::recordMovement} & \seqsplit{Public / session-checked} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-GET & \cid{/admin/restaurants/:id/inventory} & \cid{InventoryController::index} & Public / session-checked & — & No \\
+GET & \cid{/admin/restaurants/:id/inventory} & \cid{InventoryController::index} & \seqsplit{Public / session-checked} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/admin/restaurants/:id/inventory} & \cid{InventoryController::store} & Public / session-checked & — & Yes \\
-GET & \cid{/admin/restaurants/:id/inventory/low-stock} & \cid{InventoryController::lowStock} & Public / session-checked & — & No \\
+POST & \cid{/admin/restaurants/:id/inventory} & \cid{InventoryController::store} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/admin/restaurants/:id/inventory/low-stock} & \cid{InventoryController::lowStock} & \seqsplit{Public / session-checked} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/admin/restaurants/:id/inventory/:ingredient\_id/update} & \cid{InventoryController::update} & Public / session-checked & — & Yes \\
-POST & \cid{/admin/restaurants/:id/inventory/:ingredient\_id/delete} & \cid{InventoryController::delete} & Public / session-checked & — & Yes \\
-POST & \cid{/admin/restaurants/:id/inventory/:ingredient\_id/movements} & \cid{InventoryController::recordMovement} & Public / session-checked & — & Yes \\
+POST & \cid{/admin/restaurants/:id/inventory/:ingredient\_id/update} & \cid{InventoryController::update} & \seqsplit{Public / session-checked} & — & Yes \\
+POST & \cid{/admin/restaurants/:id/inventory/:ingredient\_id/delete} & \cid{InventoryController::delete} & \seqsplit{Public / session-checked} & — & Yes \\
+POST & \cid{/admin/restaurants/:id/inventory/:ingredient\_id/movements} & \cid{InventoryController::recordMovement} & \seqsplit{Public / session-checked} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-GET & \cid{/admin/purchase-orders} & \cid{PurchaseOrderController::index} & Public / session-checked & — & No \\
-POST & \cid{/admin/purchase-orders} & \cid{PurchaseOrderController::store} & Public / session-checked & — & Yes \\
-POST & \cid{/admin/purchase-orders/:po\_id/receive} & \cid{PurchaseOrderController::receive} & Public / session-checked & — & Yes \\
+GET & \cid{/admin/purchase-orders} & \cid{PurchaseOrderController::index} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/admin/purchase-orders} & \cid{PurchaseOrderController::store} & \seqsplit{Public / session-checked} & — & Yes \\
+POST & \cid{/admin/purchase-orders/:po\_id/receive} & \cid{PurchaseOrderController::receive} & \seqsplit{Public / session-checked} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-GET & \cid{/admin/restaurants/:id/purchase-orders} & \cid{PurchaseOrderController::index} & Public / session-checked & — & No \\
-POST & \cid{/admin/restaurants/:id/purchase-orders} & \cid{PurchaseOrderController::store} & Public / session-checked & — & Yes \\
-POST & \cid{/admin/restaurants/:id/purchase-orders/:po\_id/receive} & \cid{PurchaseOrderController::receive} & Public / session-checked & — & Yes \\
+GET & \cid{/admin/restaurants/:id/purchase-orders} & \cid{PurchaseOrderController::index} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/admin/restaurants/:id/purchase-orders} & \cid{PurchaseOrderController::store} & \seqsplit{Public / session-checked} & — & Yes \\
+POST & \cid{/admin/restaurants/:id/purchase-orders/:po\_id/receive} & \cid{PurchaseOrderController::receive} & \seqsplit{Public / session-checked} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-GET & \cid{/admin/staff} & \cid{StaffRBACController::index} & Admin & — & No \\
+GET & \cid{/admin/staff} & \cid{StaffRBACController::index} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/staff} & \cid{StaffRBACController::index} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/staff} & \cid{StaffRBACController::index} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/staff/create} & \cid{StaffRBACController::create} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/staff/create} & \cid{StaffRBACController::create} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/staff/invite} & \cid{StaffRBACController::invite} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/staff/invite} & \cid{StaffRBACController::invite} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/staff/:user\_id/revoke} & \cid{StaffRBACController::revokeAccess} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/staff/:user\_id/revoke} & \cid{StaffRBACController::revokeAccess} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/staff/:user\_id/role} & \cid{StaffRBACController::updateRole} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/staff/:user\_id/role} & \cid{StaffRBACController::updateRole} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/analytics} & \cid{AnalyticsController::dashboard} & Admin & — & No \\
+GET & \cid{/admin/analytics} & \cid{AnalyticsController::dashboard} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/analytics} & \cid{AnalyticsController::dashboard} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/analytics} & \cid{AnalyticsController::dashboard} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/analytics/turnover} & \cid{AnalyticsController::turnover} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/analytics/turnover} & \cid{AnalyticsController::turnover} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/analytics/peak-hours} & \cid{AnalyticsController::peakHours} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/analytics/peak-hours} & \cid{AnalyticsController::peakHours} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/analytics/no-show-rate} & \cid{AnalyticsController::noShowRate} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/analytics/no-show-rate} & \cid{AnalyticsController::noShowRate} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/analytics/top-items} & \cid{AnalyticsController::topItems} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/analytics/top-items} & \cid{AnalyticsController::topItems} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/analytics/revenue} & \cid{AnalyticsController::revenue} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/analytics/revenue} & \cid{AnalyticsController::revenue} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/reviews} & \cid{ReviewModerationController::pending} & Admin & — & No \\
+GET & \cid{/admin/reviews} & \cid{ReviewModerationController::pending} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/admin/restaurants/:id/reviews} & \cid{ReviewModerationController::pending} & Admin & — & No \\
+GET & \cid{/admin/restaurants/:id/reviews} & \cid{ReviewModerationController::pending} & \seqsplit{Admin} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reviews/:review\_id/approve} & \cid{ReviewModerationController::approve} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/reviews/:review\_id/approve} & \cid{ReviewModerationController::approve} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reviews/:review\_id/reject} & \cid{ReviewModerationController::reject} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/reviews/:review\_id/reject} & \cid{ReviewModerationController::reject} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-POST & \cid{/admin/restaurants/:id/reviews/:review\_id/reply} & \cid{ReviewModerationController::reply} & Admin & — & Yes \\
+POST & \cid{/admin/restaurants/:id/reviews/:review\_id/reply} & \cid{ReviewModerationController::reply} & \seqsplit{Admin} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
-GET & \cid{/customer} & \cid{CustomerController::index} & Public / session-checked & — & No \\
-GET & \cid{/customer/dashboard} & \cid{CustomerController::dashboard} & Public / session-checked & — & No \\
-GET & \cid{/discover} & \cid{DiscoveryController::index} & Public / session-checked & — & No \\
-GET & \cid{/discover/search} & \cid{DiscoveryController::search} & Public / session-checked & — & No \\
-GET & \cid{/discover/:id} & \cid{DiscoveryController::show} & Public / session-checked & — & No \\
-GET & \cid{/discover/:id/availability} & \cid{SlotAvailabilityController::getSlots} & Public / session-checked & — & No \\
-GET & \cid{/discover/:id/menu} & \cid{MenuSyncController::getMenu} & Public / session-checked & — & No \\
-GET & \cid{/discover/:id/reviews} & \cid{ReviewSubmissionController::index} & Public / session-checked & — & No \\
-POST & \cid{/discover/:id/reviews} & \cid{ReviewSubmissionController::create} & Public / session-checked & — & Yes \\
-GET & \cid{/menu/:restaurant\_id} & \cid{MenuSyncController::getMenu} & Public / session-checked & — & No \\
-GET & \cid{/bookings/new} & \cid{BookingFlowController::showForm} & Public / session-checked & — & No \\
-POST & \cid{/bookings} & \cid{BookingFlowController::create} & Public / session-checked & — & — \\
+GET & \cid{/customer} & \cid{CustomerController::index} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/customer/dashboard} & \cid{CustomerController::dashboard} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/discover} & \cid{DiscoveryController::index} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/discover/search} & \cid{DiscoveryController::search} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/discover/:id} & \cid{DiscoveryController::show} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/discover/:id/availability} & \cid{SlotAvailabilityController::getSlots} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/discover/:id/menu} & \cid{MenuSyncController::getMenu} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/discover/:id/reviews} & \cid{ReviewSubmissionController::index} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/discover/:id/reviews} & \cid{ReviewSubmissionController::create} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/menu/:restaurant\_id} & \cid{MenuSyncController::getMenu} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/bookings/new} & \cid{BookingFlowController::showForm} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/bookings} & \cid{BookingFlowController::create} & \seqsplit{Public / session-checked} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine} \\
-GET & \cid{/bookings/:token} & \cid{BookingFlowController::showConfirmation} & Public / session-checked & — & No \\
-GET & \cid{/bookings/:token/confirm} & \cid{BookingFlowController::confirmEmail} & Public / session-checked & — & No \\
-POST & \cid{/bookings/:token/cancel} & \cid{BookingFlowController::cancel} & Public / session-checked & — & — \\
+GET & \cid{/bookings/:token} & \cid{BookingFlowController::showConfirmation} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/bookings/:token/confirm} & \cid{BookingFlowController::confirmEmail} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/bookings/:token/cancel} & \cid{BookingFlowController::cancel} & \seqsplit{Public / session-checked} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine} \\
-POST & \cid{/bookings/:token/checkout} & \cid{BookingFlowController::checkout} & Public / session-checked & \cid{deposits}, \cid{loyalty} & — \\
+POST & \cid{/bookings/:token/checkout} & \cid{BookingFlowController::checkout} & \seqsplit{Public / session-checked} & \cid{deposits}, \cid{loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine; append-only ledger service} \\
-GET & \cid{/waitlist/:restaurant\_id/join} & \cid{WaitlistPortalController::showForm} & Public / session-checked & — & No \\
-POST & \cid{/waitlist/:restaurant\_id/join} & \cid{WaitlistPortalController::join} & Public / session-checked & — & Yes \\
-GET & \cid{/waitlist/:token/position} & \cid{WaitlistPortalController::trackPosition} & Public / session-checked & — & No \\
-POST & \cid{/waitlist/:token/cancel} & \cid{WaitlistPortalController::cancel} & Public / session-checked & — & Yes \\
-GET & \cid{/reviews} & \cid{ReviewSubmissionController::index} & Public / session-checked & — & No \\
-POST & \cid{/reviews} & \cid{ReviewSubmissionController::create} & Public / session-checked & — & Yes \\
-GET & \cid{/deposits/balance} & \cid{DepositPortalController::getBalance} & Public / session-checked & \cid{enable\_deposits} & No \\
+GET & \cid{/waitlist/:restaurant\_id/join} & \cid{WaitlistPortalController::showForm} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/waitlist/:restaurant\_id/join} & \cid{WaitlistPortalController::join} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/waitlist/:token/position} & \cid{WaitlistPortalController::trackPosition} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/waitlist/:token/cancel} & \cid{WaitlistPortalController::cancel} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/reviews} & \cid{ReviewSubmissionController::index} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/reviews} & \cid{ReviewSubmissionController::create} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/deposits/balance} & \cid{DepositPortalController::getBalance} & \seqsplit{Public / session-checked} & \cid{enable\_deposits} & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/deposits/hold} & \cid{DepositPortalController::hold} & Public / session-checked & \cid{enable\_deposits} & Yes \\
+POST & \cid{/deposits/hold} & \cid{DepositPortalController::hold} & \seqsplit{Public / session-checked} & \cid{enable\_deposits} & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-GET & \cid{/loyalty/points} & \cid{LoyaltyPortalController::getPoints} & Public / session-checked & \cid{enable\_loyalty} & No \\
+GET & \cid{/loyalty/points} & \cid{LoyaltyPortalController::getPoints} & \seqsplit{Public / session-checked} & \cid{enable\_loyalty} & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/loyalty/redeem} & \cid{LoyaltyPortalController::redeem} & Public / session-checked & \cid{enable\_loyalty} & — \\
+POST & \cid{/loyalty/redeem} & \cid{LoyaltyPortalController::redeem} & \seqsplit{Public / session-checked} & \cid{enable\_loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-POST & \cid{/loyalty/earn} & \cid{LoyaltyPortalController::earn} & Public / session-checked & \cid{enable\_loyalty} & — \\
+POST & \cid{/loyalty/earn} & \cid{LoyaltyPortalController::earn} & \seqsplit{Public / session-checked} & \cid{enable\_loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
-GET & \cid{/concierge/recommendations} & \cid{ConciergeController::getRecommendations} & Public / session-checked & — & No \\
-GET & \cid{/} & \cid{Closure (inline)} & Public & — & No \\
-GET & \cid{/health} & \cid{Closure (inline)} & Public & — & No \\
+GET & \cid{/concierge/recommendations} & \cid{ConciergeController::getRecommendations} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\
+GET & \cid{/health} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize telemetry probe; reports DB driver + fallback state} \\
-GET & \cid{/diagnostics/sabotage} & \cid{Closure (inline)} & Public & — & No \\
+GET & \cid{/diagnostics/sabotage} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize deliberate fault for Defense Kernel verification} \\
 \end{longtable}

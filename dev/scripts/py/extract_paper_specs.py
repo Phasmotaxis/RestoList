@@ -616,7 +616,7 @@ def emit_route_matrix() -> str:
         notes = "; ".join(r["notes"])
         handler = tt(r["handler"]) if len(r["handler"]) < 40 else tt(r["handler"][:37] + "...")
         out.append(
-            f"{r['method']} & {tt(r['path'])} & {handler} & {esc(access)} & {flags} & {csrf} \\\\")
+            f"{r['method']} & {tt(r['path'])} & {handler} & \\seqsplit{{{esc(access)}}} & {flags} & {csrf} \\\\")
         if notes and notes != "anonymous endpoint":
             out.append(f" & \\multicolumn{{5}}{{p{{12.8cm}}}}{{\\footnotesize {esc(notes)}}} \\\\")
     out.append("\\end{longtable}")
