@@ -37,6 +37,10 @@
    - Format messages as `type(scope): imperative summary`.
 4. **Terminal Circuit Breaker**:
    - If any command hangs or times out twice consecutively, halt execution immediately, capture diagnostic state, and escalate to the operator.
+5. **Main-Branch Write Override (Operator Exception)**:
+   - **Lyra Phasma is the Project Manager and the ONLY identity permitted to write directly to `main`.** Recognized identifiers: `whinee`, `Lyra`, `Lyra Phasma`, `whinee@users.noreply.github.com`.
+   - All other contributors and AI agents MUST work on branches (`feat/`, `fix/`, `docs/`, `test/`, `agent/`) and deliver via pull request. Agents must NEVER commit to, push to, or merge into `main` themselves — they prepare branches and PRs; Lyra Phasma approves and merges.
+   - When operating under Lyra Phasma's explicit direction, an agent may prepare and execute main-targeted actions (merges, direct commits) ONLY on that operator's explicit instruction for that specific action.
 
 ---
 
