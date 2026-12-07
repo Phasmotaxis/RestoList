@@ -1,6 +1,9 @@
 # Agent Instructions: Enterprise Information Management System (EIMS)
 
 - **System Overview**: [Project Overview](README.md)
+- **AI Agent Briefing (orientation for any agent)**: [AI Briefing](docs/AI-BRIEFING.md) — request lifecycle, rules, file pointers, verification checklist
+- **Code Map (find any file fast)**: [Code Map](docs/CODE-MAP.md) — annotated inventory of every file and the request lifecycle
+- **Modification Recipes**: [Modification Guides](docs/MODIFICATION-GUIDES.md) — "I want to change X → edit Y" task guides
 - **Architecture Baseline (WHY)**: [Architecture Decision Records](docs/dev/specifications/architecture.md)
 - **Active Task Ledger (WHAT IS)**: [Subsystem Tasks](docs/dev/ai/tasks.md)
 - **Release History (WHEN)**: [Project Changelog](docs/CHANGELOG.md)

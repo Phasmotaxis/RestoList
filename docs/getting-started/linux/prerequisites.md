@@ -65,3 +65,30 @@ Python 3.10+ is required for the local database migrator, stress seeder, and ben
 python3 --version
 curl --version
 ```
+
+---
+
+## 3. AI Coding Assistants (Recommended — this repo is agent-first)
+
+EIMS is developed with AI agents. Install **Devin CLI** (and optionally **Orca** for parallel agent worktrees). Full guide: [AI Tooling](../../AI-TOOLING.md).
+
+### Devin CLI
+```bash
+# Requires: curl, git, internet. Installs to ~/.local/bin/devin
+curl -fsSL https://cli.devin.ai/install.sh | bash
+
+# Ensure PATH (restart terminal or run):
+export PATH="$HOME/.local/bin:$PATH"   # add to ~/.bashrc or ~/.zshrc for persistence
+
+# Verify + authenticate
+devin --version
+devin auth login          # browser flow; use --force-manual-token-flow if headless
+```
+
+### Orca (optional multi-agent orchestrator)
+Get the installer/org invite from your team lead. **Linux warning:** bare `orca` may resolve to the GNOME screen reader (`/usr/bin/orca`) — use `orca-ide` or the `ORCA_CLI_COMMAND` shim instead; never `/usr/bin/orca`.
+
+### Bypass mode (recommended)
+```bash
+devin --permission-mode bypass   # or /bypass inside a session — no per-edit prompts
+```

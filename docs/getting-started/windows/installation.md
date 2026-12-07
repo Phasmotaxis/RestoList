@@ -85,3 +85,18 @@ just test
 
 Access the application in your Windows browser at:
 `http://localhost:8080`
+
+---
+
+## 5. AI Agent Toolchain (Recommended)
+
+This repo is developed with AI agents. Inside your **Ubuntu (WSL2)** terminal:
+
+```bash
+curl -fsSL https://cli.devin.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+devin --version && devin auth login
+devin --permission-mode bypass   # bypass mode: no permission prompts
+```
+
+Then paste the agent one-liner from [AI-BRIEFING.md](../../AI-BRIEFING.md) §9 inside `devin` so it learns the repo before your first task. Full details + troubleshooting: [AI Tooling](../../AI-TOOLING.md).

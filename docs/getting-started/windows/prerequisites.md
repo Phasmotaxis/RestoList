@@ -56,3 +56,19 @@ Inside your Ubuntu terminal, configure:
 ```bash
 git config --global core.autocrlf input
 ```
+
+### 4. AI Coding Assistants (Recommended — this repo is agent-first)
+
+Install **Devin CLI inside WSL2 Ubuntu** (not PowerShell — it needs a POSIX shell). Full guide: [AI Tooling](../../AI-TOOLING.md).
+
+```bash
+# Inside Ubuntu terminal:
+curl -fsSL https://cli.devin.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"   # persist in ~/.bashrc
+devin --version && devin auth login
+
+# Recommended launch — bypass mode, no permission prompts:
+devin --permission-mode bypass
+```
+
+**Orca** (optional parallel-agent orchestrator): get the Windows installer/org invite from your team lead. On WSL2, install the Linux build inside Ubuntu and use `orca-ide` — never bare `orca` (that's the GNOME screen reader on Linux).

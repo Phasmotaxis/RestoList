@@ -55,7 +55,21 @@ What this tests:
 
 ---
 
-## 3. Link Integrity Verification
+## 3. AI Agent Toolchain Verification
+
+If you installed Devin CLI / Orca per [AI Tooling](../../AI-TOOLING.md):
+
+```bash
+devin --version          # CLI installed
+devin auth status        # authenticated (run `devin auth login` if not)
+orca --version           # only if you installed Orca (Linux: may be `orca-ide`)
+```
+
+Expected: version strings print, `devin auth status` shows your account. Bypass mode check: start `devin --permission-mode bypass` and confirm the session banner shows bypass/autonomous permissions.
+
+---
+
+## 4. Link Integrity Verification
 
 Ensure all markdown cross-references are valid:
 ```bash

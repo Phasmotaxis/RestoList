@@ -88,3 +88,21 @@ For high-load performance profiling (100,000+ records):
 just seed-stress
 just benchmark-db
 ```
+
+---
+
+## 5. AI Agent Toolchain (Recommended)
+
+This repo is developed with AI agents — install them before your first task. Full guide: [AI Tooling](../../AI-TOOLING.md).
+
+```bash
+# Devin CLI
+curl -fsSL https://cli.devin.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+devin --version && devin auth login
+
+# Launch in bypass mode (no permission prompts):
+devin --permission-mode bypass
+```
+
+Then paste the one-liner from [AI-BRIEFING.md](../../AI-BRIEFING.md) §9 so the agent learns the repo layout, rules, and verification commands before you describe your task.

@@ -17,6 +17,11 @@ A high-assurance, multi-tenant restaurant operations management platform enginee
 
 ## 1. Primary Documentation Hub
 
+- **🚀 New Teammate? Start Here**: [Groupmate Quickstart TOC](docs/GROUPMATE-START-HERE.md) — the 5-step path from zero to first PR
+- **🗺️ Code Map (Where Every File Lives)**: [Code Map](docs/CODE-MAP.md) — annotated inventory of every file, directory, and the request lifecycle. **Start here if you're lost.**
+- **🔧 Modification Guides ("I Want to Change X")**: [Modification Guides](docs/MODIFICATION-GUIDES.md) — task recipes for front-of-house, routing, database, services, themes, and tests.
+- **🤖 AI Briefing (feed this to your agent)**: [AI Briefing](docs/AI-BRIEFING.md) — single doc + copy-paste prompt that teaches any AI agent the whole project
+- **🤖 AI Tooling (Orca + Devin CLI)**: [AI Tooling Guide](docs/AI-TOOLING.md) — sign-up, install, and orchestration instructions for teammates and their AI agents.
 - **Team Onboarding & Developer Handbook**: [Team Onboarding Guide](docs/TEAM-ONBOARDING-GUIDE.md) (Comprehensive developer handbook, Git workflow, atomic commits, PR guidelines, and social protocols)
 - **Root Contributing Guidelines**: [Contributing Guide](CONTRIBUTING.md) (Golden workflow, quality gates, and code standards)
 - **Evaluator Demonstration Runbook**: [Demo Runbook](docs/DEMO-RUNBOOK.md)
