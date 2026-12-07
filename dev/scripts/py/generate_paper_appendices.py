@@ -34,10 +34,6 @@ SCAN_ROOTS = [
 
 # Repository-root files reproduced verbatim (boilerplate like LICENSE/.gitignore excluded).
 EXTRA_FILES = [
-    "README.md",
-    "CONTRIBUTING.md",
-    "AGENTS.md",
-    "CLAUDE.md",
     "justfile",
     "docker-compose.yaml",
     "docker-compose.example.yaml",
@@ -50,7 +46,7 @@ EXTRA_FILES = [
 # Text extensions safe to embed verbatim inside a listings environment.
 TEXT_EXTENSIONS = {
     ".php", ".sql", ".sh", ".ps1", ".py", ".css", ".js", ".svg",
-    ".htaccess", ".xml", ".json", ".yaml", ".yml", ".txt", ".md",
+    ".htaccess", ".xml", ".json", ".yaml", ".yml", ".txt",
     ".html", ".htm", ".toml", ".ini", ".conf", ".cfg",
     ".jsonnet", ".libsonnet", ".mustache", ".mako",
 }
@@ -281,9 +277,11 @@ def chapter_title(rel: str) -> str:
 
 # Codepoints Fira Code cannot render (verified empirically against the
 # compiled log). Files containing any of them are included via
-# \VerbatimInput[formatcom=\symfont] (Symbola covers the full set) instead of
-# listings, because listings' literate table only intercepts letter-class
-# characters — symbol/emoji codepoints bypass it entirely.
+# \VerbatimInput[formatcom=\ttfamily] — NEVER \fontspec{Symbola} for the whole
+# file, which would render the listing in a proportional serif face. Instead
+# emit_index collects the union of these codepoints and emits one
+# \newunicodechar{<char>}{{\symfont <char>}} per glyph so only the rare symbol
+# itself switches to Symbola while the body stays strictly monospace.
 SYMBOLA_CODEPOINTS = {
     0x2705, 0x2717, 0x2718, 0x26A0, 0x23F3, 0x2B50, 0x276F, 0x270B,
     0x20B1, 0xFE0F, 0x1F44D, 0x1F3AF, 0x1F680, 0x1F449, 0x1F517,
@@ -302,9 +300,11 @@ def needs_symbola(text: str) -> bool:
 
 
 # Prose/markup extensions routed through fvextra \VerbatimInput (breakanywhere)
-# instead of listings: markdown tables, HTML attributes, and long URLs in
-# these files can defeat listings' line breaking.
-VERBATIM_EXTENSIONS = {".md", ".markdown", ".txt", ".html", ".htm"}
+# instead of listings: long URLs and HTML attributes in these files can defeat
+# listings' line breaking. Markdown is never reproduced in the appendix:
+# *.md / *.markdown files are synthesized into the paper's prose chapters
+# instead of dumped verbatim.
+VERBATIM_EXTENSIONS = {".txt", ".html", ".htm"}
 
 
 def emit_file(path: Path, rel: str, group: str = "") -> str:
@@ -329,15 +329,12 @@ def emit_file(path: Path, rel: str, group: str = "") -> str:
     label = "appx:" + slugify(rel)
     live_path = "../" + rel  # resolved relative to paper/ build directory
 
-    if needs_symbola(text):
-        # Symbola has full coverage for the emoji/dingbat/peso codepoints that
-        # Fira Code lacks; fvset supplies the shared fontsize/numbering/frame.
-        listing = f"\\VerbatimInput[formatcom=\\symfont]{{{live_path}}}"
-    elif path.suffix.lower() in VERBATIM_EXTENSIONS:
-        # Prose/markup goes through fvextra \VerbatimInput: breakanywhere=true
-        # guarantees zero horizontal overflow on long markdown lines, URLs,
-        # and HTML attributes that listings cannot always break.
-        listing = f"\\VerbatimInput{{{live_path}}}"
+    if needs_symbola(text) or path.suffix.lower() in VERBATIM_EXTENSIONS:
+        # fvextra \VerbatimInput with breakanywhere: verbatim bodies stay in
+        # \ttfamily (monospace). Files carrying Symbola-only codepoints rely on
+        # the \newunicodechar mappings emitted at the top of 00_index.tex so
+        # each rare glyph alone switches to Symbola — never the whole file.
+        listing = f"\\VerbatimInput[formatcom=\\ttfamily]{{{live_path}}}"
     else:
         opts = f"style=dcitcode, language={lang}" if lang else "style=dcitcode"
         listing = (
@@ -404,6 +401,10 @@ def emit_index(files: list[tuple[Path, str]]) -> str:
         "  morecomment=[s]{<!--}{-->},",
         "  morestring=[b]\"",
         "}",
+        "",
+        "% Symbola fallback glyphs: the matching \\newunicodechar declarations are",
+        "% emitted to paper/symbola-chars.tex and \\input from the preamble,",
+        "% because \\newunicodechar is only legal in the preamble.",
         "",
         "\\chapter{Annotated Source Index}",
         "\\label{appx:index}",
@@ -543,6 +544,48 @@ def group_files(files: list[tuple[Path, str]]) -> list[tuple[str, list[tuple[Pat
     return sorted(buckets.items(), key=lambda item: order(item[0]))
 
 
+def collect_symbol_chars(files: list[tuple[Path, str]]) -> list[str]:
+    """Union of rare codepoints (Symbola-only glyphs) across all sources."""
+    seen: set[str] = set()
+    for path, _rel in files:
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for ch in text:
+            o = ord(ch)
+            if o in SYMBOLA_CODEPOINTS or any(
+                lo <= o <= hi for lo, hi in SYMBOLA_RANGES
+            ):
+                seen.add(ch)
+    return sorted(seen)
+
+
+def write_symbol_char_defs(files: list[tuple[Path, str]]) -> Path:
+    """Emit paper/symbola-chars.tex: one \\newunicodechar per rare glyph.
+
+    \\newunicodechar is only legal in the preamble, so paper/preamble.tex
+    \\input's this generated file right after \\symfont is defined. Each
+    mapping switches ONLY the symbol itself to Symbola; every verbatim and
+    listings body stays strictly \\ttfamily monospace.
+    """
+    out = REPO_ROOT / "paper" / "symbola-chars.tex"
+    chars = collect_symbol_chars(files)
+    lines = [
+        "% Auto-generated by dev/scripts/py/generate_paper_appendices.py",
+        "% Do not edit by hand; regenerate with the script.",
+        "% Symbola fallback for codepoints the monospace face cannot render.",
+        "",
+    ]
+    for ch in chars:
+        lines.append(rf"\newunicodechar{{{ch}}}{{{{\symfont {ch}}}}}")
+    if not chars:
+        lines.append("% (no Symbola-only codepoints present in the source tree)")
+    lines.append("")
+    out.write_text("\n".join(lines), encoding="utf-8")
+    return out
+
+
 def main() -> None:
     files = [(p, rel_posix(p)) for p in iter_source_files()]
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -553,6 +596,7 @@ def main() -> None:
     for old in OUT_DIR.glob("*.tex"):
         old.unlink()
 
+    symbols_path = write_symbol_char_defs(files)
     (OUT_DIR / "00_index.tex").write_text(emit_index(files), encoding="utf-8")
 
     total_lines = sum(line_count(p) for p, _ in files)

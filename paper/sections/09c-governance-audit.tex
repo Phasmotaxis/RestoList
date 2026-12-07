@@ -1,0 +1,275 @@
+\chapter{Engineering Governance: Contracts, Adversarial Audit, and Team Execution}
+\label{chap:governance_audit}
+
+This chapter consolidates the repository's governance documentation---the
+architecture decision records, subsystem contracts, adversarial audit
+reports, team allocation matrices, and privacy runbooks---into the
+analytical narrative of how the system was specified, attacked, remediated,
+and delivered by an eight-member team.
+
+\section{Architectural Decision Records and Formal Contracts}
+\label{sec:adrs_contracts}
+
+The project's \emph{why} layer lives in
+\cid{docs/dev/specifications/architecture.md}, which records twelve
+Architectural Decision Records (ADR-001 through ADR-012). Table~\ref{tab:adr_summary}
+condenses the load-bearing decisions; each ADR carries an explicit status,
+context, decision, and consequence pair so that a reviewer can audit the
+reasoning, not merely the outcome.
+
+\begin{table}[htbp]
+\centering
+\caption{Consolidated Architectural Decision Records}
+\label{tab:adr_summary}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ADR} & \textbf{Decision} & \textbf{Governing Invariant} \\
+\midrule
+001 & Native PHP 8.3 with \cid{declare(strict\_types=1)}; zero frameworks & 100\% auditable request pipeline during live sabotage defense \\
+002 & Dual-driver PDO abstraction (MySQL 8.0 primary, SQLite3 fallback) & Zero-downtime evaluation; ANSI-SQL portability \\
+003 & Centralized \cid{ErrorHandler} diagnostic kernel & Fatal errors render a pinpointed diagnostic screen, never a blank 500 \\
+004 & Clean-room semantic CSS3 custom properties & Zero build toolchain; WCAG AA contrast \\
+005 & Containerization with air-gapped image pre-caching & Bit-identical runtime on offline venues \\
+006 & SuperAdmin global governance vs.\ tenant-scoped Admin & Bitmask-enforced separation of platform and tenant authority \\
+007 & Canonical route inventory, automated testing, XeLaTeX monograph & Deterministic route verification and publication-grade documentation \\
+008 & Zero inline styles; modular token theming (Lyra/Hiraya/Katipunan) & Strict CSP compliance; $\geq$4.5:1 contrast; instant theme switching \\
+009 & Chunked 100k-row stress seeder and chaos harness & Empirical sub-25\,ms query SLAs; verified failover \\
+010 & Userspace-2 ERP: 15-minute slot discretization, two-layer locking & Mathematical double-booking elimination; integer centavos \\
+011 & Userspace-3 customer portal with privacy-preserving slots & No floor-plan geometry leakage; feature-gated deposits/loyalty \\
+012 & Multi-tenant theming engine with heritage contrast compliance & Distinct brand identities under the zero-inline-style invariant \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Formal Subsystem Contracts}
+Two machine-checkable contracts pin the most safety-critical subsystems.
+
+\paragraph{Database contract} (\cid{docs/dev/specifications/contracts/database.contract.md}).
+\cid{App\\Core\\Database} must expose a unified PDO facade in which MySQL is
+the primary engine and SQLite is the automatic fallback. The contract's
+invariants are: credentials resolve exclusively from environment variables;
+a \cid{PDOException} against the primary triggers diagnostic logging,
+fallback initialization, baseline schema provisioning, and an
+\cid{is\_fallback} flag; and every parameterized input flows through
+prepared statements. Tenant scoping is contractual: tenant-owned tables
+carry \cid{org\_id} foreign keys with explicit referential actions.
+
+\paragraph{RBAC contract} (\cid{docs/dev/specifications/contracts/rbac.contract.md}).
+\cid{App\\Middleware\\RoleMiddleware} implements an integer bitmask model in
+which roles and privileges are powers of two
+(\cid{ROLE\_SUPERADMIN=1}, \cid{ROLE\_ADMIN=2}, \cid{ROLE\_USER=4}, and the
+restaurant-domain masks \cid{ROLE\_FRONTOFHOUSE=8} and
+\cid{ROLE\_KITCHEN=16}). Access is granted if and only if
+\cid{(\$userMask \& \$requiredMask) === \$requiredMask}; missing or invalid
+session state aborts with 401, and insufficient privilege aborts with 403
+rendered through the dedicated error view. The contract additionally fixes
+the hierarchical scope: SuperAdmin reads across tenants unfiltered, Admin is
+mathematically confined to its \cid{tenant\_id}, and User is confined to
+operational records within it.
+
+\begin{adrbox}
+Contracts convert architectural intent into falsifiable assertions. The
+Red Team did not need to re-derive the permission model before attacking
+it; the RBAC contract already stated the exact boolean identity the
+middleware must satisfy, so every probe reduced to checking one equation
+against observed HTTP status codes.
+\end{adrbox}
+
+\section{Adversarial Red-Team / Green-Team Audit Chronicle}
+\label{sec:audit_chronicle}
+
+The development cycle ran under an explicit adversarial protocol: an
+independent Red Team attempted to break the system while a Green Team
+remediated and locked each finding behind a regression assertion. The
+chronicle spans reconnaissance, five numbered red rounds, parallel green
+rounds, a phase-gate audit, and a final clearance audit; the load-bearing
+findings are summarized in Table~\ref{tab:audit_rounds}.
+
+\begin{table}[htbp]
+\centering
+\caption{Adversarial Audit Rounds and Their Load-Bearing Outcomes}
+\label{tab:audit_rounds}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Round} & \textbf{Focus} & \textbf{Defects Found $\to$ Remediation Locked} \\
+\midrule
+Recon & Repository state, specification coverage & Baseline inventory; identified missing route contracts and seed gaps \\
+Red R1 & Static gates, schema parity, seed correctness & Nine findings: DDL/view parity drift, MySQL-only upserts, UTC offset bugs, unqualified sort columns $\to$ all remediated and regression-locked \\
+Green R1 & Remediation verification & Confirmed each R1 fix empirically; added tests 39--40 style guards \\
+Red R2 & Re-audit under 40+ hostile SQLi fuzz vectors & Zero broken gates; validated dining-table mutation guards and sort allowlists \\
+Red R3--R5 & Login throttling, CSRF, debug masking, credential hygiene & Per-email throttle parity, universal \cid{CsrfMiddleware}, \cid{APP\_DEBUG=false} trace suppression, plaintext-password purge $\to$ all HELD \\
+Green R2/R4/R5 & Iterative hardening & Extended hardening suite 22$\to$82 assertions; sabotage-panel resilience; dual-driver statement portability \\
+Phase~6 & ERP + portal surface audit & Controller/view suite verified; feature-flag isolation confirmed \\
+Final & Production gate & Zero critical/high broken items; 18/18 integration baseline PASS; XAMPP packaging deferred then delivered in Wave~3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Signature Findings and Their Fixes}
+Five remediations define the audit's engineering value and are worth
+examining individually.
+
+\paragraph{Per-email login throttling.} Early probing showed that a naive
+per-IP throttle both under-protected targeted accounts and over-protected
+shared venue networks. \cid{App\\Core\\LoginThrottle} was rebuilt around two
+independent scopes in \cid{login\_attempts}: five failures per email per
+fifteen minutes returns HTTP~429 regardless of source IP, while ten per IP
+absorbs distributed attempts without collateral lockout. Successful login
+clears only the per-email counter, preserving the per-IP signal against
+credential stuffing. Anti-enumeration parity was verified by asserting
+identical response shapes for registered and unregistered addresses.
+
+\paragraph{Universal CSRF middleware.} CSRF enforcement originally lived as
+per-handler \cid{Session::verifyCsrf()} calls, which is exactly the kind of
+invariant that decays as new POST routes are added. The remediation
+introduced \cid{App\\Middleware\\CsrfMiddleware}, a dispatch-time gate that
+validates the \cid{\_csrf} field or \cid{X-CSRF-Token} header with
+constant-time comparison on every state-changing verb before any
+controller executes, logs rejections to the audit trail, and renders 403.
+A \cid{csrf-token} meta tag plus a header-injecting \cid{eimsFetch} wrapper
+keeps JSON/AJAX clients compliant without inline handlers.
+
+\paragraph{SQLite transaction-flag divergence.} The most subtle defect of
+the cycle surfaced only under the PHP~8.3 container image: services opened
+transactions with \cid{PDO::exec('BEGIN IMMEDIATE')}---the correct SQLite
+idiom---but finalized them through \cid{PDO::commit()}/\cid{rollBack()}.
+On PHP~8.3 the exec-started transaction does not flip PDO's internal
+active-transaction flag, so \cid{commit()} threw \cid{PDOException: There is
+no active transaction}, which the exception kernel masked as an HTTP~422.
+Both \cid{LoyaltyLedgerService} and \cid{DepositLedgerService} were fixed to
+track exec-started transactions and finish them via
+\cid{exec('COMMIT'|'ROLLBACK')} instead, restoring 41/41 integration
+assertions inside the pinned container while leaving the MySQL
+\cid{beginTransaction()} path untouched.
+
+\paragraph{Production error masking.} The sabotage probe demonstrated that
+with \cid{APP\_DEBUG=false} the diagnostics route and all fatal paths return
+plain HTTP~500/404 bodies with zero stack frames, file paths, or SQL text;
+the live sabotage panel itself is gated behind \cid{APP\_DEBUG === 'true'}
+and returns 404 in production builds. Panel-sabotage regression tests lock
+both directions: debug builds render the pinpointed diagnostic screen, and
+production builds render nothing exploitable.
+
+\paragraph{Sort-allowlist and mutation guards.} Red R2 confirmed that every
+primary list endpoint now routes \cid{\_GET['sort']} through a strict
+\cid{SORT\_ALLOWLIST} map to qualified column references with
+ASC/DESC sanitization and safe defaults, so hostile sort keys can never
+reach \cid{ORDER BY}. Symmetrically, dining-table delete/archive/capacity
+reduction now returns HTTP~422 whenever active future reservations
+(\cid{pending}/\cid{confirmed}/\cid{seated} with \cid{end\_at} in the
+future) reference the table, preventing dangling foreign keys at the
+application layer.
+
+\section{Team Collaboration, Onboarding, and Demonstration Protocol}
+\label{sec:team_execution}
+
+Delivery was organized as a two-layer orchestration: a Layer-1 master
+orchestrator owned the specification, kernel, and merge arbitration, while
+two parallel Layer-2 workers built the restaurant ERP and customer portal
+on isolated branches. In parallel, eight human teammates executed the
+non-kernel deliverables---video, QA, cultural data, documentation, defense
+choreography, and schema artifacts---tracked as a 54-ticket atomic task
+queue with messenger-based claiming.
+
+\subsection{Eight-Member Accountability Matrix}
+Table~\ref{tab:team_matrix} records the final responsibility assignment.
+Pseudonyms are used throughout in compliance with Republic Act~10173; the
+front-matter roster carries the same identities with handles.
+
+\begin{table}[htbp]
+\centering
+\caption{Team Accountability Matrix (Pseudonymized per RA~10173)}
+\label{tab:team_matrix}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Member} & \textbf{Role} & \textbf{Focus Squad} & \textbf{Signature Deliverable} \\
+\midrule
+Lyra Phasma (@lyraphasma / whinee) & Lead Systems Architect \& Project Lead & Kernel / orchestration & Core architecture, security kernel, DevOps, audit governance \\
+Yani (@orewayani) & Media \& Video Production Lead & Presentation & 10--15\,min demonstration video, OBS capture, subtitle sync \\
+arezione & Manual QA \& Windows/XAMPP Lead & Verification & Cross-platform manual QA on native XAMPP/WAMP \\
+Shiella (@ella-shiella) & Documentation Lead & Documentation & Illustrated end-user manual and technical docs \\
+eyaa\_b (@eyaaab) & Menu Curation \& Cultural Assets & Data & Authentic culinary catalog and seed data \\
+zylin (@cesszi) & Oral Defense \& Demo Coordinator & Presentation & Time-boxed live defense choreography \\
+xxza (@xxzaazxx) & Schema \& Data Dictionary Assistant & Data & Relational normalization analysis, query catalog \\
+chyi (@adoboenthusiast) & Deployment \& Logistics Specialist & Operations & Air-gapped packaging, USB demo drive, offline rehearsal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Onboarding Protocol}
+New members followed the handbook in
+\cid{docs/TEAM-ONBOARDING-GUIDE.md}: environment bootstrap via
+\cid{just doctor}/\cid{just setup}, branch-per-task Git workflow with
+conventional commits, the quality-gate ladder (\cid{php -l} pre-flight,
+hardening suite, integration runner), PR review expectations, and explicit
+social protocols for the messenger-based task claiming used by the 54-ticket
+queue. The handbook's central rule mirrors the repository's own philosophy:
+no completion claim is accepted without empirical reproduction.
+
+\subsection{Eight-Segment Picture-in-Picture Demonstration Protocol}
+The evaluation video is structured as eight speaker segments---one per
+member, each appearing as a picture-in-picture webcam overlay while the
+screen recording carries the live system. The segments map onto the
+six-phase runbook in \cid{docs/DEMO-RUNBOOK.md} plus bookend segments:
+
+\begin{enumerate}
+  \item \textbf{Lyra Phasma} --- opening: problem statement, clean-room
+        architecture, and the dual-driver resilience thesis.
+  \item \textbf{Yani} --- technology stack and multimedia pipeline
+        rationale (PHP~8.3 Alpine, Nginx, MySQL/SQLite failover, zero CDN).
+  \item \textbf{arezione} --- cross-platform QA evidence: native XAMPP
+        walkthrough and the portable archive.
+  \item \textbf{eyaa\_b} --- cultural menu data and multi-tenant seed
+        realism (Hiraya Bistro, Katipunan Grill).
+  \item \textbf{Shiella} --- user-manual walkthrough of each role's daily
+        workflow.
+  \item \textbf{zylin} --- live-defense choreography and the 5-minute
+        time-boxed runbook.
+  \item \textbf{xxza} --- relational schema, normalization, and the
+        concurrency proof for double-booking elimination.
+  \item \textbf{chyi} --- closing: air-gapped deployment logistics and the
+        chaos failover demonstration.
+\end{enumerate}
+
+Each segment carries an explicit speaking turn---the course rubric requires
+verifiable individual accountability, so no member's appearance is a
+voiceless screen recording---and the PiP framing keeps the human presenter
+visible while the ERP remains the visual subject.
+
+\section{Data-Privacy Governance (RA~10173)}
+\label{sec:dpa_governance}
+
+Because the repository and its Git history are academic artifacts that may
+be published, all personal identifiers are governed under Republic Act No.~
+10173 (Data Privacy Act of 2012):
+
+\begin{itemize}
+  \item \textbf{Pseudonymity}: attribution uses only the handles listed in
+        Table~\ref{tab:team_matrix}; legal names and personal email
+        addresses appear nowhere in source, docs, paper, seeds, or history.
+  \item \textbf{Secret scanning}: \cid{gitleaks} runs against full Git
+        history and every tracked tree via \cid{.gitleaks.toml}; personal
+        identifiers are enforced through a user-local denylist that is
+        itself never committed (committing a denylist of real identifiers
+        would defeat its purpose).
+  \item \textbf{History hygiene}: prior identifiers were removed by a
+        sanctioned \cid{git filter-repo} rewrite unifying authorship, with
+        reflog expiry and aggressive garbage collection; the operator-facing
+        cache-purge runbook (\cid{docs/GITHUB-CACHE-PURGE.md}) documents
+        the force-push, PR-diff invalidation, and GitHub Support purge
+        request required because GitHub caches pre-rewrite commit views.
+  \item \textbf{Brand hygiene}: the legacy brand string is fully absent
+        from tracked content; the repository gate that greps history and
+        tree for the retired course-code literal must return zero matches.
+\end{itemize}
+
+\begin{tradeoffbox}
+Pseudonymity trades perfect legal-name attribution for statutory
+compliance and personal safety. The chosen handles are stable, public, and
+consistently mapped across the roster, reflections, and audit trail, so
+accountability is preserved without exposing government-issued identifiers
+in a permanently published artifact.
+\end{tradeoffbox}

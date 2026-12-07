@@ -44,6 +44,10 @@
   morestring=[b]"
 }
 
+% Symbola fallback glyphs: the matching \newunicodechar declarations are
+% emitted to paper/symbola-chars.tex and \input from the preamble,
+% because \newunicodechar is only legal in the preamble.
+
 \chapter{Annotated Source Index}
 \label{appx:index}
 
@@ -58,7 +62,7 @@ markup), so listings can never drift from the repository. The index below
 enumerates every included file together with its repository path, detected
 architectural role, and line count.
 
-A total of 304 source files are reproduced across 17 top-level trees.
+A total of 216 source files are reproduced across 12 top-level trees.
 
 \begin{longtable}{p{7.2cm}p{4.6cm}r}
 \toprule
@@ -189,7 +193,7 @@ A total of 304 source files are reproduced across 17 top-level trees.
 \srcpath{dev/scripts/py/benchmark\_queries.py} & Python Tooling / Benchmark Script & 242 \\
 \srcpath{dev/scripts/py/check\_links.py} & Python Tooling / Benchmark Script & 83 \\
 \srcpath{dev/scripts/py/extract\_paper\_specs.py} & Python Tooling / Benchmark Script & 639 \\
-\srcpath{dev/scripts/py/generate\_paper\_appendices.py} & Python Tooling / Benchmark Script & 564 \\
+\srcpath{dev/scripts/py/generate\_paper\_appendices.py} & Python Tooling / Benchmark Script & 608 \\
 \srcpath{dev/scripts/py/migrate.py} & Python Tooling / Benchmark Script & 220 \\
 \srcpath{dev/scripts/py/screenshot\_routes.py} & Python Tooling / Benchmark Script & 312 \\
 \srcpath{dev/scripts/py/seed\_stress.py} & Python Tooling / Benchmark Script & 183 \\
@@ -228,92 +232,10 @@ A total of 304 source files are reproduced across 17 top-level trees.
 \srcpath{docs/.obsidian/community-plugins.json} & Project Documentation (Markdown) & 3 \\
 \srcpath{docs/.obsidian/core-plugins.json} & Project Documentation (Markdown) & 33 \\
 \srcpath{docs/.obsidian/workspace.json} & Project Documentation (Markdown) & 256 \\
-\srcpath{docs/CHANGELOG.md} & Project Documentation (Markdown) & 198 \\
-\srcpath{docs/DEMO-RUNBOOK.md} & Project Documentation (Markdown) & 93 \\
-\srcpath{docs/GETTING-STARTED.md} & Project Documentation (Markdown) & 93 \\
-\srcpath{docs/GITHUB-CACHE-PURGE.md} & Project Documentation (Markdown) & 48 \\
-\srcpath{docs/LATEX-DATA-PACK.md} & Project Documentation (Markdown) & 85 \\
-\srcpath{docs/LICENSE.md} & Project Documentation (Markdown) & 11 \\
-\srcpath{docs/NOTICE.md} & Project Documentation (Markdown) & 24 \\
-\srcpath{docs/SPECIFICATION.md} & Project Documentation (Markdown) & 654 \\
-\srcpath{docs/TEAM-ALLOCATION-TASKS.md} & Project Documentation (Markdown) & 561 \\
-\srcpath{docs/TEAM-ALLOCATION.md} & Project Documentation (Markdown) & 601 \\
-\srcpath{docs/TEAM-ONBOARDING-GUIDE.md} & Project Documentation (Markdown) & 558 \\
-\srcpath{docs/TEAM-TASK-QUEUE.md} & Project Documentation (Markdown) & 1,159 \\
-\srcpath{docs/dev/ai/agent-handoff.md} & Project Documentation (Markdown) & 78 \\
-\srcpath{docs/dev/ai/audit/branding-theming-report.md} & Project Documentation (Markdown) & 182 \\
-\srcpath{docs/dev/ai/audit/compliance-rubric-audit.md} & Project Documentation (Markdown) & 239 \\
 \srcpath{docs/dev/ai/audit/compliance-summary.json} & Project Documentation (Markdown) & 108 \\
-\srcpath{docs/dev/ai/audit/dcit24-docs-wave.md} & Project Documentation (Markdown) & 367 \\
-\srcpath{docs/dev/ai/audit/dcit24-green-r1.md} & Project Documentation (Markdown) & 96 \\
-\srcpath{docs/dev/ai/audit/dcit24-green-r2.md} & Project Documentation (Markdown) & 49 \\
-\srcpath{docs/dev/ai/audit/dcit24-green-r4.md} & Project Documentation (Markdown) & 77 \\
-\srcpath{docs/dev/ai/audit/dcit24-green-r5.md} & Project Documentation (Markdown) & 261 \\
-\srcpath{docs/dev/ai/audit/dcit24-green-team-fix-report.md} & Project Documentation (Markdown) & 165 \\
-\srcpath{docs/dev/ai/audit/dcit24-phase6.md} & Project Documentation (Markdown) & 213 \\
-\srcpath{docs/dev/ai/audit/dcit24-recon.md} & Project Documentation (Markdown) & 159 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-r1.md} & Project Documentation (Markdown) & 59 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-r2.md} & Project Documentation (Markdown) & 60 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-r3.md} & Project Documentation (Markdown) & 76 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-r4.md} & Project Documentation (Markdown) & 86 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-r5.md} & Project Documentation (Markdown) & 223 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-team-final.md} & Project Documentation (Markdown) & 300 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-team-layer0-audit.md} & Project Documentation (Markdown) & 243 \\
-\srcpath{docs/dev/ai/audit/dcit24-red-team-r2-re-audit.md} & Project Documentation (Markdown) & 163 \\
-\srcpath{docs/dev/ai/audit/iterative-green-r1.md} & Project Documentation (Markdown) & 162 \\
-\srcpath{docs/dev/ai/audit/iterative-red-r1.md} & Project Documentation (Markdown) & 131 \\
-\srcpath{docs/dev/ai/audit/iterative-red-r2.md} & Project Documentation (Markdown) & 123 \\
-\srcpath{docs/dev/ai/audit/justfile-diagnostics-report.md} & Project Documentation (Markdown) & 161 \\
-\srcpath{docs/dev/ai/audit/paper-restructure-report.md} & Project Documentation (Markdown) & 96 \\
-\srcpath{docs/dev/ai/audit/pii-scrub-and-reflections-report.md} & Project Documentation (Markdown) & 165 \\
-\srcpath{docs/dev/ai/audit/rules-reconciliation.md} & Project Documentation (Markdown) & 34 \\
-\srcpath{docs/dev/ai/condom/layer-0/001.md} & Project Documentation (Markdown) & 92 \\
-\srcpath{docs/dev/ai/condom/layer-0/001a1r1.md} & Project Documentation (Markdown) & 156 \\
-\srcpath{docs/dev/ai/condom/layer-0/001a1r2.md} & Project Documentation (Markdown) & 994 \\
-\srcpath{docs/dev/ai/condom/layer-0/001a1r3.md} & Project Documentation (Markdown) & 66 \\
-\srcpath{docs/dev/ai/condom/layer-0/001a1r4.md} & Project Documentation (Markdown) & 21 \\
-\srcpath{docs/dev/ai/condom/layer-0/002.md} & Project Documentation (Markdown) & 59 \\
-\srcpath{docs/dev/ai/condom/layer-1/001/001.md} & Project Documentation (Markdown) & 340 \\
-\srcpath{docs/dev/ai/condom/layer-1/001/002.md} & Project Documentation (Markdown) & 240 \\
-\srcpath{docs/dev/ai/condom/layer-1/001/003.md} & Project Documentation (Markdown) & 248 \\
-\srcpath{docs/dev/ai/condom/layer-1/001/004.md} & Project Documentation (Markdown) & 311 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/001/task-001-scaffolding.contract.md} & Project Documentation (Markdown) & 42 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/001/task-002-docker.contract.md} & Project Documentation (Markdown) & 30 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/001/task-003-phase2-execution.contract.md} & Project Documentation (Markdown) & 26 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/003/task-001-config-header-repair.contract.md} & Project Documentation (Markdown) & 24 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/003/task-002-rules-synchronization.contract.md} & Project Documentation (Markdown) & 25 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/003/task-003-routes-testing-playwright.contract.md} & Project Documentation (Markdown) & 30 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/003/task-004-compact-latex-paper.contract.md} & Project Documentation (Markdown) & 27 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/004/task-001-path-reconciliation.contract.md} & Project Documentation (Markdown) & 27 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/004/task-002-failover-chaos-harness.contract.md} & Project Documentation (Markdown) & 25 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/004/task-003-seed-stress-engine.contract.md} & Project Documentation (Markdown) & 28 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/004/task-004-lyra-theme-css.contract.md} & Project Documentation (Markdown) & 45 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/004/task-005-getting-started-docs.contract.md} & Project Documentation (Markdown) & 44 \\
-\srcpath{docs/dev/ai/condom/layer-2/001/004/task-006-screenshot-a11y-suite.contract.md} & Project Documentation (Markdown) & 35 \\
-\srcpath{docs/dev/ai/philosophies-itec50-extracted.md} & Project Documentation (Markdown) & 411 \\
 \srcpath{docs/dev/ai/rubrics/dcit24-project-2.txt} & Evaluation Rubric / Reference Text & 197 \\
 \srcpath{docs/dev/ai/rubrics/php-project-access-and-status.txt} & Evaluation Rubric / Reference Text & 777 \\
 \srcpath{docs/dev/ai/rubrics/restaurant-reservation-system.txt} & Evaluation Rubric / Reference Text & 243 \\
-\srcpath{docs/dev/ai/tasks.md} & Project Documentation (Markdown) & 45 \\
-\srcpath{docs/dev/audit/accessibility-report.md} & Project Documentation (Markdown) & 52 \\
-\srcpath{docs/dev/audit/database-performance.md} & Project Documentation (Markdown) & 90 \\
-\srcpath{docs/dev/ideas.md} & Project Documentation (Markdown) & 1 \\
-\srcpath{docs/dev/specifications/architecture.md} & Project Documentation (Markdown) & 132 \\
-\srcpath{docs/dev/specifications/contracts/database.contract.md} & Project Documentation (Markdown) & 38 \\
-\srcpath{docs/dev/specifications/contracts/rbac.contract.md} & Project Documentation (Markdown) & 42 \\
-\srcpath{docs/dev/testing-runbook.md} & Project Documentation (Markdown) & 86 \\
-\srcpath{docs/dev/theming-guide.md} & Project Documentation (Markdown) & 177 \\
-\srcpath{docs/dev/tooling.md} & Project Documentation (Markdown) & 120 \\
-\srcpath{docs/getting-started/README.md} & Project Documentation (Markdown) & 47 \\
-\srcpath{docs/getting-started/linux/installation.md} & Project Documentation (Markdown) & 90 \\
-\srcpath{docs/getting-started/linux/prerequisites.md} & Project Documentation (Markdown) & 67 \\
-\srcpath{docs/getting-started/linux/verification.md} & Project Documentation (Markdown) & 63 \\
-\srcpath{docs/getting-started/windows/ai-troubleshooting-prompts.md} & Project Documentation (Markdown) & 91 \\
-\srcpath{docs/getting-started/windows/installation.md} & Project Documentation (Markdown) & 87 \\
-\srcpath{docs/getting-started/windows/prerequisites.md} & Project Documentation (Markdown) & 58 \\
-\srcpath{docs/getting-started/windows/troubleshooting.md} & Project Documentation (Markdown) & 94 \\
-\srcpath{docs/getting-started/windows/wsl2-setup.md} & Project Documentation (Markdown) & 62 \\
-\srcpath{docs/licenses/MIT.md} & Project Documentation (Markdown) & 30 \\
 \srcpath{docs/specimens/screenshots/01\_public\_landing.html} & Visual Specimen Snapshot (HTML) & 98 \\
 \srcpath{docs/specimens/screenshots/02\_auth\_login.html} & Visual Specimen Snapshot (HTML) & 79 \\
 \srcpath{docs/specimens/screenshots/04\_superadmin\_dashboard.html} & Visual Specimen Snapshot (HTML) & 102 \\
@@ -365,12 +287,6 @@ A total of 304 source files are reproduced across 17 top-level trees.
 \srcpath{docs/specimens/screenshots/html/13\_diagnostics\_sabotage\_desktop.html} & Visual Specimen Snapshot (HTML) & 83 \\
 \srcpath{docs/specimens/screenshots/html/13\_diagnostics\_sabotage\_mobile.html} & Visual Specimen Snapshot (HTML) & 83 \\
 \srcpath{docs/specimens/screenshots/html/13\_diagnostics\_sabotage\_tablet.html} & Visual Specimen Snapshot (HTML) & 83 \\
-\srcpath{.github/ISSUE\_TEMPLATE/task\_ticket.md} & Repository Governance Template & 54 \\
-\srcpath{.github/PULL\_REQUEST\_TEMPLATE.md} & Repository Governance Template & 67 \\
-\srcpath{README.md} & Repository Root Configuration / Documentation & 116 \\
-\srcpath{CONTRIBUTING.md} & Repository Root Configuration / Documentation & 124 \\
-\srcpath{AGENTS.md} & Repository Root Configuration / Documentation & 87 \\
-\srcpath{CLAUDE.md} & Repository Root Configuration / Documentation & 11 \\
 \srcpath{justfile} & Repository Root Configuration / Documentation & 273 \\
 \srcpath{docker-compose.yaml} & Repository Root Configuration / Documentation & 66 \\
 \srcpath{docker-compose.example.yaml} & Repository Root Configuration / Documentation & 66 \\
@@ -883,7 +799,7 @@ This chapter reproduces every repository file under \texttt{src/app/Views} (32 f
 
 \textbf{Role.} Server-Rendered View Template. This chapter typesets \srcpath{src/app/Views/admin/reviews.php} (74 lines, 3,773 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. It participates in the \texttt{App} namespace hierarchy. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput[formatcom=\symfont]{../src/app/Views/admin/reviews.php}
+\VerbatimInput[formatcom=\ttfamily]{../src/app/Views/admin/reviews.php}
 
 \section{Annotated Source: \texorpdfstring{\cid{staff.php}}{staff.php}}
 \label{appx:src__app__Views__admin__staff.php}
@@ -897,7 +813,7 @@ This chapter reproduces every repository file under \texttt{src/app/Views} (32 f
 
 \textbf{Role.} Server-Rendered View Template. This chapter typesets \srcpath{src/app/Views/admin/tables.php} (160 lines, 8,143 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. It complies with the project-wide strict type-safety invariant (\texttt{declare(strict\_types=1)}). It participates in the \texttt{App} namespace hierarchy. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput[formatcom=\symfont]{../src/app/Views/admin/tables.php}
+\VerbatimInput[formatcom=\ttfamily]{../src/app/Views/admin/tables.php}
 
 \section{Annotated Source: \texorpdfstring{\cid{user\_edit.php}}{user\_edit.php}}
 \label{appx:src__app__Views__admin__user_edit.php}
@@ -1085,7 +1001,7 @@ This chapter reproduces every repository file under \texttt{dev/tests} (3 files)
 
 \textbf{Role.} Automated Test Harness. This chapter typesets \srcpath{dev/tests/runner.php} (2,100 lines, 90,346 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. The file's primary declared symbol is \texttt{registerTest}. It complies with the project-wide strict type-safety invariant (\texttt{declare(strict\_types=1)}). It participates in the \texttt{App} namespace hierarchy. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput[formatcom=\symfont]{../dev/tests/runner.php}
+\VerbatimInput[formatcom=\ttfamily]{../dev/tests/runner.php}
 
 \section{Annotated Source: \texorpdfstring{\cid{test\_concurrency.php}}{test\_concurrency.php}}
 \label{appx:dev__tests__test_concurrency.php}
@@ -1145,7 +1061,7 @@ This chapter reproduces every repository file under \texttt{dev/scripts} (21 fil
 \section{Annotated Source: \texorpdfstring{\cid{generate\_paper\_appendices.py}}{generate\_paper\_appendices.py}}
 \label{appx:dev__scripts__py__generate_paper_appendices.py}
 
-\textbf{Role.} Python Tooling / Benchmark Script. This chapter typesets \srcpath{dev/scripts/py/generate\_paper\_appendices.py} (564 lines, 21,543 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. The script uses only the Python standard library. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Python Tooling / Benchmark Script. This chapter typesets \srcpath{dev/scripts/py/generate\_paper\_appendices.py} (608 lines, 23,511 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. The script uses only the Python standard library. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMPython, caption={\nolinkurl{dev/scripts/py/generate\_paper\_appendices.py}}, label={appx:dev__scripts__py__generate_paper_appendices.py-src}]{../dev/scripts/py/generate_paper_appendices.py}
 
@@ -1361,7 +1277,7 @@ This chapter reproduces every repository file under \texttt{tests} (3 files), on
 
 \textbf{Role.} Integration Test Suite. This chapter typesets \srcpath{tests/runner.php} (2,081 lines, 89,172 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. The file's primary declared symbol is \texttt{registerTest}. It complies with the project-wide strict type-safety invariant (\texttt{declare(strict\_types=1)}). It participates in the \texttt{App} namespace hierarchy. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput[formatcom=\symfont]{../tests/runner.php}
+\VerbatimInput[formatcom=\ttfamily]{../tests/runner.php}
 
 \section{Annotated Source: \texorpdfstring{\cid{run\_unit.php}}{run\_unit.php}}
 \label{appx:tests__unit__run_unit.php}
@@ -1408,7 +1324,7 @@ This chapter reproduces every repository file under \texttt{docker} (4 files), o
 \chapter{Documentation}
 \label{appx:group-docs}
 
-This chapter reproduces every repository file under \texttt{docs} (142 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
+This chapter reproduces every repository file under \texttt{docs} (60 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
 
 \section{Annotated Source: \texorpdfstring{\cid{app.json}}{app.json}}
 \label{appx:docs__.obsidian__app.json}
@@ -1445,111 +1361,6 @@ This chapter reproduces every repository file under \texttt{docs} (142 files), o
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/.obsidian/workspace.json}}, label={appx:docs__.obsidian__workspace.json-src}]{../docs/.obsidian/workspace.json}
 
-\section{Annotated Source: \texorpdfstring{\cid{CHANGELOG.md}}{CHANGELOG.md}}
-\label{appx:docs__CHANGELOG.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/CHANGELOG.md} (198 lines, 29,234 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/CHANGELOG.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{DEMO-RUNBOOK.md}}{DEMO-RUNBOOK.md}}
-\label{appx:docs__DEMO-RUNBOOK.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/DEMO-RUNBOOK.md} (93 lines, 5,061 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/DEMO-RUNBOOK.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{GETTING-STARTED.md}}{GETTING-STARTED.md}}
-\label{appx:docs__GETTING-STARTED.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/GETTING-STARTED.md} (93 lines, 4,446 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/GETTING-STARTED.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{GITHUB-CACHE-PURGE.md}}{GITHUB-CACHE-PURGE.md}}
-\label{appx:docs__GITHUB-CACHE-PURGE.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/GITHUB-CACHE-PURGE.md} (48 lines, 1,951 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/GITHUB-CACHE-PURGE.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{LATEX-DATA-PACK.md}}{LATEX-DATA-PACK.md}}
-\label{appx:docs__LATEX-DATA-PACK.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/LATEX-DATA-PACK.md} (85 lines, 4,491 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/LATEX-DATA-PACK.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{LICENSE.md}}{LICENSE.md}}
-\label{appx:docs__LICENSE.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/LICENSE.md} (11 lines, 408 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/LICENSE.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{NOTICE.md}}{NOTICE.md}}
-\label{appx:docs__NOTICE.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/NOTICE.md} (24 lines, 1,393 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/NOTICE.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{SPECIFICATION.md}}{SPECIFICATION.md}}
-\label{appx:docs__SPECIFICATION.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/SPECIFICATION.md} (654 lines, 22,587 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/SPECIFICATION.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{TEAM-ALLOCATION-TASKS.md}}{TEAM-ALLOCATION-TASKS.md}}
-\label{appx:docs__TEAM-ALLOCATION-TASKS.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/TEAM-ALLOCATION-TASKS.md} (561 lines, 56,313 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/TEAM-ALLOCATION-TASKS.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{TEAM-ALLOCATION.md}}{TEAM-ALLOCATION.md}}
-\label{appx:docs__TEAM-ALLOCATION.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/TEAM-ALLOCATION.md} (601 lines, 24,485 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/TEAM-ALLOCATION.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{TEAM-ONBOARDING-GUIDE.md}}{TEAM-ONBOARDING-GUIDE.md}}
-\label{appx:docs__TEAM-ONBOARDING-GUIDE.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/TEAM-ONBOARDING-GUIDE.md} (558 lines, 33,741 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/TEAM-ONBOARDING-GUIDE.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{TEAM-TASK-QUEUE.md}}{TEAM-TASK-QUEUE.md}}
-\label{appx:docs__TEAM-TASK-QUEUE.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/TEAM-TASK-QUEUE.md} (1,159 lines, 79,841 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/TEAM-TASK-QUEUE.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{agent-handoff.md}}{agent-handoff.md}}
-\label{appx:docs__dev__ai__agent-handoff.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/agent-handoff.md} (78 lines, 8,581 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/agent-handoff.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{branding-theming-report.md}}{branding-theming-report.md}}
-\label{appx:docs__dev__ai__audit__branding-theming-report.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/branding-theming-report.md} (182 lines, 14,225 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/branding-theming-report.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{compliance-rubric-audit.md}}{compliance-rubric-audit.md}}
-\label{appx:docs__dev__ai__audit__compliance-rubric-audit.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/compliance-rubric-audit.md} (239 lines, 24,681 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/compliance-rubric-audit.md}
-
 \section{Annotated Source: \texorpdfstring{\cid{compliance-summary.json}}{compliance-summary.json}}
 \label{appx:docs__dev__ai__audit__compliance-summary.json}
 
@@ -1557,878 +1368,389 @@ This chapter reproduces every repository file under \texttt{docs} (142 files), o
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/dev/ai/audit/compliance-summary.json}}, label={appx:docs__dev__ai__audit__compliance-summary.json-src}]{../docs/dev/ai/audit/compliance-summary.json}
 
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-docs-wave.md}}{dcit24-docs-wave.md}}
-\label{appx:docs__dev__ai__audit__dcit24-docs-wave.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-docs-wave.md} (367 lines, 17,258 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/dev/ai/audit/dcit24-docs-wave.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-green-r1.md}}{dcit24-green-r1.md}}
-\label{appx:docs__dev__ai__audit__dcit24-green-r1.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-green-r1.md} (96 lines, 9,331 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-green-r1.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-green-r2.md}}{dcit24-green-r2.md}}
-\label{appx:docs__dev__ai__audit__dcit24-green-r2.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-green-r2.md} (49 lines, 7,915 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-green-r2.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-green-r4.md}}{dcit24-green-r4.md}}
-\label{appx:docs__dev__ai__audit__dcit24-green-r4.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-green-r4.md} (77 lines, 9,380 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-green-r4.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-green-r5.md}}{dcit24-green-r5.md}}
-\label{appx:docs__dev__ai__audit__dcit24-green-r5.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-green-r5.md} (261 lines, 9,048 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-green-r5.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-green-team-fix-report.md}}{dcit24-green-team-fix-report.md}}
-\label{appx:docs__dev__ai__audit__dcit24-green-team-fix-report.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-green-team-fix-report.md} (165 lines, 10,065 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-green-team-fix-report.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-phase6.md}}{dcit24-phase6.md}}
-\label{appx:docs__dev__ai__audit__dcit24-phase6.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-phase6.md} (213 lines, 12,219 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-phase6.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-recon.md}}{dcit24-recon.md}}
-\label{appx:docs__dev__ai__audit__dcit24-recon.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-recon.md} (159 lines, 17,869 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-recon.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-r1.md}}{dcit24-red-r1.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-r1.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-r1.md} (59 lines, 11,277 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-r1.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-r2.md}}{dcit24-red-r2.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-r2.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-r2.md} (60 lines, 9,037 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-r2.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-r3.md}}{dcit24-red-r3.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-r3.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-r3.md} (76 lines, 11,359 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-r3.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-r4.md}}{dcit24-red-r4.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-r4.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-r4.md} (86 lines, 13,623 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-r4.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-r5.md}}{dcit24-red-r5.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-r5.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-r5.md} (223 lines, 9,219 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-r5.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-team-final.md}}{dcit24-red-team-final.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-team-final.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-team-final.md} (300 lines, 10,958 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/dev/ai/audit/dcit24-red-team-final.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-team-layer0-audit.md}}{dcit24-red-team-layer0-audit.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-team-layer0-audit.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-team-layer0-audit.md} (243 lines, 16,545 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-team-layer0-audit.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{dcit24-red-team-r2-re-audit.md}}{dcit24-red-team-r2-re-audit.md}}
-\label{appx:docs__dev__ai__audit__dcit24-red-team-r2-re-audit.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/dcit24-red-team-r2-re-audit.md} (163 lines, 10,461 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/dcit24-red-team-r2-re-audit.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{iterative-green-r1.md}}{iterative-green-r1.md}}
-\label{appx:docs__dev__ai__audit__iterative-green-r1.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/iterative-green-r1.md} (162 lines, 16,815 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/iterative-green-r1.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{iterative-red-r1.md}}{iterative-red-r1.md}}
-\label{appx:docs__dev__ai__audit__iterative-red-r1.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/iterative-red-r1.md} (131 lines, 20,206 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/iterative-red-r1.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{iterative-red-r2.md}}{iterative-red-r2.md}}
-\label{appx:docs__dev__ai__audit__iterative-red-r2.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/iterative-red-r2.md} (123 lines, 12,228 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/iterative-red-r2.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{justfile-diagnostics-report.md}}{justfile-diagnostics-report.md}}
-\label{appx:docs__dev__ai__audit__justfile-diagnostics-report.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/justfile-diagnostics-report.md} (161 lines, 10,174 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/justfile-diagnostics-report.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{paper-restructure-report.md}}{paper-restructure-report.md}}
-\label{appx:docs__dev__ai__audit__paper-restructure-report.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/paper-restructure-report.md} (96 lines, 8,482 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/paper-restructure-report.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{pii-scrub-and-reflections-report.md}}{pii-scrub-and-reflections-report.md}}
-\label{appx:docs__dev__ai__audit__pii-scrub-and-reflections-report.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/pii-scrub-and-reflections-report.md} (165 lines, 13,028 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/pii-scrub-and-reflections-report.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{rules-reconciliation.md}}{rules-reconciliation.md}}
-\label{appx:docs__dev__ai__audit__rules-reconciliation.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/audit/rules-reconciliation.md} (34 lines, 2,856 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/audit/rules-reconciliation.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{001.md}}{001.md}}
-\label{appx:docs__dev__ai__condom__layer-0__001.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-0/001.md} (92 lines, 4,487 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-0/001.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{001a1r1.md}}{001a1r1.md}}
-\label{appx:docs__dev__ai__condom__layer-0__001a1r1.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-0/001a1r1.md} (156 lines, 6,137 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/dev/ai/condom/layer-0/001a1r1.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{001a1r2.md}}{001a1r2.md}}
-\label{appx:docs__dev__ai__condom__layer-0__001a1r2.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-0/001a1r2.md} (994 lines, 47,781 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../docs/dev/ai/condom/layer-0/001a1r2.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{001a1r3.md}}{001a1r3.md}}
-\label{appx:docs__dev__ai__condom__layer-0__001a1r3.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-0/001a1r3.md} (66 lines, 5,675 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-0/001a1r3.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{001a1r4.md}}{001a1r4.md}}
-\label{appx:docs__dev__ai__condom__layer-0__001a1r4.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-0/001a1r4.md} (21 lines, 1,008 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-0/001a1r4.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{002.md}}{002.md}}
-\label{appx:docs__dev__ai__condom__layer-0__002.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-0/002.md} (59 lines, 6,630 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-0/002.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{001.md}}{001.md}}
-\label{appx:docs__dev__ai__condom__layer-1__001__001.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-1/001/001.md} (340 lines, 19,457 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-1/001/001.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{002.md}}{002.md}}
-\label{appx:docs__dev__ai__condom__layer-1__001__002.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-1/001/002.md} (240 lines, 9,445 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-1/001/002.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{003.md}}{003.md}}
-\label{appx:docs__dev__ai__condom__layer-1__001__003.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-1/001/003.md} (248 lines, 13,031 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-1/001/003.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{004.md}}{004.md}}
-\label{appx:docs__dev__ai__condom__layer-1__001__004.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-1/001/004.md} (311 lines, 15,635 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-1/001/004.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-001-scaffolding.contract.md}}{task-001-scaffolding.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__001__task-001-scaffolding.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/001/task-001-scaffolding.contract.md} (42 lines, 2,128 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/001/task-001-scaffolding.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-002-docker.contract.md}}{task-002-docker.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__001__task-002-docker.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/001/task-002-docker.contract.md} (30 lines, 2,395 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/001/task-002-docker.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-003-phase2-execution.contract.md}}{task-003-phase2-execution.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__001__task-003-phase2-execution.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/001/task-003-phase2-execution.contract.md} (26 lines, 1,900 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/001/task-003-phase2-execution.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-001-config-header-repair.contract.md}}{task-001-config-header-repair.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__003__task-001-config-header-repair.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/003/task-001-config-header-repair.contract.md} (24 lines, 1,442 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/003/task-001-config-header-repair.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-002-rules-synchronization.contract.md}}{task-002-rules-synchronization.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__003__task-002-rules-synchronization.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/003/task-002-rules-synchronization.contract.md} (25 lines, 1,342 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/003/task-002-rules-synchronization.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-003-routes-testing-playwright.contract.md}}{task-003-routes-testing-playwright.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__003__task-003-routes-testing-playwright.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/003/task-003-routes-testing-playwright.contract.md} (30 lines, 1,624 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/003/task-003-routes-testing-playwright.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-004-compact-latex-paper.contract.md}}{task-004-compact-latex-paper.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__003__task-004-compact-latex-paper.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/003/task-004-compact-latex-paper.contract.md} (27 lines, 1,524 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/003/task-004-compact-latex-paper.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-001-path-reconciliation.contract.md}}{task-001-path-reconciliation.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__004__task-001-path-reconciliation.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/004/task-001-path-reconciliation.contract.md} (27 lines, 1,744 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/004/task-001-path-reconciliation.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-002-failover-chaos-harness.contract.md}}{task-002-failover-chaos-harness.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__004__task-002-failover-chaos-harness.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/004/task-002-failover-chaos-harness.contract.md} (25 lines, 2,074 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/004/task-002-failover-chaos-harness.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-003-seed-stress-engine.contract.md}}{task-003-seed-stress-engine.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__004__task-003-seed-stress-engine.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/004/task-003-seed-stress-engine.contract.md} (28 lines, 2,121 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/004/task-003-seed-stress-engine.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-004-lyra-theme-css.contract.md}}{task-004-lyra-theme-css.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__004__task-004-lyra-theme-css.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/004/task-004-lyra-theme-css.contract.md} (45 lines, 2,554 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/004/task-004-lyra-theme-css.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-005-getting-started-docs.contract.md}}{task-005-getting-started-docs.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__004__task-005-getting-started-docs.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/004/task-005-getting-started-docs.contract.md} (44 lines, 2,248 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/004/task-005-getting-started-docs.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{task-006-screenshot-a11y-suite.contract.md}}{task-006-screenshot-a11y-suite.contract.md}}
-\label{appx:docs__dev__ai__condom__layer-2__001__004__task-006-screenshot-a11y-suite.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/condom/layer-2/001/004/task-006-screenshot-a11y-suite.contract.md} (35 lines, 2,094 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/condom/layer-2/001/004/task-006-screenshot-a11y-suite.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{philosophies-itec50-extracted.md}}{philosophies-itec50-extracted.md}}
-\label{appx:docs__dev__ai__philosophies-itec50-extracted.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/philosophies-itec50-extracted.md} (411 lines, 57,820 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/philosophies-itec50-extracted.md}
-
 \section{Annotated Source: \texorpdfstring{\cid{dcit24-project-2.txt}}{dcit24-project-2.txt}}
 \label{appx:docs__dev__ai__rubrics__dcit24-project-2.txt}
 
 \textbf{Role.} Evaluation Rubric / Reference Text. This chapter typesets \srcpath{docs/dev/ai/rubrics/dcit24-project-2.txt} (197 lines, 6,432 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/dev/ai/rubrics/dcit24-project-2.txt}
+\VerbatimInput[formatcom=\ttfamily]{../docs/dev/ai/rubrics/dcit24-project-2.txt}
 
 \section{Annotated Source: \texorpdfstring{\cid{php-project-access-and-status.txt}}{php-project-access-and-status.txt}}
 \label{appx:docs__dev__ai__rubrics__php-project-access-and-status.txt}
 
 \textbf{Role.} Evaluation Rubric / Reference Text. This chapter typesets \srcpath{docs/dev/ai/rubrics/php-project-access-and-status.txt} (777 lines, 45,579 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput[formatcom=\symfont]{../docs/dev/ai/rubrics/php-project-access-and-status.txt}
+\VerbatimInput[formatcom=\ttfamily]{../docs/dev/ai/rubrics/php-project-access-and-status.txt}
 
 \section{Annotated Source: \texorpdfstring{\cid{restaurant-reservation-system.txt}}{restaurant-reservation-system.txt}}
 \label{appx:docs__dev__ai__rubrics__restaurant-reservation-system.txt}
 
 \textbf{Role.} Evaluation Rubric / Reference Text. This chapter typesets \srcpath{docs/dev/ai/rubrics/restaurant-reservation-system.txt} (243 lines, 16,290 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/dev/ai/rubrics/restaurant-reservation-system.txt}
-
-\section{Annotated Source: \texorpdfstring{\cid{tasks.md}}{tasks.md}}
-\label{appx:docs__dev__ai__tasks.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ai/tasks.md} (45 lines, 6,658 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ai/tasks.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{accessibility-report.md}}{accessibility-report.md}}
-\label{appx:docs__dev__audit__accessibility-report.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/audit/accessibility-report.md} (52 lines, 3,171 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/audit/accessibility-report.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{database-performance.md}}{database-performance.md}}
-\label{appx:docs__dev__audit__database-performance.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/audit/database-performance.md} (90 lines, 5,061 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/audit/database-performance.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{ideas.md}}{ideas.md}}
-\label{appx:docs__dev__ideas.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/ideas.md} (1 lines, 46 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/ideas.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{architecture.md}}{architecture.md}}
-\label{appx:docs__dev__specifications__architecture.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/specifications/architecture.md} (132 lines, 14,749 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/specifications/architecture.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{database.contract.md}}{database.contract.md}}
-\label{appx:docs__dev__specifications__contracts__database.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/specifications/contracts/database.contract.md} (38 lines, 1,804 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/specifications/contracts/database.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{rbac.contract.md}}{rbac.contract.md}}
-\label{appx:docs__dev__specifications__contracts__rbac.contract.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/specifications/contracts/rbac.contract.md} (42 lines, 2,220 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/specifications/contracts/rbac.contract.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{testing-runbook.md}}{testing-runbook.md}}
-\label{appx:docs__dev__testing-runbook.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/testing-runbook.md} (86 lines, 3,845 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/testing-runbook.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{theming-guide.md}}{theming-guide.md}}
-\label{appx:docs__dev__theming-guide.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/theming-guide.md} (177 lines, 11,292 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/theming-guide.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{tooling.md}}{tooling.md}}
-\label{appx:docs__dev__tooling.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/dev/tooling.md} (120 lines, 9,905 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/dev/tooling.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{README.md}}{README.md}}
-\label{appx:docs__getting-started__README.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/README.md} (47 lines, 3,202 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/README.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{installation.md}}{installation.md}}
-\label{appx:docs__getting-started__linux__installation.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/linux/installation.md} (90 lines, 2,592 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/linux/installation.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{prerequisites.md}}{prerequisites.md}}
-\label{appx:docs__getting-started__linux__prerequisites.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/linux/prerequisites.md} (67 lines, 2,446 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/linux/prerequisites.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{verification.md}}{verification.md}}
-\label{appx:docs__getting-started__linux__verification.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/linux/verification.md} (63 lines, 2,758 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/linux/verification.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{ai-troubleshooting-prompts.md}}{ai-troubleshooting-prompts.md}}
-\label{appx:docs__getting-started__windows__ai-troubleshooting-prompts.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/windows/ai-troubleshooting-prompts.md} (91 lines, 3,093 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/windows/ai-troubleshooting-prompts.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{installation.md}}{installation.md}}
-\label{appx:docs__getting-started__windows__installation.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/windows/installation.md} (87 lines, 2,430 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/windows/installation.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{prerequisites.md}}{prerequisites.md}}
-\label{appx:docs__getting-started__windows__prerequisites.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/windows/prerequisites.md} (58 lines, 2,814 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/windows/prerequisites.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{troubleshooting.md}}{troubleshooting.md}}
-\label{appx:docs__getting-started__windows__troubleshooting.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/windows/troubleshooting.md} (94 lines, 3,893 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/windows/troubleshooting.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{wsl2-setup.md}}{wsl2-setup.md}}
-\label{appx:docs__getting-started__windows__wsl2-setup.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/getting-started/windows/wsl2-setup.md} (62 lines, 2,530 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/getting-started/windows/wsl2-setup.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{MIT.md}}{MIT.md}}
-\label{appx:docs__licenses__MIT.md}
-
-\textbf{Role.} Project Documentation (Markdown). This chapter typesets \srcpath{docs/licenses/MIT.md} (30 lines, 1,237 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../docs/licenses/MIT.md}
+\VerbatimInput[formatcom=\ttfamily]{../docs/dev/ai/rubrics/restaurant-reservation-system.txt}
 
 \section{Annotated Source: \texorpdfstring{\cid{01\_public\_landing.html}}{01\_public\_landing.html}}
 \label{appx:docs__specimens__screenshots__01_public_landing.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/01\_public\_landing.html} (98 lines, 4,692 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/01_public_landing.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/01_public_landing.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{02\_auth\_login.html}}{02\_auth\_login.html}}
 \label{appx:docs__specimens__screenshots__02_auth_login.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/02\_auth\_login.html} (79 lines, 3,717 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/02_auth_login.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/02_auth_login.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{04\_superadmin\_dashboard.html}}{04\_superadmin\_dashboard.html}}
 \label{appx:docs__specimens__screenshots__04_superadmin_dashboard.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/04\_superadmin\_dashboard.html} (102 lines, 4,748 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/04_superadmin_dashboard.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/04_superadmin_dashboard.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{05\_superadmin\_organizations.html}}{05\_superadmin\_organizations.html}}
 \label{appx:docs__specimens__screenshots__05_superadmin_organizations.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/05\_superadmin\_organizations.html} (559 lines, 34,335 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/05_superadmin_organizations.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/05_superadmin_organizations.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{06\_superadmin\_users.html}}{06\_superadmin\_users.html}}
 \label{appx:docs__specimens__screenshots__06_superadmin_users.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/06\_superadmin\_users.html} (84 lines, 3,906 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/06_superadmin_users.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/06_superadmin_users.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{07\_superadmin\_audit\_logs.html}}{07\_superadmin\_audit\_logs.html}}
 \label{appx:docs__specimens__screenshots__07_superadmin_audit_logs.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/07\_superadmin\_audit\_logs.html} (544 lines, 28,808 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/07_superadmin_audit_logs.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/07_superadmin_audit_logs.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{08\_admin\_dashboard.html}}{08\_admin\_dashboard.html}}
 \label{appx:docs__specimens__screenshots__08_admin_dashboard.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/08\_admin\_dashboard.html} (156 lines, 8,066 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/08_admin_dashboard.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/08_admin_dashboard.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{09\_admin\_users.html}}{09\_admin\_users.html}}
 \label{appx:docs__specimens__screenshots__09_admin_users.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/09\_admin\_users.html} (184 lines, 8,805 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/09_admin_users.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/09_admin_users.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{10\_user\_dashboard.html}}{10\_user\_dashboard.html}}
 \label{appx:docs__specimens__screenshots__10_user_dashboard.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/10\_user\_dashboard.html} (79 lines, 3,717 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/10_user_dashboard.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/10_user_dashboard.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{11\_user\_export.html}}{11\_user\_export.html}}
 \label{appx:docs__specimens__screenshots__11_user_export.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/11\_user\_export.html} (24 lines, 1,709 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/11_user_export.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/11_user_export.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{12\_health\_probe.html}}{12\_health\_probe.html}}
 \label{appx:docs__specimens__screenshots__12_health_probe.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/12\_health\_probe.html} (8 lines, 161 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/12_health_probe.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/12_health_probe.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{13\_diagnostics\_sabotage.html}}{13\_diagnostics\_sabotage.html}}
 \label{appx:docs__specimens__screenshots__13_diagnostics_sabotage.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/13\_diagnostics\_sabotage.html} (145 lines, 5,824 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/13_diagnostics_sabotage.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/13_diagnostics_sabotage.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{01\_public\_landing\_desktop.html}}{01\_public\_landing\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__01_public_landing_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/01\_public\_landing\_desktop.html} (113 lines, 5,750 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/01_public_landing_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/01_public_landing_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{01\_public\_landing\_mobile.html}}{01\_public\_landing\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__01_public_landing_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/01\_public\_landing\_mobile.html} (113 lines, 5,750 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/01_public_landing_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/01_public_landing_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{01\_public\_landing\_tablet.html}}{01\_public\_landing\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__01_public_landing_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/01\_public\_landing\_tablet.html} (113 lines, 5,750 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/01_public_landing_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/01_public_landing_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{02\_auth\_login\_desktop.html}}{02\_auth\_login\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__02_auth_login_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/02\_auth\_login\_desktop.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/02_auth_login_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/02_auth_login_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{02\_auth\_login\_mobile.html}}{02\_auth\_login\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__02_auth_login_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/02\_auth\_login\_mobile.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/02_auth_login_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/02_auth_login_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{02\_auth\_login\_tablet.html}}{02\_auth\_login\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__02_auth_login_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/02\_auth\_login\_tablet.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/02_auth_login_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/02_auth_login_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{03\_auth\_logout\_desktop.html}}{03\_auth\_logout\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__03_auth_logout_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/03\_auth\_logout\_desktop.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/03_auth_logout_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/03_auth_logout_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{03\_auth\_logout\_mobile.html}}{03\_auth\_logout\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__03_auth_logout_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/03\_auth\_logout\_mobile.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/03_auth_logout_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/03_auth_logout_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{03\_auth\_logout\_tablet.html}}{03\_auth\_logout\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__03_auth_logout_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/03\_auth\_logout\_tablet.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/03_auth_logout_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/03_auth_logout_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{04\_superadmin\_dashboard\_desktop.html}}{04\_superadmin\_dashboard\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__04_superadmin_dashboard_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/04\_superadmin\_dashboard\_desktop.html} (121 lines, 6,279 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/04_superadmin_dashboard_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/04_superadmin_dashboard_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{04\_superadmin\_dashboard\_mobile.html}}{04\_superadmin\_dashboard\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__04_superadmin_dashboard_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/04\_superadmin\_dashboard\_mobile.html} (121 lines, 6,279 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/04_superadmin_dashboard_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/04_superadmin_dashboard_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{04\_superadmin\_dashboard\_tablet.html}}{04\_superadmin\_dashboard\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__04_superadmin_dashboard_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/04\_superadmin\_dashboard\_tablet.html} (121 lines, 6,279 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/04_superadmin_dashboard_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/04_superadmin_dashboard_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{05\_superadmin\_organizations\_desktop.html}}{05\_superadmin\_organizations\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__05_superadmin_organizations_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/05\_superadmin\_organizations\_desktop.html} (169 lines, 8,966 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/05_superadmin_organizations_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/05_superadmin_organizations_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{05\_superadmin\_organizations\_mobile.html}}{05\_superadmin\_organizations\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__05_superadmin_organizations_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/05\_superadmin\_organizations\_mobile.html} (169 lines, 8,966 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/05_superadmin_organizations_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/05_superadmin_organizations_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{05\_superadmin\_organizations\_tablet.html}}{05\_superadmin\_organizations\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__05_superadmin_organizations_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/05\_superadmin\_organizations\_tablet.html} (169 lines, 8,966 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/05_superadmin_organizations_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/05_superadmin_organizations_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{06\_superadmin\_users\_desktop.html}}{06\_superadmin\_users\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__06_superadmin_users_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/06\_superadmin\_users\_desktop.html} (212 lines, 10,433 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/06_superadmin_users_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/06_superadmin_users_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{06\_superadmin\_users\_mobile.html}}{06\_superadmin\_users\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__06_superadmin_users_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/06\_superadmin\_users\_mobile.html} (212 lines, 10,433 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/06_superadmin_users_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/06_superadmin_users_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{06\_superadmin\_users\_tablet.html}}{06\_superadmin\_users\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__06_superadmin_users_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/06\_superadmin\_users\_tablet.html} (212 lines, 10,433 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/06_superadmin_users_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/06_superadmin_users_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{07\_superadmin\_audit\_logs\_desktop.html}}{07\_superadmin\_audit\_logs\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__07_superadmin_audit_logs_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/07\_superadmin\_audit\_logs\_desktop.html} (454 lines, 24,011 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/07_superadmin_audit_logs_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/07_superadmin_audit_logs_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{07\_superadmin\_audit\_logs\_mobile.html}}{07\_superadmin\_audit\_logs\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__07_superadmin_audit_logs_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/07\_superadmin\_audit\_logs\_mobile.html} (454 lines, 24,011 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/07_superadmin_audit_logs_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/07_superadmin_audit_logs_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{07\_superadmin\_audit\_logs\_tablet.html}}{07\_superadmin\_audit\_logs\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__07_superadmin_audit_logs_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/07\_superadmin\_audit\_logs\_tablet.html} (454 lines, 24,011 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/07_superadmin_audit_logs_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/07_superadmin_audit_logs_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{08\_admin\_dashboard\_desktop.html}}{08\_admin\_dashboard\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__08_admin_dashboard_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/08\_admin\_dashboard\_desktop.html} (201 lines, 11,747 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/08_admin_dashboard_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/08_admin_dashboard_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{08\_admin\_dashboard\_mobile.html}}{08\_admin\_dashboard\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__08_admin_dashboard_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/08\_admin\_dashboard\_mobile.html} (201 lines, 11,747 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/08_admin_dashboard_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/08_admin_dashboard_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{08\_admin\_dashboard\_tablet.html}}{08\_admin\_dashboard\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__08_admin_dashboard_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/08\_admin\_dashboard\_tablet.html} (201 lines, 11,747 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/08_admin_dashboard_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/08_admin_dashboard_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{09\_admin\_users\_desktop.html}}{09\_admin\_users\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__09_admin_users_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/09\_admin\_users\_desktop.html} (208 lines, 10,623 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/09_admin_users_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/09_admin_users_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{09\_admin\_users\_mobile.html}}{09\_admin\_users\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__09_admin_users_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/09\_admin\_users\_mobile.html} (208 lines, 10,623 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/09_admin_users_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/09_admin_users_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{09\_admin\_users\_tablet.html}}{09\_admin\_users\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__09_admin_users_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/09\_admin\_users\_tablet.html} (208 lines, 10,623 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/09_admin_users_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/09_admin_users_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{10\_user\_dashboard\_desktop.html}}{10\_user\_dashboard\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__10_user_dashboard_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/10\_user\_dashboard\_desktop.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/10_user_dashboard_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/10_user_dashboard_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{10\_user\_dashboard\_mobile.html}}{10\_user\_dashboard\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__10_user_dashboard_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/10\_user\_dashboard\_mobile.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/10_user_dashboard_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/10_user_dashboard_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{10\_user\_dashboard\_tablet.html}}{10\_user\_dashboard\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__10_user_dashboard_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/10\_user\_dashboard\_tablet.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/10_user_dashboard_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/10_user_dashboard_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{11\_user\_export\_desktop.html}}{11\_user\_export\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__11_user_export_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/11\_user\_export\_desktop.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/11_user_export_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/11_user_export_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{11\_user\_export\_mobile.html}}{11\_user\_export\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__11_user_export_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/11\_user\_export\_mobile.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/11_user_export_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/11_user_export_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{11\_user\_export\_tablet.html}}{11\_user\_export\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__11_user_export_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/11\_user\_export\_tablet.html} (93 lines, 4,700 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/11_user_export_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/11_user_export_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{12\_health\_probe\_desktop.html}}{12\_health\_probe\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__12_health_probe_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/12\_health\_probe\_desktop.html} (10 lines, 207 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/12_health_probe_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/12_health_probe_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{12\_health\_probe\_mobile.html}}{12\_health\_probe\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__12_health_probe_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/12\_health\_probe\_mobile.html} (10 lines, 207 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/12_health_probe_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/12_health_probe_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{12\_health\_probe\_tablet.html}}{12\_health\_probe\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__12_health_probe_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/12\_health\_probe\_tablet.html} (10 lines, 207 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/12_health_probe_tablet.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/12_health_probe_tablet.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{13\_diagnostics\_sabotage\_desktop.html}}{13\_diagnostics\_sabotage\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__13_diagnostics_sabotage_desktop.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/13\_diagnostics\_sabotage\_desktop.html} (83 lines, 4,088 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/13_diagnostics_sabotage_desktop.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/13_diagnostics_sabotage_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{13\_diagnostics\_sabotage\_mobile.html}}{13\_diagnostics\_sabotage\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__13_diagnostics_sabotage_mobile.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/13\_diagnostics\_sabotage\_mobile.html} (83 lines, 4,088 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/13_diagnostics_sabotage_mobile.html}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/13_diagnostics_sabotage_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{13\_diagnostics\_sabotage\_tablet.html}}{13\_diagnostics\_sabotage\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__13_diagnostics_sabotage_tablet.html}
 
 \textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/13\_diagnostics\_sabotage\_tablet.html} (83 lines, 4,088 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
-\VerbatimInput{../docs/specimens/screenshots/html/13_diagnostics_sabotage_tablet.html}
-
-\FloatBarrier
-\chapter{Continuous Integration Workflows}
-\label{appx:group-github}
-
-This chapter reproduces every repository file under \texttt{.github} (2 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
-
-\section{Annotated Source: \texorpdfstring{\cid{task\_ticket.md}}{task\_ticket.md}}
-\label{appx:github__ISSUE_TEMPLATE__task_ticket.md}
-
-\textbf{Role.} Repository Governance Template. This chapter typesets \srcpath{.github/ISSUE\_TEMPLATE/task\_ticket.md} (54 lines, 2,053 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../.github/ISSUE_TEMPLATE/task_ticket.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{PULL\_REQUEST\_TEMPLATE.md}}{PULL\_REQUEST\_TEMPLATE.md}}
-\label{appx:github__PULL_REQUEST_TEMPLATE.md}
-
-\textbf{Role.} Repository Governance Template. This chapter typesets \srcpath{.github/PULL\_REQUEST\_TEMPLATE.md} (67 lines, 2,932 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../.github/PULL_REQUEST_TEMPLATE.md}
+\VerbatimInput[formatcom=\ttfamily]{../docs/specimens/screenshots/html/13_diagnostics_sabotage_tablet.html}
 
 \FloatBarrier
 \chapter{Repository Root Files}
 \label{appx:group--root-}
 
-This chapter reproduces every repository file under \texttt{(root)} (11 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
+This chapter reproduces every repository file under \texttt{(root)} (7 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
 
 \section{Annotated Source: \texorpdfstring{\cid{.env.example}}{.env.example}}
 \label{appx:env.example}
@@ -2450,34 +1772,6 @@ This chapter reproduces every repository file under \texttt{(root)} (11 files), 
 \textbf{Role.} Repository Root Configuration / Documentation. This chapter typesets \srcpath{.markdownlint.yaml} (4 lines, 200 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{.markdownlint.yaml}}, label={appx:markdownlint.yaml-src}]{../.markdownlint.yaml}
-
-\section{Annotated Source: \texorpdfstring{\cid{AGENTS.md}}{AGENTS.md}}
-\label{appx:AGENTS.md}
-
-\textbf{Role.} Repository Root Configuration / Documentation. This chapter typesets \srcpath{AGENTS.md} (87 lines, 8,527 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../AGENTS.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{CLAUDE.md}}{CLAUDE.md}}
-\label{appx:CLAUDE.md}
-
-\textbf{Role.} Repository Root Configuration / Documentation. This chapter typesets \srcpath{CLAUDE.md} (11 lines, 730 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../CLAUDE.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{CONTRIBUTING.md}}{CONTRIBUTING.md}}
-\label{appx:CONTRIBUTING.md}
-
-\textbf{Role.} Repository Root Configuration / Documentation. This chapter typesets \srcpath{CONTRIBUTING.md} (124 lines, 6,661 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput[formatcom=\symfont]{../CONTRIBUTING.md}
-
-\section{Annotated Source: \texorpdfstring{\cid{README.md}}{README.md}}
-\label{appx:README.md}
-
-\textbf{Role.} Repository Root Configuration / Documentation. This chapter typesets \srcpath{README.md} (116 lines, 7,062 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\VerbatimInput{../README.md}
 
 \section{Annotated Source: \texorpdfstring{\cid{docker-compose.example.yaml}}{docker-compose.example.yaml}}
 \label{appx:docker-compose.example.yaml}

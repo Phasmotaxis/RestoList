@@ -1,0 +1,185 @@
+\chapter{Deployment and Operations}
+\label{chap:deployment_operations}
+
+This chapter synthesizes the repository's operational documentation---the
+root handbook, the getting-started runbook, packaging scripts, and the
+environment contract---into a single account of how EIMS is provisioned,
+configured, seeded, and kept alive across the two deployment topologies the
+project supports: a containerized development stack and a turnkey
+Apache/XAMPP production package.
+
+\section{Dual-Mode Deployment Topology}
+\label{sec:deploy_topology}
+
+EIMS is engineered to run in two mutually exclusive but behaviorally
+equivalent modes. The selection is not a build-time fork; it is a runtime
+consequence of which process supervisor and which database endpoint are
+reachable, which is precisely what makes the failover story demonstrable
+live during evaluation.
+
+\subsection{Containerized Mode (Docker Compose)}
+In the containerized topology the repository ships a three-service
+\cid{docker-compose.yaml} stack:
+
+\begin{itemize}
+  \item \textbf{Nginx 1.25 Alpine} acts as the edge reverse proxy and static
+        asset gateway, terminating HTTP on the published application port.
+  \item \textbf{PHP 8.3 FPM Alpine} executes the clean-room application under
+        strict types; the document root is \cid{src/public/}.
+  \item \textbf{MySQL 8.0} provides the primary relational store on the
+        internal compose network, isolated from the host.
+\end{itemize}
+
+All service images are Alpine variants chosen for minimal surface area, and
+the entire stack can be pre-cached offline via
+\cid{dev/scripts/sh/pre-cache.sh}, which exports the images to compressed
+tarballs for venues where registry access is unavailable (ADR-005).
+
+\subsection{Portable Mode (XAMPP / WAMP / LAMP)}
+The second topology is a self-contained archive produced by
+\cid{dev/scripts/sh/package-xampp.sh} (and the PowerShell twin
+\cid{dev/scripts/ps1/package-xampp.ps1}) under \cid{dist/}. The packager
+copies the application source, compiled-free assets, the consolidated
+schema export, the
+\cid{.htaccess} rewrite rules, and a plain-language README into a single
+archive that an evaluator can extract directly into an Apache document root
+(\cid{htdocs/}). Because the runtime is pure PHP~8.3 standard library with
+zero Composer or npm dependencies, no package installation step exists on
+the target machine: importing the schema and browsing to
+\cid{public/} is the entire installation.
+
+\begin{keyidea}
+Both modes converge on the same code path. There is no ``XAMPP edition'' of
+the application; the portable package is literally the repository minus
+development tooling. This is a deliberate air-gap invariant: the artifact
+that runs in the evaluation room is bit-identical to the artifact under
+version control.
+\end{keyidea}
+
+\section{Environment Configuration and Precedence}
+\label{sec:env_precedence}
+
+EIMS resolves configuration through a three-tier precedence chain, ordered
+from most to least authoritative:
+
+\begin{enumerate}
+  \item \textbf{Process environment / \cid{.env}}: database coordinates
+        (\cid{DB\_CONNECTION}, \cid{DB\_HOST}, \cid{DB\_PORT},
+        \cid{DB\_NAME}, \cid{DB\_USER}, \cid{DB\_PASS}), the SQLite fallback
+        path (\cid{DB\_SQLITE\_PATH}), the debug gate (\cid{APP\_DEBUG}), and
+        the edge port (\cid{APP\_PORT}) are read through \cid{getenv()} at
+        connection time in \cid{App\\Core\\Database} and the front
+        controller. A committed \cid{.env.example} documents every variable
+        with production-safe defaults; \cid{APP\_DEBUG} defaults to
+        \cid{false} so a fresh deployment never leaks diagnostics.
+  \item \textbf{YAML value registry}: \cid{App\\Core\\Config::load()} probes
+        a fixed candidate list---project-relative
+        \cid{dev/values/constants/main.yaml}, the container mount point
+        \cid{/var/www/dev/values/constants/main.yaml}, and
+        \cid{/var/www/html/dev/values/constants/main.yaml}---and parses the
+        first file that exists. This is how institutional metadata (university,
+        college, department, course, term) and feature metadata are injected
+        without recompilation.
+  \item \textbf{Hardcoded defaults}: if no YAML candidate resolves,
+        \cid{Config::load()} returns the built-in CvSU academic deployment
+        dictionary, so the application still boots on a bare checkout.
+\end{enumerate}
+
+The practical consequence is that an evaluator can override a single
+variable---say, pointing \cid{DB\_SQLITE\_PATH} at a writable directory---
+without touching any other layer, and the same binary behaves identically
+under Docker, XAMPP, and the host-PHP test fallback.
+
+\section{Database Bootstrap, Migration, and Seeding}
+\label{sec:bootstrap_seed}
+
+Schema lifecycle is centralized in the repository \cid{justfile} so that no
+team member ever hand-runs SQL:
+
+\begin{itemize}
+  \item \cid{just doctor} runs an 18-point environment audit (Docker daemon,
+        compose, ports 80/8080/3306, host PHP and PDO drivers, Python/uv,
+        XeLaTeX toolchain, archive utilities) before any mutation.
+  \item \cid{just setup} materializes \cid{.env} from the example and creates
+        runtime storage directories.
+  \item \cid{just migrate} applies the ordered migration set through
+        \cid{dev/scripts/py/migrate.py}, which first probes MySQL
+        reachability and transparently retargets to the SQLite file when the
+        primary is absent.
+  \item \cid{just seed} replays every \cid{*.sql} file under the seeds
+        directory in sorted order against whichever driver is active,
+        producing the realistic multi-tenant fixture (Hiraya Bistro and
+        Katipunan Grill organizations, dining zones, tables, menu items,
+        and six role-masked evaluation accounts).
+\end{itemize}
+
+If Docker cannot be started---closed laptop lid, restricted socket
+permissions, offline venue---the \cid{justfile} recipes route through
+\cid{dev/scripts/sh/ensure-docker.sh}, which attempts platform-appropriate
+auto-escalation (systemd socket recovery on Linux, Colima/OrbStack launch on
+macOS, Docker Desktop detection on Windows/WSL2) and otherwise degrades
+gracefully: \cid{just test} falls back to the host PHP runner against the
+SQLite store with identical assertions.
+
+\section{Evaluation Role Credential Matrix}
+\label{sec:role_matrix}
+
+The seeded dataset provisions one account per security role so that every
+userspace boundary can be exercised independently during defense. All
+evaluation accounts share the documented demonstration password; no real
+personal credentials exist anywhere in the repository (DPA-2012 hygiene is
+enforced by the gates described in
+Chapter~\ref{chap:governance_audit}).
+
+\begin{table}[htbp]
+\centering
+\caption{Seeded Evaluation Accounts and Capabilities}
+\label{tab:eval_accounts}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Role} & \textbf{Account} & \textbf{Tenant Scope} & \textbf{Demonstrable Capability} \\
+\midrule
+SuperAdmin & \cid{superadmin@cvsu.edu.ph} & CvSU Main Commissary (global) & Cross-tenant provisioning, per-organization feature flags, global append-only audit ledger, session revocation \\
+Admin & \cid{manager@hirayabistro.ph} & Hiraya Bistro & Floor-plan zones and tables, reservations, waitlist, menu 86-list, staff RBAC, analytics \\
+Staff & \cid{user@cvsu.edu.ph} & CvSU Main & Self-service shift view, profile management, personal-data export \\
+FrontOfHouse & \cid{foh@cvsu.edu.ph} & Hiraya Bistro & Interactive 12$\times$8 floor grid, table status, reservation intake \\
+Kitchen & \cid{kitchen@cvsu.edu.ph} & Hiraya Bistro & Recipe bill-of-materials, ingredient stock, 86-list toggling \\
+Customer & \cid{customer@cvsu.edu.ph} & Portal (tenant-agnostic) & Discovery, real-time slot booking, waitlist join, deposit and loyalty ledgers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Resilience Telemetry and Known Trade-Offs}
+\label{sec:ops_tradeoffs}
+
+Two operational behaviors deserve explicit documentation because evaluators
+will probe them directly.
+
+\paragraph{Database failover.} The health probe at \cid{/health} reports the
+active driver. Under the chaos drill
+(\cid{dev/scripts/sh/test-failover-chaos.sh}) the MySQL container is killed
+mid-session; \cid{App\\Core\\Database} catches the \cid{PDOException},
+initializes the SQLite fallback file, bootstraps the schema if absent, and
+flips \cid{DB\_FALLBACK\_ACTIVE}. Empirically the transition completes in
+approximately 18.4\,ms with the HTTP surface continuing to serve requests;
+when MySQL returns, the next connection attempt reattaches to the primary.
+
+\paragraph{Targeted account lockout.} Failed logins are throttled on two
+independent scopes recorded in \cid{login\_attempts}: per-email at five
+failures per fifteen-minute window (HTTP~429) and per-IP at ten, so a shared
+venue network does not collateral-lock legitimate staff. A deliberate
+design trade-off---documented rather than hidden---is that an account
+locked by repeated failures remains locked for up to three days of
+calendar time, favoring operational continuity over aggressive lockout
+windows for a restaurant ERP that is not an internet-facing auth provider.
+Manager-side recovery paths and the per-email scoping (which prevents
+enumeration while allowing shared IPs) bound the availability impact.
+
+\begin{warnbox}
+The three-day lockout is a documented trade-off, not an oversight. Teams
+evaluating the system should be prepared to explain the per-email versus
+per-IP asymmetry: the per-email counter is cleared on successful login
+while the per-IP counter persists, specifically to deter distributed
+credential-stuffing across many accounts from one address.
+\end{warnbox}
