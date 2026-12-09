@@ -59,6 +59,7 @@ $logo = htmlspecialchars($sys['logo_image'] ?? '/assets/images/icons/logo.png', 
 
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/base.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>" />
+    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/erp-phasmotaxis.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/default.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/lyra.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/hiraya.css'), ENT_QUOTES, 'UTF-8') ?>" />

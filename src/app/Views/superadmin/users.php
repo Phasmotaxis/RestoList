@@ -1,17 +1,19 @@
 <?php
+
+declare(strict_types=1);
 $title = 'Global User Directory - SuperAdmin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 ?>
-<section class="hero-banner">
-    <h1>Global User Directory</h1>
-    <p class="subtitle">Cross-tenant visibility across all organization administrators and users</p>
-    <div class="action-group">
+<div class="erp-page-head">
+    <div><h1>Global User Directory</h1>
+    <p class="erp-page-sub">Cross-tenant visibility across all organization administrators and users</p></div>
+    <div class="erp-page-actions">
         <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
-</section>
+</div>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Search &amp; Filter</h3>
         <span class="pill-badge status-pill--info">Directory Tools</span>
     </div>
@@ -50,16 +52,16 @@ require_once __DIR__ . '/../layouts/header.php';
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <?php if (empty($users)): ?>
         <div class="empty-state">No users match the current search or filter.</div>
     <?php else: ?>
-    <div class="card-header">
+    <div class="panel-head">
         <h3>Accounts</h3>
         <span class="pill-badge status-pill--accent"><?= count($users) ?> shown</span>
     </div>
-    <div class="table-wrapper">
-        <table class="data-table">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>User ID</th>
@@ -92,5 +94,5 @@ require_once __DIR__ . '/../layouts/header.php';
     <?php endif; ?>
 </section>
 <?php
-require_once __DIR__ . '/../layouts/footer.php';
+require_once __DIR__ . '/../layouts/erp-footer.php';
 ?>

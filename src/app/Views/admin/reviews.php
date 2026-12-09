@@ -1,25 +1,25 @@
 <?php
+
+declare(strict_types=1);
 use App\Core\Session;
 
 $title = $title ?? 'Review Moderation - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $reviews = $reviews ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Review Moderation &amp; Feedback</h1>
-            <p class="subtitle">Moderation queue for verified guest reviews and official responses</p>
+            <p class="erp-page-sub">Moderation queue for verified guest reviews and official responses</p>
         </div>
-        <a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Feedback Queue</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Date</th>
@@ -59,9 +59,9 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8') ?>/reviews/<?= htmlspecialchars((string)$rev['id'], ENT_QUOTES, 'UTF-8') ?>/reject" class="inline-form">
+                                <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8')?>/reviews/<?= htmlspecialchars((string)$rev['id'], ENT_QUOTES, 'UTF-8') ?>/reject" class="inline-form" data-confirm="Purge this review?">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" onclick="return confirm('Purge this review?');">Reject</button>
+                                    <button type="submit" class="btn-danger-sm" >Reject</button>
                                 </form>
                             </td>
                         </tr>
@@ -71,4 +71,4 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

@@ -7,14 +7,15 @@ use App\Core\Session;
 $title = 'User Workspace - EIMS';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-<section class="hero-banner">
-    <h1>Welcome, <?= htmlspecialchars(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></h1>
-    <p class="subtitle">Organization: <strong><?= htmlspecialchars($user['tenant_name'] ?? 'Assigned Tenant', ENT_QUOTES, 'UTF-8') ?></strong> &bull; Email: <?= htmlspecialchars($user['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
-    <p>Book tables, manage your reservations, and review your data privacy controls in one place.</p>
-</section>
+<div class="erp-page-head">
+    <div>
+        <h1>Welcome, <?= htmlspecialchars(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></h1>
+        <p class="erp-page-sub">Organization: <strong><?= htmlspecialchars($user['tenant_name'] ?? 'Assigned Tenant', ENT_QUOTES, 'UTF-8') ?></strong> &bull; Email: <?= htmlspecialchars($user['email'] ?? '', ENT_QUOTES, 'UTF-8') ?> &middot; Book tables, manage your reservations, and review your data privacy controls in one place.</p>
+    </div>
+</div>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Account &amp; Privacy Operations (RA 10173)</h3>
         <span class="pill-badge status-pill--info">Data Privacy</span>
     </div>
@@ -29,16 +30,16 @@ require_once __DIR__ . '/../layouts/header.php';
     </div>
 </section>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Your Recent Activity Log</h3>
         <span class="pill-badge status-pill--accent">Audit Trail</span>
     </div>
     <?php if (empty($activities)): ?>
-        <p class="subtitle">No recent user activity recorded.</p>
+        <p class="erp-page-sub">No recent user activity recorded.</p>
     <?php else: ?>
-        <div class="table-wrapper">
-            <table class="data-table">
+        <div class="tablewrap">
+            <table class="erp-table">
                 <thead>
                     <tr>
                         <th>Action</th>

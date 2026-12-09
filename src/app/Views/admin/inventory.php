@@ -5,7 +5,7 @@ use App\Core\Request;
 use App\Core\Session;
 
 $title = $title ?? 'Inventory - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $errors = $errors ?? [];
 $ingredients = $ingredients ?? $data ?? [];
 $lowStock = $lowStock ?? [];
@@ -22,17 +22,15 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     return '<a href="' . htmlspecialchars($basePath . '?' . $qs, ENT_QUOTES, 'UTF-8') . '">' . $label . $arrow . '</a>';
 };
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Inventory Management</h1>
-            <p class="subtitle">Ingredients, stock on hand, and reorder alerts</p>
+            <p class="erp-page-sub">Ingredients, stock on hand, and reorder alerts</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Add Ingredient</h3>
     <form method="POST" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
         <?= Session::csrfField() ?>
@@ -58,7 +56,7 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Filter Ingredients</h3>
     <form method="GET" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
         <div>
@@ -78,10 +76,10 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Low Stock Alerts</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Ingredient</th>
@@ -108,10 +106,10 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     </div>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Ingredients</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th><?= $sortLink('name', 'Name') ?></th>
@@ -142,9 +140,9 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
                                 </form>
                             </td>
                             <td>
-                                <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode($ingId) . '/delete', ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode($ingId) . '/delete', ENT_QUOTES, 'UTF-8') ?>" data-confirm="Archive this ingredient?" class="inline-form">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" onclick="return confirm('Archive this ingredient?');">Archive</button>
+                                    <button type="submit" class="btn-danger-sm" >Archive</button>
                                 </form>
                             </td>
                         </tr>
@@ -154,4 +152,4 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

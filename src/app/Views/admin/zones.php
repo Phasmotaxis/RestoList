@@ -5,22 +5,20 @@ use App\Core\Session;
 use App\Core\Request;
 
 $title = $title ?? 'Dining Zones - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $errors = $errors ?? [];
 $zones = $zones ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Dining Zones Management</h1>
-            <p class="subtitle">Configure restaurant floor zones and capacities</p>
+            <p class="erp-page-sub">Configure restaurant floor zones and capacities</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Add New Dining Zone</h3>
     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/zones'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
         <?= Session::csrfField() ?>
@@ -38,10 +36,10 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Existing Dining Zones</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Zone Name</th>
@@ -64,9 +62,9 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
                             <td><?= (int)($zone['total_capacity'] ?? $zone['capacity']) ?> seats</td>
                             <td><?= htmlspecialchars(substr((string)$zone['created_at'], 0, 10), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
-                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/zones/' . urlencode((string)$zone['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/zones/' . urlencode((string)$zone['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Archive this zone?" class="inline-form">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" onclick="return confirm('Archive this zone?');">Delete</button>
+                                    <button type="submit" class="btn-danger-sm" >Delete</button>
                                 </form>
                             </td>
                         </tr>
@@ -76,4 +74,4 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

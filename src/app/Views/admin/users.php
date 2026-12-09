@@ -1,23 +1,23 @@
 <?php
+
+declare(strict_types=1);
 use App\Core\Session;
 
 $title = 'Tenant Users - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $errors = $errors ?? [];
 $old = $old ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Tenant User Management</h1>
-            <p class="subtitle">Scoped user provisioning and roster for your organization</p>
+            <p class="erp-page-sub">Scoped user provisioning and roster for your organization</p>
         </div>
-        <a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Provision User Within Tenant</h3>
     <?php if (isset($errors['_form'])): ?>
         <div class="alert-error" role="alert"><?= $e('_form') ?></div>
@@ -58,7 +58,7 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Tenant User Roster</h3>
     <form method="GET" action="/admin/users" class="form-grid-admin" role="search">
         <div>
@@ -94,10 +94,10 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
     </form>
 
     <?php if (empty($users)): ?>
-        <p class="subtitle">No users match the current search or filter.</p>
+        <p class="erp-page-sub">No users match the current search or filter.</p>
     <?php else: ?>
-    <div class="table-wrapper">
-        <table class="data-table">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>User ID</th>
@@ -129,5 +129,5 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
     <?php endif; ?>
 </section>
 <?php
-require_once __DIR__ . '/../layouts/footer.php';
+require_once __DIR__ . '/../layouts/erp-footer.php';
 ?>

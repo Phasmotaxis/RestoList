@@ -1,22 +1,24 @@
 <?php
+
+declare(strict_types=1);
 use App\Core\Session;
 
 $title = 'Tenant Organizations - SuperAdmin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $errors = $errors ?? [];
 $old = $old ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="hero-banner">
-    <h1>Tenant Organizations</h1>
-    <p class="subtitle">Global multi-tenant provisioning and quota management</p>
-    <div class="action-group">
+<div class="erp-page-head">
+    <div><h1>Tenant Organizations</h1>
+    <p class="erp-page-sub">Global multi-tenant provisioning and quota management</p></div>
+    <div class="erp-page-actions">
         <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
-</section>
+</div>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Provision New Tenant Organization</h3>
         <span class="pill-badge status-pill--accent">Onboarding</span>
     </div>
@@ -38,13 +40,13 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
     </form>
 </section>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Existing Tenant Organizations</h3>
         <span class="pill-badge status-pill--info">Directory</span>
     </div>
-    <div class="table-wrapper">
-        <table class="data-table">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Tenant ID</th>
@@ -77,5 +79,5 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
     </div>
 </section>
 <?php
-require_once __DIR__ . '/../layouts/footer.php';
+require_once __DIR__ . '/../layouts/erp-footer.php';
 ?>

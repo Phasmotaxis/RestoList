@@ -5,7 +5,7 @@ use App\Core\Session;
 use App\Core\Request;
 
 $title = $title ?? 'Waitlist & Walk-ins - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $entries = $entries ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
 
@@ -14,17 +14,15 @@ $currentStatus = htmlspecialchars((string)($_GET['status'] ?? ''), ENT_QUOTES, '
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'position'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Waitlist &amp; Walk-in Queue</h1>
-            <p class="subtitle">Live queue management with automatic backfill on table release</p>
+            <p class="erp-page-sub">Live queue management with automatic backfill on table release</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Add Party to Waitlist</h3>
     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
         <?= Session::csrfField() ?>
@@ -42,7 +40,7 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Filter & Search Waitlist Queue</h3>
     <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
         <div>
@@ -80,10 +78,10 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Active Queue</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Position</th>
@@ -125,9 +123,9 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                                         <button type="submit" class="btn-sm">Notify</button>
                                     </form>
                                 <?php endif; ?>
-                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/waitlist/' . urlencode((string)$entry['id']) . '/remove'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/waitlist/' . urlencode((string)$entry['id']) . '/remove'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Remove party from waitlist?" class="inline-form">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" onclick="return confirm('Remove party from waitlist?');">Remove</button>
+                                    <button type="submit" class="btn-danger-sm" >Remove</button>
                                 </form>
                             </td>
                         </tr>
@@ -137,4 +135,4 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>
