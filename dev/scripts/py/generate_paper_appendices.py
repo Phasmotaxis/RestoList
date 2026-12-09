@@ -282,14 +282,24 @@ SYMBOLA_CODEPOINTS = {
     0x2705, 0x2717, 0x2718, 0x26A0, 0x23F3, 0x2B50, 0x276F, 0x270B,
     0x20B1, 0xFE0F, 0x1F44D, 0x1F3AF, 0x1F680, 0x1F449, 0x1F517,
 }
+# Glyphs absent from Fira Code that must still render inside \lstinputlisting
+# bodies. They get \newunicodechar fallbacks (for \VerbatimInput files) AND
+# literate replacements in the dcitcode style, but they deliberately do NOT
+# feed needs_symbola(): routing entity-dense HTML specimens to fvextra
+# \VerbatimInput overflows the right margin.
+SYMBOLA_LISTINGS_CODEPOINTS = {
+    0x2263, 0x25C8, 0x2605, 0x2606, 0x2668, 0x2696, 0x26BF, 0x26DF, 0x270E,
+}
 SYMBOLA_RANGES = [(0x1F000, 0x1FAFF)]
 
 
 def needs_symbola(text: str) -> bool:
+    # Only astral-plane emoji force \VerbatimInput: every SYMBOLA_CODEPOINTS
+    # glyph already has a literate replacement in the dcitcode listings style,
+    # and listings breaks long lines far more reliably than fvextra on
+    # attribute/string-dense sources.
     for ch in text:
         o = ord(ch)
-        if o in SYMBOLA_CODEPOINTS:
-            return True
         if any(lo <= o <= hi for lo, hi in SYMBOLA_RANGES):
             return True
     return False
@@ -549,8 +559,10 @@ def collect_symbol_chars(files: list[tuple[Path, str]]) -> list[str]:
             continue
         for ch in text:
             o = ord(ch)
-            if o in SYMBOLA_CODEPOINTS or any(
-                lo <= o <= hi for lo, hi in SYMBOLA_RANGES
+            if (
+                o in SYMBOLA_CODEPOINTS
+                or o in SYMBOLA_LISTINGS_CODEPOINTS
+                or any(lo <= o <= hi for lo, hi in SYMBOLA_RANGES)
             ):
                 seen.add(ch)
     return sorted(seen)
