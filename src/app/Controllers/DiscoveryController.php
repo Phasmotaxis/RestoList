@@ -45,9 +45,10 @@ class DiscoveryController
     public function index(Request $request, Response $response): void
     {
         $pdo = Database::getConnection();
-        $q = trim((string) ($request->getParam('q') ?? ''));
-        $cuisine = trim((string) ($request->getParam('cuisine') ?? ''));
-        $dietary = trim((string) ($request->getParam('dietary') ?? ''));
+        // Request layer entity-encodes input; decode once here so filters match stored values.
+        $q = html_entity_decode(trim((string) ($request->getParam('q') ?? '')), ENT_QUOTES, 'UTF-8');
+        $cuisine = html_entity_decode(trim((string) ($request->getParam('cuisine') ?? '')), ENT_QUOTES, 'UTF-8');
+        $dietary = html_entity_decode(trim((string) ($request->getParam('dietary') ?? '')), ENT_QUOTES, 'UTF-8');
         $date = trim((string) ($request->getParam('date') ?? ''));
         $partySize = (int) ($request->getParam('party_size') ?? 0);
         $page = max(1, (int) ($request->getParam('page') ?? 1));
@@ -119,15 +120,8 @@ class DiscoveryController
                 }
             }
 
-            // Derive cuisine tag dynamically with intelligent fallback
-            $cuisineName = !empty($rest['cuisine']) ? (string)$rest['cuisine'] : (!empty($rest['cuisine_type']) ? (string)$rest['cuisine_type'] : 'Contemporary');
-            if ($cuisineName === 'Contemporary') {
-                if (str_contains($rest['name'], 'Pizza') || str_contains($rest['name'], 'Italian')) {
-                    $cuisineName = 'Italian';
-                } elseif (str_contains($rest['name'], 'Bistro') || str_contains($rest['name'], 'Cafe')) {
-                    $cuisineName = 'Cafe';
-                }
-            }
+            // Derive cuisine tag from name/subdomain keywords
+            $cuisineName = self::deriveCuisine((string) $rest['name'], (string) ($rest['subdomain'] ?? ''));
 
             // Availability check if date and party_size specified
             $hasAvailability = true;
@@ -294,5 +288,25 @@ class DiscoveryController
         }
 
         return true;
+    }
+
+    /**
+     * Derive a display cuisine tag from restaurant name/subdomain keywords.
+     */
+    private static function deriveCuisine(string $name, string $subdomain): string
+    {
+        $hay = strtolower($name . ' ' . $subdomain);
+        return match (true) {
+            str_contains($hay, 'inasal'), str_contains($hay, 'kokoks') => 'Inasal',
+            str_contains($hay, 'lechon'), str_contains($hay, 'kripy') => 'Lechon',
+            str_contains($hay, 'pandesal'), str_contains($hay, 'kape'), str_contains($hay, 'coffee') => 'Pandesal & Kape',
+            str_contains($hay, 'wing') => 'Chicken Wings',
+            str_contains($hay, 'samgyup'), str_contains($hay, 'bulgogi'), str_contains($hay, 'grill') => 'Grilled',
+            str_contains($hay, 'adobo'), str_contains($hay, 'sinigang'), str_contains($hay, 'kare'),
+            str_contains($hay, 'lutong'), str_contains($hay, 'dostres'), str_contains($hay, 'dos-tres') => 'Lutong Ulam',
+            str_contains($hay, 'pizza'), str_contains($hay, 'italian') => 'Italian',
+            str_contains($hay, 'bistro'), str_contains($hay, 'cafe') => 'Cafe',
+            default => 'Filipino',
+        };
     }
 }

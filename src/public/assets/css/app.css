@@ -1968,6 +1968,8 @@
 
 @media (max-width: 480px) {
     .ref-book { display: none; }
+    /* .container padding shrinks to 0.75rem here; match the bleed margins. */
+    .reference-page { margin-left: -0.75rem; margin-right: -0.75rem; }
 }
 
 /* ---- Footer links, brand mark, header controls ------------------------ */

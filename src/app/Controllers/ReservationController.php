@@ -280,6 +280,33 @@ class ReservationController
         $startAt = $startDt->format('Y-m-d H:i:s');
         $endAt = $endDt->format('Y-m-d H:i:s');
 
+        // Verify requested tables belong to this org and can seat the party.
+        $requestedIds = array_values(array_unique(array_map('strval', $tableIds)));
+        $placeholders = implode(',', array_fill(0, count($requestedIds), '?'));
+        $tblStmt = Database::getConnection()->prepare(
+            "SELECT id, capacity FROM dining_tables WHERE org_id = ? AND archived_at IS NULL AND id IN ({$placeholders})"
+        );
+        $tblStmt->execute(array_merge([$orgId], $requestedIds));
+        $validTables = $tblStmt->fetchAll();
+
+        if (count($validTables) !== count($requestedIds)) {
+            $response->json([
+                'error' => 'Validation failed',
+                'fields' => ['table_ids' => 'One or more tables do not belong to this organization'],
+            ], 422);
+            return;
+        }
+        foreach ($validTables as $tbl) {
+            if ((int) $tbl['capacity'] < $partySize) {
+                $response->json([
+                    'error' => 'Validation failed',
+                    'fields' => ['table_ids' => 'Selected table capacity is smaller than party size'],
+                ], 422);
+                return;
+            }
+        }
+        $tableIds = array_column($validTables, 'id');
+
         try {
             $resId = TableAllocator::allocateReservation(
                 $orgId,
