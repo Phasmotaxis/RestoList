@@ -1,145 +1,168 @@
 <?php
+declare(strict_types=1);
+
 $title = $title ?? 'Restaurant Details - Customer Portal';
+
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/header.php';
+
+use App\Core\Request;
+
+$rid = (string) ($restaurantData['id'] ?? '');
+$rName = (string) ($restaurantData['name'] ?? 'Restaurant Details');
+$cover = eims_restaurant_cover($restaurantData);
+$detailUrl = Request::url('/discover/' . urlencode($rid));
+$menuUrl = Request::url('/discover/' . urlencode($rid) . '/menu');
+$waitlistUrl = Request::url('/waitlist/' . urlencode($rid) . '/join');
+$menuItems = is_array($restaurantData['menu_preview'] ?? null) ? $restaurantData['menu_preview'] : [];
+$reviews = is_array($restaurantData['reviews'] ?? null) ? $restaurantData['reviews'] : [];
+
+$bookingRestaurantId = $rid;
+$bookingRestaurantName = $rName;
+$bookingPrefill = ['party_size' => 2];
+
+$pricePhp = static function (int $centavos): string {
+    return '₱' . number_format($centavos / 100.0, 2);
+};
 ?>
-<section class="hero-banner">
-    <h1><?= htmlspecialchars($restaurantData['name'] ?? 'Restaurant Details', ENT_QUOTES, 'UTF-8') ?></h1>
-    <p class="subtitle"><?= htmlspecialchars($restaurantData['location'] ?? '', ENT_QUOTES, 'UTF-8') ?> &bull; Phone: <?= htmlspecialchars($restaurantData['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
-    <div class="tags-group">
-        <span class="pill-badge status-pill--accent"><?= htmlspecialchars($restaurantData['cuisine'] ?? 'Contemporary', ENT_QUOTES, 'UTF-8') ?></span>
-        <span class="pill-badge status-pill--info"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733; (<?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews)</span>
-    </div>
-    <div class="action-group">
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/bookings/new?restaurant_id=' . urlencode($restaurantData['id'])), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Book a Table &rarr;</a>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/waitlist/' . urlencode($restaurantData['id']) . '/join'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Join Live Waitlist</a>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Discovery</a>
-    </div>
-</section>
-
-<div class="grid-stats">
-    <div class="stat-card">
-        <span class="stat-label">Operating Hours</span>
-        <span class="stat-number"><?= htmlspecialchars($restaurantData['operating_hours'] ?? '11:00 - 22:00 UTC', ENT_QUOTES, 'UTF-8') ?></span>
-    </div>
-    <div class="stat-card">
-        <span class="stat-label">Parking Facilities</span>
-        <span class="stat-number"><?= htmlspecialchars($restaurantData['parking'] ?? 'Available on-site', ENT_QUOTES, 'UTF-8') ?></span>
-    </div>
-    <div class="stat-card">
-        <span class="stat-label">Diner Rating</span>
-        <span class="stat-number stat-value-accent"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733;</span>
-        <span class="subtitle"><?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews</span>
-    </div>
-</div>
-
-<section class="card">
-    <div class="card-header">
-        <h3>Live Menu</h3>
-        <span class="pill-badge status-pill--success">Real-time Inventory</span>
-    </div>
-    <p class="subtitle">Real-time menu synchronized with kitchen inventory. Items 86'd by kitchen staff are labeled unavailable.</p>
-
-    <?php if (empty($restaurantData['menu_preview'])): ?>
-        <p class="subtitle">No menu items listed yet.</p>
-    <?php else: ?>
-        <div class="table-container">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Description</th>
-                        <th>Dietary / Allergens</th>
-                        <th>Price</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($restaurantData['menu_preview'] as $item): ?>
-                        <tr>
-                            <td><strong><?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= htmlspecialchars($item['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                            <td>
-                                <?php if (!empty($item['dietary_tags'])): ?>
-                                    <span class="pill-badge status-pill--info"><?= htmlspecialchars($item['dietary_tags'], ENT_QUOTES, 'UTF-8') ?></span>
-                                <?php endif; ?>
-                                <?php if (!empty($item['allergen_tags'])): ?>
-                                    <span class="pill-badge status-pill--error"><?= htmlspecialchars($item['allergen_tags'], ENT_QUOTES, 'UTF-8') ?></span>
-                                <?php endif; ?>
-                            </td>
-                            <td>$<?= number_format(((int) $item['price_centavos']) / 100.0, 2) ?></td>
-                            <td>
-                                <?php if ((int) $item['is_available'] === 1): ?>
-                                    <span class="pill-badge status-pill--success">Available</span>
-                                <?php else: ?>
-                                    <span class="pill-badge status-pill--error">86'd (Sold Out)</span>
-                                <?php endif; ?>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+<div class="reference-page">
+<section class="ref-discover">
+    <div class="ref-section-head">
+        <div>
+            <div class="ref-kicker dark"><?= htmlspecialchars((string) ($restaurantData['cuisine'] ?? 'Filipino'), ENT_QUOTES, 'UTF-8') ?> &middot; <?= htmlspecialchars((string) ($restaurantData['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?></div>
+            <h2><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></h2>
+            <p>
+                &#9733; <?= htmlspecialchars(number_format((float) ($restaurantData['average_rating'] ?? 0.0), 1), ENT_QUOTES, 'UTF-8') ?>
+                (<?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews)
+                &middot; <?= htmlspecialchars((string) ($restaurantData['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+            </p>
         </div>
-    <?php endif; ?>
-</section>
-
-<section class="card">
-    <div class="card-header">
-        <h3>Diner Reviews</h3>
-        <span class="rating-bar"><?= number_format($restaurantData['average_rating'] ?? 0.0, 1) ?> &#9733; average</span>
+        <div class="ref-filters">
+            <a class="ref-filter" href="#reserve">Reserve a table &#8599;</a>
+            <a class="ref-filter" href="<?= htmlspecialchars($waitlistUrl, ENT_QUOTES, 'UTF-8') ?>">Join waitlist</a>
+            <a class="ref-filter" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">&larr; All restaurants</a>
+        </div>
     </div>
-    <?php if (empty($restaurantData['reviews'])): ?>
-        <p class="subtitle">No reviews submitted yet. Be the first to leave a review after your meal!</p>
-    <?php else: ?>
-        <div class="reviews-list">
-            <?php foreach ($restaurantData['reviews'] as $rev): ?>
-                <article class="card card-review">
-                    <div class="review-header">
-                        <strong><?= htmlspecialchars($rev['first_name'] ?? 'Verified Diner', ENT_QUOTES, 'UTF-8') ?></strong>
-                        <span class="pill-badge status-pill--info"><?= (int) $rev['rating'] ?> / 5 &#9733;</span>
-                        <span class="subtitle"><?= htmlspecialchars($rev['created_at'], ENT_QUOTES, 'UTF-8') ?></span>
-                    </div>
-                    <p><?= htmlspecialchars($rev['comment'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
-                    <?php if (!empty($rev['restaurant_response'])): ?>
-                        <div class="restaurant-response">
-                            <strong>Response from Management:</strong>
-                            <p><?= htmlspecialchars($rev['restaurant_response'], ENT_QUOTES, 'UTF-8') ?></p>
+
+    <div class="restaurant restaurant-hero-card">
+        <div class="foodcover restaurant-hero-cover">
+            <img src="<?= htmlspecialchars($cover, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?> cover">
+        </div>
+        <div class="restaurant-body">
+            <div class="meta">
+                <span>&#128222; <?= htmlspecialchars((string) ($restaurantData['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                <span>&#128663; <?= htmlspecialchars((string) ($restaurantData['parking'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                <span>&#127860; <?= htmlspecialchars((string) ($restaurantData['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+            </div>
+        </div>
+    </div>
+
+    <section class="card u-mt-15" id="menu">
+        <div class="card-header">
+            <h3>Digital Menu</h3>
+            <span class="pill-badge status-pill--success">Live 86-list sync</span>
+        </div>
+        <p class="subtitle">Real-time menu synchronized with kitchen inventory. Items marked 86 are sold out right now.</p>
+
+        <div class="digital-menu-list" id="digital-menu-list" data-menu-url="<?= htmlspecialchars($menuUrl, ENT_QUOTES, 'UTF-8') ?>">
+            <?php if (empty($menuItems)): ?>
+                <p class="subtitle">No menu items listed yet.</p>
+            <?php else: ?>
+                <?php foreach ($menuItems as $index => $item): ?>
+                    <article class="digital-menu-item">
+                        <div class="digital-menu-number"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></div>
+                        <div class="digital-menu-copy">
+                            <h4><?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?></h4>
+                            <?php if (!empty($item['description'])): ?>
+                                <p><?= htmlspecialchars((string) $item['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
+                            <?php
+                            $dietary = $item['dietary_tags'] ?? '';
+                            $allergens = $item['allergen_tags'] ?? '';
+                            if (is_array($dietary)) { $dietary = implode(', ', $dietary); }
+                            if (is_array($allergens)) { $allergens = implode(', ', $allergens); }
+                            ?>
+                            <?php if ($dietary !== '' || $allergens !== ''): ?>
+                                <span class="menu-availability"><?= htmlspecialchars(trim((string) $dietary . ($allergens !== '' ? ' · contains ' . $allergens : '')), ENT_QUOTES, 'UTF-8') ?></span>
+                            <?php endif; ?>
+                            <span class="menu-availability">&#9679; Available</span>
                         </div>
-                    <?php endif; ?>
-                </article>
-            <?php endforeach; ?>
+                        <strong class="digital-menu-price"><?= $pricePhp((int) $item['price_centavos']) ?></strong>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
-    <?php endif; ?>
+        <p class="availability-note" id="menu-sync-note" hidden></p>
+    </section>
 
-    <hr>
+    <section class="card u-mt-15" id="reserve">
+        <div class="card-header">
+            <h3>Reserve your table</h3>
+            <span class="pill-badge status-pill--accent">Instant confirmation</span>
+        </div>
+        <p class="subtitle">Pick a date and party size — live 15-minute slot availability is checked against the floor plan before you confirm.</p>
+        <?php require __DIR__ . '/../partials/booking_form.php'; ?>
+    </section>
 
-    <h4>Leave a Review</h4>
-    <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="review-form">
-        <?= \App\Core\Session::csrfField() ?>
-        <input type="hidden" name="org_id" value="<?= htmlspecialchars($restaurantData['id'], ENT_QUOTES, 'UTF-8') ?>">
-        <div class="grid-form">
-            <div class="form-group">
-                <label for="rev-email" class="form-label">Your Email (required)</label>
-                <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
-            </div>
-            <div class="form-group">
-                <label for="rev-rating" class="form-label">Rating</label>
-                <select id="rev-rating" name="rating" required class="form-control">
-                    <option value="5">5 - Exceptional</option>
-                    <option value="4">4 - Very Good</option>
-                    <option value="3">3 - Satisfactory</option>
-                    <option value="2">2 - Fair</option>
-                    <option value="1">1 - Poor</option>
-                </select>
-            </div>
+    <section class="card u-mt-15" id="reviews">
+        <div class="card-header">
+            <h3>Guest Reviews</h3>
+            <span class="rating-bar"><?= htmlspecialchars(number_format((float) ($restaurantData['average_rating'] ?? 0.0), 1), ENT_QUOTES, 'UTF-8') ?> &#9733; average</span>
         </div>
-        <div class="form-group">
-            <label for="rev-comment" class="form-label">Review Comments (minimum 10 characters)</label>
-            <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary">Submit Review</button>
-    </form>
+        <?php if (empty($reviews)): ?>
+            <p class="subtitle">No reviews yet. Be the first to share your dining experience!</p>
+        <?php else: ?>
+            <div class="ref-review-grid">
+                <?php foreach (array_slice($reviews, 0, 6) as $rev): ?>
+                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="<?= (int) $rev['rating'] ?> out of 5 stars"><?= eims_star_rating((float) $rev['rating']) ?></div>
+                        <p class="ref-review-comment">&ldquo;<?= htmlspecialchars((string) ($rev['comment'] ?? ''), ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong><?= htmlspecialchars((string) ($rev['first_name'] ?? 'Verified Diner'), ENT_QUOTES, 'UTF-8') ?></strong>
+                            <span><?= htmlspecialchars((string) ($rev['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+                        <?php if (!empty($rev['restaurant_response'])): ?>
+                            <div class="restaurant-response">
+                                <strong>Response from Management:</strong>
+                                <p><?= htmlspecialchars((string) $rev['restaurant_response'], ENT_QUOTES, 'UTF-8') ?></p>
+                            </div>
+                        <?php endif; ?>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
+        <hr>
+
+        <h4>Write a review</h4>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="review-form">
+            <?= \App\Core\Session::csrfField() ?>
+            <input type="hidden" name="org_id" value="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>">
+            <div class="formgrid">
+                <div class="formgroup">
+                    <label for="rev-email">Your email (required)</label>
+                    <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
+                </div>
+                <div class="formgroup">
+                    <label for="rev-rating">Rating</label>
+                    <select id="rev-rating" name="rating" required class="form-control">
+                        <option value="5">5 - Exceptional</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Satisfactory</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </div>
+            </div>
+            <div class="formgroup">
+                <label for="rev-comment">Review comments (minimum 10 characters)</label>
+                <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Submit Review</button>
+        </form>
+    </section>
 </section>
-
+</div>
 <?php
 require_once __DIR__ . '/../layouts/footer.php';
 ?>
