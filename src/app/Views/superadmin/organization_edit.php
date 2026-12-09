@@ -33,6 +33,7 @@ $v = static fn (string $field): string => htmlspecialchars((string) ($tenant[$fi
         <div>
             <label for="subdomain" class="form-label">Subdomain Slug</label>
             <input type="text" id="subdomain" class="form-input" value="<?= $v('subdomain') ?>" disabled>
+            <input type="hidden" name="subdomain" value="<?= $v('subdomain') ?>">
         </div>
         <div class="setting-row">
             <div>

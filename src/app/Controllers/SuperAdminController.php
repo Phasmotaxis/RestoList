@@ -68,14 +68,24 @@ class SuperAdminController
             $stmt = Database::executeQuery(
                 "SELECT
                     (SELECT COUNT(*) FROM tenants) AS tenant_count,
+                    (SELECT COUNT(*) FROM users WHERE (role_mask & :admin_bit) <> 0) AS admin_count,
                     (SELECT COUNT(*) FROM users) AS user_count,
-                    (SELECT COUNT(*) FROM audit_logs WHERE created_at > {$sevenDaysAgo}) AS recent_audit_count"
+                    (SELECT COUNT(*) FROM audit_logs) AS audit_total_count,
+                    (SELECT COUNT(*) FROM audit_logs WHERE created_at > {$sevenDaysAgo}) AS recent_audit_count",
+                ['admin_bit' => RoleMiddleware::ROLE_ADMIN]
             );
-            $metrics = $stmt->fetch() ?: [];
+            $row = $stmt->fetch() ?: [];
+            $metrics = [
+                'tenantsCount' => (int) ($row['tenant_count'] ?? 0),
+                'adminsCount' => (int) ($row['admin_count'] ?? 0),
+                'usersCount' => (int) ($row['user_count'] ?? 0),
+                'logsCount' => (int) ($row['audit_total_count'] ?? 0),
+            ];
         } catch (\Throwable $e) {
             error_log('[ERROR] SuperAdmin dashboard metrics query failed: ' . $e->getMessage());
-            $metrics = ['tenant_count' => 0, 'user_count' => 0, 'recent_audit_count' => 0];
+            $metrics = ['tenantsCount' => 0, 'adminsCount' => 0, 'usersCount' => 0, 'logsCount' => 0];
         }
+        extract($metrics);
 
         require_once __DIR__ . '/../Views/dashboards/superadmin.php';
     }
@@ -203,13 +213,16 @@ class SuperAdminController
             return;
         }
 
+        $isActive = isset($body['is_active']) ? 1 : 0;
+
         try {
             Database::executeQuery(
-                'UPDATE tenants SET name = :name, subdomain = :subdomain WHERE id = :id',
+                'UPDATE tenants SET name = :name, subdomain = :subdomain, is_active = :is_active WHERE id = :id',
                 [
                     'id' => $tenantId,
                     'name' => $name,
                     'subdomain' => $subdomain,
+                    'is_active' => $isActive,
                 ]
             );
 
@@ -271,7 +284,7 @@ class SuperAdminController
 
         try {
             $stmt = Database::executeQuery(
-                'SELECT id, tenant_id, user_id, action, entity, entity_id, details, created_at FROM audit_logs ORDER BY created_at DESC LIMIT :limit OFFSET :offset',
+                'SELECT a.id, a.tenant_id, t.name AS tenant_name, a.user_id, a.action, a.entity, a.entity_id, a.details, a.ip_address, a.created_at FROM audit_logs a LEFT JOIN tenants t ON t.id = a.tenant_id ORDER BY a.created_at DESC LIMIT :limit OFFSET :offset',
                 [
                     'limit' => $limit,
                     'offset' => $offset,
