@@ -163,7 +163,7 @@ class SuperAdminController
         Session::start();
         $this->enforceRole(RoleMiddleware::ROLE_SUPERADMIN);
 
-        $tenantId = trim((string) ($_GET['id'] ?? ''));
+        $tenantId = trim(ListQuery::str($_GET['id'] ?? ''));
         if (empty($tenantId)) {
             $response->setStatusCode(400);
             $response->json(['error' => 'Tenant ID is required']);

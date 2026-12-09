@@ -51,19 +51,19 @@ class ListQuery
     public static function fromRequest(array $sortColumns, array $roleMasks): array
     {
         // Extract and sanitize search query: UTF-8 safe truncation, whitespace trim.
-        $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, self::MAX_SEARCH_LENGTH);
+        $q = mb_substr(trim(self::str($_GET['q'] ?? '')), 0, self::MAX_SEARCH_LENGTH);
 
         // Validate sort column against whitelist; fallback to first whitelisted key.
-        $sort = (string) ($_GET['sort'] ?? '');
+        $sort = self::str($_GET['sort'] ?? '');
         if (!isset($sortColumns[$sort])) {
             $sort = (string) array_key_first($sortColumns);
         }
 
         // Normalize direction: DESC if explicitly requested, otherwise ASC (safe default).
-        $dir = strtoupper((string) ($_GET['dir'] ?? 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
+        $dir = strtoupper(self::str($_GET['dir'] ?? 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
 
         // Validate role filter against whitelist; empty string (no filter) if invalid/missing.
-        $role = (string) ($_GET['role'] ?? '');
+        $role = self::str($_GET['role'] ?? '');
         if (!isset($roleMasks[$role])) {
             $role = '';
         }
@@ -83,5 +83,14 @@ class ListQuery
             'orderBy' => $orderBy,
             'likePattern' => '%' . $escaped . '%',
         ];
+    }
+
+    /**
+     * Coerce a request value to string, returning '' for non-scalar input
+     * (e.g. `?sort[]=x` array params) to avoid "Array to string conversion" errors.
+     */
+    public static function str(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }

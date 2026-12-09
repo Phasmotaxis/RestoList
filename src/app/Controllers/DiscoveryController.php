@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Database;
+use App\Core\ListQuery;
 use App\Core\Request;
 use App\Core\Response;
 
@@ -59,14 +60,23 @@ class DiscoveryController
         $params = [];
 
         if ($q !== '') {
-            $where[] = '(t.name LIKE :q_name OR t.subdomain LIKE :q_sub)';
+            $where[] = "(t.name LIKE :q_name ESCAPE '!' OR t.subdomain LIKE :q_sub ESCAPE '!')";
             $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
             $params[':q_name'] = $like;
             $params[':q_sub'] = $like;
+
+            // Compact match so "dostres"/"dos-tres" still find "Dos Tres"
+            $compactQ = preg_replace('/[^a-z0-9]/', '', strtolower($q)) ?? '';
+            if ($compactQ !== '') {
+                $where[count($where) - 1] = "((t.name LIKE :q_name ESCAPE '!' OR t.subdomain LIKE :q_sub ESCAPE '!') OR REPLACE(REPLACE(LOWER(t.name), ' ', ''), '-', '') LIKE :q_name_c ESCAPE '!' OR REPLACE(REPLACE(LOWER(t.subdomain), ' ', ''), '-', '') LIKE :q_sub_c ESCAPE '!')";
+                $compactLike = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $compactQ) . '%';
+                $params[':q_name_c'] = $compactLike;
+                $params[':q_sub_c'] = $compactLike;
+            }
         }
 
         if ($dietary !== '') {
-            $where[] = 'EXISTS (SELECT 1 FROM menu_items mi WHERE mi.org_id = t.id AND mi.is_available = 1 AND mi.dietary_tags LIKE :dietary)';
+            $where[] = "EXISTS (SELECT 1 FROM menu_items mi WHERE mi.org_id = t.id AND mi.is_available = 1 AND mi.dietary_tags LIKE :dietary ESCAPE '!')";
             $params[':dietary'] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $dietary) . '%';
         }
 
@@ -77,8 +87,8 @@ class DiscoveryController
         $total = (int) ($countStmt->fetch()['total'] ?? 0);
         $totalPages = (int) ceil($total / $perPage);
 
-        $sort = (string) ($_GET['sort'] ?? $request->getParam('sort') ?? '');
-        $dir = strtoupper((string) ($_GET['dir'] ?? $request->getParam('dir') ?? 'ASC'));
+        $sort = ListQuery::str($_GET['sort'] ?? $request->getParam('sort') ?? '');
+        $dir = strtoupper(ListQuery::str($_GET['dir'] ?? $request->getParam('dir') ?? 'ASC'));
         $sortDir = ($dir === 'DESC') ? 'DESC' : 'ASC';
         $sortCol = self::SORT_ALLOWLIST[$sort] ?? self::SORT_ALLOWLIST['name'];
         $orderBy = "{$sortCol} {$sortDir}";

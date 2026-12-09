@@ -16,6 +16,7 @@ require_once __DIR__ . '/WaitlistController.php';
 
 use App\Core\Audit;
 use App\Core\Database;
+use App\Core\ListQuery;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
@@ -124,8 +125,8 @@ class ReservationController
         $total = (int) ($totalStmt->fetch()['total'] ?? 0);
         $pages = (int) ceil($total / $perPage);
 
-        $sort = (string) ($_GET['sort'] ?? $request->getParam('sort') ?? '');
-        $dir = strtoupper((string) ($_GET['dir'] ?? $request->getParam('dir') ?? 'ASC'));
+        $sort = ListQuery::str($_GET['sort'] ?? $request->getParam('sort') ?? '');
+        $dir = strtoupper(ListQuery::str($_GET['dir'] ?? $request->getParam('dir') ?? 'ASC'));
         $sortDir = ($dir === 'DESC') ? 'DESC' : 'ASC';
         $sortCol = self::SORT_ALLOWLIST[$sort] ?? self::SORT_ALLOWLIST['start_at'];
         $orderBy = "{$sortCol} {$sortDir}";

@@ -13,6 +13,7 @@ require_once __DIR__ . '/../Services/StockLedgerService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
+use App\Core\ListQuery;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
@@ -111,8 +112,8 @@ class InventoryController
 
         $q = trim((string) ($request->getParam('q') ?? ''));
         $lowStockOnly = (string) ($request->getParam('low_stock') ?? '') === '1';
-        $sort = (string) ($_GET['sort'] ?? $request->getParam('sort') ?? '');
-        $dir = strtoupper((string) ($_GET['dir'] ?? $request->getParam('dir') ?? 'ASC'));
+        $sort = ListQuery::str($_GET['sort'] ?? $request->getParam('sort') ?? '');
+        $dir = strtoupper(ListQuery::str($_GET['dir'] ?? $request->getParam('dir') ?? 'ASC'));
         $sortDir = ($dir === 'DESC') ? 'DESC' : 'ASC';
         $sortCol = self::SORT_ALLOWLIST[$sort] ?? self::SORT_ALLOWLIST['name'];
         $orderBy = "{$sortCol} {$sortDir}";

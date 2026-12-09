@@ -9,6 +9,7 @@ require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
 
 use App\Core\Database;
+use App\Core\ListQuery;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
@@ -148,8 +149,8 @@ class AnalyticsController
             $itemWhere .= ' AND (m.name LIKE :q OR m.description LIKE :q)';
             $itemParams['q'] = '%' . $search . '%';
         }
-        $sortKey = (string) $request->getParam('sort', 'price_centavos');
-        $sortDir = strtoupper((string) $request->getParam('dir', 'DESC')) === 'ASC' ? 'ASC' : 'DESC';
+        $sortKey = ListQuery::str($request->getParam('sort', 'price_centavos'));
+        $sortDir = strtoupper(ListQuery::str($request->getParam('dir', 'DESC'))) === 'ASC' ? 'ASC' : 'DESC';
         $orderBy = self::TOP_ITEM_SORT_ALLOWLIST[$sortKey] ?? 'm.price_centavos';
         $topStmt = Database::executeQuery(
             "SELECT m.id, m.name, m.price_centavos, m.is_available

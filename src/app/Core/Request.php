@@ -79,13 +79,16 @@ class Request
     public function getParam(string $key, mixed $default = null): mixed
     {
         if (isset($this->params[$key])) {
-            return $this->params[$key];
+            $value = $this->params[$key];
+        } else {
+            $body = $this->getBody();
+            if (isset($body[$key])) {
+                $value = $body[$key];
+            } else {
+                $value = $_GET[$key] ?? $_POST[$key] ?? $default;
+            }
         }
-        $body = $this->getBody();
-        if (isset($body[$key])) {
-            return $body[$key];
-        }
-        return $_GET[$key] ?? $_POST[$key] ?? $default;
+        return is_array($value) ? $default : $value;
     }
 
     /**
@@ -172,6 +175,12 @@ class Request
      *
      * @return array Associative array of request parameters.
      */
+    /**
+     * Body keys that legitimately accept array values; all other array inputs
+     * are collapsed to null so scalar casts downstream cannot fatal.
+     */
+    private const ARRAY_BODY_KEYS = ['table_ids'];
+
     public function getBody(): array
     {
         $data = $this->params;
@@ -182,7 +191,7 @@ class Request
                 $filtered = filter_input(INPUT_GET, $key, FILTER_SANITIZE_SPECIAL_CHARS);
                 $data[$key] = $filtered !== null ? $filtered : (is_string($value) ? htmlspecialchars($value, ENT_QUOTES, 'UTF-8') : $value);
             }
-            return $data;
+            return $this->sanitizeBody($data);
         }
 
         $contentType = $_SERVER['CONTENT_TYPE'] ?? $_SERVER['HTTP_CONTENT_TYPE'] ?? '';
@@ -191,7 +200,7 @@ class Request
             if (!empty($raw)) {
                 $decoded = json_decode($raw, true);
                 if (is_array($decoded)) {
-                    return array_merge($data, $decoded);
+                    return $this->sanitizeBody(array_merge($data, $decoded));
                 }
             }
         }
@@ -201,6 +210,25 @@ class Request
             $data[$key] = $filtered !== null ? $filtered : (is_string($value) ? htmlspecialchars($value, ENT_QUOTES, 'UTF-8') : $value);
         }
 
+        return $this->sanitizeBody($data);
+    }
+
+    /**
+     * Collapse non-scalar request values: arrays under non-allowlisted keys
+     * become null; allowlisted keys keep only flat scalar elements.
+     */
+    private function sanitizeBody(array $data): array
+    {
+        foreach ($data as $key => $value) {
+            if (!is_array($value)) {
+                continue;
+            }
+            if (in_array($key, self::ARRAY_BODY_KEYS, true)) {
+                $data[$key] = array_values(array_filter($value, 'is_scalar'));
+            } else {
+                $data[$key] = null;
+            }
+        }
         return $data;
     }
 }

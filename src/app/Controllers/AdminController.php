@@ -163,7 +163,7 @@ class AdminController
     public function editUser(Request $request, Response $response): void
     {
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
-        $user = $this->findManageableUser((string) ($_GET['id'] ?? ''));
+        $user = $this->findManageableUser(ListQuery::str($_GET['id'] ?? ''));
         if ($user === null) {
             $this->renderNotFound($response);
             return;
