@@ -23,6 +23,8 @@ paths = [
   '''^dev/scripts/sh/test-static-hygiene\.sh''',
   '''^tests/''',
   '''^dev/tests/''',
+  '''^dev/e2e/''',
+  '''^docs/specimens/''',
   '''^dev/scripts/php/test-hardening\.php''',
   '''^paper/appendix/''',
 ]
