@@ -414,7 +414,7 @@ class ReservationController
         $partySize = isset($body['party_size']) ? (int) $body['party_size'] : (int) $existing['party_size'];
         $status = isset($body['status']) ? (string) $body['status'] : (string) $existing['status'];
 
-        $allowedStatuses = ['pending', 'confirmed', 'seated', 'completed', 'cancelled', 'no_show'];
+        $allowedStatuses = ['pending', 'confirmed', 'seated', 'cancelled'];
         if (!in_array($status, $allowedStatuses, true)) {
             $response->json(['error' => 'Validation failed', 'fields' => ['status' => 'Invalid reservation status']], 422);
             return;
@@ -424,11 +424,21 @@ class ReservationController
             return;
         }
 
+        $terminalStatuses = ['completed', 'cancelled', 'no_show'];
+        if (in_array($existing['status'], $terminalStatuses, true) && $status !== $existing['status']) {
+            $response->json(['error' => "Cannot change status of a reservation that is already '{$existing['status']}'"], 422);
+            return;
+        }
+
         Database::executeQuery(
             'UPDATE reservations SET notes = :notes, party_size = :party_size, status = :status, updated_at = CURRENT_TIMESTAMP
              WHERE id = :id AND org_id = :org_id',
             ['notes' => $notes, 'party_size' => $partySize, 'status' => $status, 'id' => $resId, 'org_id' => $orgId]
         );
+
+        if ($status === 'cancelled' && $existing['status'] !== 'cancelled') {
+            TableAllocator::cancelReservation($resId);
+        }
 
         Audit::record($orgId, 'UPDATE', 'reservations', $resId, json_encode([
             'before' => ['status' => $existing['status'], 'notes' => $existing['notes']],
@@ -455,6 +465,15 @@ class ReservationController
 
         if (!$res) {
             $response->json(['error' => 'Reservation not found'], 404);
+            return;
+        }
+
+        if (in_array($res['status'], ['completed', 'cancelled', 'no_show'], true)) {
+            if (!$this->isJsonRequest()) {
+                $response->redirect('/admin/reservations');
+                return;
+            }
+            $response->json(['error' => "Cannot cancel a reservation that is already '{$res['status']}'"], 422);
             return;
         }
 
@@ -562,7 +581,7 @@ class ReservationController
 
         $customerId = $res['customer_id'] ?? null;
         $partySize = (int) ($res['party_size'] ?? 1);
-        $billCentavos = (int) ($body['bill_centavos'] ?? ($partySize * 2500));
+        $billCentavos = max(0, min(5000000, (int) ($body['bill_centavos'] ?? ($partySize * 2500))));
 
         // Atomic checkout: slot release + deposit settlement + loyalty accrual in one transaction.
         // Nested service calls (TableAllocator, ledger services) join this transaction via inTransaction() guards.
@@ -573,6 +592,19 @@ class ReservationController
         }
 
         try {
+            // Re-verify status under a row lock to prevent concurrent checkout/cancel double-settlement
+            $driver = (string) $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
+            $lockStmt = $pdo->prepare('SELECT status FROM reservations WHERE id = :id' . ($driver === 'mysql' ? ' FOR UPDATE' : ''));
+            $lockStmt->execute([':id' => $resId]);
+            $lockedStatus = (string) $lockStmt->fetchColumn();
+            if (in_array($lockedStatus, ['completed', 'cancelled', 'no_show'], true)) {
+                if ($ownsTransaction) {
+                    $pdo->rollBack();
+                }
+                $response->json(['error' => "Reservation already {$lockedStatus}"], 422);
+                return;
+            }
+
             // Complete reservation and free table slots
             TableAllocator::completeReservation($resId);
 
@@ -660,6 +692,15 @@ class ReservationController
                 return;
             }
             $response->redirect('/admin/reservations');
+            return;
+        }
+
+        if (in_array($res['status'], ['completed', 'cancelled', 'no_show'], true)) {
+            if (!$this->isJsonRequest()) {
+                $response->redirect('/admin/reservations');
+                return;
+            }
+            $response->json(['error' => "Cannot mark a reservation that is already '{$res['status']}' as no-show"], 422);
             return;
         }
 

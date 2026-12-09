@@ -88,6 +88,13 @@ class DepositPortalController
             return;
         }
 
+        $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
+        $ownStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+        if (!$ownStmt->fetch()) {
+            $response->json(['error' => 'Customer not found for this restaurant'], 404);
+            return;
+        }
+
         // Calculate running balance and fetch recent ledger history via DepositLedgerService
         $balanceCentavos = DepositLedgerService::getBalance($orgId, $customerId);
         $history = DepositLedgerService::getLedger($orgId, $customerId, 50);
@@ -154,9 +161,19 @@ class DepositPortalController
         $errors = [];
         if ($amountCentavos <= 0) {
             $errors['amount_centavos'] = 'Deposit amount must be a positive integer in centavos';
+        } elseif ($amountCentavos > 5000000) {
+            $errors['amount_centavos'] = 'Deposit amount exceeds the maximum allowed';
         }
 
         $pdo = Database::getConnection();
+
+        if ($customerId !== '') {
+            $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
+            $ownStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            if (!$ownStmt->fetch()) {
+                $customerId = '';
+            }
+        }
 
         if ($customerId === '' && $email !== '') {
             $uStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND tenant_id = :org_id');

@@ -39,7 +39,12 @@ class LoyaltyPortalController
     private function resolveCustomerId(\PDO $pdo, string $orgId, string $customerId, string $email): string
     {
         if ($customerId !== '') {
-            return $customerId;
+            $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
+            $ownStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            if ($ownStmt->fetch()) {
+                return $customerId;
+            }
+            $customerId = '';
         }
 
         if ($email === '') {
@@ -252,8 +257,8 @@ class LoyaltyPortalController
         $customerId = trim((string) ($body['customer_id'] ?? ''));
         $reason = trim((string) ($body['reason'] ?? 'Dining rewards earned'));
 
-        if ($points <= 0) {
-            $response->json(['error' => 'Points to award must be a positive integer'], 422);
+        if ($points <= 0 || $points > 10000) {
+            $response->json(['error' => 'Points to award must be a positive integer no greater than 10000'], 422);
             return;
         }
 

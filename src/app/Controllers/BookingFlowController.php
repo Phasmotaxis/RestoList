@@ -281,6 +281,14 @@ class BookingFlowController
             return;
         }
 
+        // A successful booking supersedes any open waitlist entries for this customer.
+        if ($customerId !== null && $customerId !== '') {
+            $pdo->prepare(
+                "UPDATE waitlist_entries SET status = 'removed'
+                 WHERE org_id = :org_id AND customer_id = :customer_id AND status IN ('waiting', 'notified')"
+            )->execute([':org_id' => $orgId, ':customer_id' => $customerId]);
+        }
+
         // Audit log
         Audit::log(
             $orgId,
@@ -476,6 +484,11 @@ class BookingFlowController
             return;
         }
 
+        if (!in_array($booking['status'], ['pending', 'confirmed'], true)) {
+            $response->json(['error' => "Reservation cannot be cancelled from status '{$booking['status']}'"], 409);
+            return;
+        }
+
         try {
             TableAllocator::cancelReservation($token);
         } catch (\Throwable $e) {
@@ -547,7 +560,7 @@ class BookingFlowController
         $orgId = (string) $booking['org_id'];
         $customerId = $booking['customer_id'] ? (string) $booking['customer_id'] : null;
         $partySize = (int) ($booking['party_size'] ?? 1);
-        $billCentavos = (int) ($body['bill_centavos'] ?? ($partySize * 2500));
+        $billCentavos = max(0, min(5000000, (int) ($body['bill_centavos'] ?? ($partySize * 2500))));
 
         // Atomic checkout: slot release + deposit settlement + loyalty accrual in one transaction.
         $ownsTransaction = !$pdo->inTransaction();
@@ -556,6 +569,19 @@ class BookingFlowController
         }
 
         try {
+            // Re-verify status under a row lock to prevent concurrent checkout/cancel double-settlement
+            $driver = (string) $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
+            $lockStmt = $pdo->prepare('SELECT status FROM reservations WHERE id = :id' . ($driver === 'mysql' ? ' FOR UPDATE' : ''));
+            $lockStmt->execute([':id' => $token]);
+            $lockedStatus = (string) $lockStmt->fetchColumn();
+            if (in_array($lockedStatus, ['completed', 'cancelled', 'no_show'], true)) {
+                if ($ownsTransaction) {
+                    $pdo->rollBack();
+                }
+                $response->json(['error' => "Reservation already {$lockedStatus}"], 422);
+                return;
+            }
+
             TableAllocator::completeReservation($token);
 
             $depositApplied = 0;
