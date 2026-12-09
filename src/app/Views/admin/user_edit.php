@@ -1,23 +1,23 @@
 <?php
+
+declare(strict_types=1);
 use App\Core\Session;
 
 $title = 'Edit Tenant User - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $errors = $errors ?? [];
 $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 $v = static fn (string $field): string => htmlspecialchars((string) ($user[$field] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Edit Tenant User</h1>
-            <p class="subtitle">Email is fixed after provisioning. Changes are recorded in the audit log.</p>
+            <p class="erp-page-sub">Email is fixed after provisioning. Changes are recorded in the audit log.</p>
         </div>
-        <a href="/admin/users" class="btn-secondary">&larr; Back to Roster</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="/admin/users" class="btn-secondary">&larr; Back to Roster</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <?php if (isset($errors['_form'])): ?>
         <div class="alert-error" role="alert"><?= $e('_form') ?></div>
     <?php endif; ?>
@@ -57,7 +57,7 @@ $v = static fn (string $field): string => htmlspecialchars((string) ($user[$fiel
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Remove User From Tenant</h3>
     <form method="POST" action="/admin/users/delete" novalidate>
         <?= Session::csrfField() ?>
@@ -71,5 +71,5 @@ $v = static fn (string $field): string => htmlspecialchars((string) ($user[$fiel
     </form>
 </section>
 <?php
-require_once __DIR__ . '/../layouts/footer.php';
+require_once __DIR__ . '/../layouts/erp-footer.php';
 ?>

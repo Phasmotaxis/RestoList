@@ -5,7 +5,7 @@ use App\Core\Session;
 use App\Core\Request;
 
 $title = $title ?? 'Reservations - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $reservations = $reservations ?? [];
 $availableTables = $availableTables ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
@@ -16,17 +16,15 @@ $currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'start_at'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Reservations &amp; Table Bookings</h1>
-            <p class="subtitle">Real-time booking ledger with atomic 15-minute slot allocation</p>
+            <p class="erp-page-sub">Real-time booking ledger with atomic 15-minute slot allocation</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>New Walk-in / Reservation</h3>
     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
         <?= Session::csrfField() ?>
@@ -62,7 +60,7 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Filter & Search Booking Ledger</h3>
     <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
         <div>
@@ -107,10 +105,10 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Booking Ledger Roster</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Start Time</th>
@@ -152,22 +150,22 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                                         <?= Session::csrfField() ?>
                                         <button type="submit" class="btn-sm">Seat Guests</button>
                                     </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/no-show'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/no-show'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Mark this reservation as No-Show?" class="inline-form">
                                         <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-danger-sm" onclick="return confirm('Mark this reservation as No-Show?');">No-Show</button>
+                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
                                     </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Cancel this reservation and release tables?" class="inline-form">
                                         <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-danger-sm" onclick="return confirm('Cancel this reservation and release tables?');">Cancel</button>
+                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
                                     </form>
                                 <?php elseif ($res['status'] === 'seated'): ?>
                                     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/checkout'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
                                         <?= Session::csrfField() ?>
                                         <button type="submit" class="btn-sm">Checkout &amp; Settle</button>
                                     </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Cancel this reservation?" class="inline-form">
                                         <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-danger-sm" onclick="return confirm('Cancel this reservation?');">Cancel</button>
+                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
                                     </form>
                                 <?php else: ?>
                                     <span class="text-muted">Settled</span>
@@ -180,4 +178,4 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

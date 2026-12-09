@@ -4,7 +4,7 @@ declare(strict_types=1);
 use App\Core\Request;
 
 $title = $title ?? 'Restaurant Analytics - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $metrics = $metrics ?? [];
 
 $dateFrom = htmlspecialchars((string)($metrics['date_from'] ?? ''), ENT_QUOTES, 'UTF-8');
@@ -16,40 +16,38 @@ $peakHours = is_array($metrics['peak_hours'] ?? null) ? $metrics['peak_hours'] :
 $topItems = is_array($metrics['top_items'] ?? null) ? $metrics['top_items'] : [];
 $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8');
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Restaurant Operational Analytics</h1>
-            <p class="subtitle">Real-time metrics on seat turnover, booking trends, peak hours, and revenue</p>
+            <p class="erp-page-sub">Real-time metrics on seat turnover, booking trends, peak hours, and revenue</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="grid-stats">
-    <div class="stat-card">
+<div class="stats">
+    <div class="stat">
         <span class="stat-label">Seat Turnover</span>
-        <div class="stat-number"><?= htmlspecialchars((string)($metrics['turnover_rate'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>x</div>
+        <span class="stat-number"><?= htmlspecialchars((string)($metrics['turnover_rate'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>x</span>
         <p class="metric-desc"><?= (int)($metrics['total_guests'] ?? 0) ?> seated / <?= (int)($metrics['total_capacity'] ?? 0) ?> seats</p>
     </div>
-    <div class="stat-card">
+    <div class="stat">
         <span class="stat-label">No-Show / Cancel Rate</span>
-        <div class="stat-number"><?= htmlspecialchars((string)($metrics['no_show_rate_percent'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>%</div>
+        <span class="stat-number"><?= htmlspecialchars((string)($metrics['no_show_rate_percent'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>%</span>
         <p class="metric-desc"><?= (int)($metrics['no_shows'] ?? 0) ?> of <?= (int)($metrics['total_all'] ?? $metrics['total_reservations'] ?? 0) ?> bookings</p>
     </div>
-    <div class="stat-card">
+    <div class="stat">
         <span class="stat-label">Total Revenue</span>
-        <div class="stat-number"><?= htmlspecialchars((string)($metrics['revenue_formatted'] ?? '$0.00'), ENT_QUOTES, 'UTF-8') ?></div>
+        <span class="stat-number"><?= htmlspecialchars((string)($metrics['revenue_formatted'] ?? '$0.00'), ENT_QUOTES, 'UTF-8') ?></span>
         <p class="metric-desc"><?= (int)($metrics['revenue_centavos'] ?? 0) ?> centavos aggregated</p>
     </div>
-    <div class="stat-card">
+    <div class="stat">
         <span class="stat-label">Repeat-Customer Retention</span>
-        <div class="stat-number"><?= htmlspecialchars((string)($metrics['retention_rate_percent'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>%</div>
+        <span class="stat-number"><?= htmlspecialchars((string)($metrics['retention_rate_percent'] ?? '0.0'), ENT_QUOTES, 'UTF-8') ?>%</span>
         <p class="metric-desc"><?= (int)($metrics['repeat_customers'] ?? 0) ?> repeat / <?= (int)($metrics['unique_customers'] ?? 0) ?> unique customers</p>
     </div>
-</section>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Filter &amp; Date Range</h3>
     <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . $orgId . '/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
         <div>
@@ -86,9 +84,9 @@ $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Peak Booking Hours</h3>
-    <table class="table">
+    <div class="tablewrap"><table class="erp-table">
         <thead>
             <tr>
                 <th>Hour (UTC)</th>
@@ -109,12 +107,12 @@ $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8
                 <?php endforeach; ?>
             <?php endif; ?>
         </tbody>
-    </table>
+    </table></div>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Top Menu Items</h3>
-    <table class="table">
+    <div class="tablewrap"><table class="erp-table">
         <thead>
             <tr>
                 <th>Item</th>
@@ -141,6 +139,6 @@ $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8
                 <?php endforeach; ?>
             <?php endif; ?>
         </tbody>
-    </table>
+    </table></div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

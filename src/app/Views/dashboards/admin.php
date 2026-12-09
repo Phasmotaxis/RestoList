@@ -5,21 +5,22 @@ declare(strict_types=1);
 use App\Core\Session;
 
 $title = 'Tenant Administration - EIMS';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 ?>
-<section class="hero-banner">
-    <h1>Tenant Administration: <?= htmlspecialchars($tenant['name'] ?? 'Organization', ENT_QUOTES, 'UTF-8') ?></h1>
-    <p class="subtitle">Subdomain: <code><?= htmlspecialchars($tenant['subdomain'] ?? 'default', ENT_QUOTES, 'UTF-8') ?></code></p>
-    <p>Manage this organization's restaurant ERP modules, staff access, reservations, and audit activity from one workspace.</p>
-</section>
+<div class="erp-page-head">
+    <div>
+        <h1>Tenant Administration: <?= htmlspecialchars($tenant['name'] ?? 'Organization', ENT_QUOTES, 'UTF-8') ?></h1>
+        <p class="erp-page-sub">Subdomain: <code><?= htmlspecialchars($tenant['subdomain'] ?? 'default', ENT_QUOTES, 'UTF-8') ?></code> &middot; Manage this organization's restaurant ERP modules, staff access, reservations, and audit activity from one workspace.</p>
+    </div>
+</div>
 
-<div class="grid-stats">
-    <div class="stat-card">
+<div class="stats stats-compact">
+    <div class="stat">
         <span class="stat-label">Scoped Users</span>
         <span class="stat-number"><?= (int) ($userCount ?? 0) ?></span>
-        <span class="subtitle">Users within this organization</span>
+        <span class="stat-desc">Users within this organization</span>
     </div>
-    <div class="stat-card">
+    <div class="stat">
         <span class="stat-label">Organization Status</span>
         <span class="stat-number">
             <?php if (!empty($tenant['is_active'])): ?>
@@ -28,12 +29,12 @@ require_once __DIR__ . '/../layouts/header.php';
                 <span class="pill-badge status-pill--error">Suspended</span>
             <?php endif; ?>
         </span>
-        <span class="subtitle">Tenant operational status</span>
+        <span class="stat-desc">Tenant operational status</span>
     </div>
 </div>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Restaurant ERP Operations &amp; Modules</h3>
         <span class="pill-badge status-pill--info">Module Hub</span>
     </div>
@@ -43,6 +44,8 @@ require_once __DIR__ . '/../layouts/header.php';
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Reservation Bookings &amp; Covers &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Live Walk-in Waitlist Queue &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Menu Catalog &amp; 86-List Toggle &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Inventory &amp; Stock Alerts &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Purchase Orders &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Staff Access &amp; RBAC Assignments &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Business Analytics &amp; Revenue Reports &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Customer Review Moderation &rarr;</a></li>
@@ -52,16 +55,16 @@ require_once __DIR__ . '/../layouts/header.php';
     </ul>
 </section>
 
-<section class="card">
-    <div class="card-header">
+<section class="panel">
+    <div class="panel-head">
         <h3>Recent Tenant Audit Activity</h3>
         <span class="pill-badge status-pill--accent">Live Feed</span>
     </div>
     <?php if (empty($recentLogs)): ?>
-        <p class="subtitle">No recent audit logs for this organization.</p>
+        <p class="erp-page-sub">No recent audit logs for this organization.</p>
     <?php else: ?>
-        <div class="table-wrapper">
-            <table class="data-table">
+        <div class="tablewrap">
+            <table class="erp-table">
                 <thead>
                     <tr>
                         <th>Action</th>
@@ -85,5 +88,5 @@ require_once __DIR__ . '/../layouts/header.php';
     <?php endif; ?>
 </section>
 <?php
-require_once __DIR__ . '/../layouts/footer.php';
+require_once __DIR__ . '/../layouts/erp-footer.php';
 ?>

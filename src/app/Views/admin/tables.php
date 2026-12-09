@@ -5,7 +5,7 @@ use App\Core\Session;
 use App\Core\Request;
 
 $title = $title ?? 'Dining Tables & Floor Plan - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $tables = $tables ?? [];
 $zones = $zones ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
@@ -13,19 +13,65 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
 $currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
 $currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'code'), ENT_QUOTES, 'UTF-8');
 $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
+
+// Live occupancy rollup for the status summary strip
+$statusCounts = ['available' => 0, 'reserved' => 0, 'occupied' => 0, 'cleaning' => 0, 'blocked' => 0];
+foreach ($tables as $t) {
+    $st = (string) ($t['occupancy_status'] ?? 'available');
+    if (isset($statusCounts[$st])) {
+        $statusCounts[$st]++;
+    } else {
+        $statusCounts['available']++;
+    }
+}
+$statusTotal = count($tables);
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
-            <h1>Dining Tables &amp; Floor Plan</h1>
-            <p class="subtitle">Table allocation, layout grid, and live occupancy status</p>
-        </div>
+<div class="erp-page-head">
+    <div>
+        <h1>Dining Tables &amp; Floor Plan</h1>
+        <p class="erp-page-sub">Table allocation, layout grid, and live occupancy status across <?= $statusTotal ?> table<?= $statusTotal === 1 ? '' : 's' ?>.</p>
+    </div>
+    <div class="erp-page-actions">
         <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
-</section>
+</div>
 
-<section class="card">
-    <h3>Live Floor Plan Grid</h3>
+<div class="live-table-grid" aria-label="Live table status overview">
+    <div class="live-table-card lt-available">
+        <span class="lt-label">Available</span>
+        <span class="lt-num"><?= (int) $statusCounts['available'] ?></span>
+        <span class="lt-hint">Ready to seat</span>
+    </div>
+    <div class="live-table-card lt-reserved">
+        <span class="lt-label">Reserved</span>
+        <span class="lt-num"><?= (int) $statusCounts['reserved'] ?></span>
+        <span class="lt-hint">Booked, awaiting guests</span>
+    </div>
+    <div class="live-table-card lt-occupied">
+        <span class="lt-label">Occupied</span>
+        <span class="lt-num"><?= (int) $statusCounts['occupied'] ?></span>
+        <span class="lt-hint">Guests seated now</span>
+    </div>
+    <div class="live-table-card lt-cleaning">
+        <span class="lt-label">Cleaning / Blocked</span>
+        <span class="lt-num"><?= (int) ($statusCounts['cleaning'] + $statusCounts['blocked']) ?></span>
+        <span class="lt-hint">Out of service</span>
+    </div>
+</div>
+
+<div class="table-status-summary" aria-label="Table status counters">
+    <span class="status-counter count-available"><span class="counter-num"><?= (int) $statusCounts['available'] ?></span> Available</span>
+    <span class="status-counter count-reserved"><span class="counter-num"><?= (int) $statusCounts['reserved'] ?></span> Reserved</span>
+    <span class="status-counter count-occupied"><span class="counter-num"><?= (int) $statusCounts['occupied'] ?></span> Occupied</span>
+    <span class="status-counter count-cleaning"><span class="counter-num"><?= (int) $statusCounts['cleaning'] ?></span> Cleaning</span>
+    <span class="status-counter count-blocked"><span class="counter-num"><?= (int) $statusCounts['blocked'] ?></span> Blocked</span>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>Live Floor Plan Grid</h3>
+        <span class="pill-badge status-pill--info">12 &times; 8 Grid</span>
+    </div>
     <div class="floor-plan-legend">
         <span class="legend-item"><span class="legend-badge status-available"></span> Available</span>
         <span class="legend-item"><span class="legend-badge status-reserved"></span> Reserved</span>
@@ -47,8 +93,10 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </div>
 </section>
 
-<section class="card">
-    <h3>Add New Dining Table</h3>
+<section class="panel">
+    <div class="panel-head">
+        <h3>Add New Dining Table</h3>
+    </div>
     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/tables'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
         <?= Session::csrfField() ?>
         <div>
@@ -89,8 +137,10 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </form>
 </section>
 
-<section class="card">
-    <h3>Filter & Search Tables</h3>
+<section class="panel">
+    <div class="panel-head">
+        <h3>Filter &amp; Search Tables</h3>
+    </div>
     <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
         <div>
             <label for="filter_q" class="form-label">Search Table Label / Zone</label>
@@ -117,10 +167,13 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
     </form>
 </section>
 
-<section class="card">
-    <h3>Table Roster</h3>
-    <div class="table-container">
-        <table class="table-data">
+<section class="panel">
+    <div class="panel-head">
+        <h3>Table Roster</h3>
+        <span class="pill-badge status-pill--accent"><?= $statusTotal ?> total</span>
+    </div>
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>Table Label</th>
@@ -159,9 +212,9 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                                 <span class="pill-badge <?= $tablePillClass ?>"><?= htmlspecialchars((string)($table['occupancy_status'] ?? 'available'), ENT_QUOTES, 'UTF-8') ?></span>
                             </td>
                             <td>
-                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/tables/' . urlencode((string)$table['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/tables/' . urlencode((string)$table['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form" data-confirm="Archive this table?">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" onclick="return confirm('Archive this table?');">Delete</button>
+                                    <button type="submit" class="btn-danger-sm">Delete</button>
                                 </form>
                             </td>
                         </tr>
@@ -171,4 +224,4 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

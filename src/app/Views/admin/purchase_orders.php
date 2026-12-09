@@ -5,7 +5,7 @@ use App\Core\Request;
 use App\Core\Session;
 
 $title = $title ?? 'Purchase Orders - Admin';
-require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../layouts/erp-header.php';
 $orders = $orders ?? $data ?? [];
 $ingredients = $ingredients ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
@@ -22,17 +22,15 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     return '<a href="' . htmlspecialchars($basePath . '?' . $qs, ENT_QUOTES, 'UTF-8') . '">' . $label . $arrow . '</a>';
 };
 ?>
-<section class="hero-banner">
-    <div class="header-actions">
-        <div>
+<div class="erp-page-head">
+    <div>
             <h1>Purchase Orders</h1>
-            <p class="subtitle">Supplier orders and ingredient receiving for inventory</p>
+            <p class="erp-page-sub">Supplier orders and ingredient receiving for inventory</p>
         </div>
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</section>
+    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
 
-<section class="card">
+<section class="panel">
     <h3>Create Purchase Order</h3>
     <form method="POST" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
         <?= Session::csrfField() ?>
@@ -57,7 +55,7 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Filter Orders</h3>
     <form method="GET" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
         <div>
@@ -79,10 +77,10 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
     </form>
 </section>
 
-<section class="card">
+<section class="panel">
     <h3>Purchase Orders</h3>
-    <div class="table-container">
-        <table class="table-data">
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th><?= $sortLink('created_at', 'Created') ?></th>
@@ -116,9 +114,9 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
                             <td><?= htmlspecialchars((string) ($po['received_at'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                                 <?php if ($po['status'] === 'pending'): ?>
-                                    <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode((string) $po['id']) . '/receive', ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                    <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode((string) $po['id']) . '/receive', ENT_QUOTES, 'UTF-8') ?>" data-confirm="Receive this order and add stock?" class="inline-form">
                                         <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-sm" onclick="return confirm('Receive this order and add stock?');">Receive</button>
+                                        <button type="submit" class="btn-sm" >Receive</button>
                                     </form>
                                 <?php else: ?>
                                     <span class="text-muted">—</span>
@@ -131,4 +129,4 @@ $sortLink = static function (string $key, string $label) use ($basePath, $sort, 
         </table>
     </div>
 </section>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>
