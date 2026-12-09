@@ -1,44 +1,285 @@
 <?php
-$title = 'Home - Enterprise Information Management System';
+declare(strict_types=1);
+
+$title = 'Phasmotaxis — Lasang Pinoy. Sarap Pinoy. Sama-sama.';
+
+require_once __DIR__ . '/partials/restaurant_helpers.php';
+require_once __DIR__ . '/../Core/Database.php';
+
+use App\Core\Database;
+use App\Core\Request;
+
+/*
+ * Public storefront data: top-rated active tenants and latest approved
+ * reviews. Queried defensively — if the database is unreachable the page
+ * still renders its editorial sections with an empty discovery grid.
+ */
+$featuredRestaurants = [];
+$previewReviews = [];
+$platformRating = 0.0;
+$platformReviewCount = 0;
+
+try {
+    $pdo = Database::getConnection();
+
+    $featStmt = $pdo->query(
+        "SELECT t.id, t.name, t.subdomain,
+                (SELECT COUNT(*) FROM reviews r WHERE r.org_id = t.id AND (r.approved = 1 OR r.approved IS NULL)) AS review_count,
+                (SELECT AVG(rating) FROM reviews r WHERE r.org_id = t.id AND (r.approved = 1 OR r.approved IS NULL)) AS avg_rating
+         FROM tenants t
+         WHERE t.is_active = 1
+         ORDER BY COALESCE((SELECT AVG(rating) FROM reviews r WHERE r.org_id = t.id AND (r.approved = 1 OR r.approved IS NULL)), 0) DESC, t.name ASC
+         LIMIT 6"
+    );
+    $featuredRestaurants = $featStmt ? $featStmt->fetchAll() : [];
+
+    $revStmt = $pdo->query(
+        "SELECT r.rating, r.comment, r.created_at, u.first_name, t.name AS restaurant_name
+         FROM reviews r
+         INNER JOIN tenants t ON r.org_id = t.id
+         LEFT JOIN users u ON r.customer_id = u.id
+         WHERE (r.approved = 1 OR r.approved IS NULL)
+         ORDER BY r.created_at DESC
+         LIMIT 3"
+    );
+    $previewReviews = $revStmt ? $revStmt->fetchAll() : [];
+
+    $aggStmt = $pdo->query(
+        "SELECT COUNT(*) AS cnt, AVG(rating) AS avg_rating FROM reviews WHERE (approved = 1 OR approved IS NULL)"
+    );
+    $agg = $aggStmt ? $aggStmt->fetch() : null;
+    if ($agg) {
+        $platformReviewCount = (int) ($agg['cnt'] ?? 0);
+        $platformRating = round((float) ($agg['avg_rating'] ?? 0.0), 1);
+    }
+} catch (\Throwable $e) {
+    $featuredRestaurants = [];
+    $previewReviews = [];
+}
+
+$today = date('Y-m-d');
+$discoverUrl = Request::url('/discover');
+$bookingUrl = Request::url('/bookings/new');
+
 require_once __DIR__ . '/layouts/header.php';
 ?>
-<section class="hero-banner">
-    <h1>Enterprise Information Management System</h1>
-    <p class="subtitle">Cavite State University &bull; DCIT24 Information Management &bull; Clean-Room Architecture</p>
-    <p>A multi-tenant institutional resource platform engineered for strict data isolation, role-based access control, dual-engine relational persistence, and live defense against runtime disruption.</p>
-    <div class="action-group">
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Discover Restaurants &rarr;</a>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Staff &amp; Admin Login &rarr;</a>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/health'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Health Telemetry</a>
-    </div>
-</section>
+<div class="reference-page">
+    <section class="ref-hero">
+        <div class="ref-intro">
+            <div class="ref-kicker">
+                <span></span> Lasang Pinoy, Sarap Pinoy <span></span>
+            </div>
+            <h1>A Taste of<br><em>the Philippines</em></h1>
+            <p>
+                Celebrate Filipino food, warm hospitality, and the dishes that bring
+                <br class="desktop-break">
+                family and friends together around one table.
+            </p>
+        </div>
 
-<div class="grid-stats">
-    <div class="stat-card">
-        <span class="stat-label">Service Status</span>
-        <span class="stat-number stat-value-success">Operational (200 OK)</span>
-        <span class="subtitle">Primary Nginx 1.25 + PHP 8.3-FPM</span>
-    </div>
-    <div class="stat-card">
-        <span class="stat-label">Data Persistence</span>
-        <span class="stat-number">Dual-Driver Engine</span>
-        <span class="subtitle">MySQL 8.0 Primary with SQLite3 Fallback</span>
-    </div>
-    <div class="stat-card">
-        <span class="stat-label">Security Kernel</span>
-        <span class="stat-number stat-value-accent">Bitmask RBAC</span>
-        <span class="subtitle">SuperAdmin, Org Admin, Standard User</span>
-    </div>
+        <div class="ref-gallery" aria-label="Popular Filipino dishes">
+            <div class="ref-photo"><img src="/assets/images/adobo.jpg" alt="Filipino chicken adobo" loading="lazy"></div>
+            <div class="ref-photo"><img src="/assets/images/lechon.jpg" alt="Crispy lechon kawali" loading="lazy"></div>
+            <div class="ref-photo"><img src="/assets/images/sisig.jpg" alt="Sizzling pork sisig" loading="lazy"></div>
+            <div class="ref-photo photo-d"><img src="/assets/images/halo-halo.svg" alt="Halo-halo Filipino dessert" loading="lazy"></div>
+        </div>
+
+        <form class="ref-booking" id="reservation-widget" method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>">
+            <div class="ref-book-fields">
+                <div class="ref-field">
+                    <label for="hero-guests">Party size</label>
+                    <select id="hero-guests" name="party_size">
+                        <?php for ($n = 1; $n <= 10; $n++): ?>
+                            <option value="<?= $n ?>"<?= $n === 2 ? ' selected' : '' ?>><?= $n ?> <?= $n === 1 ? 'Person' : 'People' ?></option>
+                        <?php endfor; ?>
+                    </select>
+                </div>
+                <div class="ref-field">
+                    <label for="hero-date">Date</label>
+                    <input id="hero-date" name="date" type="date" min="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>">
+                </div>
+                <div class="ref-field">
+                    <label for="hero-time">Time</label>
+                    <select id="hero-time" name="time">
+                        <?php foreach (['11:00', '12:00', '13:00', '14:00', '17:00', '18:00', '19:00', '20:00', '21:00'] as $t): ?>
+                            <option><?= htmlspecialchars($t, ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="ref-field">
+                    <label for="hero-place">Find a place</label>
+                    <input id="hero-place" name="q" placeholder="Restaurant or cuisine">
+                </div>
+            </div>
+            <button type="submit" class="ref-submit">Find your table <span>&rarr;</span></button>
+        </form>
+
+        <div class="ref-trust">
+            <span>&#10022; Curated restaurants</span>
+            <span>&#10022; Easy online booking</span>
+            <span>&#10022; Made for good moments</span>
+        </div>
+    </section>
+
+    <section class="ref-about" id="about">
+        <div class="ref-about-image">
+            <img src="/assets/images/filipino-dining.jpg" alt="Filipino family-style dining table" loading="lazy">
+            <?php if ($platformReviewCount > 0): ?>
+            <div class="ref-rating">
+                <strong><?= htmlspecialchars((string) $platformRating, ENT_QUOTES, 'UTF-8') ?> <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+                <small>LOVED BY LOCAL DINERS</small>
+            </div>
+            <?php endif; ?>
+        </div>
+
+        <div class="ref-about-copy">
+            <div class="ref-kicker dark">Salo-Salo Starts Here</div>
+            <h2>Filipino favorites.<br><em>Made for sharing.</em></h2>
+            <p>
+                From intimate dinners to lively celebrations, Phasmotaxis brings the
+                city's most inviting restaurants together in one beautifully simple place —
+                browse real menus, reserve a table in minutes, and skip the waitlist guesswork.
+            </p>
+            <a href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="ref-inline-link">
+                Explore the collection <span>&#8599;</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="ref-discover" id="discover">
+        <div class="ref-section-head">
+            <div>
+                <div class="ref-kicker dark">Lasang Pilipino</div>
+                <h2>Discover Filipino food near you.</h2>
+                <p>Adobo, sinigang, inihaw, kakanin, and more — all bookable online.</p>
+            </div>
+            <div class="ref-filters">
+                <a class="ref-filter" href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>">View all restaurants</a>
+                <a class="ref-filter" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>">Book a table &#8599;</a>
+            </div>
+        </div>
+
+        <?php if (empty($featuredRestaurants)): ?>
+            <div class="empty">Our restaurant partners are setting up their pages — check back soon, or browse the full directory.</div>
+            <div class="action-group u-mt-1">
+                <a href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn">Browse restaurants &rarr;</a>
+            </div>
+        <?php else: ?>
+        <div class="ref-restaurants">
+            <?php foreach ($featuredRestaurants as $restaurant): ?>
+                <?php
+                $rid = (string) $restaurant['id'];
+                $rName = (string) $restaurant['name'];
+                $haystack = mb_strtolower($rName . ' ' . (string) ($restaurant['subdomain'] ?? ''));
+                $cuisine = 'Filipino';
+                if (str_contains($haystack, 'pizza') || str_contains($haystack, 'italian')) {
+                    $cuisine = 'Italian';
+                } elseif (str_contains($haystack, 'bistro') || str_contains($haystack, 'cafe') || str_contains($haystack, 'kape')) {
+                    $cuisine = 'Cafe &amp; Kape';
+                } elseif (str_contains($haystack, 'samgyup') || str_contains($haystack, 'korean') || str_contains($haystack, 'bulgogi')) {
+                    $cuisine = 'Korean Grill';
+                }
+                $rating = round((float) ($restaurant['avg_rating'] ?? 0.0), 1);
+                $reviewCount = (int) ($restaurant['review_count'] ?? 0);
+                $cover = eims_restaurant_cover($restaurant);
+                $detailUrl = Request::url('/discover/' . urlencode($rid));
+                $bookUrl = Request::url('/bookings/new?restaurant_id=' . urlencode($rid));
+                ?>
+                <article class="restaurant" data-restaurant-id="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>" data-availability-url="<?= htmlspecialchars(Request::url('/discover/' . urlencode($rid) . '/availability'), ENT_QUOTES, 'UTF-8') ?>">
+                    <a class="foodcover" href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>" aria-label="View <?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?>">
+                        <img src="<?= htmlspecialchars($cover, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?> cover" loading="lazy">
+                        <span class="pill"><?= $cuisine ?></span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>" class="link-plain"><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></a></h3>
+                            <b>&#9733; <?= htmlspecialchars((string) $rating, ENT_QUOTES, 'UTF-8') ?></b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; <?= eims_price_tier($restaurant) ?></div>
+                        <div class="meta">
+                            <span>&#9679; <?= $reviewCount > 0 ? $reviewCount . ' verified review' . ($reviewCount === 1 ? '' : 's') : 'New to Phasmotaxis' ?></span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="<?= htmlspecialchars($bookUrl, ENT_QUOTES, 'UTF-8') ?>">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <div class="action-group u-mt-15">
+            <a href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn secondary">See all restaurants &rarr;</a>
+        </div>
+        <?php endif; ?>
+    </section>
+
+    <section class="ref-experience" id="experience">
+        <div class="ref-kicker">Simple as masarap</div>
+        <h2>Book a table.<br><em>Gather around.</em></h2>
+        <div class="ref-steps">
+            <article>
+                <span>01</span>
+                <div>&#8981;</div>
+                <h3>Discover</h3>
+                <p>Explore restaurants and menus that suit your mood.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <div>&#9646;</div>
+                <h3>Reserve</h3>
+                <p>Choose your date, time, party size, and preferences.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <div>&#10022;</div>
+                <h3>Enjoy</h3>
+                <p>Arrive, settle in, and make the moment yours.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="ref-reviews" id="reviews">
+        <div class="ref-reviews-head">
+            <div>
+                <div class="ref-kicker dark">Real dining experiences</div>
+                <h2>Notes from our guests.</h2>
+                <p>Stories and ratings shared by diners in our community.</p>
+            </div>
+            <a class="ref-review-button" href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>">Write a review <span>&#8599;</span></a>
+        </div>
+        <div class="ref-review-grid">
+            <?php if (empty($previewReviews)): ?>
+                <article class="ref-review-empty">
+                    <div class="ref-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <h3>Be the first to share your experience.</h3>
+                    <p>After dining at one of our partner restaurants, share your experience and help other guests choose where to eat.</p>
+                </article>
+            <?php else: ?>
+                <?php foreach ($previewReviews as $review): ?>
+                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="<?= (int) $review['rating'] ?> out of 5 stars">
+                            <?= eims_star_rating((float) $review['rating']) ?>
+                        </div>
+                        <p class="ref-review-comment">&ldquo;<?= htmlspecialchars(mb_strimwidth((string) $review['comment'], 0, 180, '…', 'UTF-8'), ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong><?= htmlspecialchars((string) ($review['first_name'] ?? 'Verified Diner'), ENT_QUOTES, 'UTF-8') ?></strong>
+                            <span><?= htmlspecialchars((string) ($review['restaurant_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+                        <small><?= htmlspecialchars((string) $review['created_at'], ENT_QUOTES, 'UTF-8') ?></small>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </section>
+
+    <section class="card examiner-note">
+        <p class="subtitle u-mb-0">
+            For panel examiners testing system defense resilience:
+            <a href="<?= htmlspecialchars(Request::url('/diagnostics/sabotage'), ENT_QUOTES, 'UTF-8') ?>">Trigger Panel Sabotage Test &rarr;</a>
+            <span class="subtitle">(Interception by ErrorHandler visual shield)</span>
+        </p>
+    </section>
 </div>
-
-<section class="card">
-    <div class="card-header">
-        <h3>Diagnostic &amp; Evaluation Verification</h3>
-        <span class="pill-badge status-pill--warning">Examiner Tooling</span>
-    </div>
-    <p>For panel examiners testing system defense resilience:</p>
-    <p><a href="<?= htmlspecialchars(\App\Core\Request::url('/diagnostics/sabotage'), ENT_QUOTES, 'UTF-8') ?>" class="link-danger">Trigger Panel Sabotage Test &rarr;</a> <span class="subtitle">(Interception by ErrorHandler visual shield)</span></p>
-</section>
 <?php
 require_once __DIR__ . '/layouts/footer.php';
 ?>

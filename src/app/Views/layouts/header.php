@@ -62,26 +62,32 @@ require __DIR__ . '/../partials/header.php';
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
-                <?= htmlspecialchars($sys['short_name'] ?? 'EIMS', ENT_QUOTES, 'UTF-8') ?>
-                <span class="brand-tag"><?= htmlspecialchars($sys['name'] ?? 'Enterprise Information Management System', ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span>PHASMOTAXIS
+                    <span class="brand-tag"><?= htmlspecialchars($sys['name'] ?? 'Enterprise Information Management System', ENT_QUOTES, 'UTF-8') ?></span>
+                </span>
             </a>
-            <div class="theme-switcher-container">
-                <label for="theme-select" class="theme-switcher-label">Theme:</label>
-                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                    <option value="default"<?= $activeTheme === 'default' ? ' selected' : '' ?>>Tablely (Warm)</option>
-                    <option value="lyra"<?= $activeTheme === 'lyra' ? ' selected' : '' ?>>Lyra (Platform Neon)</option>
-                    <option value="hiraya"<?= $activeTheme === 'hiraya' ? ' selected' : '' ?>>Hiraya Bistro (Filipiniana)</option>
-                    <option value="katipunan"<?= $activeTheme === 'katipunan' ? ' selected' : '' ?>>Katipunan Grill (Rustic Smokehouse)</option>
-                </select>
+            <div class="site-header-controls">
+                <div class="theme-switcher-container">
+                    <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                    <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                        <option value="default"<?= $activeTheme === 'default' ? ' selected' : '' ?>>Tablely (Warm)</option>
+                        <option value="lyra"<?= $activeTheme === 'lyra' ? ' selected' : '' ?>>Lyra (Platform Neon)</option>
+                        <option value="hiraya"<?= $activeTheme === 'hiraya' ? ' selected' : '' ?>>Hiraya Bistro (Filipiniana)</option>
+                        <option value="katipunan"<?= $activeTheme === 'katipunan' ? ' selected' : '' ?>>Katipunan Grill (Rustic Smokehouse)</option>
+                    </select>
+                </div>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
             </div>
         </div>
         <div class="container">
-            <nav class="site-nav" aria-label="Main Application Navigation">
+            <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
                 <?php if (!$isLoggedIn): ?>
                     <a href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Home</a>
                     <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <a href="<?= htmlspecialchars(Request::url('/health'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Health Telemetry</a>
-                    <a href="<?= htmlspecialchars(Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item nav-item-primary">Sign In &rarr;</a>
+                    <a href="<?= htmlspecialchars(Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="<?= htmlspecialchars(Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Sign In &rarr;</a>
                 <?php elseif ($isSuperAdmin): ?>
                     <a href="<?= htmlspecialchars(Request::url('/superadmin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Control Plane</a>
                     <a href="<?= htmlspecialchars(Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Organizations</a>
@@ -130,6 +136,7 @@ require __DIR__ . '/../partials/header.php';
                     </form>
                 <?php elseif ($isCustomer): ?>
                     <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="<?= htmlspecialchars(Request::url('/user/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">My Account</a>
                     <a href="<?= htmlspecialchars(Request::url('/user/export'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Export Data</a>
                     <form method="POST" action="<?= htmlspecialchars(Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="nav-logout-form">

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Halo-halo Filipino dessert">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1eee2"/>
+      <stop offset="1" stop-color="#e4ddc8"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#dfe8dc" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="520" rx="240" ry="26" fill="#29462f" opacity=".08"/>
+  <!-- halo-halo glass -->
+  <path d="M300 180 h200 l-18 300 a24 24 0 0 1 -24 22 h-116 a24 24 0 0 1 -24 -22 z" fill="url(#glass)" stroke="#29462f" stroke-opacity=".25"/>
+  <!-- shaved ice layers -->
+  <path d="M312 240 h176 l-10 60 h-156 z" fill="#fdfbf4"/>
+  <path d="M318 320 h164 l-8 70 h-148 z" fill="#fbf3df"/>
+  <path d="M326 400 h148 l-6 60 h-136 z" fill="#f6ecd4"/>
+  <!-- mix-ins -->
+  <circle cx="350" cy="270" r="14" fill="#8a5a2b"/>
+  <circle cx="420" cy="255" r="12" fill="#5c7a3a"/>
+  <circle cx="455" cy="290" r="11" fill="#b3542e"/>
+  <rect x="360" y="350" width="26" height="10" rx="5" fill="#c98f4e"/>
+  <rect x="430" y="360" width="24" height="10" rx="5" fill="#7a4a2b"/>
+  <circle cx="380" cy="430" r="12" fill="#8a5a2b"/>
+  <circle cx="450" cy="445" r="10" fill="#5c7a3a"/>
+  <!-- evaporated milk drizzle -->
+  <path d="M316 210 q84 40 168 0" stroke="#fffdf4" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+  <!-- spoon -->
+  <rect x="512" y="160" width="12" height="330" rx="6" fill="#29462f" opacity=".55" transform="rotate(8 518 325)"/>
+  <ellipse cx="540" cy="170" rx="16" ry="24" fill="#29462f" opacity=".55" transform="rotate(8 540 170)"/>
+  <!-- steam -->
+  <path d="M360 120 q10 -18 0 -34 M420 120 q-10 -18 0 -34" stroke="#29462f" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
