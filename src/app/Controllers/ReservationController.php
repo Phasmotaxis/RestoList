@@ -345,7 +345,7 @@ class ReservationController
             'party_size' => $partySize,
             'start_at_utc' => $startAt,
             'end_at_utc' => $endAt,
-            'status' => 'confirmed',
+            'status' => 'pending',
             'notes' => $notes,
             'created_at' => date('Y-m-d H:i:s')
         ], 201);

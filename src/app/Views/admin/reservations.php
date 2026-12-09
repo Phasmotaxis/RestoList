@@ -145,10 +145,10 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                             </td>
                             <td><?= htmlspecialchars((string)($res['notes'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
-                                <?php if ($res['status'] === 'confirmed'): ?>
+                                <?php if (in_array($res['status'], ['pending', 'confirmed'], true)): ?>
                                     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/confirm'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
                                         <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-sm">Seat Guests</button>
+                                        <button type="submit" class="btn-sm"><?= $res['status'] === 'pending' ? 'Confirm' : 'Seat Guests' ?></button>
                                     </form>
                                     <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/no-show'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Mark this reservation as No-Show?" class="inline-form">
                                         <?= Session::csrfField() ?>
