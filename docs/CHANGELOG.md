@@ -39,6 +39,7 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 
 ### Added
 
+- Added `src/database/seeds/003_featured_partners.sql` seeding six featured Filipino partner restaurants (KOKOKS, Dos Tres, KripyPapi, Kape & Pandesal, On D Wings, Samgyup sa Farm Fresca Indang) as additional tenant organizations with feature flags, dining zones and floor-plan tables, full reference menus (integer centavos), and approved guest reviews; mirrored in section 23 of `src/database/dcit24_resto_erp.sql` for XAMPP/SQLite bootstrap. Existing tenants, eval accounts, and fixtures are unchanged.
 - Added `src/app/autoload.php`, a single PSR-4-style autoloader for the entire `App\` namespace (`App\Core\X` → `app/Core/X.php`, etc.). Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php`) now requires it once, replacing ~70 manual `require_once` lines — adding a new class requires zero registration anywhere.
 - Consolidated the test tree: deleted the stale root `tests/` mirror (`tests/runner.php`, `tests/integration/RestaurantERP_Test.php` were older duplicates of `dev/tests/`); moved `tests/unit/run_unit.php` to `dev/tests/unit/run_unit.php`. `dev/tests/` is now the single test tree.
 - Removed `docker-compose.example.yaml` (stale hardcoded-credential duplicate of `docker-compose.yaml`).
