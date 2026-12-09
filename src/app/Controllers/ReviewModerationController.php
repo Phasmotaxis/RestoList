@@ -132,6 +132,11 @@ class ReviewModerationController
             return;
         }
 
+        Database::executeQuery(
+            'UPDATE reviews SET approved = 1 WHERE id = :id AND org_id = :org_id',
+            ['id' => $reviewId, 'org_id' => $orgId]
+        );
+
         Audit::record($orgId, 'APPROVE_REVIEW', 'reviews', $reviewId, 'Review approved by manager');
 
         $response->json([

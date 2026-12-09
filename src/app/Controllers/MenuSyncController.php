@@ -48,7 +48,7 @@ class MenuSyncController
         $pdo = Database::getConnection();
 
         // Verify restaurant
-        $restStmt = $pdo->prepare('SELECT id, name, subdomain FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+        $restStmt = $pdo->prepare('SELECT * FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
         $restStmt->execute([':id' => $restaurantId]);
         $restaurant = $restStmt->fetch();
 
@@ -102,6 +102,34 @@ class MenuSyncController
         }
 
         $title = "Menu: {$restaurant['name']} - Customer Portal";
+
+        // HTML path renders the storefront page shell; it expects the same
+        // $restaurantData shape produced by DiscoveryController::show.
+        $revStmt = $pdo->prepare('SELECT r.id, r.rating, r.comment, r.created_at, r.restaurant_response, r.response_at, u.first_name, u.last_name FROM reviews r LEFT JOIN users u ON r.customer_id = u.id WHERE r.org_id = :org_id AND (r.approved = 1 OR r.approved IS NULL) ORDER BY r.created_at DESC LIMIT 25');
+        $revStmt->execute([':org_id' => $orgId]);
+        $reviews = $revStmt->fetchAll();
+
+        $avgStmt = $pdo->prepare('SELECT COUNT(*) as cnt, AVG(rating) as avg_rating FROM reviews WHERE org_id = :org_id AND (approved = 1 OR approved IS NULL)');
+        $avgStmt->execute([':org_id' => $orgId]);
+        $avgRow = $avgStmt->fetch();
+        $avgRating = round((float) ($avgRow['avg_rating'] ?? 0.0), 1);
+        $reviewCount = (int) ($avgRow['cnt'] ?? 0);
+
+        $restaurantData = [
+            'id' => $restaurant['id'],
+            'name' => $restaurant['name'],
+            'subdomain' => $restaurant['subdomain'] ?? '',
+            'cuisine' => !empty($restaurant['cuisine']) ? (string) $restaurant['cuisine'] : (!empty($restaurant['cuisine_type']) ? (string) $restaurant['cuisine_type'] : (str_contains($restaurant['name'], 'Pizza') ? 'Italian' : 'Contemporary Dining')),
+            'location' => !empty($restaurant['location']) ? (string) $restaurant['location'] : 'Main Campus Square, Cavite',
+            'phone' => !empty($restaurant['phone']) ? (string) $restaurant['phone'] : '+63 46 415 0010',
+            'operating_hours' => !empty($restaurant['operating_hours']) ? (string) $restaurant['operating_hours'] : '11:00 - 22:00 UTC',
+            'parking' => !empty($restaurant['parking']) ? (string) $restaurant['parking'] : 'Dedicated customer parking lot and bicycle racks available',
+            'average_rating' => $avgRating,
+            'review_count' => $reviewCount,
+            'reviews' => $reviews,
+            'menu_preview' => array_values(array_filter($items, static fn (array $i): bool => $i['is_available'])),
+        ];
+
         require_once __DIR__ . '/../Views/customer/restaurant.php';
     }
 }
