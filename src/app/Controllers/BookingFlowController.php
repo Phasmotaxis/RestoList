@@ -107,6 +107,10 @@ class BookingFlowController
         $customerPhone = trim((string) ($body['customer_phone'] ?? $body['phone'] ?? ''));
         $notes = trim((string) ($body['notes'] ?? ''));
         $tableIds = $body['table_ids'] ?? [];
+        if (is_string($tableIds)) {
+            $decoded = json_decode($tableIds, true);
+            $tableIds = is_array($decoded) ? $decoded : [];
+        }
 
         // Validation envelope
         $errors = [];
@@ -124,12 +128,22 @@ class BookingFlowController
             }
         }
 
-        if ($email === '' || Validator::email($email) !== null) {
+        if ($email === '' || strlen($email) > 255 || Validator::email($email) !== null) {
             $errors['customer_email'] = 'A valid email address is required';
         }
 
         if ($partySize < 1 || $partySize > 20) {
             $errors['party_size'] = 'Party size must be between 1 and 20';
+        }
+
+        if (strlen($customerName) > 200) {
+            $errors['customer_name'] = 'Name must not exceed 200 characters';
+        }
+        if (strlen($customerPhone) > 50) {
+            $errors['customer_phone'] = 'Phone number must not exceed 50 characters';
+        }
+        if (strlen($notes) > 2000) {
+            $errors['notes'] = 'Notes must not exceed 2000 characters';
         }
 
         if ($startAtStr === '') {
@@ -163,7 +177,8 @@ class BookingFlowController
         $startAt = $startTime->format('Y-m-d H:i:s');
         $endAt = $endTime->format('Y-m-d H:i:s');
 
-        // Automatic table selection if not explicitly assigned
+        // Automatic table selection if not explicitly assigned; client-supplied
+        // table_ids are verified against this org's active tables and capacity.
         if (empty($tableIds) || !is_array($tableIds)) {
             $tableIds = $this->findAvailableTableIds($orgId, $partySize, $startAt, $endAt);
             if (empty($tableIds)) {
@@ -173,6 +188,32 @@ class BookingFlowController
                 ], 422);
                 return;
             }
+        } else {
+            $requestedIds = array_values(array_unique(array_map('strval', $tableIds)));
+            $placeholders = implode(',', array_fill(0, count($requestedIds), '?'));
+            $tblStmt = $pdo->prepare(
+                "SELECT id, capacity FROM dining_tables WHERE org_id = ? AND archived_at IS NULL AND id IN ({$placeholders})"
+            );
+            $tblStmt->execute(array_merge([$orgId], $requestedIds));
+            $validTables = $tblStmt->fetchAll();
+
+            if (count($validTables) !== count($requestedIds)) {
+                $response->json([
+                    'error' => 'Validation failed',
+                    'fields' => ['table_ids' => 'One or more selected tables do not exist for this restaurant'],
+                ], 422);
+                return;
+            }
+            foreach ($validTables as $tbl) {
+                if ((int) $tbl['capacity'] < $partySize) {
+                    $response->json([
+                        'error' => 'Validation failed',
+                        'fields' => ['table_ids' => 'Selected table capacity is smaller than party size'],
+                    ], 422);
+                    return;
+                }
+            }
+            $tableIds = array_column($validTables, 'id');
         }
 
         // Link or create diner user record
@@ -189,14 +230,29 @@ class BookingFlowController
             $firstName = $nameParts[0] !== '' ? $nameParts[0] : 'Guest';
             $lastName = $nameParts[1] ?? 'Diner';
             $insUser = $pdo->prepare('INSERT INTO users (id, tenant_id, email, password_hash, first_name, last_name, role_mask, created_at) VALUES (?, ?, ?, ?, ?, ?, 4, CURRENT_TIMESTAMP)');
-            $insUser->execute([
-                $customerId,
-                $orgId,
-                $email,
-                password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT),
-                $firstName,
-                $lastName,
-            ]);
+            try {
+                $insUser->execute([
+                    $customerId,
+                    $orgId,
+                    $email,
+                    password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT),
+                    substr($firstName, 0, 128),
+                    substr($lastName, 0, 128),
+                ]);
+            } catch (\PDOException $e) {
+                // Concurrent booking with same email won the insert race — reuse that account.
+                $userStmt->execute([':email' => $email, ':org_id' => $orgId]);
+                $userRow = $userStmt->fetch();
+                if (!$userRow) {
+                    $anyUser = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+                    $anyUser->execute([':email' => $email]);
+                    $userRow = $anyUser->fetch();
+                }
+                if (!$userRow) {
+                    throw $e;
+                }
+                $customerId = (string) $userRow['id'];
+            }
         }
 
         // Build reservation notes with contact details
@@ -268,9 +324,11 @@ class BookingFlowController
             'view_url' => "/bookings/{$reservationId}",
         ];
 
-        if (!headers_sent()) {
-            header("Location: /bookings/{$reservationId}");
+        if (!$this->isJsonRequest()) {
+            $response->redirect("/bookings/{$reservationId}");
+            return;
         }
+
         $response->json($responseData, 201);
     }
 
@@ -355,7 +413,12 @@ class BookingFlowController
             return;
         }
 
-        $updateStmt = $pdo->prepare('UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
+        if (!in_array($booking['status'], ['pending', 'awaiting_confirmation'], true)) {
+            $response->json(['error' => "Reservation cannot be confirmed from status '{$booking['status']}'"], 409);
+            return;
+        }
+
+        $updateStmt = $pdo->prepare("UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id AND status IN ('pending', 'awaiting_confirmation')");
         $updateStmt->execute([':status' => 'confirmed', ':id' => $token]);
 
         $confirmEmail = $this->resolveCustomerEmail($pdo, $booking['org_id'], $booking['customer_id'] ?? null);
@@ -476,7 +539,7 @@ class BookingFlowController
             return;
         }
 
-        if (in_array($booking['status'], ['completed', 'cancelled'], true)) {
+        if (in_array($booking['status'], ['completed', 'cancelled', 'no_show'], true)) {
             $response->json(['error' => "Reservation already {$booking['status']}"], 422);
             return;
         }

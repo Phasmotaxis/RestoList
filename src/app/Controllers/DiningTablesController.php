@@ -296,7 +296,6 @@ class DiningTablesController
             return;
         }
 
-        $response->setHeader('Location', "/admin/restaurants/{$orgId}/tables/{$tableId}");
         $response->json([
             'id' => $tableId,
             'org_id' => $orgId,

@@ -58,8 +58,10 @@ class DiscoveryController
         $params = [];
 
         if ($q !== '') {
-            $where[] = '(t.name LIKE :q OR t.subdomain LIKE :q)';
-            $params[':q'] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $where[] = '(t.name LIKE :q_name OR t.subdomain LIKE :q_sub)';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $params[':q_name'] = $like;
+            $params[':q_sub'] = $like;
         }
 
         if ($dietary !== '') {

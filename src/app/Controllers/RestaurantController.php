@@ -31,6 +31,20 @@ class RestaurantController
     }
 
     /**
+     * Tenant scoping guard: SuperAdmin may access any tenant; Admin/FrontOfHouse/Kitchen
+     * may only access their own session tenant. Prevents cross-tenant BOLA.
+     */
+    private function tenantAllowed(string $id): bool
+    {
+        $mask = (int) (Session::get('role_mask') ?? 0);
+        if (($mask & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN) {
+            return true;
+        }
+        $sessionTenant = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
+        return $sessionTenant !== '' && hash_equals($sessionTenant, $id);
+    }
+
+    /**
      * List all restaurants (SuperAdmin sees all, Admin sees their own).
      */
     public function index(Request $request, Response $response, array $params = []): void
@@ -121,7 +135,6 @@ class RestaurantController
 
         Audit::record($id, 'CREATE', 'tenants', $id, json_encode(['name' => $name, 'subdomain' => $subdomain]));
 
-        $response->setHeader('Location', "/admin/restaurants/{$id}");
         $response->json([
             'id' => $id,
             'name' => $name,
@@ -138,6 +151,11 @@ class RestaurantController
     {
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_SUPERADMIN, RoleMiddleware::ROLE_ADMIN]);
         $id = (string) ($params['id'] ?? $request->getParam('id') ?? Session::get('tenant_id') ?? '');
+
+        if (!$this->tenantAllowed($id)) {
+            $response->json(['error' => 'Forbidden'], 403);
+            return;
+        }
 
         $stmt = Database::executeQuery('SELECT * FROM tenants WHERE id = :id', ['id' => $id]);
         $restaurant = $stmt->fetch();
@@ -174,6 +192,11 @@ class RestaurantController
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_SUPERADMIN, RoleMiddleware::ROLE_ADMIN]);
         $id = (string) ($params['id'] ?? $request->getParam('id') ?? Session::get('tenant_id') ?? '');
 
+        if (!$this->tenantAllowed($id)) {
+            $response->json(['error' => 'Forbidden'], 403);
+            return;
+        }
+
         $stmt = Database::executeQuery('SELECT * FROM tenants WHERE id = :id', ['id' => $id]);
         $restaurant = $stmt->fetch();
 
@@ -194,6 +217,11 @@ class RestaurantController
         RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_SUPERADMIN, RoleMiddleware::ROLE_ADMIN]);
         $id = (string) ($params['id'] ?? $request->getParam('id') ?? Session::get('tenant_id') ?? '');
         $body = $request->getBody();
+
+        if (!$this->tenantAllowed($id)) {
+            $response->json(['error' => 'Forbidden'], 403);
+            return;
+        }
 
         $stmt = Database::executeQuery('SELECT * FROM tenants WHERE id = :id', ['id' => $id]);
         $existing = $stmt->fetch();

@@ -196,7 +196,6 @@ class DiningZonesController
             return;
         }
 
-        $response->setHeader('Location', "/admin/restaurants/{$orgId}/zones/{$zoneId}");
         $response->json([
             'id' => $zoneId,
             'org_id' => $orgId,

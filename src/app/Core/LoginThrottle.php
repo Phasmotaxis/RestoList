@@ -108,10 +108,14 @@ class LoginThrottle
         self::ensureTable();
         $now = time();
         foreach ([['ip', $ip], ['email', strtolower($email)]] as [$scope, $subject]) {
-            Database::executeQuery(
-                'INSERT INTO login_attempts (scope, subject, attempted_at) VALUES (:scope, :subject, :at)',
-                ['scope' => $scope, 'subject' => $subject, 'at' => $now]
-            );
+            try {
+                Database::executeQuery(
+                    'INSERT INTO login_attempts (scope, subject, attempted_at) VALUES (:scope, :subject, :at)',
+                    ['scope' => $scope, 'subject' => substr($subject, 0, 255), 'at' => $now]
+                );
+            } catch (\Throwable $e) {
+                error_log('[WARN] LoginThrottle::recordFailure insert failed: ' . $e->getMessage());
+            }
         }
     }
 

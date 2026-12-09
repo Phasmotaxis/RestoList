@@ -311,7 +311,6 @@ class ReservationController
             return;
         }
 
-        $response->setHeader('Location', "/admin/restaurants/{$orgId}/reservations/{$resId}");
         $response->json([
             'id' => $resId,
             'org_id' => $orgId,
@@ -387,6 +386,16 @@ class ReservationController
         $notes = isset($body['notes']) ? (string) $body['notes'] : (string) $existing['notes'];
         $partySize = isset($body['party_size']) ? (int) $body['party_size'] : (int) $existing['party_size'];
         $status = isset($body['status']) ? (string) $body['status'] : (string) $existing['status'];
+
+        $allowedStatuses = ['pending', 'confirmed', 'seated', 'completed', 'cancelled', 'no_show'];
+        if (!in_array($status, $allowedStatuses, true)) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['status' => 'Invalid reservation status']], 422);
+            return;
+        }
+        if ($partySize < 1 || $partySize > 100) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['party_size' => 'Party size must be between 1 and 100']], 422);
+            return;
+        }
 
         Database::executeQuery(
             'UPDATE reservations SET notes = :notes, party_size = :party_size, status = :status, updated_at = CURRENT_TIMESTAMP
@@ -474,6 +483,11 @@ class ReservationController
             return;
         }
 
+        if (!in_array($res['status'], ['pending', 'confirmed'], true)) {
+            $response->json(['error' => "Cannot seat a reservation in status '{$res['status']}'"], 422);
+            return;
+        }
+
         $newStatus = ($res['status'] === 'confirmed') ? 'seated' : 'confirmed';
         Database::executeQuery(
             'UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id AND org_id = :org_id',
@@ -514,7 +528,7 @@ class ReservationController
             return;
         }
 
-        if (in_array($res['status'], ['completed', 'cancelled'], true)) {
+        if (in_array($res['status'], ['completed', 'cancelled', 'no_show'], true)) {
             $response->json(['error' => "Reservation already {$res['status']}"], 422);
             return;
         }

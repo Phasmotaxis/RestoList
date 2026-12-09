@@ -122,29 +122,50 @@ class WaitlistPortalController
             return;
         }
 
-        // Calculate next queue position
-        $posStmt = $pdo->prepare('SELECT COALESCE(MAX(position), 0) + 1 AS next_pos FROM waitlist_entries WHERE org_id = :org_id AND status = \'waiting\'');
-        $posStmt->execute([':org_id' => $orgId]);
-        $position = (int) ($posStmt->fetch()['next_pos'] ?? 1);
-
         $entryId = bin2hex(random_bytes(18));
+        $ownsTransaction = !$pdo->inTransaction();
+        if ($ownsTransaction) {
+            $pdo->beginTransaction();
+        }
 
-        // Find or create customer
-        $userStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND tenant_id = :org_id');
-        $userStmt->execute([':email' => $email, ':org_id' => $orgId]);
-        $userRow = $userStmt->fetch();
-        $customerId = $userRow ? $userRow['id'] : null;
+        try {
+            // Serialize queue-position allocation per tenant (row lock on MySQL;
+            // SQLite serializes writers under the transaction).
+            if (Database::getDriverName() !== 'sqlite') {
+                $pdo->prepare('SELECT id FROM tenants WHERE id = ? FOR UPDATE')->execute([$orgId]);
+            }
 
-        $insStmt = $pdo->prepare('INSERT INTO waitlist_entries (id, org_id, customer_id, party_size, preferred_zone, position, status, join_at) VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)');
-        $insStmt->execute([
-            $entryId,
-            $orgId,
-            $customerId,
-            $partySize,
-            $preferredZone !== '' ? $preferredZone : null,
-            $position,
-            'waiting',
-        ]);
+            // Calculate next queue position
+            $posStmt = $pdo->prepare('SELECT COALESCE(MAX(position), 0) + 1 AS next_pos FROM waitlist_entries WHERE org_id = :org_id AND status = \'waiting\'');
+            $posStmt->execute([':org_id' => $orgId]);
+            $position = (int) ($posStmt->fetch()['next_pos'] ?? 1);
+
+            // Find or create customer
+            $userStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND tenant_id = :org_id');
+            $userStmt->execute([':email' => $email, ':org_id' => $orgId]);
+            $userRow = $userStmt->fetch();
+            $customerId = $userRow ? $userRow['id'] : null;
+
+            $insStmt = $pdo->prepare('INSERT INTO waitlist_entries (id, org_id, customer_id, party_size, preferred_zone, position, status, join_at) VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)');
+            $insStmt->execute([
+                $entryId,
+                $orgId,
+                $customerId,
+                $partySize,
+                $preferredZone !== '' ? $preferredZone : null,
+                $position,
+                'waiting',
+            ]);
+
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
+        } catch (\Throwable $e) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
 
         Audit::log(
             $orgId,
@@ -158,9 +179,11 @@ class WaitlistPortalController
         $trackingUrl = "/waitlist/{$entryId}/position";
         $cancelUrl = "/waitlist/{$entryId}/cancel";
 
-        if (!headers_sent()) {
-            header("Location: {$trackingUrl}");
+        if (!$this->isJsonRequest()) {
+            $response->redirect($trackingUrl);
+            return;
         }
+
         $response->json([
             'id' => $entryId,
             'token' => $entryId,

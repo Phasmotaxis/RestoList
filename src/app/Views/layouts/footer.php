@@ -86,7 +86,5 @@
         </form>
     </section>
     <?php endif; ?>
-
-    <script src="/assets/js/app.js"></script>
 </body>
 </html>
