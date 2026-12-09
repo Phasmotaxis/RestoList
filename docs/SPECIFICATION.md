@@ -11,6 +11,8 @@
 **Status**: LOCKED for Waves 0–3 implementation  
 **Revision**: Final (no changes during Wave 0–3 execution without Red Team consensus)
 
+**Companion documents**: [PRD](PRD.md) (product requirements, Phasmotaxis brand & showcase contract) · [DESIGN](DESIGN.md) (Phasmotaxis Design System tokens/components + as-built architecture) · [Architecture ADRs](dev/specifications/architecture.md) · [Code Map](CODE-MAP.md)
+
 ---
 
 ## 1. Executive Summary

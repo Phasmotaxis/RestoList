@@ -1,6 +1,6 @@
-# Enterprise Information Management System (EIMS) - Multi-Tenant Restaurant ERP
+# PHASMOTAXIS — Phasmotaxis Restaurant Reservation (EIMS Engine) - Multi-Tenant Restaurant ERP & Booking Marketplace
 
-A high-assurance, multi-tenant restaurant operations management platform engineered for rigorous academic evaluation and live oral panel defense. Demonstrates computer science algorithmic foundations (bitwise RBAC, unified exception kernels, clean-room design) alongside resilient IT infrastructure (multi-container orchestration, failover persistence, air-gapped pre-caching).
+**PHASMOTAXIS** (*Lasang Pinoy. Sarap Pinoy. Sama-sama.*) — a curated Filipino-restaurant reservation marketplace and multi-tenant restaurant enterprise resource planning platform, engineered for rigorous academic evaluation and live oral panel defense. Demonstrates computer science algorithmic foundations (bitwise RBAC, unified exception kernels, clean-room design) alongside resilient IT infrastructure (multi-container orchestration, failover persistence, air-gapped pre-caching). The B2B admin console is branded **phasmotaxisflow.**
 
 **Domain**: Restaurant enterprise resource planning: multi-location inventory management, staff scheduling, POS integration, supplier management, and audit-trail financial reconciliation.
 
@@ -17,6 +17,9 @@ A high-assurance, multi-tenant restaurant operations management platform enginee
 
 ## 1. Primary Documentation Hub
 
+- **📋 Product Requirements**: [PRD](docs/PRD.md) — Phasmotaxis vision, three user spaces (B2C storefront, B2B ERP, SuperAdmin), FR/NFR tables, featured-restaurant showcase contract, eval accounts
+- **🎨 Design System & Architecture**: [DESIGN](docs/DESIGN.md) — Phasmotaxis color tokens, dual-voice typography, component catalog (.ref-*/.app-shell/.digital-menu-list), CSP rules, as-built system design
+- **📖 Unified Specification (locked)**: [SPECIFICATION](docs/SPECIFICATION.md) — canonical Waves 0–3 contract
 - **🚀 New Teammate? Start Here**: [Groupmate Quickstart TOC](docs/GROUPMATE-START-HERE.md) — the 5-step path from zero to first PR
 - **🗺️ Code Map (Where Every File Lives)**: [Code Map](docs/CODE-MAP.md) — annotated inventory of every file, directory, and the request lifecycle. **Start here if you're lost.**
 - **🔧 Modification Guides ("I Want to Change X")**: [Modification Guides](docs/MODIFICATION-GUIDES.md) — task recipes for front-of-house, routing, database, services, themes, and tests.
