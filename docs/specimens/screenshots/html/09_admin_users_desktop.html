@@ -32,7 +32,7 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="bbe7bd80e86c536567c6ff4faec1034b4e9e57dc8c9a5870de4ef251f754c453" />
+    <meta name="csrf-token" content="50844ac7600a296c01342e68d5188aad94fb6f78a7c859c6c7e16a7719aa84da" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -66,7 +66,7 @@
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="bbe7bd80e86c536567c6ff4faec1034b4e9e57dc8c9a5870de4ef251f754c453">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="50844ac7600a296c01342e68d5188aad94fb6f78a7c859c6c7e16a7719aa84da">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -90,7 +90,7 @@
 <section class="panel">
     <h3>Provision User Within Tenant</h3>
         <form method="POST" action="/admin/users" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="bbe7bd80e86c536567c6ff4faec1034b4e9e57dc8c9a5870de4ef251f754c453">        <div>
+        <input type="hidden" name="_csrf" value="50844ac7600a296c01342e68d5188aad94fb6f78a7c859c6c7e16a7719aa84da">        <div>
             <label for="first_name" class="form-label">First Name</label>
             <input type="text" id="first_name" name="first_name" class="form-input" required maxlength="128" value="" placeholder="Juan" aria-describedby="first_name_error">
                     </div>
@@ -191,14 +191,6 @@
                         <td><span class="pill-badge status-pill--accent">User (1)</span></td>
                         <td>2026-12-06 14:07:37</td>
                         <td><a href="/admin/users/edit?id=usr-superadmin-001" class="link-nav">Edit</a></td>
-                    </tr>
-                                                        <tr>
-                        <td><code>usr-dfb1f47bfb13</code></td>
-                        <td class="text-bold">e2e-rt2-1796805374 Victim</td>
-                        <td>e2e-rt2-1796805374-victim@test.dev</td>
-                        <td><span class="pill-badge status-pill--accent">User (4)</span></td>
-                        <td>2026-12-09 08:36:17</td>
-                        <td><a href="/admin/users/edit?id=usr-dfb1f47bfb13" class="link-nav">Edit</a></td>
                     </tr>
                             </tbody>
         </table>
