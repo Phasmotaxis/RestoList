@@ -36,6 +36,7 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
 };
 ?>
 <div class="reference-page">
+<h1 class="visually-hidden">Discover Filipino Restaurants</h1>
 <section class="ref-discover" id="discover">
     <div class="ref-section-head">
         <div>

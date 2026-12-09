@@ -7,6 +7,7 @@ require_once __DIR__ . '/../layouts/header.php';
 use App\Core\Request;
 ?>
 <div class="reference-page">
+<h1 class="visually-hidden">Booking Confirmation</h1>
 <section class="ref-discover">
     <div class="ref-section-head">
         <div>

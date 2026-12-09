@@ -26,6 +26,7 @@ $pricePhp = static function (int $centavos): string {
 };
 ?>
 <div class="reference-page">
+<h1 class="visually-hidden"><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></h1>
 <section class="ref-discover">
     <div class="ref-section-head">
         <div>

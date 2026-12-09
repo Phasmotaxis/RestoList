@@ -119,7 +119,7 @@ class WaitlistController
 
         $stmt = Database::executeQuery(
             "SELECT w.*, z.name as zone_name
-             FROM (SELECT we.*, we.join_at as created_at FROM waitlist_entries we) w
+             FROM waitlist_entries w
              LEFT JOIN dining_zones z ON w.preferred_zone = z.id
              WHERE {$whereSql}
              ORDER BY {$orderBy}",
