@@ -70,21 +70,26 @@ class UserController
         header('Content-Disposition: attachment; filename="eims_user_data_export.csv"');
 
         $out = fopen('php://output', 'w');
+        // Neutralize spreadsheet formula injection (=, +, -, @, tab, CR prefixes)
+        $csvSafe = static function (mixed $v): string {
+            $s = (string) $v;
+            return preg_match('/^[=+\-@\t\r]/', $s) === 1 ? "'" . $s : $s;
+        };
         fputcsv($out, ['# Republic Act 10173 - Data Privacy Act of 2012 Right to Data Portability Export']);
         fputcsv($out, ['Property', 'Value']);
-        fputcsv($out, ['User ID', $user['id'] ?? '']);
-        fputcsv($out, ['First Name', $user['first_name'] ?? '']);
-        fputcsv($out, ['Last Name', $user['last_name'] ?? '']);
-        fputcsv($out, ['Email', $user['email'] ?? '']);
-        fputcsv($out, ['Tenant ID', $user['tenant_id'] ?? '']);
-        fputcsv($out, ['Tenant Name', $user['tenant_name'] ?? '']);
+        fputcsv($out, ['User ID', $csvSafe($user['id'] ?? '')]);
+        fputcsv($out, ['First Name', $csvSafe($user['first_name'] ?? '')]);
+        fputcsv($out, ['Last Name', $csvSafe($user['last_name'] ?? '')]);
+        fputcsv($out, ['Email', $csvSafe($user['email'] ?? '')]);
+        fputcsv($out, ['Tenant ID', $csvSafe($user['tenant_id'] ?? '')]);
+        fputcsv($out, ['Tenant Name', $csvSafe($user['tenant_name'] ?? '')]);
         fputcsv($out, ['Role Mask', (string) ($user['role_mask'] ?? '4')]);
-        fputcsv($out, ['Account Created At', $user['created_at'] ?? '']);
+        fputcsv($out, ['Account Created At', $csvSafe($user['created_at'] ?? '')]);
         fputcsv($out, []);
         fputcsv($out, ['Audit Log ID', 'Action', 'Entity', 'Entity ID', 'Details', 'IP Address', 'Timestamp']);
 
         foreach ($logs as $log) {
-            fputcsv($out, [
+            fputcsv($out, array_map($csvSafe, [
                 $log['id'],
                 $log['action'],
                 $log['entity'],
@@ -92,7 +97,7 @@ class UserController
                 $log['details'],
                 $log['ip_address'],
                 $log['created_at'],
-            ]);
+            ]));
         }
 
         fclose($out);

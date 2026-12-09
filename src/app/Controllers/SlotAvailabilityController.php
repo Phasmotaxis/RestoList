@@ -59,7 +59,8 @@ class SlotAvailabilityController
 
         // Extract and sanitize query parameters
         $date = trim((string) ($request->getParam('date') ?? date('Y-m-d')));
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+        $dateParts = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m) ? $m : null;
+        if ($dateParts === null || !checkdate((int) $dateParts[2], (int) $dateParts[3], (int) $dateParts[1])) {
             $date = date('Y-m-d');
         }
 
