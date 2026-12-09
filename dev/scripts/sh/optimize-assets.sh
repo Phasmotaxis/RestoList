@@ -45,9 +45,11 @@ done
 echo "[PASS] All primary raster assets possess optimized WebP counterparts."
 
 # 4. Verify CSS Custom Properties and High-Contrast Accessibility
-echo "[STEP 4/4] Verifying CSS architecture in style.css..."
-if ! grep -q ":root" "${ASSETS_DIR}/css/style.css" || ! grep -q "prefers-color-scheme: dark" "${ASSETS_DIR}/css/style.css"; then
-    echo "[FAIL] style.css missing root custom properties or dark mode definitions."
+# The stylesheet split is: base.css + app.css + erp-phasmotaxis.css (tokens/components)
+# and themes/default.css (theme palette incl. prefers-color-scheme: dark).
+echo "[STEP 4/4] Verifying CSS architecture in live stylesheets..."
+if ! grep -q ":root" "${ASSETS_DIR}/css/app.css" || ! grep -q "prefers-color-scheme: dark" "${ASSETS_DIR}/css/themes/default.css"; then
+    echo "[FAIL] Live stylesheets missing root custom properties or dark mode definitions."
     exit 1
 fi
 echo "[PASS] Semantic CSS3 custom properties with dark mode verified."
