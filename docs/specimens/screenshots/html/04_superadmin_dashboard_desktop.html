@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lyra">
+<html lang="en" data-theme="default">
 <head>
     <meta name="apple-mobile-web-app-title" content="SuperAdmin Console - EIMS" />
     <meta name="twitter:title" content="SuperAdmin Console - EIMS" />
@@ -32,10 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="ef297ae4074d6f2cfcc15cb554ef55c1946462ac7e3ce1f626859bfefad08e43" />
+    <meta name="csrf-token" content="6865ef5104a0c374ce6a4c29c18003c6fdbfe22d95794d4179a4b8368f73c5e4" />
+    <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-phasmotaxis.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -43,79 +45,85 @@
     <script src="/assets/css/theme-engine.js"></script>
     <script defer src="/assets/js/app.js"></script>
 </head>
-<body>
-    <header class="site-header">
-        <div class="container site-header-content">
-            <div>
-                <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
+<body class="erp-body">
+    <div class="app-shell">
+        <aside class="sidebar erp-sidebar">
+            <a class="erp-brand" href="/discover">phasmotaxis<span class="erp-brand-dot">flow.</span></a>
+            <nav aria-label="ERP Main Menu">
+                                    <div class="side-label">Main Menu</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link active" href="/superadmin/dashboard"><span class="side-ico" aria-hidden="true">◈</span><span>Control Plane</span></a></li>                        <li><a class="side-link" href="/superadmin/organizations"><span class="side-ico" aria-hidden="true">▦</span><span>Organizations</span></a></li>                        <li><a class="side-link" href="/superadmin/users"><span class="side-ico" aria-hidden="true">☰</span><span>User Directory</span></a></li>                        <li><a class="side-link" href="/superadmin/audit-logs"><span class="side-ico" aria-hidden="true">≣</span><span>Audit Logs</span></a></li>                        <li><a class="side-link" href="/discover"><span class="side-ico" aria-hidden="true">⌂</span><span>Marketplace</span></a></li>                    </ul>
+                            </ul>
+            <div class="side-bottom">
+                <div class="side-user">
+                    <span class="side-user-name">System SuperAdmin</span>
+                    <span class="side-user-role">Super Admin</span>
+                </div>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_csrf" value="6865ef5104a0c374ce6a4c29c18003c6fdbfe22d95794d4179a4b8368f73c5e4">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                </form>
             </div>
-            <div class="theme-switcher-container">
-                <label for="theme-select" class="theme-switcher-label">Theme:</label>
-                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                    <option value="lyra" selected>Lyra (Platform Neon)</option>
-                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
-                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
-                    <option value="default">Default (Neutral)</option>
-                </select>
-            </div>
-        </div>
-        <div class="container">
-            <nav class="site-nav" aria-label="Main Application Navigation">
-                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
-                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
-                    <a href="/superadmin/users" class="nav-item">User Directory</a>
-                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
-                    <a href="/discover" class="nav-item">Marketplace</a>
-                    <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="ef297ae4074d6f2cfcc15cb554ef55c1946462ac7e3ce1f626859bfefad08e43">                        <button type="submit" class="nav-logout-btn">Logout</button>
-                    </form>
-                            </nav>
-        </div>
-    </header>
-    <main class="container">
-<section class="card">
-    <h2>Global Deployment Control Plane</h2>
-    <p class="subtitle">Complete visibility across all tenant organizations, organization admins, and active users.</p>
-</section>
-
-<div class="specimen-grid-cards">
-    <div class="card specimen-card-tight">
-        <h3>Tenant Organizations</h3>
-        <p class="specimen-stat-primary">0</p>
-        <p class="subtitle">Active enterprise tenants</p>
-    </div>
-    <div class="card specimen-card-tight">
-        <h3>Organization Admins</h3>
-        <p class="specimen-stat-accent">0</p>
-        <p class="subtitle">Scoped tenant administrators</p>
-    </div>
-    <div class="card specimen-card-tight">
-        <h3>Total Users</h3>
-        <p class="specimen-stat-primary">0</p>
-        <p class="subtitle">Global user accounts across tenants</p>
-    </div>
-    <div class="card specimen-card-tight">
-        <h3>Audit Records</h3>
-        <p class="specimen-stat-muted">0</p>
-        <p class="subtitle">Total captured system actions</p>
+        </aside>
+        <div class="erp-main">
+            <header class="topbar">
+                <span class="topbar-brand">phasmotaxis<span class="erp-brand-dot">flow.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <div class="topbar-meta">
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>System SuperAdmin</span>
+                    <span class="topbar-role">Super Admin</span>
+                </div>
+            </header>
+            <main class="erp-content">
+<div class="erp-page-head">
+    <div>
+        <h1>Global Deployment Control Plane</h1>
+        <p class="erp-page-sub">Complete visibility across all tenant organizations, organization admins, and active users. Provision tenants, audit cross-organization activity, and manage the global user directory from this console.</p>
     </div>
 </div>
 
-<section class="card">
-    <h3>SuperAdmin Operations</h3>
+<div class="stats">
+    <div class="stat">
+        <span class="stat-label">Tenant Organizations</span>
+        <span class="stat-number">0</span>
+        <span class="stat-desc">Active enterprise tenants</span>
+    </div>
+    <div class="stat">
+        <span class="stat-label">Organization Admins</span>
+        <span class="stat-number stat-value-accent">0</span>
+        <span class="stat-desc">Scoped tenant administrators</span>
+    </div>
+    <div class="stat">
+        <span class="stat-label">Total Users</span>
+        <span class="stat-number">0</span>
+        <span class="stat-desc">Global user accounts across tenants</span>
+    </div>
+    <div class="stat">
+        <span class="stat-label">Audit Records</span>
+        <span class="stat-number stat-value-muted">0</span>
+        <span class="stat-desc">Total captured system actions</span>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>SuperAdmin Operations</h3>
+        <span class="pill-badge status-pill--warning">Privileged Access</span>
+    </div>
     <ul class="specimen-action-list">
         <li><a href="/superadmin/organizations" class="specimen-link-primary">Manage Organizations &rarr;</a></li>
         <li><a href="/superadmin/users" class="specimen-link-primary">All Users Directory &rarr;</a></li>
         <li><a href="/superadmin/audit-logs" class="specimen-link-primary">Global Security Logs &rarr;</a></li>
         <li><a href="/discover" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
-        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="ef297ae4074d6f2cfcc15cb554ef55c1946462ac7e3ce1f626859bfefad08e43"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
+        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="6865ef5104a0c374ce6a4c29c18003c6fdbfe22d95794d4179a4b8368f73c5e4"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
     </ul>
 </section>
-    </main>
-    <footer class="site-footer container">
-        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
+            </main>
+        </div>
+    </div>
+    <footer class="erp-footer">
+        <span class="footer-brand">phasmotaxisflow.</span>
+        <span>&copy; 2026 EIMS Development Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
     </footer>
     <script src="/assets/js/app.js"></script>
+    <script defer src="/assets/js/erp-confirm.js"></script>
 </body>
 </html>

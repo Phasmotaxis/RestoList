@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lyra">
+<html lang="en" data-theme="default">
 <head>
     <meta name="apple-mobile-web-app-title" content="Global User Directory - SuperAdmin" />
     <meta name="twitter:title" content="Global User Directory - SuperAdmin" />
@@ -32,10 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="ef297ae4074d6f2cfcc15cb554ef55c1946462ac7e3ce1f626859bfefad08e43" />
+    <meta name="csrf-token" content="6865ef5104a0c374ce6a4c29c18003c6fdbfe22d95794d4179a4b8368f73c5e4" />
+    <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-phasmotaxis.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -43,48 +45,47 @@
     <script src="/assets/css/theme-engine.js"></script>
     <script defer src="/assets/js/app.js"></script>
 </head>
-<body>
-    <header class="site-header">
-        <div class="container site-header-content">
-            <div>
-                <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
+<body class="erp-body">
+    <div class="app-shell">
+        <aside class="sidebar erp-sidebar">
+            <a class="erp-brand" href="/discover">phasmotaxis<span class="erp-brand-dot">flow.</span></a>
+            <nav aria-label="ERP Main Menu">
+                                    <div class="side-label">Main Menu</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link" href="/superadmin/dashboard"><span class="side-ico" aria-hidden="true">◈</span><span>Control Plane</span></a></li>                        <li><a class="side-link" href="/superadmin/organizations"><span class="side-ico" aria-hidden="true">▦</span><span>Organizations</span></a></li>                        <li><a class="side-link active" href="/superadmin/users"><span class="side-ico" aria-hidden="true">☰</span><span>User Directory</span></a></li>                        <li><a class="side-link" href="/superadmin/audit-logs"><span class="side-ico" aria-hidden="true">≣</span><span>Audit Logs</span></a></li>                        <li><a class="side-link" href="/discover"><span class="side-ico" aria-hidden="true">⌂</span><span>Marketplace</span></a></li>                    </ul>
+                            </ul>
+            <div class="side-bottom">
+                <div class="side-user">
+                    <span class="side-user-name">System SuperAdmin</span>
+                    <span class="side-user-role">Super Admin</span>
+                </div>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_csrf" value="6865ef5104a0c374ce6a4c29c18003c6fdbfe22d95794d4179a4b8368f73c5e4">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                </form>
             </div>
-            <div class="theme-switcher-container">
-                <label for="theme-select" class="theme-switcher-label">Theme:</label>
-                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                    <option value="lyra" selected>Lyra (Platform Neon)</option>
-                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
-                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
-                    <option value="default">Default (Neutral)</option>
-                </select>
-            </div>
-        </div>
-        <div class="container">
-            <nav class="site-nav" aria-label="Main Application Navigation">
-                                    <a href="/superadmin/dashboard" class="nav-item">Control Plane</a>
-                    <a href="/superadmin/organizations" class="nav-item">Organizations</a>
-                    <a href="/superadmin/users" class="nav-item">User Directory</a>
-                    <a href="/superadmin/audit-logs" class="nav-item">Audit Logs</a>
-                    <a href="/discover" class="nav-item">Marketplace</a>
-                    <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="ef297ae4074d6f2cfcc15cb554ef55c1946462ac7e3ce1f626859bfefad08e43">                        <button type="submit" class="nav-logout-btn">Logout</button>
-                    </form>
-                            </nav>
-        </div>
-    </header>
-    <main class="container">
-<section class="card">
-    <div class="header-actions">
-        <div>
-            <h2>Global User Directory</h2>
-            <p class="subtitle">Cross-tenant visibility across all organization administrators and users</p>
-        </div>
-        <a href="/superadmin/dashboard" class="link-nav">&larr; Back to Dashboard</a>
+        </aside>
+        <div class="erp-main">
+            <header class="topbar">
+                <span class="topbar-brand">phasmotaxis<span class="erp-brand-dot">flow.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <div class="topbar-meta">
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>System SuperAdmin</span>
+                    <span class="topbar-role">Super Admin</span>
+                </div>
+            </header>
+            <main class="erp-content">
+<div class="erp-page-head">
+    <div><h1>Global User Directory</h1>
+    <p class="erp-page-sub">Cross-tenant visibility across all organization administrators and users</p></div>
+    <div class="erp-page-actions">
+        <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
     </div>
-</section>
+</div>
 
-<section class="card">
+<section class="panel">
+    <div class="panel-head">
+        <h3>Search &amp; Filter</h3>
+        <span class="pill-badge status-pill--info">Directory Tools</span>
+    </div>
     <form method="GET" action="/superadmin/users" class="form-grid-admin" role="search">
         <div>
             <label for="q" class="form-label">Search email or name</label>
@@ -116,21 +117,25 @@
             </select>
         </div>
         <div>
-            <button type="submit" class="btn-secondary">Apply</button>
+            <button type="submit" class="btn-primary">Apply</button>
         </div>
     </form>
 </section>
 
-<section class="card">
-        <div class="table-wrapper">
-        <table class="data-table">
+<section class="panel">
+        <div class="panel-head">
+        <h3>Accounts</h3>
+        <span class="pill-badge status-pill--accent">8 shown</span>
+    </div>
+    <div class="tablewrap">
+        <table class="erp-table">
             <thead>
                 <tr>
                     <th>User ID</th>
                     <th>Name</th>
                     <th>Email</th>
                     <th>Tenant Organization</th>
-                    <th>Role Mask</th>
+                    <th>Role</th>
                     <th>Created</th>
                 </tr>
             </thead>
@@ -139,74 +144,78 @@
                         <td><code>usr-admin-002</code></td>
                         <td class="text-bold">Main Admin</td>
                         <td>admin@cvsu.edu.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--info">Admin (2)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-customer-001</code></td>
                         <td class="text-bold">Ana Bautista</td>
                         <td>customer@cvsu.edu.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">User (32)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--success">User (32)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-hiraya-kitchen</code></td>
                         <td class="text-bold">Chef Marco Cruz</td>
                         <td>kitchen@cvsu.edu.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">User (16)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--success">User (16)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-katipunan-admin</code></td>
                         <td class="text-bold">Mateo Del Rosario</td>
                         <td>admin@katipunangrill.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--info">Admin (2)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-hiraya-foh</code></td>
                         <td class="text-bold">Paolo Reyes</td>
                         <td>foh@cvsu.edu.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">User (8)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--success">User (8)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-hiraya-admin</code></td>
                         <td class="text-bold">Maria Santos</td>
                         <td>manager@hirayabistro.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">Admin (2)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--info">Admin (2)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-user-003</code></td>
                         <td class="text-bold">Standard Staff</td>
                         <td>user@cvsu.edu.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">User (4)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--success">User (4)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                                                         <tr>
                         <td><code>usr-superadmin-001</code></td>
                         <td class="text-bold">System SuperAdmin</td>
                         <td>superadmin@cvsu.edu.ph</td>
-                        <td>N/A</td>
-                        <td><span class="badge-role">SuperAdmin (1)</span></td>
+                        <td><span class="pill-badge status-pill--info">N/A</span></td>
+                        <td><span class="pill-badge status-pill--accent">SuperAdmin (1)</span></td>
                         <td>2026-12-06 14:07:37</td>
                     </tr>
                             </tbody>
         </table>
     </div>
     </section>
-    </main>
-    <footer class="site-footer container">
-        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
+            </main>
+        </div>
+    </div>
+    <footer class="erp-footer">
+        <span class="footer-brand">phasmotaxisflow.</span>
+        <span>&copy; 2026 EIMS Development Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
     </footer>
     <script src="/assets/js/app.js"></script>
+    <script defer src="/assets/js/erp-confirm.js"></script>
 </body>
 </html>

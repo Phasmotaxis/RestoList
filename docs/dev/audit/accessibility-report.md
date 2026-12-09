@@ -23,7 +23,7 @@ This accessibility audit evaluates all 13 canonical system routes across desktop
 
 | Route / Specimen Slug | Compliance Level | Audit Score | Status | Findings / Remediation |
 |---|---|---|---|---|
-| `01_public_landing` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `01_public_landing` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
 | `02_auth_login` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
 | `03_auth_logout` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
 | `04_superadmin_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
@@ -35,7 +35,7 @@ This accessibility audit evaluates all 13 canonical system routes across desktop
 | `10_user_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
 | `11_user_export` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
 | `12_health_probe` | **WCAG Non-Compliant** | `70/100` | REVIEW | Missing <title> tag; Missing responsive viewport meta tag |
-| `13_diagnostics_sabotage` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `13_diagnostics_sabotage` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
 
 ---
 

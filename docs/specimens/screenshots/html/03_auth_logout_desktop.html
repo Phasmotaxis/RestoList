@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lyra">
+<html lang="en" data-theme="default">
 <head>
-    <meta name="apple-mobile-web-app-title" content="Login - EIMS" />
-    <meta name="twitter:title" content="Login - EIMS" />
-    <meta property="og:site_name" content="Login - EIMS" />
-    <meta property="og:title" content="Login - EIMS" />
-    <title>Login - EIMS</title>
+    <meta name="apple-mobile-web-app-title" content="Sign In - phasmotaxisflow" />
+    <meta name="twitter:title" content="Sign In - phasmotaxisflow" />
+    <meta property="og:site_name" content="Sign In - phasmotaxisflow" />
+    <meta property="og:title" content="Sign In - phasmotaxisflow" />
+    <title>Sign In - phasmotaxisflow</title>
 
     <meta name="author" content="EIMS Development Team">
 
@@ -32,10 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="45da0bd88da05321eb5d861c280ffcc64708f154603f68d8a81116f6b424ffde" />
+    <meta name="csrf-token" content="12ce26ddb72ed74d9db76eee27d3f0d9834a375644a416b66e85a62178f561f7" />
+    <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-phasmotaxis.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -43,51 +45,48 @@
     <script src="/assets/css/theme-engine.js"></script>
     <script defer src="/assets/js/app.js"></script>
 </head>
-<body>
-    <header class="site-header">
-        <div class="container site-header-content">
-            <div>
-                <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
+<body class="erp-body">
+<div class="login-screen">
+    <div class="login-left">
+        <div class="login-brand">phasmotaxis<span class="erp-brand-dot">flow.</span></div>
+        <h1>Lasang Pinoy. Sarap Pinoy.<br>Sama-sama.</h1>
+        <p class="login-tagline">One workspace for reservations, floor plans, menu control, inventory, and staff access — built for Filipino restaurants that run on heart and hustle.</p>
+        <ul class="login-points">
+            <li>Live floor plan &amp; reservation ledger</li>
+            <li>86-list, waitlist &amp; walk-in queue</li>
+            <li>Inventory, purchase orders &amp; analytics</li>
+        </ul>
+    </div>
+    <div class="login-right">
+        <div class="login-card">
+            <nav class="portal-tabs" aria-label="Portal selection">
+                <a class="portal-tab active" href="/login" aria-current="page">Admin</a>
+                <a class="portal-tab" href="/login">Super Admin</a>
+                <a class="portal-tab" href="/discover">Customer</a>
+            </nav>
+            <h2>Welcome back</h2>
+            <p class="login-sub">Sign in to the staff and administration portal. Your workspace is detected automatically from your account role.</p>
+                        <form method="POST" action="/login">
+                <input type="hidden" name="_csrf" value="12ce26ddb72ed74d9db76eee27d3f0d9834a375644a416b66e85a62178f561f7">                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <div class="demo-creds">
+                <span class="demo-title">Demo accounts &middot; password <code>Password123!</code></span>
+                Super Admin: <code>superadmin@cvsu.edu.ph</code><br>
+                Admin: <code>admin@cvsu.edu.ph</code> &middot; FOH: <code>foh@cvsu.edu.ph</code> &middot; Kitchen: <code>kitchen@cvsu.edu.ph</code><br>
+                Customer: <code>customer@cvsu.edu.ph</code>
             </div>
-            <div class="theme-switcher-container">
-                <label for="theme-select" class="theme-switcher-label">Theme:</label>
-                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                    <option value="lyra" selected>Lyra (Platform Neon)</option>
-                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
-                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
-                    <option value="default">Default (Neutral)</option>
-                </select>
-            </div>
+            <p class="login-foot">Customers can browse and reserve without an account via <a href="/discover">Restaurant Discovery</a>.</p>
         </div>
-        <div class="container">
-            <nav class="site-nav" aria-label="Main Application Navigation">
-                                    <a href="/" class="nav-item">Home</a>
-                    <a href="/discover" class="nav-item">Discover Restaurants</a>
-                    <a href="/health" class="nav-item">Health Telemetry</a>
-                    <a href="/login" class="nav-item nav-item-primary">Sign In &rarr;</a>
-                            </nav>
-        </div>
-    </header>
-    <main class="container">
-<section class="card card-auth">
-    <h2>Authentication</h2>
-        <form method="POST" action="/login">
-        <input type="hidden" name="_csrf" value="45da0bd88da05321eb5d861c280ffcc64708f154603f68d8a81116f6b424ffde">        <div class="form-group">
-            <label for="email" class="form-label">Email Address</label>
-            <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
-        </div>
-        <div class="form-group-lg">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
-        </div>
-        <button type="submit" class="btn-primary">Sign In</button>
-    </form>
-</section>
-    </main>
-    <footer class="site-footer container">
-        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
-    </footer>
-    <script src="/assets/js/app.js"></script>
+    </div>
+</div>
+<script src="/assets/js/app.js"></script>
 </body>
 </html>

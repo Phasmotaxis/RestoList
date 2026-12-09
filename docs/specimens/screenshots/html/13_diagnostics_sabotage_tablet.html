@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lyra">
+<html lang="en" data-theme="default">
 <head>
     <meta name="apple-mobile-web-app-title" content="404 Not Found - EIMS" />
     <meta name="twitter:title" content="404 Not Found - EIMS" />
@@ -32,10 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="26556f82b9ee96e14b951abbea676cdcfd2d01744d5edf4c15e6e1233595725e" />
+    <meta name="csrf-token" content="59f510cc74bcc4d69ae4bc19effdcb22f6d163f568ad47f82d6000d92f810966" />
+    <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-phasmotaxis.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -45,39 +47,120 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="container site-header-content">
-            <div>
-                <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
-            </div>
-            <div class="theme-switcher-container">
-                <label for="theme-select" class="theme-switcher-label">Theme:</label>
-                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                    <option value="lyra" selected>Lyra (Platform Neon)</option>
-                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
-                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
-                    <option value="default">Default (Neutral)</option>
-                </select>
+        <div class="container site-header-top">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span>PHASMOTAXIS
+                    <span class="brand-tag">Enterprise Information Management System</span>
+                </span>
+            </a>
+            <div class="site-header-controls">
+                <div class="theme-switcher-container">
+                    <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                    <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                        <option value="default" selected>Tablely (Warm)</option>
+                        <option value="lyra">Lyra (Platform Neon)</option>
+                        <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                        <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                    </select>
+                </div>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
             </div>
         </div>
         <div class="container">
-            <nav class="site-nav" aria-label="Main Application Navigation">
+            <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
                                     <a href="/" class="nav-item">Home</a>
                     <a href="/discover" class="nav-item">Discover Restaurants</a>
                     <a href="/health" class="nav-item">Health Telemetry</a>
-                    <a href="/login" class="nav-item nav-item-primary">Sign In &rarr;</a>
+                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/login" class="nav-item">Sign In &rarr;</a>
                             </nav>
         </div>
     </header>
     <main class="container">
-<section class="card">
-    <h2>404 Page Not Found</h2>
+<section class="card card-error">
+    <div class="card-header">
+        <h2 class="error-title">404 Page Not Found</h2>
+        <span class="pill-badge status-pill--warning">Missing Resource</span>
+    </div>
     <p>The requested endpoint or resource could not be found.</p>
+    <div class="action-group">
+        <a href="/" class="btn-primary">Return Home</a>
+        <a href="/discover" class="btn-secondary">Browse Restaurants</a>
+    </div>
 </section>
     </main>
-    <footer class="site-footer container">
-        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
+        <footer class="site-footer">
+        <div class="container ref-footer">
+            <div class="ref-footer-top">
+                <div>
+                    <a class="ref-mark footer-brand" href="/">
+                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span>PHASMOTAXIS</span>
+                    </a>
+                    <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; EIMS</p>
+                </div>
+                <div class="ref-footer-links">
+                    <a href="/discover">Explore restaurants</a>
+                    <a href="/#about">About Phasmotaxis</a>
+                    <a href="/bookings/new">Book a table</a>
+                                            <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
+                        <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                        <a href="/login">Staff &amp; admin sign in</a>
+                </div>
+            </div>
+            <div class="ref-footer-bottom">
+                <span>&copy; 2026 EIMS &middot; Cavite State University &middot; DCIT24 Information Management</span>
+                <span>Thoughtfully made for diners and restaurants.</span>
+            </div>
+        </div>
     </footer>
+
+        <!-- Guest booking lookup modal (progressive enhancement, CSP-safe) -->
+    <div class="modalback hidden" id="booking-lookup-modal" data-modal>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-lookup-title">
+            <div class="modalhead">
+                <div>
+                    <div class="eyebrow">Guest access</div>
+                    <h2 id="booking-lookup-title">Find your reservation</h2>
+                    <p class="small muted">No password needed. Use your booking reference and the email used at booking.</p>
+                </div>
+                <button type="button" class="close" data-modal-close aria-label="Close">&times;</button>
+            </div>
+            <form id="booking-lookup-form">
+                <div class="formgroup">
+                    <label for="lookup-ref">Booking reference</label>
+                    <input id="lookup-ref" name="ref" required placeholder="e.g. your booking ID" autocomplete="off">
+                </div>
+                <div class="formgroup">
+                    <label for="lookup-email">Email address used for booking</label>
+                    <input id="lookup-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div id="booking-lookup-result" class="notice hidden" role="status"></div>
+                <div class="guest-booking-actions">
+                    <button type="submit" class="btn">Find reservation</button>
+                    <button type="button" class="btn secondary" data-modal-close>Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guest concierge drawer -->
+    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
+    <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
+        <div class="guest-chat-head">
+            <strong>Phasmotaxis Dining Assistant</strong>
+            <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
+        </div>
+        <div class="guest-chat-messages" id="guest-chat-messages">
+            <p class="bot-message">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
+        </div>
+        <form class="guest-chat-form" id="guest-chat-form">
+            <input id="guest-chat-input" name="message" placeholder="Type your question..." aria-label="Your question" autocomplete="off" required>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    
     <script src="/assets/js/app.js"></script>
 </body>
 </html>

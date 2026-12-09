@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lyra">
+<html lang="en" data-theme="default">
 <head>
-    <meta name="apple-mobile-web-app-title" content="Home - Enterprise Information Management System" />
-    <meta name="twitter:title" content="Home - Enterprise Information Management System" />
-    <meta property="og:site_name" content="Home - Enterprise Information Management System" />
-    <meta property="og:title" content="Home - Enterprise Information Management System" />
-    <title>Home - Enterprise Information Management System</title>
+    <meta name="apple-mobile-web-app-title" content="Phasmotaxis — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
+    <meta name="twitter:title" content="Phasmotaxis — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
+    <meta property="og:site_name" content="Phasmotaxis — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
+    <meta property="og:title" content="Phasmotaxis — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
+    <title>Phasmotaxis — Lasang Pinoy. Sarap Pinoy. Sama-sama.</title>
 
     <meta name="author" content="EIMS Development Team">
 
@@ -32,10 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="21d473449b8f642e551e64b0e0bc21187cf8a1425463836720dce1f217fcfb97" />
+    <meta name="csrf-token" content="6b33b28a6bb788e44e54981e5f7776c962b87005c3d8bfe46bec3a83ba71825e" />
+    <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-phasmotaxis.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -45,69 +47,379 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="container site-header-content">
-            <div>
-                <h1><a href="/">Enterprise Information Management System</a></h1>
-                <p class="subtitle">Cavite State University - Main Campus - 1st Semester, Academic Year 2026-2027</p>
-            </div>
-            <div class="theme-switcher-container">
-                <label for="theme-select" class="theme-switcher-label">Theme:</label>
-                <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                    <option value="lyra" selected>Lyra (Platform Neon)</option>
-                    <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
-                    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
-                    <option value="default">Default (Neutral)</option>
-                </select>
+        <div class="container site-header-top">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span>PHASMOTAXIS
+                    <span class="brand-tag">Enterprise Information Management System</span>
+                </span>
+            </a>
+            <div class="site-header-controls">
+                <div class="theme-switcher-container">
+                    <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                    <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                        <option value="default" selected>Tablely (Warm)</option>
+                        <option value="lyra">Lyra (Platform Neon)</option>
+                        <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                        <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                    </select>
+                </div>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
             </div>
         </div>
         <div class="container">
-            <nav class="site-nav" aria-label="Main Application Navigation">
+            <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
                                     <a href="/" class="nav-item">Home</a>
                     <a href="/discover" class="nav-item">Discover Restaurants</a>
                     <a href="/health" class="nav-item">Health Telemetry</a>
-                    <a href="/login" class="nav-item nav-item-primary">Sign In &rarr;</a>
+                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/login" class="nav-item">Sign In &rarr;</a>
                             </nav>
         </div>
     </header>
     <main class="container">
-<section class="card">
-    <h2>Enterprise Information Management System (EIMS)</h2>
-    <p class="subtitle">Cavite State University &bull; DCIT24 Information Management &bull; Clean-Room Architecture</p>
-    <p>A multi-tenant institutional resource platform engineered for strict data isolation, role-based access control, dual-engine relational persistence, and live defense against runtime disruption.</p>
-    <div class="action-group">
-        <a href="/discover" class="btn-primary">Discover Restaurants &rarr;</a>
-        <a href="/login" class="btn-secondary">Staff & Admin Login &rarr;</a>
-        <a href="/health" class="btn-secondary">Health Telemetry</a>
-    </div>
-</section>
+<div class="reference-page">
+    <section class="ref-hero">
+        <div class="ref-intro">
+            <div class="ref-kicker">
+                <span></span> Lasang Pinoy, Sarap Pinoy <span></span>
+            </div>
+            <h1>A Taste of<br><em>the Philippines</em></h1>
+            <p>
+                Celebrate Filipino food, warm hospitality, and the dishes that bring
+                <br class="desktop-break">
+                family and friends together around one table.
+            </p>
+        </div>
 
-<div class="grid-features">
-    <div class="card card-stat">
-        <h3>Service Status</h3>
-        <p class="stat-value-success">Operational (200 OK)</p>
-        <p class="subtitle">Primary Nginx 1.25 + PHP 8.3-FPM</p>
-    </div>
-    <div class="card card-stat">
-        <h3>Data Persistence</h3>
-        <p class="stat-value">Dual-Driver Engine</p>
-        <p class="subtitle">MySQL 8.0 Primary with SQLite3 Fallback</p>
-    </div>
-    <div class="card card-stat">
-        <h3>Security Kernel</h3>
-        <p class="stat-value-accent">Bitmask RBAC</p>
-        <p class="subtitle">SuperAdmin, Org Admin, Standard User</p>
-    </div>
+        <div class="ref-gallery" aria-label="Popular Filipino dishes">
+            <div class="ref-photo"><img src="/assets/images/adobo.jpg" alt="Filipino chicken adobo" loading="lazy"></div>
+            <div class="ref-photo"><img src="/assets/images/lechon.jpg" alt="Crispy lechon kawali" loading="lazy"></div>
+            <div class="ref-photo"><img src="/assets/images/sisig.jpg" alt="Sizzling pork sisig" loading="lazy"></div>
+            <div class="ref-photo photo-d"><img src="/assets/images/halo-halo.svg" alt="Halo-halo Filipino dessert" loading="lazy"></div>
+        </div>
+
+        <form class="ref-booking" id="reservation-widget" method="GET" action="/discover">
+            <div class="ref-book-fields">
+                <div class="ref-field">
+                    <label for="hero-guests">Party size</label>
+                    <select id="hero-guests" name="party_size">
+                                                    <option value="1">1 Person</option>
+                                                    <option value="2" selected>2 People</option>
+                                                    <option value="3">3 People</option>
+                                                    <option value="4">4 People</option>
+                                                    <option value="5">5 People</option>
+                                                    <option value="6">6 People</option>
+                                                    <option value="7">7 People</option>
+                                                    <option value="8">8 People</option>
+                                                    <option value="9">9 People</option>
+                                                    <option value="10">10 People</option>
+                                            </select>
+                </div>
+                <div class="ref-field">
+                    <label for="hero-date">Date</label>
+                    <input id="hero-date" name="date" type="date" min="2026-12-09" value="2026-12-09">
+                </div>
+                <div class="ref-field">
+                    <label for="hero-time">Time</label>
+                    <select id="hero-time" name="time">
+                                                    <option>11:00</option>
+                                                    <option>12:00</option>
+                                                    <option>13:00</option>
+                                                    <option>14:00</option>
+                                                    <option>17:00</option>
+                                                    <option>18:00</option>
+                                                    <option>19:00</option>
+                                                    <option>20:00</option>
+                                                    <option>21:00</option>
+                                            </select>
+                </div>
+                <div class="ref-field">
+                    <label for="hero-place">Find a place</label>
+                    <input id="hero-place" name="q" placeholder="Restaurant or cuisine">
+                </div>
+            </div>
+            <button type="submit" class="ref-submit">Find your table <span>&rarr;</span></button>
+        </form>
+
+        <div class="ref-trust">
+            <span>&#10022; Curated restaurants</span>
+            <span>&#10022; Easy online booking</span>
+            <span>&#10022; Made for good moments</span>
+        </div>
+    </section>
+
+    <section class="ref-about" id="about">
+        <div class="ref-about-image">
+            <img src="/assets/images/filipino-dining.jpg" alt="Filipino family-style dining table" loading="lazy">
+                        <div class="ref-rating">
+                <strong>5 <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+                <small>LOVED BY LOCAL DINERS</small>
+            </div>
+                    </div>
+
+        <div class="ref-about-copy">
+            <div class="ref-kicker dark">Salo-Salo Starts Here</div>
+            <h2>Filipino favorites.<br><em>Made for sharing.</em></h2>
+            <p>
+                From intimate dinners to lively celebrations, Phasmotaxis brings the
+                city's most inviting restaurants together in one beautifully simple place —
+                browse real menus, reserve a table in minutes, and skip the waitlist guesswork.
+            </p>
+            <a href="/discover" class="ref-inline-link">
+                Explore the collection <span>&#8599;</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="ref-discover" id="discover">
+        <div class="ref-section-head">
+            <div>
+                <div class="ref-kicker dark">Lasang Pilipino</div>
+                <h2>Discover Filipino food near you.</h2>
+                <p>Adobo, sinigang, inihaw, kakanin, and more — all bookable online.</p>
+            </div>
+            <div class="ref-filters">
+                <a class="ref-filter" href="/discover">View all restaurants</a>
+                <a class="ref-filter" href="/bookings/new">Book a table &#8599;</a>
+            </div>
+        </div>
+
+                <div class="ref-restaurants">
+                                            <article class="restaurant" data-restaurant-id="tenant-hiraya-001" data-availability-url="/discover/tenant-hiraya-001/availability">
+                    <a class="foodcover" href="/discover/tenant-hiraya-001" aria-label="View Hiraya Bistro &amp; Farm-to-Table">
+                        <img src="/assets/images/filipino-dining.jpg" alt="Hiraya Bistro &amp; Farm-to-Table cover" loading="lazy">
+                        <span class="pill">Cafe &amp; Kape</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/discover/tenant-hiraya-001" class="link-plain">Hiraya Bistro &amp; Farm-to-Table</a></h3>
+                            <b>&#9733; 5</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; 1 verified review</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-hiraya-001">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="conc-org-001" data-availability-url="/discover/conc-org-001/availability">
+                    <a class="foodcover" href="/discover/conc-org-001" aria-label="View Concurrency Org">
+                        <img src="/assets/images/filipino-dining.jpg" alt="Concurrency Org cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/discover/conc-org-001" class="link-plain">Concurrency Org</a></h3>
+                            <b>&#9733; 0</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; New to Phasmotaxis</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=conc-org-001">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-cvsu-educ-002" data-availability-url="/discover/tenant-cvsu-educ-002/availability">
+                    <a class="foodcover" href="/discover/tenant-cvsu-educ-002" aria-label="View CvSU College of Education">
+                        <img src="/assets/images/filipino-dining.jpg" alt="CvSU College of Education cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/discover/tenant-cvsu-educ-002" class="link-plain">CvSU College of Education</a></h3>
+                            <b>&#9733; 0</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; New to Phasmotaxis</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-cvsu-educ-002">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-cvsu-main-001" data-availability-url="/discover/tenant-cvsu-main-001/availability">
+                    <a class="foodcover" href="/discover/tenant-cvsu-main-001" aria-label="View CvSU Main Institutional Commissary">
+                        <img src="/assets/images/filipino-dining.jpg" alt="CvSU Main Institutional Commissary cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/discover/tenant-cvsu-main-001" class="link-plain">CvSU Main Institutional Commissary</a></h3>
+                            <b>&#9733; 0</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; New to Phasmotaxis</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-cvsu-main-001">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-katipunan-002" data-availability-url="/discover/tenant-katipunan-002/availability">
+                    <a class="foodcover" href="/discover/tenant-katipunan-002" aria-label="View Katipunan Grill &amp; Smokehouse">
+                        <img src="/assets/images/filipino-dining.jpg" alt="Katipunan Grill &amp; Smokehouse cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/discover/tenant-katipunan-002" class="link-plain">Katipunan Grill &amp; Smokehouse</a></h3>
+                            <b>&#9733; 0</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; New to Phasmotaxis</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-katipunan-002">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                    </div>
+        <div class="action-group u-mt-15">
+            <a href="/discover" class="btn secondary">See all restaurants &rarr;</a>
+        </div>
+            </section>
+
+    <section class="ref-experience" id="experience">
+        <div class="ref-kicker">Simple as masarap</div>
+        <h2>Book a table.<br><em>Gather around.</em></h2>
+        <div class="ref-steps">
+            <article>
+                <span>01</span>
+                <div>&#8981;</div>
+                <h3>Discover</h3>
+                <p>Explore restaurants and menus that suit your mood.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <div>&#9646;</div>
+                <h3>Reserve</h3>
+                <p>Choose your date, time, party size, and preferences.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <div>&#10022;</div>
+                <h3>Enjoy</h3>
+                <p>Arrive, settle in, and make the moment yours.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="ref-reviews" id="reviews">
+        <div class="ref-reviews-head">
+            <div>
+                <div class="ref-kicker dark">Real dining experiences</div>
+                <h2>Notes from our guests.</h2>
+                <p>Stories and ratings shared by diners in our community.</p>
+            </div>
+            <a class="ref-review-button" href="/discover">Write a review <span>&#8599;</span></a>
+        </div>
+        <div class="ref-review-grid">
+                                                <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="5 out of 5 stars">
+                            ★★★★★                        </div>
+                        <p class="ref-review-comment">&ldquo;Exquisite Sinigang broth and authentic Kare-Kare. Impeccable service by front-of-house team!&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Ana</strong>
+                            <span>Hiraya Bistro &amp; Farm-to-Table</span>
+                        </div>
+                        <small>2026-12-06 14:07:37</small>
+                    </article>
+                                    </div>
+    </section>
+
+    <section class="card examiner-note">
+        <p class="subtitle u-mb-0">
+            For panel examiners testing system defense resilience:
+            <a href="/diagnostics/sabotage">Trigger Panel Sabotage Test &rarr;</a>
+            <span class="subtitle">(Interception by ErrorHandler visual shield)</span>
+        </p>
+    </section>
 </div>
-
-<section class="card">
-    <h3>Diagnostic & Evaluation Verification</h3>
-    <p>For panel examiners testing system defense resilience:</p>
-    <p><a href="/diagnostics/sabotage" class="link-danger">Trigger Panel Sabotage Test &rarr;</a> <span class="subtitle">(Interception by ErrorHandler visual shield)</span></p>
-</section>
     </main>
-    <footer class="site-footer container">
-        <p>&copy; 2026 EIMS Development Team. All rights reserved.</p>
+        <footer class="site-footer">
+        <div class="container ref-footer">
+            <div class="ref-footer-top">
+                <div>
+                    <a class="ref-mark footer-brand" href="/">
+                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span>PHASMOTAXIS</span>
+                    </a>
+                    <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; EIMS</p>
+                </div>
+                <div class="ref-footer-links">
+                    <a href="/discover">Explore restaurants</a>
+                    <a href="/#about">About Phasmotaxis</a>
+                    <a href="/bookings/new">Book a table</a>
+                                            <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
+                        <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                        <a href="/login">Staff &amp; admin sign in</a>
+                </div>
+            </div>
+            <div class="ref-footer-bottom">
+                <span>&copy; 2026 EIMS &middot; Cavite State University &middot; DCIT24 Information Management</span>
+                <span>Thoughtfully made for diners and restaurants.</span>
+            </div>
+        </div>
     </footer>
+
+        <!-- Guest booking lookup modal (progressive enhancement, CSP-safe) -->
+    <div class="modalback hidden" id="booking-lookup-modal" data-modal>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-lookup-title">
+            <div class="modalhead">
+                <div>
+                    <div class="eyebrow">Guest access</div>
+                    <h2 id="booking-lookup-title">Find your reservation</h2>
+                    <p class="small muted">No password needed. Use your booking reference and the email used at booking.</p>
+                </div>
+                <button type="button" class="close" data-modal-close aria-label="Close">&times;</button>
+            </div>
+            <form id="booking-lookup-form">
+                <div class="formgroup">
+                    <label for="lookup-ref">Booking reference</label>
+                    <input id="lookup-ref" name="ref" required placeholder="e.g. your booking ID" autocomplete="off">
+                </div>
+                <div class="formgroup">
+                    <label for="lookup-email">Email address used for booking</label>
+                    <input id="lookup-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div id="booking-lookup-result" class="notice hidden" role="status"></div>
+                <div class="guest-booking-actions">
+                    <button type="submit" class="btn">Find reservation</button>
+                    <button type="button" class="btn secondary" data-modal-close>Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guest concierge drawer -->
+    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
+    <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
+        <div class="guest-chat-head">
+            <strong>Phasmotaxis Dining Assistant</strong>
+            <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
+        </div>
+        <div class="guest-chat-messages" id="guest-chat-messages">
+            <p class="bot-message">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
+        </div>
+        <form class="guest-chat-form" id="guest-chat-form">
+            <input id="guest-chat-input" name="message" placeholder="Type your question..." aria-label="Your question" autocomplete="off" required>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    
     <script src="/assets/js/app.js"></script>
 </body>
 </html>
