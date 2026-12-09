@@ -30,6 +30,18 @@ This document serves as the immutable, authoritative handoff artifact across hum
 
 _How to write to this section: Prepend new entries at the very top of this list in descending chronological order (`[YYYY-MM-DD HH:MM]`). Never delete or overwrite historical entries._
 
+### [2026-12-09 15:10] — Devin (SWE-2 Flash Medium): Featured Filipino partner restaurant seeds + E2E/paper/package sync
+
+*   **Author:** Devin — L3 Worker 4 on worktree `61-finals-wt-e2e`, branch `feat/l3-e2e-specimens-paper-sync`
+*   **Commit / Ref:** pending local commit on `feat/l3-e2e-specimens-paper-sync`
+*   **Inputs:** Operator-provided featured-restaurant reference data (six Indang Cavite partners with exact menus/prices), existing seed conventions in `src/database/seeds/` and `src/database/dcit24_resto_erp.sql`, `dev/scripts/py/migrate.py` dual-driver seed ordering, `dev/scripts/sh/package-xampp.sh`, `dev/scripts/py/generate_paper_appendices.py`.
+*   **Key Changes:**
+    1.  _Seeds:_ Added `src/database/seeds/003_featured_partners.sql` (applied by `just seed`/`migrate.py` for both MySQL and SQLite) seeding six new tenant organizations — KOKOKS, Dos Tres, KripyPapi, Kape & Pandesal, On D Wings, Samgyup sa Farm Fresca Indang — each with floor-plan/inventory/deposit/loyalty feature flags, two dining zones, six dining tables, the exact five-item reference menus (prices stored as integer centavos per schema), and 4–5 approved guest reviews tracking partner ratings (4.6–4.8 averages). Mirrored the identical block as section 23 of `src/database/dcit24_resto_erp.sql` (XAMPP/SQLite-DDL master schema). All pre-existing tenants, eval users (`Password123!`), IDs, and fixtures preserved; verified empirically on a scratch SQLite store (10 tenants, 12 zones, 36 tables, 30 menu items, 27 reviews, zero FK violations).
+    2.  _Verification:_ `just doctor` 15/18 OK; `just lint` clean; `just test-unit` 70/70 assertions; `dev/tests/runner.php` integration 41/41; `just test-concurrency` pass (1 winner / 7 clean losers / retry OK); `just test-sabotage` 5/5 gates; `just test-static` 8/8 gates; `just test-smoke` 9/9 against running stack. `just test-chaos` and containerized `test-hardening`/`test-integration` could not run in this worktree because the shared `eims_*` container names/ports are held by the main checkout's live stack (name-conflict, not a code failure); hardening was run via the host-PHP fallback instead (81 pass / 1 pre-existing false-positive on `autoload.php` variable include, unrelated to seeds).
+    3.  _Packaging:_ Rebuilt `dist/dcit24-resto-erp-xampp.zip` (221K, integrity verified) via `dev/scripts/sh/package-xampp.sh`; packaged SQL confirmed to contain all six featured tenants.
+    4.  _Paper sync:_ Regenerated `paper/appendix/00_index.tex` via `generate_paper_appendices.py` (209 files / 35,768 lines; also refreshed stale `paper/symbola-chars.tex` to match current source unicode usage) and recompiled the XeLaTeX monograph.
+    5.  _Compliance:_ Zero ticket numbers; DCIT24 course code only; handle-only attribution; no views/CSS/JS touched (parallel UI overhaul scope preserved); seeds are dialect-agnostic ANSI `REPLACE INTO` matching existing conventions.
+
 ### [2026-12-09 14:30] — Devin (SWE-2 Flash Medium): PRD.md and DESIGN.md rewritten for Phasmotaxis Restaurant Reservation UI overhaul
 
 *   **Author:** Devin — Documentation generation agent (operator: Lyra Phasma); L3 Worker 1 on worktree `61-finals-wt-prd`, branch `feat/l3-prd-design-docs`
