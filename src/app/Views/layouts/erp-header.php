@@ -12,11 +12,13 @@ require_once __DIR__ . '/../../Core/Session.php';
 require_once __DIR__ . '/../../Core/Request.php';
 require_once __DIR__ . '/../../Core/Config.php';
 require_once __DIR__ . '/../../Middleware/RoleMiddleware.php';
+require_once __DIR__ . '/../../Services/FeatureFlagService.php';
 
 use App\Core\Config;
 use App\Core\Request;
 use App\Core\Session;
 use App\Middleware\RoleMiddleware;
+use App\Services\FeatureFlagService;
 
 Session::start();
 $userMask = (int) (Session::get('role_mask') ?? 0);
@@ -30,6 +32,18 @@ $isStandardUser = ($userMask & RoleMiddleware::ROLE_USER) === RoleMiddleware::RO
 
 // Dynamic Tenant Theme Resolution (mirrors layouts/header.php)
 $sessionTenantId = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
+$erpModuleFlag = static function (string $flag) use ($sessionTenantId): bool {
+    if ($sessionTenantId === '') {
+        return true;
+    }
+    try {
+        return FeatureFlagService::isEnabled($sessionTenantId, $flag);
+    } catch (\Throwable $e) {
+        return true;
+    }
+};
+$erpFloorPlanEnabled = $erpModuleFlag('enable_floor_plan');
+$erpInventoryEnabled = $erpModuleFlag('enable_inventory_erp');
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
 
 $cookieTheme = $_COOKIE['theme'] ?? $_COOKIE['eims_theme'] ?? null;
@@ -107,20 +121,26 @@ require __DIR__ . '/../partials/header.php';
                     <div class="side-label">Main Menu</div>
                     <ul class="side-nav">
                         <?= $erpNavLink('/admin/dashboard', 'Dashboard', '⌂', $erpIsActive('/admin/dashboard') ? 'active' : '') ?>
+                        <?php if ($erpFloorPlanEnabled): ?>
                         <?= $erpNavLink('/admin/tables', 'Tables & Floor', '◫', $erpIsActive('/admin/tables') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/zones', 'Zones', '▤', $erpIsActive('/admin/zones') ? 'active' : '') ?>
+                        <?php endif; ?>
                         <?= $erpNavLink('/admin/reservations', 'Reservations', '◷', $erpIsActive('/admin/reservations') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/waitlist', 'Waitlist', '☷', $erpIsActive('/admin/waitlist') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/menu', 'Menu & 86', '♨', $erpIsActive('/admin/menu') ? 'active' : '') ?>
                     </ul>
+                    <?php if ($erpInventoryEnabled): ?>
                     <div class="side-label">Stock</div>
                     <ul class="side-nav">
                         <?= $erpNavLink('/admin/inventory', 'Inventory', '⚖', $erpIsActive('/admin/inventory') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/purchase-orders', 'Purchase Orders', '⛟', $erpIsActive('/admin/purchase-orders') ? 'active' : '') ?>
                     </ul>
+                    <?php endif; ?>
                     <div class="side-label">Manage</div>
                     <ul class="side-nav">
+                        <?php if ($erpFloorPlanEnabled): ?>
                         <?= $erpNavLink('/admin/staff', 'Staff RBAC', '⚿', $erpIsActive('/admin/staff') ? 'active' : '') ?>
+                        <?php endif; ?>
                         <?= $erpNavLink('/admin/analytics', 'Analytics', '↗', $erpIsActive('/admin/analytics') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/reviews', 'Reviews', '✎', $erpIsActive('/admin/reviews') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/users', 'Users', '☰', $erpIsActive('/admin/users') ? 'active' : '') ?>
@@ -129,8 +149,10 @@ require __DIR__ . '/../partials/header.php';
                 <?php elseif ($isFoh): ?>
                     <div class="side-label">Main Menu</div>
                     <ul class="side-nav">
+                        <?php if ($erpFloorPlanEnabled): ?>
                         <?= $erpNavLink('/admin/tables', 'Floor Plan & Tables', '◫', $erpIsActive('/admin/tables') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/zones', 'Dining Zones', '▤', $erpIsActive('/admin/zones') ? 'active' : '') ?>
+                        <?php endif; ?>
                         <?= $erpNavLink('/admin/reservations', 'Reservations', '◷', $erpIsActive('/admin/reservations') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/waitlist', 'Waitlist Queue', '☷', $erpIsActive('/admin/waitlist') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/menu', 'Menu Availability', '♨', $erpIsActive('/admin/menu', ['/admin/menu'], '/admin/menu/86') ? 'active' : '') ?>

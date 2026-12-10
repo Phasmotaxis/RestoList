@@ -39,14 +39,20 @@ require_once __DIR__ . '/../layouts/erp-header.php';
         <span class="pill-badge status-pill--info">Module Hub</span>
     </div>
     <ul class="specimen-action-list">
+        <?php if ($erpFloorPlanEnabled ?? true): ?>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Tables &amp; Floor Plan &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Zones Management &rarr;</a></li>
+        <?php endif; ?>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Reservation Bookings &amp; Covers &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Live Walk-in Waitlist Queue &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Menu Catalog &amp; 86-List Toggle &rarr;</a></li>
+        <?php if ($erpInventoryEnabled ?? true): ?>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Inventory &amp; Stock Alerts &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Purchase Orders &rarr;</a></li>
+        <?php endif; ?>
+        <?php if ($erpFloorPlanEnabled ?? true): ?>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Staff Access &amp; RBAC Assignments &rarr;</a></li>
+        <?php endif; ?>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Business Analytics &amp; Revenue Reports &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Customer Review Moderation &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Tenant Users &amp; Accounts &rarr;</a></li>
