@@ -246,3 +246,22 @@ To guarantee uninterrupted service resilience and transparent failure recovery:
     \item \textbf{Centralized Defense Kernel (\cid{App\textbackslash Core\textbackslash ErrorHandler}):} Intercepts all native PHP runtime disruptions, converting E\_NOTICE, E\_WARNING, and E\_DEPRECATED into catchable \cid{ErrorException} instances. In production mode (\cid{APP\_DEBUG = false}), raw stack traces are suppressed, logging diagnostic details securely to disk while emitting standardized HTTP 500 error pages to protect against system reconnaissance.
     \item \textbf{Dual-Driver Relational Failover Engine:} In \cid{App\textbackslash Core\textbackslash Database}, if the primary MySQL 8.0 connection fails (due to container termination, network partition, or socket timeout), the driver catches the PDOException, initiates autonomous dialect adaptation, and transparently routes queries to \cid{storage/fallback.sqlite} in under 20\,ms, maintaining unbroken HTTP 200 availability for ongoing operations.
 \end{itemize}
+
+\section{Search Engine Optimization and Canonical Public URLs}
+\label{sec:feat_seo}
+The public diner surface is engineered to be discoverable by external search engines without weakening any security or privacy invariant. Four cooperating mechanisms form the SEO pillar.
+
+\subsection{Semantic Slug Routing vs.\ Surrogate Keys}
+Public restaurant pages resolve at human-readable semantic URLs of the form \cid{/restaurants/\{slug\}}, where the slug is derived deterministically from the tenant display name (lowercased, diacritics stripped, non-alphanumerics collapsed to hyphens). Surrogate integer identifiers remain the canonical reference for API payloads, ERP screens, and foreign keys; slug resolution is a presentation-layer alias evaluated at route dispatch, not a schema change. This separation preserves referential integrity while giving crawlers and diners meaningful URLs.
+
+\subsection{Canonical URL Normalization}
+Every indexable public surface emits a self-referencing \texttt{<link rel="canonical">} element. Parameterized or filtered variants of \cid{/discover} and \cid{/restaurants} collapse onto a single canonical address per entity, preventing index dilution and duplicate-content penalties. Canonicalization is computed server-side from the resolved route, so it holds even when query strings, trailing slashes, or sort parameters vary.
+
+\subsection{Schema.org Structured Data}
+Each restaurant page embeds a JSON-LD \texttt{Restaurant} entity --- name, \texttt{servesCuisine}, postal address, aggregate rating, and menu URL --- inside a \texttt{<script type="application/ld+json">} data block. Because the block carries no executable script, it remains compliant with the strict Content Security Policy of Section~\ref{sec:sec_csrf} while enabling rich-result eligibility in search listings.
+
+\subsection{Dynamic Sitemap and Robots Policy}
+\cid{sitemap.xml} is generated per request from the set of tenants flagged \cid{is\_listed} --- the same directory-curation flag that governs \cid{/discover} visibility --- emitting public routes with lastmod timestamps. \cid{robots.txt} permits crawling of public surfaces and disallows authenticated and ERP paths (\cid{/admin}, \cid{/superadmin}, \cid{/api}, session-scoped routes). Both artifacts are served dynamically so they can never drift from the live route table.
+
+\subsection{Render-Path Discipline}
+All stylesheets, scripts, and fonts ship locally from \cid{src/public/assets/} with deferred or non-blocking loading, preserving the zero-render-blocking and air-gap invariants. SEO gains therefore come exclusively from semantic markup (landmarks, a single \texttt{h1} per page, descriptive alt text) and routing --- never from third-party tags that would violate the self-hosted CSP.
