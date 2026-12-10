@@ -36,19 +36,32 @@ _Filled at report time — see `git log`._
 
 Stress seeder: `dev/scripts/py/seed_users_stress.py` (`--users`, `--audit-logs`, `--batch-size`).
 
-## 5. Wave-3 E2E Campaign (in progress)
+## 5. Wave-3 E2E Campaign (complete)
 
-8 agents fanned out 2026-12-11: GC1 public consistency, GC2 auth/customer, GC3 admin ERP, GC4 superadmin-at-scale, GC5 crosscutting consistency+a11y, RT4 security, RT5 state-machine/abuse, RT6 UI/UX red team. Artifacts: `dev/e2e/pw/w3_*`.
+8 agents fanned out 2026-12-11: GC1 public consistency (160 PASS/1 FAIL*), GC2 auth/customer (119 PASS/9 FAIL), GC3 admin ERP (71+9 PASS/4 FAIL), GC4 superadmin-at-scale (26 PASS/12 FAIL), GC5 crosscutting consistency+a11y (153 PASS/25 FAIL), RT4 security (168 probes, 1 MAJOR), RT5 state-machine/abuse (106 checks, 0 FAIL), RT6 UI/UX red team (376 checks, 68 FAIL mostly flag-403 cascade + probe artifacts). Artifacts: `dev/e2e/pw/w3_*`.
 
-_Findings and dispositions: filled after agent reports land._
+*GC1's single FAIL was the stylesheet-404 root cause shared with GC2/GC5 — fixed mid-run.
+
+### Dispositions (all committed on `main`)
+
+- **RT4 MAJOR — cross-customer deposit/loyalty theft**: FIXED. Guest bookings no longer bind `reservations.customer_id` by unverified email (session-email match only); admin `customer_id` validated within org.
+- **Unbounded rosters**: FIXED. `/admin/users`, `/admin/staff`, `/superadmin/users` now paginate 50/page via `partials/pagination.php`; `/superadmin/audit-logs` gained pager UI; superadmin users JOINs `tenants` (Tenant column was all "N/A").
+- **Staff UX**: pending invites now rendered; invite/revoke/role POSTs redirect for browsers (were raw JSON); flash notices added.
+- **Flag-gated dead links**: FIXED. ERP sidebar + admin dashboard module hub hide `enable_floor_plan`/`enable_inventory_erp` modules per tenant.
+- **RT4 minors**: `GET /loyalty/points` no longer auto-creates users; superadmin org create/update validates subdomain + returns real 4xx/5xx; `party_size` rejects `'2abc'` on booking/waitlist/admin writes.
+- **GC1 minors**: dead Cancel/Leave-Queue controls hidden on terminal pages; dead Edit link hidden for SuperAdmin rows.
+- **A11y**: skip-link added to both layouts (WCAG 2.4.1).
+- **Probe artifacts (not bugs)**: "✦ Ask us" concierge button flagged dead by RT6 sweep heuristic — GC1 verified the drawer works end-to-end; `/reviews` h1 check hit a JSON-only endpoint; RT6's flag-403 cascade resolved by nav gating.
+- **Test infra**: `test-panel-sabotage.sh` brand assertion updated to "Panlasang Pinoy".
 
 ## 6. Known Open Items
 
-- Unauthenticated `/deposits/hold` + `/loyalty/earn` — bounded (₱50k/10k caps, org-scoped) but self-mintable by PRD design; needs auth or payment-verification product decision.
+- Unauthenticated `/deposits/hold` + `/loyalty/earn` — bounded (₱50k/10k caps, org-scoped) but self-mintable by PRD design; needs auth or payment-verification product decision. Related: ledger GETs disclose any customer's balance by email (RT4 F2).
 - `Request::getBody()` entity-encodes input → double-encoded mojibake in places; JSON path skips it. Root fix = decode-on-read audit.
-- Feature-flag-gated ERP sidebar links render but 403 when flags off (by design; could hide links).
-- `/superadmin/users` caps at `LIMIT 100` with search/sort but no pagination beyond page 1 ("100 shown" badge); audit-logs paginates at 50/page.
-- MINORs from wave 2: `?format=json` content-negotiation inconsistency, `party_size='2abc'` coercion, cuisine chips derive from filtered set, `/health` verbosity.
+- Reviews auto-publish: public review list shows `approved = 1 OR approved IS NULL` (GC1 residue: a few `w3-gc1*` reviews remain visible pending moderation).
+- Stray non-restaurant tenants (`conc-org-001`, `tenant-cvsu-educ-002`) appear in `/discover` — test-data artifacts, candidates for `is_active=0`.
+- Dark themes: cream-token surfaces (`--card-cream`, `--field-ivory`) can lose contrast under dark theme variants — partially remediated, worth a dedicated pass.
+- NITs: `?format=json` content-negotiation inconsistency, cuisine chips derive from filtered set, `/health` verbosity, theme option still labeled "Lyra (Platform Neon)", `dining_zones` registry empty for some tenants, no guest booking-modify UI, no discover sort control.
 
 ## 7. Repository Layout (abridged)
 
