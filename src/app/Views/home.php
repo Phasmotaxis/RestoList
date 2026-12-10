@@ -3,6 +3,36 @@ declare(strict_types=1);
 
 $title = 'Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama.';
 
+// SEO: Organization + WebSite JSON-LD emitted by partials/header.php.
+$sysCfg = \App\Core\Config::get('system', []);
+$sysName = (string) ($sysCfg['short_name'] ?? 'Panlasang Pinoy');
+$seo = [
+    'title' => $title,
+    'description' => (string) ($sysCfg['description'] ?? 'Panlasang Pinoy — The taste of Filipino hospitality.'),
+    'canonical' => '/',
+    'type' => 'website',
+    'jsonld' => [
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => $sysName,
+            'url' => '/',
+            'logo' => (string) ($sysCfg['logo_image'] ?? '/assets/images/icons/logo.png'),
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => $sysName,
+            'url' => '/',
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => '/discover?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ],
+        ],
+    ],
+];
+
 require_once __DIR__ . '/partials/restaurant_helpers.php';
 require_once __DIR__ . '/../Core/Database.php';
 

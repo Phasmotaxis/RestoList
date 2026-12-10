@@ -46,6 +46,9 @@ class DiscoveryController
     public function index(Request $request, Response $response): void
     {
         $pdo = Database::getConnection();
+        // /restaurants is the public SEO directory: additionally honor the
+        // is_listed visibility flag when the column exists (migration 010).
+        $isDirectory = str_starts_with($request->getPath(), '/restaurants');
         // Request layer entity-encodes input; decode once here so filters match stored values.
         $q = html_entity_decode(trim((string) ($request->getParam('q') ?? '')), ENT_QUOTES, 'UTF-8');
         $cuisine = html_entity_decode(trim((string) ($request->getParam('cuisine') ?? '')), ENT_QUOTES, 'UTF-8');
@@ -57,6 +60,9 @@ class DiscoveryController
         $offset = ($page - 1) * $perPage;
 
         $where = ['t.is_active = 1'];
+        if ($isDirectory) {
+            $where[] = self::listedClause('t');
+        }
         $params = [];
 
         if ($q !== '') {
@@ -176,8 +182,50 @@ class DiscoveryController
             return;
         }
 
-        $title = 'Restaurant Discovery - Customer Portal';
+        $directoryPath = $isDirectory ? '/restaurants' : '/discover';
+        $directoryLabel = $isDirectory ? 'Restaurant Directory' : 'Restaurant Discovery';
+        $title = $directoryLabel . ' - Customer Portal';
+        $seo = [
+            'title' => $directoryLabel . ' — ' . 'Panlasang Pinoy',
+            'description' => $isDirectory
+                ? 'Browse every listed Filipino restaurant on Panlasang Pinoy — inasal, lechon, pulutan, and more. Filter by cuisine, location, and live availability.'
+                : 'Discover and book Filipino restaurants near you — adobo, sinigang, inihaw, kakanin, and more on Panlasang Pinoy.',
+            'canonical' => \App\Core\Request::url($directoryPath),
+            'type' => 'website',
+        ];
         require_once __DIR__ . '/../Views/customer/discover.php';
+    }
+
+    /**
+     * Public restaurant directory (SEO slug surface for /restaurants).
+     *
+     * Thin wrapper over index(): identical filtering, canonical points at
+     * /restaurants so search engines index the semantic directory URL.
+     *
+     * Route: GET /restaurants
+     */
+    public function directory(Request $request, Response $response): void
+    {
+        $this->index($request, $response);
+    }
+
+    /**
+     * Resolve a restaurant by its public slug (/restaurants/:slug).
+     *
+     * Delegates to show(), which already matches tenants by id OR subdomain.
+     *
+     * Route: GET /restaurants/:slug
+     */
+    public function showBySlug(Request $request, Response $response, array $params = []): void
+    {
+        $slug = trim((string) ($params['slug'] ?? $request->getParam('slug') ?? ''));
+        if ($slug === '') {
+            $response->setStatusCode(404);
+            require_once __DIR__ . '/../Views/errors/404.php';
+            return;
+        }
+        $request->setParams(['id' => $slug]);
+        $this->show($request, $response);
     }
 
     /**
@@ -252,7 +300,34 @@ class DiscoveryController
             return;
         }
 
-        $title = htmlspecialchars($restaurant['name'], ENT_QUOTES, 'UTF-8') . ' - Customer Portal';
+        require_once __DIR__ . '/../Views/partials/restaurant_helpers.php';
+        $canonicalSlug = trim((string) ($restaurant['subdomain'] ?? ''));
+        $canonicalPath = $canonicalSlug !== ''
+            ? '/restaurants/' . rawurlencode($canonicalSlug)
+            : '/discover/' . rawurlencode((string) $restaurant['id']);
+        $coverPath = eims_restaurant_cover($restaurantData);
+
+        $restaurantName = (string) $restaurant['name'];
+        $cuisine = (string) $restaurantData['cuisine'];
+        $location = (string) $restaurantData['location'];
+        $rating = (float) $restaurantData['average_rating'];
+        $reviewCount = (int) $restaurantData['review_count'];
+
+        $description = $restaurantName . ' — ' . $cuisine . ' in ' . $location . '.';
+        if ($reviewCount > 0) {
+            $description .= ' Rated ' . number_format($rating, 1) . '/5 from ' . $reviewCount . ' reviews.';
+        }
+        $description .= ' Book a table on Panlasang Pinoy.';
+
+        $title = $restaurantName . ' — ' . $cuisine . ' in ' . $location . ' | Panlasang Pinoy';
+        $seo = [
+            'title' => $title,
+            'description' => $description,
+            'canonical' => \App\Core\Request::url($canonicalPath),
+            'type' => 'restaurant',
+            'image' => \App\Core\Request::url($coverPath),
+            'jsonld' => [$this->restaurantJsonLd($restaurantData, $canonicalPath, $coverPath)],
+        ];
         require_once __DIR__ . '/../Views/customer/restaurant.php';
     }
 
@@ -298,6 +373,150 @@ class DiscoveryController
         }
 
         return true;
+    }
+
+    /**
+     * Directory visibility clause honoring tenants.is_listed when present.
+     *
+     * Defensive against the concurrently-added is_listed column (migration 010):
+     * falls back to a tautology when the column does not exist yet.
+     */
+    private static function listedClause(string $alias): string
+    {
+        static $hasListed = null;
+        if ($hasListed === null) {
+            $hasListed = Database::columnExists('tenants', 'is_listed');
+        }
+        return $hasListed ? "({$alias}.is_listed = 1 OR {$alias}.is_listed IS NULL)" : '1 = 1';
+    }
+
+    /**
+     * Build a Schema.org Restaurant JSON-LD document for a restaurant detail page.
+     *
+     * @param array $restaurantData View model produced by show().
+     * @param string $canonicalPath Canonical path (e.g. /restaurants/kokoks).
+     * @param string $coverPath Local cover asset path.
+     * @return array<string, mixed>
+     */
+    private function restaurantJsonLd(array $restaurantData, string $canonicalPath, string $coverPath): array
+    {
+        $origin = $this->absoluteOrigin();
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Restaurant',
+            'name' => (string) ($restaurantData['name'] ?? ''),
+            'servesCuisine' => (string) ($restaurantData['cuisine'] ?? 'Filipino'),
+            'url' => $origin . $canonicalPath,
+            'image' => $origin . $coverPath,
+        ];
+
+        $location = trim((string) ($restaurantData['location'] ?? ''));
+        if ($location !== '') {
+            $schema['address'] = [
+                '@type' => 'PostalAddress',
+                'addressLocality' => $location,
+                'addressCountry' => 'PH',
+            ];
+        }
+
+        $phone = trim((string) ($restaurantData['phone'] ?? ''));
+        if ($phone !== '') {
+            $schema['telephone'] = $phone;
+        }
+
+        $openingHours = $this->parseOpeningHours((string) ($restaurantData['operating_hours'] ?? ''));
+        if ($openingHours !== null) {
+            $schema['openingHoursSpecification'] = [$openingHours];
+        }
+
+        $menuItems = is_array($restaurantData['menu_preview'] ?? null) ? $restaurantData['menu_preview'] : [];
+        $prices = [];
+        $menuItemSchemas = [];
+        foreach ($menuItems as $item) {
+            $centavos = (int) ($item['price_centavos'] ?? 0);
+            if ($centavos > 0) {
+                $prices[] = $centavos;
+            }
+            $menuItemSchemas[] = [
+                '@type' => 'MenuItem',
+                'name' => (string) ($item['name'] ?? ''),
+                'offers' => [
+                    '@type' => 'Offer',
+                    'price' => number_format($centavos / 100, 2, '.', ''),
+                    'priceCurrency' => 'PHP',
+                ],
+            ];
+        }
+        if ($prices !== []) {
+            $min = min($prices);
+            $max = max($prices);
+            $schema['priceRange'] = $min === $max
+                ? '₱' . number_format($min / 100, 0)
+                : '₱' . number_format($min / 100, 0) . '–₱' . number_format($max / 100, 0);
+        }
+        if ($menuItemSchemas !== []) {
+            $schema['hasMenu'] = [
+                '@type' => 'Menu',
+                'hasMenuSection' => [[
+                    '@type' => 'MenuSection',
+                    'name' => 'Menu',
+                    'hasMenuItem' => $menuItemSchemas,
+                ]],
+            ];
+        }
+
+        $rating = (float) ($restaurantData['average_rating'] ?? 0.0);
+        $reviewCount = (int) ($restaurantData['review_count'] ?? 0);
+        if ($reviewCount > 0 && $rating > 0) {
+            $schema['aggregateRating'] = [
+                '@type' => 'AggregateRating',
+                'ratingValue' => $rating,
+                'reviewCount' => $reviewCount,
+                'bestRating' => 5,
+                'worstRating' => 1,
+            ];
+        }
+
+        return $schema;
+    }
+
+    /**
+     * Parse "HH:MM - HH:MM" operating hours into an openingHoursSpecification.
+     */
+    private function parseOpeningHours(string $hours): ?array
+    {
+        if (preg_match('/(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/', $hours, $m) !== 1) {
+            return null;
+        }
+        $opens = sprintf('%02d:%s', (int) $m[1], $m[2]);
+        $closes = sprintf('%02d:%s', (int) $m[3], $m[4]);
+        if ((int) $m[1] > 23 || (int) $m[3] > 23 || (int) $m[2] > 59 || (int) $m[4] > 59) {
+            return null;
+        }
+        return [
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            'opens' => $opens,
+            'closes' => $closes,
+        ];
+    }
+
+    /**
+     * Absolute origin (scheme://host[/base]) for JSON-LD URL fields.
+     */
+    private function absoluteOrigin(): string
+    {
+        $scheme = 'http';
+        if (
+            (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+            || (($_SERVER['SERVER_PORT'] ?? '') === '443')
+        ) {
+            $scheme = 'https';
+        }
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
+        $host = preg_replace('/[^a-zA-Z0-9.\-:\[\]]/', '', $host) ?? 'localhost';
+        return $scheme . '://' . $host . \App\Core\Request::getBasePath();
     }
 
     /**
