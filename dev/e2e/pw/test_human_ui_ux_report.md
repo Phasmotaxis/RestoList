@@ -1,6 +1,6 @@
 # Human-Centered UI/UX & Geometry Audit Report
 
-Run: 2026-12-11 07:45:44 | BASE=http://localhost:8080 | prefix=e2e-human-1796946287
+Run: 2026-12-11 07:54:29 | BASE=http://localhost:8080 | prefix=e2e-human-1796946813
 
 **PASS=151 FAIL=0 SKIP=0 INFO=0 TOTAL=151**
 
@@ -132,18 +132,18 @@ Run: 2026-12-11 07:45:44 | BASE=http://localhost:8080 | prefix=e2e-human-1796946
 | 124 | journey diner — KOKOKS detail opens | PASS | url contains tenant-kokoks-003 | http://localhost:8080/discover/tenant-kokoks-003 | BLOCKER |  |
 | 125 | journey diner — menu items render | PASS | >0 .digital-menu-item | 5 items | NIT |  |
 | 126 | journey diner — time picker modal syncs selects+start_at | PASS | hour=20 minute=45 start_at_utc populated | hour=20 minute=45 start_at=2026-12-12T20:45 | MAJOR |  |
-| 127 | journey diner — booking confirmation token URL | PASS | redirect to /bookings/<token> showing code + PHT | url=http://localhost:8080/bookings/84ea11291ea25f1814343d400105f920e436 code=True pht=True ref=True | NIT |  |
+| 127 | journey diner — booking confirmation token URL | PASS | redirect to /bookings/<token> showing code + PHT | url=http://localhost:8080/bookings/5269f5a82a68d5ac39d22c45a7da026c07e1 code=True pht=True ref=True | NIT |  |
 | 128 | journey review — submit accepted (redirect/JSON) | PASS | moderation accepted | landed_json=False url=http://localhost:8080/discover/tenant-kokoks-003#reviews | MINOR |  |
 | 129 | journey review — pending review hidden publicly | PASS | approved=0 review absent from public page | visible=False | NIT |  |
-| 130 | journey review — DB row approved=0 | PASS | row exists with approved=0 | row=7309e790117e47c4c7d101ae913ce00d1143	0 | NIT |  |
+| 130 | journey review — DB row approved=0 | PASS | row exists with approved=0 | row=cdd76e5b64ddab31dc74a0df489ddf11cf75	0 | NIT |  |
 | 131 | journey review — KOKOKS admin login | PASS | kokoks tenant admin session | url=http://localhost:8080/admin/dashboard | MAJOR |  |
 | 132 | journey review — moderation queue lists pending review | PASS | e2e-human review row visible | found=True | NIT |  |
 | 133 | journey review — admin UI offers Approve action | PASS | Approve control present | found | NIT |  |
 | 134 | journey review — approved review appears publicly | PASS | approved=1 review visible on public page | visible=True | NIT |  |
-| 135 | journey waitlist — join lands on tracking view | PASS | queue position shown | url=http://localhost:8080/waitlist/2c645f64283cd9d7494333ff9c5ee25212e9/position | NIT |  |
+| 135 | journey waitlist — join lands on tracking view | PASS | queue position shown | url=http://localhost:8080/waitlist/0a1db171013b5af20bf2ac7a5a85a388fb68/position | NIT |  |
 | 136 | journey cleanup — booking cancelled | PASS | cancel submitted | clicked | NIT |  |
 | 137 | admin — login lands on /admin | PASS | /admin/dashboard | http://localhost:8080/admin/dashboard | NIT |  |
-| 138 | admin dashboard | PASS | GET http://localhost:8080/admin/dashboard -> (200,) non-blank | status=200 bytes=11972 | NIT |  |
+| 138 | admin dashboard | PASS | GET http://localhost:8080/admin/dashboard -> (200,) non-blank | status=200 bytes=11961 | NIT |  |
 | 139 | admin — /admin/dashboard 200 | PASS | 200 | status via goto | BLOCKER |  |
 | 140 | admin users page | PASS | GET http://localhost:8080/admin/users -> (200,) non-blank | status=200 bytes=38113 | NIT |  |
 | 141 | admin — /admin/users paginates (50/page) | PASS | erp pager present (50/page) | pager=5 summary='Showing 1–50 of 1367 entries' | MAJOR |  |
@@ -152,7 +152,7 @@ Run: 2026-12-11 07:45:44 | BASE=http://localhost:8080 | prefix=e2e-human-1796946
 | 144 | admin — logout | PASS | session ended | http://localhost:8080/login | NIT |  |
 | 145 | superadmin — login | PASS | superadmin session | http://localhost:8080/superadmin/dashboard | BLOCKER |  |
 | 146 | superadmin users | PASS | GET http://localhost:8080/superadmin/users -> (200,) non-blank | status=200 bytes=35986 | NIT |  |
-| 147 | superadmin — /superadmin/users pager | PASS | users page with pager | pager=5 summary='Showing 1–50 of 15091 entries' | MAJOR |  |
+| 147 | superadmin — /superadmin/users pager | PASS | users page with pager | pager=5 summary='Showing 1–50 of 15092 entries' | MAJOR |  |
 | 148 | superadmin orgs | PASS | GET http://localhost:8080/superadmin/organizations -> (200,) non-blank | status=200 bytes=14708 | NIT |  |
 | 149 | superadmin — /superadmin/organizations lists tenants | PASS | org list | status ok=True | MAJOR |  |
 | 150 | admin settings page | PASS | GET http://localhost:8080/admin/settings -> (200,) non-blank | status=200 bytes=6419 | NIT |  |
