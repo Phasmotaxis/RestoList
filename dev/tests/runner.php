@@ -425,6 +425,7 @@ function setupTableAllocatorTestDb(): \PDO {
         name VARCHAR(255) NOT NULL,
         subdomain VARCHAR(64) NOT NULL UNIQUE,
         is_active INTEGER NOT NULL DEFAULT 1,
+        is_listed INTEGER NOT NULL DEFAULT 1,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );');
 
@@ -464,6 +465,7 @@ function setupTableAllocatorTestDb(): \PDO {
         id VARCHAR(36) PRIMARY KEY,
         org_id VARCHAR(36) NOT NULL,
         customer_id VARCHAR(36),
+        customer_email VARCHAR(255),
         party_size INTEGER NOT NULL,
         start_at DATETIME NOT NULL,
         end_at DATETIME NOT NULL,
@@ -939,6 +941,7 @@ function setupCustomerPortalTestDb(): \PDO {
         name VARCHAR(255) NOT NULL,
         subdomain VARCHAR(64) NOT NULL UNIQUE,
         is_active INTEGER NOT NULL DEFAULT 1,
+        is_listed INTEGER NOT NULL DEFAULT 1,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );');
 
@@ -979,6 +982,7 @@ function setupCustomerPortalTestDb(): \PDO {
         id VARCHAR(36) PRIMARY KEY,
         org_id VARCHAR(36) NOT NULL,
         customer_id VARCHAR(36),
+        customer_email VARCHAR(255),
         party_size INTEGER NOT NULL,
         start_at DATETIME NOT NULL,
         end_at DATETIME NOT NULL,
@@ -1364,7 +1368,7 @@ registerTest(
         $controller = new \App\Controllers\ReviewSubmissionController();
         $_SERVER['HTTP_ACCEPT'] = 'application/json';
 
-        // 1. Clean review -> auto-approved
+        // 1. Clean review -> held pending for staff moderation (moderation gate)
         $cleanReq = new \App\Core\Request();
         $cleanReq->setParams([
             'org_id' => 'rest-1',
@@ -1379,8 +1383,8 @@ registerTest(
         $cleanOut = ob_get_clean();
         $cleanData = json_decode($cleanOut, true);
 
-        assert_equal($cleanData['approved'] === true, 'Clean review must be auto-approved');
-        assert_equal($cleanData['moderation_status'] === 'approved', 'Moderation status mismatch');
+        assert_equal($cleanData['approved'] === false, 'Clean review must enter pending moderation queue');
+        assert_equal($cleanData['moderation_status'] === 'pending_moderation', 'Moderation status mismatch');
 
         // 2. Spam review with URL -> auto-moderated (held pending)
         $spamReq = new \App\Core\Request();
@@ -1426,6 +1430,24 @@ registerTest(
 
         // 2. Enable deposits flag
         \App\Services\FeatureFlagService::toggle('rest-1', 'deposits', true);
+
+        // 2b. Unauthenticated caller without booking token -> 401
+        \App\Core\Session::set('user_id', 'ghost-no-such-user');
+        $unauthReq = new \App\Core\Request();
+        $unauthReq->setParams(['org_id' => 'rest-1', 'customer_email' => 'guest@example.com']);
+        $unauthRes = new \App\Core\Response();
+
+        ob_start();
+        $controller->getBalance($unauthReq, $unauthRes);
+        $unauthOut = ob_get_clean();
+        $unauthData = json_decode($unauthOut, true);
+
+        assert_equal($unauthData['error'] === 'Authentication required', 'Deposit balance must require auth or booking token');
+
+        // 2c. Authenticated org member session -> own ledger only
+        $pdo->prepare('INSERT INTO users (id, tenant_id, email, password_hash, first_name, last_name, role_mask) VALUES (?, ?, ?, ?, ?, ?, ?)')
+            ->execute(['cust-dep-1', 'rest-1', 'guest@example.com', 'x', 'Guest', 'Diner', 4]);
+        \App\Core\Session::set('user_id', 'cust-dep-1');
 
         // 3. Place deposit hold
         $holdReq = new \App\Core\Request();
@@ -1485,6 +1507,24 @@ registerTest(
 
         // 2. Enable loyalty
         \App\Services\FeatureFlagService::toggle('rest-1', 'loyalty', true);
+
+        // 2b. Unauthenticated caller without booking token -> 401
+        \App\Core\Session::set('user_id', 'ghost-no-such-user');
+        $unauthReq = new \App\Core\Request();
+        $unauthReq->setParams(['org_id' => 'rest-1', 'customer_email' => 'diner@example.com', 'points' => 10]);
+        $unauthRes = new \App\Core\Response();
+
+        ob_start();
+        $controller->earn($unauthReq, $unauthRes);
+        $unauthOut = ob_get_clean();
+        $unauthData = json_decode($unauthOut, true);
+
+        assert_equal($unauthData['error'] === 'Authentication required', 'Loyalty earn must require auth or booking token');
+
+        // 2c. Authenticated org member session -> own ledger only
+        $pdo->prepare('INSERT INTO users (id, tenant_id, email, password_hash, first_name, last_name, role_mask) VALUES (?, ?, ?, ?, ?, ?, ?)')
+            ->execute(['cust-loy-1', 'rest-1', 'diner@example.com', 'x', 'Loyal', 'Diner', 4]);
+        \App\Core\Session::set('user_id', 'cust-loy-1');
 
         // 3. Earn points
         $earnReq = new \App\Core\Request();

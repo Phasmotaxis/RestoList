@@ -1383,7 +1383,7 @@
     "actual": "data-theme=lyra, worst=1.63:1, 1 low-contrast, 0 invisible",
     "status": "FAIL",
     "severity": "MAJOR",
-    "evidence": "/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information Management/61 Finals/dev/e2e/pw/shots/w3_gc5/theme-home-lyra.png"
+    "evidence": "/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/dev/e2e/pw/shots/w3_gc5/theme-home-lyra.png"
   },
   {
     "check": "theme-hiraya",
@@ -1401,7 +1401,7 @@
     "actual": "data-theme=katipunan, worst=2.5:1, 1 low-contrast, 0 invisible",
     "status": "FAIL",
     "severity": "MAJOR",
-    "evidence": "/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information Management/61 Finals/dev/e2e/pw/shots/w3_gc5/theme-home-katipunan.png"
+    "evidence": "/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/dev/e2e/pw/shots/w3_gc5/theme-home-katipunan.png"
   },
   {
     "check": "theme-persist",

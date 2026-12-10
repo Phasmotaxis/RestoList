@@ -52,8 +52,8 @@ class ReviewSubmissionController
 
         $pdo = Database::getConnection();
 
-        // Verify restaurant
-        $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+        // Verify restaurant (public listing respects the is_listed tenant flag)
+        $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
         $restStmt->execute([':id' => $orgId]);
         $restaurant = $restStmt->fetch();
 
@@ -69,7 +69,7 @@ class ReviewSubmissionController
         $offset = ($page - 1) * $perPage;
 
         // Count approved reviews
-        $countStmt = $pdo->prepare('SELECT COUNT(*) as total, AVG(rating) as avg_rating FROM reviews WHERE org_id = :org_id AND (approved = 1 OR approved IS NULL)');
+        $countStmt = $pdo->prepare('SELECT COUNT(*) as total, AVG(rating) as avg_rating FROM reviews WHERE org_id = :org_id AND approved = 1');
         $countStmt->execute([':org_id' => $orgId]);
         $stats = $countStmt->fetch();
 
@@ -78,7 +78,7 @@ class ReviewSubmissionController
         $totalPages = (int) ceil($total / $perPage);
 
         // Fetch reviews
-        $query = 'SELECT r.id, r.rating, r.comment, r.created_at, r.restaurant_response, r.response_at, u.first_name, u.last_name FROM reviews r LEFT JOIN users u ON r.customer_id = u.id WHERE r.org_id = :org_id AND (r.approved = 1 OR r.approved IS NULL) ORDER BY r.created_at DESC LIMIT :limit OFFSET :offset';
+        $query = 'SELECT r.id, r.rating, r.comment, r.created_at, r.restaurant_response, r.response_at, u.first_name, u.last_name FROM reviews r LEFT JOIN users u ON r.customer_id = u.id WHERE r.org_id = :org_id AND r.approved = 1 ORDER BY r.created_at DESC LIMIT :limit OFFSET :offset';
         $stmt = $pdo->prepare($query);
         $stmt->bindValue(':org_id', $orgId);
         $stmt->bindValue(':limit', $perPage, \PDO::PARAM_INT);
@@ -129,7 +129,7 @@ class ReviewSubmissionController
         if ($orgId === '') {
             $errors['restaurant_id'] = 'Restaurant selection is required';
         } else {
-            $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+            $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
             $restStmt->execute([':id' => $orgId]);
             $rest = $restStmt->fetch();
             if (!$rest) {
@@ -174,8 +174,10 @@ class ReviewSubmissionController
             $spamReason = 'Contains prohibited promotional terms';
         }
 
-        // Auto-approve clean reviews; hold spam for staff moderation queue
-        $approvedStatus = $isSpam ? 0 : 1;
+        // Moderation gate: ALL new reviews enter the staff queue as pending
+        // (approved = 0) regardless of the spam heuristic. The heuristic result
+        // is still recorded in the audit trail and reviewer-facing notice.
+        $approvedStatus = 0;
 
         // Resolve customer user ID
         $userStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND tenant_id = :org_id');
@@ -234,9 +236,11 @@ class ReviewSubmissionController
             'org_id' => $orgId,
             'rating' => $rating,
             'comment' => $comment,
-            'approved' => $approvedStatus === 1,
-            'moderation_status' => $approvedStatus === 1 ? 'approved' : 'pending_moderation',
-            'moderation_notice' => $isSpam ? 'Your review is awaiting staff approval due to automated content moderation.' : 'Your review has been published.',
+            'approved' => false,
+            'moderation_status' => 'pending_moderation',
+            'moderation_notice' => $isSpam
+                ? 'Your review is awaiting staff approval due to automated content moderation.'
+                : 'Thanks! Your review is awaiting staff approval before being published.',
         ], 201);
     }
 }

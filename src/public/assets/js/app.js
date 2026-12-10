@@ -228,9 +228,10 @@
 
             var loadSeq = 0;
 
-            function applySlot(date, time) {
-                var iso = date + 'T' + time;
-                startInput.value = iso;
+            function applySlot(date, time, slotStartUtc) {
+                // Prefer the server-provided UTC instant (PHT window may map to
+                // a different UTC date); fall back to date + UTC HH:MM.
+                startInput.value = slotStartUtc || (date + 'T' + time);
                 if (timeSelect) {
                     var opt = Array.prototype.find.call(timeSelect.options, function (o) { return o.value === time; });
                     if (opt) { timeSelect.value = time; }
@@ -280,9 +281,10 @@
                             chip.type = 'button';
                             chip.className = 'slot-chip';
                             chip.setAttribute('data-slot-time', slot.time);
-                            chip.textContent = slot.time + (slot.tables_available > 1 ? ' · ' + slot.tables_available + ' tables' : '');
+                            var chipLabel = slot.label || slot.time_pht || slot.time;
+                            chip.textContent = chipLabel + (slot.tables_available > 1 ? ' · ' + slot.tables_available + ' tables' : '');
                             chip.title = slot.message || '';
-                            chip.addEventListener('click', function () { applySlot(date, slot.time); });
+                            chip.addEventListener('click', function () { applySlot(date, slot.time, slot.start_at_utc); });
                             picker.appendChild(chip);
                         });
 

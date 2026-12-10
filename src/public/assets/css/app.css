@@ -293,6 +293,13 @@
     align-items: center;
 }
 
+button.nav-item {
+    background: none;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
 .nav-item:hover,
 .nav-item:focus-visible {
     background-color: var(--bg-surface, #f1ece6);
@@ -401,6 +408,15 @@
     --line: #e8ede8;
     --red: #c64c4c;
     --amber: #b7791f;
+
+    /* B2C content ink tokens (digital menu, reviews) — overridden per theme */
+    --menu-ink: #21382d;
+    --menu-muted: #5c6a60;
+    --menu-price: #20392c;
+    --menu-accent: #477b54;
+    --menu-number: #6d7a70;
+    --review-stars: #8a5a17;
+    --review-ink: #46564a;
 
     /* Typography */
     --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -1187,13 +1203,13 @@
 .ref-review-empty {
     min-height: 190px;
     padding: 22px;
-    border: 1px solid #e8e6d9;
+    border: 1px solid var(--line, #e8e6d9);
     border-radius: 7px;
     background: var(--card-cream);
 }
 
 .ref-review-stars {
-    color: #b7832f;
+    color: var(--review-stars, #b7832f);
     font-size: 0.95rem;
     letter-spacing: 2px;
 }
@@ -1201,7 +1217,7 @@
 .ref-review-comment {
     min-height: 65px;
     margin: 16px 0;
-    color: #46564a;
+    color: var(--review-ink, #46564a);
     font: 1.05rem/1.55 var(--font-serif);
 }
 
@@ -1253,7 +1269,7 @@
 .digital-menu-number {
     font-size: 0.7rem;
     letter-spacing: 0.12em;
-    color: #879188;
+    color: var(--menu-number, #879188);
     padding-top: 4px;
     font-family: var(--font-serif);
 }
@@ -1266,27 +1282,27 @@
     margin: 0 0 5px;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #21382d;
+    color: var(--menu-ink, #21382d);
 }
 
 .digital-menu-copy p {
     margin: 0 0 8px;
     font-size: 0.75rem;
     line-height: 1.55;
-    color: #737d75;
+    color: var(--menu-muted, #737d75);
 }
 
 .digital-menu-price {
     white-space: nowrap;
     font-size: 0.9rem;
-    color: #20392c;
+    color: var(--menu-price, #20392c);
     padding-top: 2px;
     font-weight: 700;
 }
 
 .menu-availability {
     font-size: 0.65rem;
-    color: #477b54;
+    color: var(--menu-accent, #477b54);
     letter-spacing: 0.03em;
     font-weight: 700;
 }
@@ -1449,7 +1465,7 @@
 .formgroup label {
     font-size: 0.72rem;
     font-weight: 800;
-    color: #5f6b63;
+    color: var(--muted, #5f6b63);
 }
 
 .formgroup input,
@@ -1457,15 +1473,20 @@
 .formgroup textarea,
 .toolbar input,
 .toolbar select {
-    border: 1px solid #e2e9e2;
+    border: 1px solid var(--line, #e2e9e2);
     border-radius: 11px;
     padding: 11px 13px;
-    background: #fbfcfa;
+    background: var(--field-ivory, #fbfcfa);
     color: var(--ink);
     font: inherit;
     width: 100%;
     min-width: 0;
+    min-height: 44px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formgroup textarea {
+    min-height: 75px;
 }
 
 .formgroup input:focus,
@@ -1479,8 +1500,29 @@
 }
 
 .formgroup textarea {
-    min-height: 75px;
     resize: vertical;
+}
+
+/* Guest booking form: stacked fieldset sections (base.css .booking-form grid
+   is overridden so fieldsets never sit side-by-side). */
+.booking-form {
+    display: block;
+}
+
+.booking-fieldset {
+    border: 1px solid var(--line, #e8ede8);
+    border-radius: 14px;
+    padding: 16px 18px 6px;
+    margin: 0 0 18px;
+}
+
+.booking-fieldset legend {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--forest-ink, #29462f);
+    padding: 0 8px;
 }
 
 .notice {
@@ -1700,17 +1742,21 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 8px;
+    max-height: 216px;
+    overflow-y: auto;
+    padding: 2px 4px 2px 2px;
 }
 
 .slot-chip {
-    border: 1px solid #d7dfd7;
-    background: #fff;
+    border: 1px solid var(--line, #d7dfd7);
+    background: var(--card-cream, #fff);
     border-radius: 9px;
     padding: 7px 10px;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #4c5a50;
+    color: var(--menu-ink, #4c5a50);
     cursor: pointer;
+    min-height: 36px;
 }
 
 .slot-chip:hover {

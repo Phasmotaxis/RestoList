@@ -59,7 +59,7 @@ class BookingFlowController
 
         $restaurant = null;
         if ($orgId) {
-            $stmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+            $stmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
             $stmt->execute([':id' => $orgId]);
             $restaurant = $stmt->fetch() ?: null;
         }
@@ -119,7 +119,7 @@ class BookingFlowController
         if ($orgId === '') {
             $errors['restaurant_id'] = 'Restaurant selection is required';
         } else {
-            $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+            $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
             $restStmt->execute([':id' => $orgId]);
             $rest = $restStmt->fetch();
             if (!$rest) {
@@ -247,7 +247,8 @@ class BookingFlowController
                 $endAt,
                 $partySize,
                 $customerId,
-                $combinedNotes
+                $combinedNotes,
+                $email
             );
         } catch (\Throwable $e) {
             $response->json([

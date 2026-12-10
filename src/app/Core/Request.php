@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * HTTP Request Envelope: Extract method, path, and sanitized body parameters.
+ * HTTP Request Envelope: Extract method, path, and raw body parameters.
  *
  * Wraps $_SERVER, $_GET, $_POST for clean access to incoming request data.
- * Sanitizes user input via FILTER_SANITIZE_SPECIAL_CHARS to prevent XSS in rendered contexts.
+ * Returns raw UTF-8 input: escaping is the render layer's responsibility
+ * (htmlspecialchars at echo time) so stored values are never double-encoded.
  */
 class Request
 {
@@ -168,19 +169,20 @@ class Request
     }
 
     /**
-     * Retrieve sanitized request body (GET, POST, or JSON payload).
-     *
-     * Collects parameters from $_GET (if GET method) or $_POST/JSON (if POST/PUT/PATCH/DELETE method).
-     * Sanitizes string values via FILTER_SANITIZE_SPECIAL_CHARS to encode HTML entities.
-     *
-     * @return array Associative array of request parameters.
-     */
-    /**
      * Body keys that legitimately accept array values; all other array inputs
      * are collapsed to null so scalar casts downstream cannot fatal.
      */
     private const ARRAY_BODY_KEYS = ['table_ids'];
 
+    /**
+     * Retrieve request body parameters (GET, POST, or JSON payload).
+     *
+     * Collects parameters from $_GET (if GET method) or $_POST/JSON (if POST/PUT/PATCH/DELETE method).
+     * Values are returned raw (UTF-8); non-scalar arrays are collapsed by sanitizeBody().
+     * HTML escaping happens at render time via htmlspecialchars() in views.
+     *
+     * @return array Associative array of request parameters.
+     */
     public function getBody(): array
     {
         $data = $this->params;
@@ -188,8 +190,7 @@ class Request
 
         if ($method === 'GET') {
             foreach ($_GET as $key => $value) {
-                $filtered = filter_input(INPUT_GET, $key, FILTER_SANITIZE_SPECIAL_CHARS);
-                $data[$key] = $filtered !== null ? $filtered : (is_string($value) ? htmlspecialchars($value, ENT_QUOTES, 'UTF-8') : $value);
+                $data[$key] = $value;
             }
             return $this->sanitizeBody($data);
         }
@@ -206,8 +207,7 @@ class Request
         }
 
         foreach ($_POST as $key => $value) {
-            $filtered = filter_input(INPUT_POST, $key, FILTER_SANITIZE_SPECIAL_CHARS);
-            $data[$key] = $filtered !== null ? $filtered : (is_string($value) ? htmlspecialchars($value, ENT_QUOTES, 'UTF-8') : $value);
+            $data[$key] = $value;
         }
 
         return $this->sanitizeBody($data);

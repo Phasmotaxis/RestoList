@@ -44,7 +44,7 @@ class WaitlistPortalController
         $orgId = $request->getParam('restaurant_id') ?? $request->getParam('id');
         $pdo = Database::getConnection();
 
-        $stmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+        $stmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
         $stmt->execute([':id' => $orgId]);
         $restaurant = $stmt->fetch();
 
@@ -108,7 +108,7 @@ class WaitlistPortalController
             $errors['party_size'] = 'Party size must be between 1 and 20';
         }
 
-        $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+        $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
         $restStmt->execute([':id' => $orgId]);
         $restaurant = $restStmt->fetch();
 

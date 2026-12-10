@@ -10,6 +10,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\Validator;
+use App\Services\CustomerAccessService;
 use App\Services\DepositLedgerService;
 use App\Services\FeatureFlagService;
 
@@ -67,6 +68,22 @@ class DepositPortalController
 
         $pdo = Database::getConnection();
 
+        // Authorization guard: deposit ledgers are private. Callers must be an
+        // org member session or hold a booking token bound to this email.
+        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+        $bookingToken = trim((string) ($request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
+        if ($sessionCustomerId === null && !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
+            $response->json([
+                'error' => 'Authentication required',
+                'message' => 'Sign in or provide a valid booking token to view deposit information.',
+            ], 401);
+            return;
+        }
+        // Authenticated members can only ever see their own ledger.
+        if ($sessionCustomerId !== null) {
+            $customerId = $sessionCustomerId;
+        }
+
         if ($customerId === '' && $email !== '') {
             $uStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND tenant_id = :org_id');
             $uStmt->execute([':email' => $email, ':org_id' => $orgId]);
@@ -77,9 +94,9 @@ class DepositPortalController
         }
 
         if ($customerId === '') {
-            $currentUser = Session::get('user');
-            if ($currentUser && !empty($currentUser['id'])) {
-                $customerId = $currentUser['id'];
+            $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+            if ($sessionCustomerId !== null) {
+                $customerId = $sessionCustomerId;
             }
         }
 
@@ -88,10 +105,18 @@ class DepositPortalController
             return;
         }
 
-        $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
-        $ownStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
-        if (!$ownStmt->fetch()) {
+        $targetStmt = $pdo->prepare('SELECT email FROM users WHERE id = :id AND tenant_id = :org_id');
+        $targetStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+        $targetUser = $targetStmt->fetch();
+        if (!$targetUser) {
             $response->json(['error' => 'Customer not found for this restaurant'], 404);
+            return;
+        }
+
+        // Token-authorized guests may only touch the account bound to their email.
+        if ($sessionCustomerId === null
+            && !hash_equals(strtolower((string) $targetUser['email']), strtolower($email))) {
+            $response->json(['error' => 'Forbidden', 'message' => 'Booking token does not match this customer account.'], 403);
             return;
         }
 
@@ -167,6 +192,22 @@ class DepositPortalController
 
         $pdo = Database::getConnection();
 
+        // Authorization guard: deposit holds move money, so callers must be an
+        // org member session or hold a booking token bound to this email.
+        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+        $bookingToken = trim((string) ($request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
+        if ($sessionCustomerId === null && !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
+            $response->json([
+                'error' => 'Authentication required',
+                'message' => 'Sign in or provide a valid booking token to place a deposit hold.',
+            ], 401);
+            return;
+        }
+        // Authenticated members can only ever act on their own ledger.
+        if ($sessionCustomerId !== null) {
+            $customerId = $sessionCustomerId;
+        }
+
         if ($customerId !== '') {
             $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
             $ownStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
@@ -202,6 +243,17 @@ class DepositPortalController
         if (!empty($errors)) {
             $response->json(['error' => 'Validation failed', 'fields' => $errors], 422);
             return;
+        }
+
+        // Token-authorized guests may only touch the account bound to their email.
+        if ($sessionCustomerId === null) {
+            $mailStmt = $pdo->prepare('SELECT email FROM users WHERE id = :id AND tenant_id = :org_id');
+            $mailStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            $mailRow = $mailStmt->fetch();
+            if (!$mailRow || !hash_equals(strtolower((string) $mailRow['email']), strtolower($email))) {
+                $response->json(['error' => 'Forbidden', 'message' => 'Booking token does not match this customer account.'], 403);
+                return;
+            }
         }
 
         $fullReason = $reservationId !== '' ? "{$reason} (Res: {$reservationId})" : $reason;

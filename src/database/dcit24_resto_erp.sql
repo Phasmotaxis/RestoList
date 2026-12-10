@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS tenants (
     name VARCHAR(255) NOT NULL,
     subdomain VARCHAR(64) NOT NULL UNIQUE,
     is_active INTEGER NOT NULL DEFAULT 1,
+    is_listed INTEGER NOT NULL DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -138,6 +139,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     id VARCHAR(36) PRIMARY KEY,
     org_id VARCHAR(36) NOT NULL,
     customer_id VARCHAR(36),
+    customer_email VARCHAR(255) NULL,
     party_size INTEGER NOT NULL,
     start_at DATETIME NOT NULL,
     end_at DATETIME NOT NULL,
