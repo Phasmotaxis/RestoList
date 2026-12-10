@@ -136,7 +136,7 @@ Convention: every public method signature is `(Request $request, Response $respo
 | `ConciergeController.php` | `/concierge/recommendations` | (JSON) | Deterministic rule-based dining recommendations (scoring: dietary +40, off-peak +30, availability +20, rating +10). |
 | `CustomerController.php` | `/customer`, `/customer/dashboard` | delegates to other controllers' views | Facade that composes the 9 customer-portal controllers for a unified customer dashboard. |
 
-### 3.5 `src/app/Services/` — Business Logic (6 files)
+### 3.5 `src/app/Services/` — Business Logic (7 files)
 
 | File | Class | What it does | Edit when… |
 |---|---|---|---|
@@ -145,7 +145,10 @@ Convention: every public method signature is `(Request $request, Response $respo
 | `DepositLedgerService.php` | `App\Services\DepositLedgerService` | Append-only deposit ledger in integer **centavos** (no floats): `holdDeposit`, `forfeitDeposit`, `refundDeposit`, `recordRefund`, `applyDeposit`, `getBalance`, `getLedger`. Enforces non-negative balances. | Deposit/billing money logic. |
 | **`LoyaltyLedgerService.php`** | `App\Services\LoyaltyLedgerService` | Append-only loyalty points: `earnPoints`, `redeemPoints` (atomic, prevents double-spend races), `getBalance` via `SUM(points_delta)`, `getLedger`. | Loyalty points logic. |
 | `StockLedgerService.php` | `App\Services\StockLedgerService` | Append-only `stock_movements` + updates `ingredients.on_hand`: `recordMovement($orgId,$ingredientId,$delta,$reason)` — reasons: `receipt`, `adjustment`, `waste`, `sample`, `menu_use`; `getOnHand`, `getMovementHistory`, `getLowStockIngredients`. | Inventory/stock logic. |
-| `NotificationService.php` | `App\Services\NotificationService` | `record()` writes notification intent into `notification_logs` — booking-side intent logging; failures are swallowed so notifications never break bookings. Delivery side: `MailerService` (Gmail SMTP STARTTLS/SSL + log-mode fallback + verification tokens) is landing — see `docs/CHANGELOG.md` `[Unreleased]`. | When a real gateway is added. |
+| `NotificationService.php` | `App\Services\NotificationService` | `record()` writes notification intent into `notification_logs` — booking-side intent logging; failures are swallowed so notifications never break bookings. | When a real gateway is added. |
+| `MailerService.php` | `App\Services\MailerService` | Dependency-free SMTP client (fsockopen, STARTTLS/SSL, AUTH LOGIN) with `MAIL_DRIVER=log` fallback; renders `mail/templates/transactional.html` (outside `src/` so served pages keep zero inline `style=` under CSP); every send persists to `notification_logs`. | SMTP/transport or email-template changes. |
+
+`mail/templates/transactional.html` — shared HTML email layout with `{{HEADING}}`/`{{BODY}}`/`{{CTA}}` tokens (inline CSS is required by email clients, hence its location outside `src/`).
 
 ### 3.6 `src/app/Views/` — HTML Templates (plain PHP + `require`)
 

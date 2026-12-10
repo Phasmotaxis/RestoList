@@ -19,9 +19,14 @@ This project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0
 
 ### Added
 
-- **Human-centered UI/UX overhaul (in flight, parallel worker branch)**: responsive two-column booking card on the restaurant storefront, WCAG AA contrast remediation verified by an automated Playwright geometry/contrast audit, Philippine-time (PHT) 12-hour diner-facing time display, an `is_listed` per-tenant directory-curation flag, and distinct cover artwork per restaurant.
-- **Gmail SMTP transactional email architecture (in flight, parallel worker branch)**: `MailerService` transport supporting STARTTLS and SSL with a log-mode offline fallback for air-gapped evaluation, single-use email verification tokens, and `notification_logs` audit rows for every send attempt.
-- **Search engine optimization pillar (in flight, parallel worker branch)**: semantic slug routing (`/restaurants/{slug}`) alongside surrogate keys, canonical URL normalization across `/discover` and `/restaurants`, Schema.org JSON-LD `Restaurant` structured data, dynamic `sitemap.xml` and `robots.txt`, strengthened semantic landmarks, and zero render-blocking assets.
+- **Human-centered UI/UX overhaul**: responsive two-column booking card on the restaurant storefront, WCAG AA contrast remediation verified by an automated Playwright geometry/contrast audit (`dev/e2e/pw/test_human_ui_ux.py`, wired into `just test`), Philippine-time (PHT) 12-hour diner-facing time display end to end, an `is_listed` per-tenant directory-curation flag hiding institutional/test tenants from `/discover` and `/restaurants`, and distinct cover artwork per restaurant.
+- **Gmail SMTP transactional email architecture**: `MailerService` transport supporting STARTTLS (587) and implicit SSL (465) with AUTH LOGIN and a log-mode offline fallback for air-gapped evaluation; single-use email verification tokens (`/verify-email`, `/verify-email/resend`); transactional dispatch on registration, staff invite, reservation confirmation/modification/cancellation, and waitlist promotion; `notification_logs` audit rows for every send attempt; and a CSRF-protected `POST /admin/settings/test-email` diagnostic. The HTML layout lives in `mail/templates/transactional.html` so served pages keep zero inline `style=` attributes under CSP.
+- **Search engine optimization pillar**: semantic slug routing (`/restaurants/{slug}`) alongside surrogate keys, canonical URL normalization across `/discover` and `/restaurants`, Schema.org JSON-LD `Restaurant` structured data, dynamic `sitemap.xml` and `robots.txt`, strengthened semantic landmarks, and zero render-blocking assets.
+
+### Fixed
+
+- Review moderation is now reachable end to end: the admin feedback queue gained the missing Approve action (previously the route existed but no UI control posted to it), approve/reject/reply redirect browsers back to the queue with a flash notice instead of rendering raw JSON, public review cards only render `approved = 1` rows, and a submitted review redirects diners back to the restaurant page instead of a raw JSON blob.
+- WCAG AA contrast in dark themes: `.restaurant-response`, `#reviews h4`/review-form labels, `.ref-review-meta`, and `.ref-review-empty h3` no longer inherit unthemed dark-green ink on dark surfaces; they resolve through the per-theme `--review-ink`/`--ink` tokens (verified ≥4.5:1 across default, lyra, hiraya, and katipupan themes by the Playwright contrast audit).
 
 ---
 

@@ -29,12 +29,13 @@ fi
 
 # 3. Copy application files to staging directory
 echo "[INFO] Staging application source and assets..."
-mkdir -p "${STAGE_DIR}/app" "${STAGE_DIR}/public" "${STAGE_DIR}/storage" "${STAGE_DIR}/database"
+mkdir -p "${STAGE_DIR}/app" "${STAGE_DIR}/public" "${STAGE_DIR}/storage" "${STAGE_DIR}/database" "${STAGE_DIR}/mail/templates"
 
 cp -R "${REPO_ROOT}/src/app/"* "${STAGE_DIR}/app/"
 cp -R "${REPO_ROOT}/src/public/"* "${STAGE_DIR}/public/"
 cp "${REPO_ROOT}/src/public/.htaccess" "${STAGE_DIR}/public/.htaccess"
 cp "${REPO_ROOT}/.htaccess" "${STAGE_DIR}/.htaccess"
+cp -R "${REPO_ROOT}/mail/templates/"* "${STAGE_DIR}/mail/templates/"
 cp "${REPO_ROOT}/README.md" "${STAGE_DIR}/README.md"
 cp "${SQL_SOURCE}" "${STAGE_DIR}/database/dcit24_resto_erp.sql"
 
@@ -52,6 +53,17 @@ DB_NAME=eims_db
 DB_USER=root
 DB_PASS=
 DB_SQLITE_PATH=storage/fallback.sqlite
+
+# Outbound email (optional): set MAIL_DRIVER=log to keep mail in
+# notification_logs without SMTP, or configure Gmail SMTP below.
+MAIL_DRIVER=log
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_ENCRYPTION=tls
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM_ADDRESS=
+SMTP_FROM_NAME="Panlasang Pinoy Reservations"
 EOF
 
 cp "${STAGE_DIR}/.env" "${STAGE_DIR}/.env.example"

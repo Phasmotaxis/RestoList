@@ -22,6 +22,7 @@ OUT_DIR = REPO_ROOT / "paper" / "appendix"
 
 SCAN_ROOTS = [
     REPO_ROOT / "src",
+    REPO_ROOT / "mail",
     REPO_ROOT / "dev" / "tests",
     REPO_ROOT / "dev" / "scripts",
     REPO_ROOT / "dev" / "values",

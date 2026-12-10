@@ -25,6 +25,7 @@ services:
     volumes:
       - ./src:/var/www/html:rw
       - ./dev:/var/www/dev:ro
+      - ./mail:/var/www/mail:ro
       - ./docker/php/conf.d/custom.ini:/usr/local/etc/php/conf.d/custom.ini:ro
       - ./storage:/var/www/html/storage:rw
     environment:

@@ -97,29 +97,69 @@ class MailerService
         string $ctaUrl = '',
         ?string $orgId = null
     ): array {
-        $safeHeading = htmlspecialchars($heading, ENT_QUOTES, 'UTF-8');
-        $cta = '';
-        if ($ctaLabel !== '' && $ctaUrl !== '') {
-            $safeLabel = htmlspecialchars($ctaLabel, ENT_QUOTES, 'UTF-8');
-            $safeUrl = htmlspecialchars($ctaUrl, ENT_QUOTES, 'UTF-8');
-            $cta = '<p style="margin:24px 0;"><a href="' . $safeUrl . '" style="background:#1f5c3d;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">' . $safeLabel . '</a></p>'
-                . '<p style="font-size:12px;color:#666;word-break:break-all;">Or paste this link into your browser:<br>' . $safeUrl . '</p>';
-        }
-
-        $html = '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif;">'
-            . '<div style="max-width:560px;margin:24px auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e3ddd0;">'
-            . '<div style="background:#1f5c3d;padding:20px 28px;color:#ffffff;font-size:18px;font-weight:700;">Panlasang Pinoy</div>'
-            . '<div style="padding:28px;">'
-            . '<h1 style="font-size:20px;margin:0 0 16px;color:#222;">' . $safeHeading . '</h1>'
-            . $bodyHtml
-            . $cta
-            . '<hr style="border:none;border-top:1px solid #eee;margin:24px 0 12px;">'
-            . '<p style="font-size:12px;color:#888;margin:0;">You received this email because an action was requested on the Panlasang Pinoy platform. If you did not request this, you can safely ignore it.</p>'
-            . '</div></div></body></html>';
-
+        $html = self::renderTemplated($heading, $bodyHtml, $ctaLabel, $ctaUrl);
         $text = trim(strip_tags(str_replace(['<br>', '<br/>', '<br />', '</p>', '</h1>', '</div>'], ["\n", "\n", "\n", "\n\n", "\n\n", "\n"], $html)));
 
         return self::send($to, $subject, $html, $text, $orgId);
+    }
+
+    /**
+     * Render the transactional email layout from mail/templates/transactional.html.
+     * Email clients require inline CSS, so the template lives outside src/ to keep
+     * served-page markup free of inline style attributes (CSP invariant).
+     */
+    private static function renderTemplated(string $heading, string $bodyHtml, string $ctaLabel, string $ctaUrl): string
+    {
+        $template = self::emailTemplate();
+        if ($template === null) {
+            // Deploy fallback: semantic HTML without inline styles still renders.
+            $cta = ($ctaLabel !== '' && $ctaUrl !== '')
+                ? '<p><a href="' . htmlspecialchars($ctaUrl, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($ctaLabel, ENT_QUOTES, 'UTF-8') . '</a></p>'
+                : '';
+            return '<!DOCTYPE html><html><body><h1>' . htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') . '</h1>' . $bodyHtml . $cta . '</body></html>';
+        }
+
+        $cta = '';
+        if (preg_match('/<!--\s*CTA\s*-->(.*?)<!--\s*\/CTA\s*-->/s', $template, $m) === 1) {
+            if ($ctaLabel !== '' && $ctaUrl !== '') {
+                $cta = strtr($m[1], [
+                    '{{CTA_LABEL}}' => htmlspecialchars($ctaLabel, ENT_QUOTES, 'UTF-8'),
+                    '{{CTA_URL}}' => htmlspecialchars($ctaUrl, ENT_QUOTES, 'UTF-8'),
+                ]);
+            }
+            $template = str_replace($m[0], '{{CTA}}', $template);
+        }
+
+        return strtr($template, [
+            '{{HEADING}}' => htmlspecialchars($heading, ENT_QUOTES, 'UTF-8'),
+            '{{BODY}}' => $bodyHtml,
+            '{{CTA}}' => $cta,
+        ]);
+    }
+
+    /**
+     * Locate the transactional email template across supported layouts:
+     * repository/docker root (mail/), XAMPP package root, or MAIL_TEMPLATE_DIR.
+     */
+    private static function emailTemplate(): ?string
+    {
+        $override = self::env('MAIL_TEMPLATE_DIR');
+        $candidates = [];
+        if ($override !== '') {
+            $candidates[] = rtrim($override, '/') . '/transactional.html';
+        }
+        $candidates[] = dirname(__DIR__, 3) . '/mail/templates/transactional.html';
+        $candidates[] = dirname(__DIR__, 2) . '/mail/templates/transactional.html';
+
+        foreach ($candidates as $path) {
+            if (is_file($path) && is_readable($path)) {
+                $contents = @file_get_contents($path);
+                if ($contents !== false) {
+                    return $contents;
+                }
+            }
+        }
+        return null;
     }
 
     /**
