@@ -153,7 +153,11 @@ class BookingFlowController
             $errors['start_at_utc'] = 'Start time is required';
         } else {
             try {
-                $startTime = new \DateTime($startAtStr, new \DateTimeZone('UTC'));
+                // Diners submit PHT wall times (booking form contract); API
+                // clients may still send explicit Z/offset UTC instants.
+                $hasExplicitTz = (bool) preg_match('/(Z|[+-]\d{2}:?\d{2})$/i', trim($startAtStr));
+                $startTime = new \DateTime($startAtStr, new \DateTimeZone($hasExplicitTz ? 'UTC' : 'Asia/Manila'));
+                $startTime->setTimezone(new \DateTimeZone('UTC'));
                 // Discretize to 15-minute boundary
                 $min = (int) $startTime->format('i');
                 $snappedMin = (int) floor($min / 15) * 15;
@@ -166,7 +170,7 @@ class BookingFlowController
                     $errors['start_at_utc'] = 'Cannot book in the past';
                 }
             } catch (\Throwable $e) {
-                $errors['start_at_utc'] = 'Invalid date format (ISO 8601 UTC required)';
+                $errors['start_at_utc'] = 'Invalid date format';
             }
         }
 

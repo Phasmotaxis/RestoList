@@ -10,26 +10,28 @@ declare(strict_types=1);
  *   $bookingRestaurantName string  display name for the heading/hint
  *   $bookingPrefill        array   optional prefill: party_size, date, time
  *
- * The canonical submitted field remains `start_at_utc` (datetime-local, UTC
- * instant) so the form works without JavaScript. When JS is available, the
- * slot picker queries GET /discover/{id}/availability — which returns slots
- * across the restaurant's posted hours in Philippine time (PHT) — and fills
- * start_at_utc with the matching UTC instant automatically.
+ * The canonical submitted field remains `start_at_utc`, but diners enter and
+ * see Philippine time (PHT, UTC+8): the datetime-local input and slot chips
+ * carry PHT wall times, and the server converts naive values to UTC on submit
+ * (explicit Z/offset values are still honored for API clients). When JS is
+ * available, the slot picker queries GET /discover/{id}/availability and fills
+ * the field with the matching PHT instant automatically.
  */
 
 $bookingRestaurantId = (string) ($bookingRestaurantId ?? ($_GET['restaurant_id'] ?? ''));
 $bookingRestaurantName = (string) ($bookingRestaurantName ?? '');
 $bookingPrefill = is_array($bookingPrefill ?? null) ? $bookingPrefill : [];
 
+$phtNow = new \DateTime('now', new \DateTimeZone('Asia/Manila'));
 $prefillParty = max(1, min(20, (int) ($bookingPrefill['party_size'] ?? $_GET['party_size'] ?? 2)));
-$prefillDate = (string) ($bookingPrefill['date'] ?? $_GET['date'] ?? date('Y-m-d'));
+$prefillDate = (string) ($bookingPrefill['date'] ?? $_GET['date'] ?? $phtNow->format('Y-m-d'));
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $prefillDate)) {
-    $prefillDate = date('Y-m-d');
+    $prefillDate = $phtNow->format('Y-m-d');
 }
-// Default 11:00 UTC == 7:00 PM PHT, inside the PHT availability window.
-$prefillTime = (string) ($bookingPrefill['time'] ?? $_GET['time'] ?? '11:00');
+// Default 19:00 PHT (7:00 PM), inside the PHT availability window.
+$prefillTime = (string) ($bookingPrefill['time'] ?? $_GET['time'] ?? '19:00');
 if (!preg_match('/^\d{2}:\d{2}$/', $prefillTime)) {
-    $prefillTime = '11:00';
+    $prefillTime = '19:00';
 }
 
 $availabilityBase = '';
@@ -38,24 +40,23 @@ if ($bookingRestaurantId !== '') {
 }
 
 // Preferred-time options mirror the PHT availability window (11:00-22:00
-// PHT). Option values stay UTC HH:MM so date+value still yields the correct
-// UTC instant for start_at_utc; option labels show PHT for diners.
+// PHT). Option values are PHT HH:MM wall times — the same contract as the
+// datetime-local field and slot chips — so date+value yields the PHT instant
+// the server converts to UTC on submit.
 $phtTz = new \DateTimeZone('Asia/Manila');
-$utcTz = new \DateTimeZone('UTC');
 $timeOptions = [];
 for ($mins = 11 * 60; $mins <= 21 * 60 + 45; $mins += 15) {
     $phtH = intdiv($mins, 60);
     $phtM = $mins % 60;
     $phtDt = new \DateTime(sprintf('%s %02d:%02d:00', $prefillDate, $phtH, $phtM), $phtTz);
-    $utcDt = (clone $phtDt)->setTimezone($utcTz);
     $timeOptions[] = [
-        'utc' => $utcDt->format('H:i'),
+        'pht' => $phtDt->format('H:i'),
         'label' => $phtDt->format('g:i A'),
     ];
 }
-$validUtcTimes = array_column($timeOptions, 'utc');
-if (!in_array($prefillTime, $validUtcTimes, true)) {
-    $prefillTime = '11:00';
+$validPhtTimes = array_column($timeOptions, 'pht');
+if (!in_array($prefillTime, $validPhtTimes, true)) {
+    $prefillTime = '19:00';
 }
 ?>
 <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/bookings'), ENT_QUOTES, 'UTF-8') ?>" class="booking-form" data-booking-form
@@ -77,13 +78,13 @@ if (!in_array($prefillTime, $validUtcTimes, true)) {
             </div>
             <div class="formgroup">
                 <label for="book-date">Date (PHT)</label>
-                <input type="date" id="book-date" class="form-control" min="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($prefillDate, ENT_QUOTES, 'UTF-8') ?>" data-book-date>
+                <input type="date" id="book-date" class="form-control" min="<?= htmlspecialchars($phtNow->format('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($prefillDate, ENT_QUOTES, 'UTF-8') ?>" data-book-date>
             </div>
             <div class="formgroup">
                 <label for="book-time">Preferred time (PHT)</label>
                 <select id="book-time" class="form-control" data-book-time>
                     <?php foreach ($timeOptions as $opt): ?>
-                        <option value="<?= htmlspecialchars($opt['utc'], ENT_QUOTES, 'UTF-8') ?>"<?= $opt['utc'] === $prefillTime ? ' selected' : '' ?>><?= htmlspecialchars($opt['label'], ENT_QUOTES, 'UTF-8') ?></option>
+                        <option value="<?= htmlspecialchars($opt['pht'], ENT_QUOTES, 'UTF-8') ?>"<?= $opt['pht'] === $prefillTime ? ' selected' : '' ?>><?= htmlspecialchars($opt['label'], ENT_QUOTES, 'UTF-8') ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -93,9 +94,9 @@ if (!in_array($prefillTime, $validUtcTimes, true)) {
         <p class="availability-note" id="availability-note" data-availability-note hidden></p>
 
         <div class="formgroup">
-            <label for="book-start">Exact date &amp; time (UTC)</label>
+            <label for="book-start">Exact date &amp; time (PHT)</label>
             <input type="datetime-local" id="book-start" name="start_at_utc" required class="form-control" data-start-at value="<?= htmlspecialchars($prefillDate . 'T' . $prefillTime, ENT_QUOTES, 'UTF-8') ?>">
-            <small class="muted">Slot chips show Philippine time (PHT); picking one fills the UTC field automatically. Times snap to 15-minute intervals.</small>
+            <small class="muted">All times are Philippine time (PHT) and snap to 15-minute intervals. Picking a slot above fills this field automatically.</small>
         </div>
     </fieldset>
 

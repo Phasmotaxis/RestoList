@@ -228,16 +228,27 @@
 
             var loadSeq = 0;
 
-            function applySlot(date, time, slotStartUtc) {
-                // Prefer the server-provided UTC instant (PHT window may map to
-                // a different UTC date); fall back to date + UTC HH:MM.
-                startInput.value = slotStartUtc || (date + 'T' + time);
+            // The booking form is PHT-native: diners see and submit Philippine
+            // time (UTC+8, no DST). Server slots expose start_at_utc as a UTC
+            // 'YYYY-MM-DDTHH:MM' wall string; convert it to the matching PHT
+            // wall time for the datetime-local input.
+            function utcToPhtLocal(utcStr) {
+                var d = new Date(String(utcStr) + ':00Z');
+                if (isNaN(d.getTime())) { return null; }
+                d.setUTCHours(d.getUTCHours() + 8);
+                var p = function (n) { return String(n).padStart(2, '0'); };
+                return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate())
+                    + 'T' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+            }
+
+            function applySlot(date, phtTime, slotStartUtc) {
+                startInput.value = utcToPhtLocal(slotStartUtc) || (date + 'T' + phtTime);
                 if (timeSelect) {
-                    var opt = Array.prototype.find.call(timeSelect.options, function (o) { return o.value === time; });
-                    if (opt) { timeSelect.value = time; }
+                    var opt = Array.prototype.find.call(timeSelect.options, function (o) { return o.value === phtTime; });
+                    if (opt) { timeSelect.value = phtTime; }
                 }
                 picker.querySelectorAll('.slot-chip').forEach(function (chip) {
-                    chip.classList.toggle('is-selected', chip.getAttribute('data-slot-time') === time);
+                    chip.classList.toggle('is-selected', chip.getAttribute('data-slot-time') === phtTime);
                 });
             }
 
@@ -261,7 +272,7 @@
                         var slots = Array.isArray(payload.slots) ? payload.slots : [];
                         var available = slots.filter(function (s) { return s.available; });
                         var bookable = available.filter(function (s) {
-                            return /^\d{2}:\d{2}$/.test(s.time || '');
+                            return /^\d{2}:\d{2}$/.test(s.time_pht || s.time || '');
                         });
 
                         if (!bookable.length) {
@@ -280,17 +291,18 @@
                             var chip = document.createElement('button');
                             chip.type = 'button';
                             chip.className = 'slot-chip';
-                            chip.setAttribute('data-slot-time', slot.time);
-                            var chipLabel = slot.label || slot.time_pht || slot.time;
+                            var phtTime = slot.time_pht || slot.time;
+                            chip.setAttribute('data-slot-time', phtTime);
+                            var chipLabel = slot.label || phtTime;
                             chip.textContent = chipLabel + (slot.tables_available > 1 ? ' · ' + slot.tables_available + ' tables' : '');
                             chip.title = slot.message || '';
-                            chip.addEventListener('click', function () { applySlot(date, slot.time, slot.start_at_utc); });
+                            chip.addEventListener('click', function () { applySlot(date, phtTime, slot.start_at_utc); });
                             picker.appendChild(chip);
                         });
 
                         // Keep the preferred-time select in sync when untouched.
                         if (timeSelect && !timeSelect.dataset.touched) {
-                            var first = bookable[0].time;
+                            var first = bookable[0].time_pht || bookable[0].time;
                             if (timeSelect.querySelector('option[value="' + first + '"]')) {
                                 timeSelect.value = first;
                             }
