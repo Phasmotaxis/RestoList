@@ -10,8 +10,8 @@ declare(strict_types=1);
         </div>
     </div>
     <footer class="erp-footer">
-        <span class="footer-brand">lyraphasma.</span>
-        <span>&copy; 2026 EIMS Development Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+        <span class="footer-brand">panlasangpinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
     </footer>
     <script defer src="/assets/js/erp-confirm.js"></script>
 </body>

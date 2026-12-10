@@ -1,12 +1,12 @@
 <?php
 
 declare(strict_types=1);
-$title = 'Sign In - lyraphasma';
+$title = 'Sign In - panlasangpinoy';
 require_once __DIR__ . '/../layouts/auth-header.php';
 ?>
 <div class="login-screen">
     <div class="login-left">
-        <div class="login-brand">lyraphasma<span class="erp-brand-dot">.</span></div>
+        <div class="login-brand">panlasangpinoy<span class="erp-brand-dot">.</span></div>
         <h1>Lasang Pinoy. Sarap Pinoy.<br>Sama-sama.</h1>
         <p class="login-tagline">One workspace for reservations, floor plans, menu control, inventory, and staff access — built for Filipino restaurants that run on heart and hustle.</p>
         <ul class="login-points">

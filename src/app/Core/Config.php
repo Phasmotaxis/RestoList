@@ -91,7 +91,8 @@ class Config
         self::$data = [
             'system' => [
                 'name' => 'Enterprise Information Management System',
-                'short_name' => 'EIMS',
+                'short_name' => 'Panlasang Pinoy',
+                'tagline' => 'The taste of Filipino hospitality.',
                 'university' => 'Cavite State University - Main Campus',
                 'institution' => 'Cavite State University - Main Campus',
                 'college' => 'College of Engineering and Information Technology (CEIT)',
@@ -99,10 +100,10 @@ class Config
                 'course' => 'DCIT 24 - Information Management',
                 'academic_term' => '1st Semester, Academic Year 2026-2027',
                 'submission_date' => 'December 18, 2026',
-                'author' => 'EIMS Development Team',
+                'author' => 'Phasmotaxis Team',
                 'domain' => 'eims-cvsu.lyra-on.top',
                 'site_url' => 'https://eims-cvsu.lyra-on.top',
-                'description' => 'Enterprise Information Management System for Multi-Tenant Data Governance',
+                'description' => 'Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants.',
                 'banner_image' => '/assets/images/banner.png',
                 'logo_image' => '/assets/images/icons/logo.png',
             ],

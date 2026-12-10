@@ -370,13 +370,13 @@
 }
 
 /* ==========================================================================
- * LYRA PHASMA B2C DESIGN SYSTEM
+ * PANLASANG PINOY B2C DESIGN SYSTEM
  * Forest-green editorial storefront layered on top of the shared component
  * classes above. All storefront sections live inside .reference-page.
  * ========================================================================== */
 
 :root {
-    /* Brand palette (Lyra Phasma) */
+    /* Brand palette (Panlasang Pinoy) */
     --forest-deep: #172f23;
     --forest-hero: #203c2b;
     --forest-sidebar-top: #173328;
@@ -1757,7 +1757,7 @@
 }
 
 /* ==========================================================================
- * Responsive breakpoints (Lyra Phasma storefront)
+ * Responsive breakpoints (Panlasang Pinoy storefront)
  * ========================================================================== */
 @media (max-width: 1050px) {
     .ref-restaurants {

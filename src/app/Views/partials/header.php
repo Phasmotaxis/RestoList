@@ -15,8 +15,8 @@ use App\Core\Config;
 
 $sys = Config::get('system', []);
 
-$pageTitle = htmlspecialchars($pageTitle ?? ($sys['short_name'] ?? 'EIMS'), ENT_QUOTES, 'UTF-8');
-$author = htmlspecialchars($sys['author'] ?? 'EIMS Development Team', ENT_QUOTES, 'UTF-8');
+$pageTitle = htmlspecialchars($pageTitle ?? ($sys['short_name'] ?? 'Panlasang Pinoy'), ENT_QUOTES, 'UTF-8');
+$author = htmlspecialchars($sys['author'] ?? 'Phasmotaxis Team', ENT_QUOTES, 'UTF-8');
 $desc = htmlspecialchars($sys['description'] ?? 'EIMS', ENT_QUOTES, 'UTF-8');
 $domain = htmlspecialchars($sys['domain'] ?? 'eims-cvsu.lyra-on.top', ENT_QUOTES, 'UTF-8');
 $siteUrl = htmlspecialchars($sys['site_url'] ?? 'https://eims-cvsu.lyra-on.top', ENT_QUOTES, 'UTF-8');
@@ -60,7 +60,7 @@ $logo = htmlspecialchars($sys['logo_image'] ?? '/assets/images/icons/logo.png', 
 
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/base.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/app.css'), ENT_QUOTES, 'UTF-8') ?>" />
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/erp-lyraphasma.css'), ENT_QUOTES, 'UTF-8') ?>" />
+    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/erp-panlasangpinoy.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/default.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/lyra.css'), ENT_QUOTES, 'UTF-8') ?>" />
     <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\Request::url('/assets/css/themes/hiraya.css'), ENT_QUOTES, 'UTF-8') ?>" />

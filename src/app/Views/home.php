@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$title = 'Lyra Phasma — Lasang Pinoy. Sarap Pinoy. Sama-sama.';
+$title = 'Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama.';
 
 require_once __DIR__ . '/partials/restaurant_helpers.php';
 require_once __DIR__ . '/../Core/Database.php';
@@ -136,7 +136,7 @@ require_once __DIR__ . '/layouts/header.php';
             <div class="ref-kicker dark">Salo-Salo Starts Here</div>
             <h2>Filipino favorites.<br><em>Made for sharing.</em></h2>
             <p>
-                From intimate dinners to lively celebrations, Lyra Phasma brings the
+                From intimate dinners to lively celebrations, Panlasang Pinoy brings the
                 city's most inviting restaurants together in one beautifully simple place —
                 browse real menus, reserve a table in minutes, and skip the waitlist guesswork.
             </p>
@@ -197,7 +197,7 @@ require_once __DIR__ . '/layouts/header.php';
                         </div>
                         <div class="muted small">Indang Cavite &middot; <?= eims_price_tier($restaurant) ?></div>
                         <div class="meta">
-                            <span>&#9679; <?= $reviewCount > 0 ? $reviewCount . ' verified review' . ($reviewCount === 1 ? '' : 's') : 'New to Lyra Phasma' ?></span>
+                            <span>&#9679; <?= $reviewCount > 0 ? $reviewCount . ' verified review' . ($reviewCount === 1 ? '' : 's') : 'New to Panlasang Pinoy' ?></span>
                         </div>
                         <div class="row">
                             <span class="small muted avail-count">Checking live availability&hellip;</span>

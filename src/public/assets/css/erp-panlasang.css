@@ -1,8 +1,8 @@
 /* ==========================================================================
- * Lyra Phasma B2B ERP — Restaurant Operations Console
+ * Panlasang Pinoy B2B ERP — Restaurant Operations Console
  * Scoped companion stylesheet for staff/admin/superadmin surfaces.
  * Loads AFTER app.css so equal-specificity rules win. B2C (.ref-*) untouched.
- * Design tokens mirror the Lyra Phasma reference system.
+ * Design tokens mirror the Panlasang Pinoy reference system.
  * ========================================================================== */
 
 :root {
@@ -591,7 +591,7 @@
 .live-table-card.lt-blocked .lt-num { color: #5f6a63; }
 
 /* --------------------------------------------------------------------------
- * Forms & buttons (Lyra Phasma polish, scoped to ERP surfaces)
+ * Forms & buttons (Panlasang Pinoy polish, scoped to ERP surfaces)
  * -------------------------------------------------------------------------- */
 .erp-content .form-input,
 .erp-content .form-control,
