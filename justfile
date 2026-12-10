@@ -86,6 +86,23 @@ lint:
 test-sabotage:
     ./dev/scripts/sh/test-panel-sabotage.sh
 
+# Execute human-centered UI/UX & geometry Playwright audit (fatal: real defects fail the suite)
+test-human-ui:
+    @if [ -x /tmp/eims-pw-venv/bin/python ]; then \
+        echo "[INFO] Running human UI/UX audit via host Playwright venv (/tmp/eims-pw-venv)..."; \
+        /tmp/eims-pw-venv/bin/python dev/e2e/pw/test_human_ui_ux.py; \
+    elif python3 -c "import playwright" >/dev/null 2>&1; then \
+        echo "[NOTICE] /tmp/eims-pw-venv missing; running via system python3 playwright..."; \
+        python3 dev/e2e/pw/test_human_ui_ux.py; \
+    elif ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q app >/dev/null 2>&1 && docker compose exec -T app python3 -c "import playwright" >/dev/null 2>&1; then \
+        echo "[NOTICE] Running human UI/UX audit inside Docker app container..."; \
+        docker compose exec -T app python3 /var/www/dev/e2e/pw/test_human_ui_ux.py; \
+    else \
+        echo "[ERROR] Cannot run human UI/UX audit: no Playwright runtime found."; \
+        echo "Actionable fix: provision /tmp/eims-pw-venv (playwright + chromium) or install playwright in the app container."; \
+        exit 1; \
+    fi
+
 # Execute application security, injection, and hardening verification suite
 test-hardening:
     @if ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q app >/dev/null 2>&1; then \
@@ -189,6 +206,7 @@ test: setup
         just test-hardening; \
         just test-integration; \
         just test-sabotage; \
+        just test-human-ui; \
         just screenshot; \
         just optimize-assets; \
         just check-links; \
