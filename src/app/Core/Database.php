@@ -291,6 +291,46 @@ class Database
     }
 
     /**
+     * Check whether a column exists on a table (dual-driver: MySQL SHOW COLUMNS / SQLite PRAGMA).
+     *
+     * Used for forward-compatible schema probes so code can degrade gracefully when a
+     * migration has not yet been applied to the active database.
+     *
+     * @param string $table Table name.
+     * @param string $column Column name.
+     *
+     * @return bool True if the column exists; false on any probe failure.
+     */
+    public static function columnExists(string $table, string $column): bool
+    {
+        static $cache = [];
+        $key = $table . '.' . $column;
+        if (array_key_exists($key, $cache)) {
+            return $cache[$key];
+        }
+
+        try {
+            $pdo = self::getConnection();
+            if (self::getDriverName() === 'sqlite') {
+                $stmt = $pdo->prepare('PRAGMA table_info(' . $table . ')');
+                $stmt->execute();
+                foreach ($stmt->fetchAll() as $col) {
+                    if (($col['name'] ?? '') === $column) {
+                        return $cache[$key] = true;
+                    }
+                }
+                return $cache[$key] = false;
+            }
+
+            $stmt = $pdo->prepare('SHOW COLUMNS FROM `' . str_replace('`', '', $table) . '` LIKE :col');
+            $stmt->execute([':col' => $column]);
+            return $cache[$key] = (bool) $stmt->fetch();
+        } catch (\Throwable $e) {
+            return $cache[$key] = false;
+        }
+    }
+
+    /**
      * Execute parameterized SQL query with automatic parameter binding.
      *
      * Prepares SQL statement and executes with provided parameters using bound placeholders

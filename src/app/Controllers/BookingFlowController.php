@@ -7,6 +7,7 @@ namespace App\Controllers;
 require_once __DIR__ . '/../Services/DepositLedgerService.php';
 require_once __DIR__ . '/../Services/LoyaltyLedgerService.php';
 require_once __DIR__ . '/../Services/NotificationService.php';
+require_once __DIR__ . '/../Services/MailerService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -17,6 +18,7 @@ use App\Core\Validator;
 use App\Services\DepositLedgerService;
 use App\Services\FeatureFlagService;
 use App\Services\LoyaltyLedgerService;
+use App\Services\MailerService;
 use App\Services\NotificationService;
 use App\Services\TableAllocator;
 
@@ -293,6 +295,44 @@ class BookingFlowController
             );
         }
 
+        // Persist the guest contact email (migration 011 column) so transactional
+        // mail can reach guests who are not registered users.
+        try {
+            if (Database::columnExists('reservations', 'guest_email')) {
+                Database::executeQuery(
+                    'UPDATE reservations SET guest_email = :email WHERE id = :id',
+                    ['email' => $email, 'id' => $reservationId]
+                );
+            }
+        } catch (\Throwable $e) {
+            // Column-gated write; never break booking on schema drift.
+        }
+
+        // Dispatch booking confirmation email. Failure must never break checkout.
+        try {
+            $restaurantName = (string) ($rest['name'] ?? 'Panlasang Pinoy partner restaurant');
+            $phtTime = (clone $startTime)->setTimezone(new \DateTimeZone('Asia/Manila'))->format('F j, Y \a\t g:i A');
+            $manageUrl = \App\Core\Request::url('/bookings/' . $reservationId);
+            $body = '<p>Your table reservation is confirmed.</p>'
+                . '<ul>'
+                . '<li><strong>Booking code:</strong> ' . htmlspecialchars($reservationId, ENT_QUOTES, 'UTF-8') . '</li>'
+                . '<li><strong>Restaurant:</strong> ' . htmlspecialchars($restaurantName, ENT_QUOTES, 'UTF-8') . '</li>'
+                . '<li><strong>Date &amp; time (PHT):</strong> ' . htmlspecialchars($phtTime, ENT_QUOTES, 'UTF-8') . '</li>'
+                . '<li><strong>Party size:</strong> ' . $partySize . '</li>'
+                . '</ul>';
+            MailerService::sendTemplated(
+                $email,
+                'Reservation ' . $reservationId . ' — ' . $restaurantName,
+                'Reservation received',
+                $body,
+                'Manage booking',
+                $manageUrl,
+                $orgId
+            );
+        } catch (\Throwable $e) {
+            // Mail transport failures are non-fatal.
+        }
+
         $responseData = [
             'id' => $reservationId,
             'token' => $reservationId,
@@ -406,7 +446,7 @@ class BookingFlowController
         $updateStmt = $pdo->prepare("UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id AND status IN ('pending', 'awaiting_confirmation')");
         $updateStmt->execute([':status' => 'confirmed', ':id' => $token]);
 
-        $confirmEmail = $this->resolveCustomerEmail($pdo, $booking['org_id'], $booking['customer_id'] ?? null);
+        $confirmEmail = $this->resolveBookingEmail($pdo, $booking);
         if ($confirmEmail !== '') {
             NotificationService::record(
                 (string) $booking['org_id'],
@@ -415,6 +455,19 @@ class BookingFlowController
                 'Reservation confirmed',
                 "Reservation {$token} has been confirmed. We look forward to seeing you."
             );
+            try {
+                MailerService::sendTemplated(
+                    $confirmEmail,
+                    'Reservation ' . $token . ' confirmed',
+                    'Reservation confirmed',
+                    '<p>Your reservation <strong>' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '</strong> has been confirmed. We look forward to seeing you.</p>',
+                    'Manage booking',
+                    \App\Core\Request::url('/bookings/' . $token),
+                    (string) $booking['org_id']
+                );
+            } catch (\Throwable $e) {
+                // Mail failures are non-fatal.
+            }
         }
 
         Audit::log(
@@ -473,7 +526,7 @@ class BookingFlowController
             return;
         }
 
-        $cancelEmail = $this->resolveCustomerEmail($pdo, $booking['org_id'], $booking['customer_id'] ?? null);
+        $cancelEmail = $this->resolveBookingEmail($pdo, $booking);
         if ($cancelEmail !== '') {
             NotificationService::record(
                 (string) $booking['org_id'],
@@ -482,6 +535,20 @@ class BookingFlowController
                 'Reservation cancelled',
                 "Reservation {$token} has been cancelled and all table slots released."
             );
+            try {
+                MailerService::sendTemplated(
+                    $cancelEmail,
+                    'Reservation ' . $token . ' cancelled',
+                    'Reservation cancelled',
+                    '<p>Your reservation <strong>' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8')
+                        . '</strong> has been cancelled and all table slots have been released.</p>',
+                    '',
+                    '',
+                    (string) $booking['org_id']
+                );
+            } catch (\Throwable $e) {
+                // Mail failures are non-fatal.
+            }
         }
 
         Audit::log(
@@ -617,6 +684,32 @@ class BookingFlowController
             'deposit_applied_centavos' => $depositApplied,
             'loyalty_points_awarded' => $pointsAwarded,
         ], 200);
+    }
+
+    /**
+     * Resolve a booking's contact email: guest_email first (migration 011),
+     * then the linked customer user record.
+     *
+     * @param \PDO $pdo Database connection.
+     * @param array $booking Reservation row (must contain id/org_id/customer_id).
+     *
+     * @return string Recipient email or empty string.
+     */
+    private function resolveBookingEmail(\PDO $pdo, array $booking): string
+    {
+        try {
+            if (Database::columnExists('reservations', 'guest_email')) {
+                $stmt = $pdo->prepare('SELECT guest_email FROM reservations WHERE id = :id LIMIT 1');
+                $stmt->execute([':id' => $booking['id']]);
+                $guest = $stmt->fetchColumn();
+                if (is_string($guest) && filter_var($guest, FILTER_VALIDATE_EMAIL)) {
+                    return $guest;
+                }
+            }
+        } catch (\Throwable $e) {
+            // Fall through to user lookup.
+        }
+        return $this->resolveCustomerEmail($pdo, (string) $booking['org_id'], $booking['customer_id'] ?? null);
     }
 
     /**

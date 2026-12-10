@@ -10,6 +10,7 @@ require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
 require_once __DIR__ . '/../Services/TableAllocator.php';
 require_once __DIR__ . '/../Services/NotificationService.php';
+require_once __DIR__ . '/../Services/MailerService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -18,6 +19,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
 use App\Middleware\RoleMiddleware;
+use App\Services\MailerService;
 use App\Services\NotificationService;
 use App\Services\TableAllocator;
 
@@ -283,6 +285,26 @@ class WaitlistController
 
         Audit::record($orgId, 'NOTIFY_WAITLIST', 'waitlist_entries', $entryId, 'Notification dispatched to customer');
 
+        // Dispatch "table ready" email when the waitlisted party has a resolvable
+        // email address. Mail failures never break the notify flow.
+        try {
+            $recipient = self::resolveWaitlistRecipient($orgId, $entry);
+            if (filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+                MailerService::sendTemplated(
+                    $recipient,
+                    'Your table is ready — Panlasang Pinoy',
+                    'Table ready',
+                    '<p>A table is ready for your party of <strong>' . (int) $entry['party_size']
+                        . '</strong>. Please proceed to the host stand to be seated.</p>',
+                    '',
+                    '',
+                    $orgId
+                );
+            }
+        } catch (\Throwable $e) {
+            // Mail transport failures are non-fatal.
+        }
+
         if (!$this->isJsonRequest()) {
             $response->redirect('/admin/waitlist');
             return;
@@ -398,6 +420,23 @@ class WaitlistController
                 'Waitlist table ready',
                 "A table is ready for your party of {$candidate['party_size']}. Reservation {$resId} has been created for you."
             );
+            if (filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+                try {
+                    MailerService::sendTemplated(
+                        $recipient,
+                        'Your table is ready — Panlasang Pinoy',
+                        'Table ready',
+                        '<p>A table is ready for your party of <strong>' . (int) $candidate['party_size']
+                            . '</strong>. Reservation <strong>' . htmlspecialchars($resId, ENT_QUOTES, 'UTF-8')
+                            . '</strong> has been created for you.</p>',
+                        'View booking',
+                        \App\Core\Request::url('/bookings/' . $resId),
+                        $orgId
+                    );
+                } catch (\Throwable $e) {
+                    // Mail failures are non-fatal.
+                }
+            }
 
             return [
                 'waitlist_id' => $candidate['id'],

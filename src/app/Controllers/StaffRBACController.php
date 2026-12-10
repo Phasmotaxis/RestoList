@@ -9,6 +9,7 @@ require_once __DIR__ . '/../Core/Audit.php';
 require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
 require_once __DIR__ . '/../Services/FeatureFlagService.php';
+require_once __DIR__ . '/../Services/MailerService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -18,6 +19,7 @@ use App\Core\Session;
 use App\Core\Validator;
 use App\Middleware\RoleMiddleware;
 use App\Services\FeatureFlagService;
+use App\Services\MailerService;
 
 /**
  * Staff RBAC Controller: Staff provisioning, role enforcement, and access revocation.
@@ -250,6 +252,28 @@ class StaffRBACController
             'role_mask' => $roleMask,
             'role_label' => self::ASSIGNABLE_ROLES[$roleMask]
         ]));
+
+        // Dispatch the invite email with the acceptance link. Mail failures are
+        // swallowed: the invite row is already persisted and remains usable.
+        try {
+            $inviteUrl = \App\Core\Request::url('/invite/' . $rawToken);
+            $roleLabel = self::ASSIGNABLE_ROLES[$roleMask] ?? 'Staff';
+            $body = '<p>You have been invited to join a restaurant team on Panlasang Pinoy as <strong>'
+                . htmlspecialchars($roleLabel, ENT_QUOTES, 'UTF-8') . '</strong>.</p>'
+                . '<p>Accept the invite by signing in with this email address (' . htmlspecialchars($email, ENT_QUOTES, 'UTF-8')
+                . ') and opening the link below. The invite expires on ' . htmlspecialchars($expiresAt, ENT_QUOTES, 'UTF-8') . '.</p>';
+            MailerService::sendTemplated(
+                $email,
+                'You are invited to join Panlasang Pinoy',
+                'Staff invite',
+                $body,
+                'Accept invite',
+                $inviteUrl,
+                $orgId
+            );
+        } catch (\Throwable $e) {
+            // Never break the invite flow on mail transport errors.
+        }
 
         if (!$this->isJsonRequest()) {
             Session::set('staff_flash_notice', 'Staff invite dispatched to ' . $email . '.');

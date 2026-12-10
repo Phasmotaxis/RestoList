@@ -12,6 +12,7 @@ use App\Core\Response;
 use App\Core\Session;
 use App\Core\Validator;
 use App\Middleware\RoleMiddleware;
+use App\Services\MailerService;
 use PDOException;
 
 /**
@@ -342,6 +343,75 @@ class AdminController
     {
         http_response_code($status);
         require_once __DIR__ . '/../Views/admin/user_edit.php';
+    }
+
+    /**
+     * Tenant settings page (minimal): mail transport test console.
+     *
+     * Route: GET /admin/settings
+     */
+    public function settings(Request $request, Response $response): void
+    {
+        RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
+        $title = 'Settings - Admin';
+        $mailFlash = Session::get('mail_test_flash');
+        Session::remove('mail_test_flash');
+        $mailResult = is_array($mailFlash) ? $mailFlash : null;
+        require_once __DIR__ . '/../Views/admin/settings.php';
+    }
+
+    /**
+     * Send a test email to the authenticated admin's own address.
+     *
+     * Route: POST /admin/settings/test-email
+     */
+    public function testEmail(Request $request, Response $response): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
+
+        $email = strtolower(trim((string) Session::get('email', '')));
+        $orgId = (string) (Session::get('tenant_id') ?? '');
+
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Session::set('mail_test_flash', ['ok' => false, 'message' => 'No valid account email is associated with your session.']);
+            $response->redirect('/admin/settings');
+            return;
+        }
+
+        $result = ['status' => 'failed', 'code' => 0, 'response' => 'not attempted'];
+        try {
+            $result = MailerService::sendTemplated(
+                $email,
+                'Panlasang Pinoy mail test',
+                'Mail transport test',
+                '<p>This is a test message from the Panlasang Pinoy ERP. If you received it, outbound mail delivery is working.</p>',
+                '',
+                '',
+                $orgId !== '' ? $orgId : null
+            );
+        } catch (\Throwable $e) {
+            $result = ['status' => 'failed', 'code' => 0, 'response' => $e->getMessage()];
+        }
+
+        $ok = in_array($result['status'], ['sent', 'logged'], true);
+        $label = $result['status'] === 'sent' ? 'sent' : ($result['status'] === 'logged' ? 'logged (SMTP not configured)' : 'failed');
+        Session::set('mail_test_flash', [
+            'ok' => $ok,
+            'message' => 'Test email to ' . $email . ' ' . $label . '.',
+            'status' => $result['status'],
+        ]);
+
+        Audit::log(
+            $orgId !== '' ? $orgId : null,
+            (string) Session::get('user_id', ''),
+            'TEST_EMAIL',
+            'settings',
+            'mail',
+            'Test email dispatch: ' . $result['status']
+        );
+
+        $response->redirect('/admin/settings');
     }
 
     private function renderNotFound(Response $response): void
