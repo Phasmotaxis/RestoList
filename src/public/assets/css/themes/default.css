@@ -1,7 +1,7 @@
-/* EIMS Default Theme — "Phasmotaxis" Forest & Cream (primary platform theme)
+/* EIMS Default Theme — "Lyra Phasma" Forest & Cream (primary platform theme)
  * Aesthetic: deep forest greens, warm ivory/cream paper surfaces, sage
  * display tones, and a soft gold call-to-action accent. Inspired by the
- * Phasmotaxis restaurant-reservation design system.
+ * Lyra Phasma restaurant-reservation design system.
  * Contrast: Body text >= 7:1 (WCAG AAA Conformance) */
 
 :root {
@@ -20,7 +20,7 @@
     /* Text & Foreground */
     --text-primary: #18251f;      /* Deep forest ink (15+:1 on ivory) */
     --text-secondary: #3c4a41;    /* Warm slate */
-    --text-muted: #718078;        /* Accessible muted */
+    --text-muted: #5f6a63;        /* Accessible muted */
 
     /* Brand & Interactive Accents */
     --accent-primary: #176b4b;    /* Forest green (primary actions) */

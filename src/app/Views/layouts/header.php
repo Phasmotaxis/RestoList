@@ -63,7 +63,7 @@ require __DIR__ . '/../partials/header.php';
         <div class="container site-header-top">
             <a class="brand" href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
                 <span class="brand-mark" aria-hidden="true">&#10022;</span>
-                <span>PHASMOTAXIS
+                <span>LYRA PHASMA
                     <span class="brand-tag"><?= htmlspecialchars($sys['name'] ?? 'Enterprise Information Management System', ENT_QUOTES, 'UTF-8') ?></span>
                 </span>
             </a>

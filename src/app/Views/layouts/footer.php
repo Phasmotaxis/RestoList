@@ -18,13 +18,13 @@
                 <div>
                     <a class="ref-mark footer-brand" href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
                         <span class="mark-icon" aria-hidden="true">&#10022;</span>
-                        <span>PHASMOTAXIS</span>
+                        <span>LYRA PHASMA</span>
                     </a>
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; <?= htmlspecialchars(\App\Core\Config::get('system.short_name', 'EIMS'), ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
                 <div class="ref-footer-links">
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">Explore restaurants</a>
-                    <a href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>#about">About Phasmotaxis</a>
+                    <a href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>#about">About Lyra Phasma</a>
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>">Book a table</a>
                     <?php if ($showConcierge): ?>
                         <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
@@ -74,7 +74,7 @@
     <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
-            <strong>Phasmotaxis Dining Assistant</strong>
+            <strong>Lyra Phasma Dining Assistant</strong>
             <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
         </div>
         <div class="guest-chat-messages" id="guest-chat-messages">

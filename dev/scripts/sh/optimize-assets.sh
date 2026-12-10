@@ -45,7 +45,7 @@ done
 echo "[PASS] All primary raster assets possess optimized WebP counterparts."
 
 # 4. Verify CSS Custom Properties and High-Contrast Accessibility
-# The stylesheet split is: base.css + app.css + erp-phasmotaxis.css (tokens/components)
+# The stylesheet split is: base.css + app.css + erp-lyraphasma.css (tokens/components)
 # and themes/default.css (theme palette incl. prefers-color-scheme: dark).
 echo "[STEP 4/4] Verifying CSS architecture in live stylesheets..."
 if ! grep -q ":root" "${ASSETS_DIR}/css/app.css" || ! grep -q "prefers-color-scheme: dark" "${ASSETS_DIR}/css/themes/default.css"; then

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * ERP Shell Header (Phasmotaxis B2B console)
+ * ERP Shell Header (Lyra Phasma B2B console)
  * Renders the forest sidebar + sticky topbar chrome for staff/admin/superadmin views.
  * Mirrors the role resolution and tenant theme logic of layouts/header.php.
  */
@@ -91,7 +91,7 @@ require __DIR__ . '/../partials/header.php';
 <body class="erp-body">
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">phasmotaxis<span class="erp-brand-dot">flow.</span></a>
+            <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">lyraphasma<span class="erp-brand-dot">.</span></a>
             <nav aria-label="ERP Main Menu">
                 <?php if ($isSuperAdmin): ?>
                     <div class="side-label">Main Menu</div>
@@ -165,7 +165,7 @@ require __DIR__ . '/../partials/header.php';
         </aside>
         <div class="erp-main">
             <header class="topbar">
-                <span class="topbar-brand">phasmotaxis<span class="erp-brand-dot">flow.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <span class="topbar-brand">lyraphasma<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
                     <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true"><?= htmlspecialchars($erpUserInitial, ENT_QUOTES, 'UTF-8') ?></span><?= htmlspecialchars($erpUserName, ENT_QUOTES, 'UTF-8') ?></span>
                     <span class="topbar-role"><?= htmlspecialchars($erpRoleLabel, ENT_QUOTES, 'UTF-8') ?></span>

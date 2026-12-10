@@ -78,7 +78,7 @@ body {
 }
 
 .subtitle {
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     font-size: 0.875rem;
 }
 
@@ -92,7 +92,7 @@ main.container {
     background-color: var(--bg-secondary, #ffffff);
     border-top: 1px solid var(--border-subtle, #eee9e3);
     padding: 1.5rem 0;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     font-size: 0.875rem;
     margin-top: auto;
 }
@@ -265,7 +265,7 @@ code {
 }
 
 .form-input::placeholder {
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 .form-input:focus {
@@ -311,7 +311,7 @@ code {
 .data-table th {
     padding: 0.85rem 1rem;
     background-color: var(--bg-surface, #f1ece6);
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     font-weight: 600;
     font-size: 0.78rem;
     letter-spacing: 0.04em;
@@ -344,7 +344,7 @@ code {
 .table th {
     padding: 0.85rem 1rem;
     background-color: var(--bg-surface, #f1ece6);
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     font-weight: 600;
     font-size: 0.78rem;
     letter-spacing: 0.04em;
@@ -378,7 +378,7 @@ code {
 .table-data th {
     padding: 0.85rem 1rem;
     background-color: var(--bg-surface, #f1ece6);
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     font-weight: 600;
     font-size: 0.78rem;
     letter-spacing: 0.04em;
@@ -461,7 +461,7 @@ code {
 .stat-value-muted {
     font-size: 2rem;
     font-weight: 700;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     letter-spacing: -0.02em;
     line-height: 1.1;
 }
@@ -493,7 +493,7 @@ code {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     margin-bottom: 0.4rem;
 }
 
@@ -857,7 +857,7 @@ code {
 
 .theme-switcher-label {
     font-size: 0.85rem;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 .theme-select {
@@ -970,7 +970,7 @@ code {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 .metric-value {
@@ -983,7 +983,7 @@ code {
 
 .metric-desc {
     font-size: 0.8rem;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 /* ------------------------------------------------------------------
@@ -1003,7 +1003,7 @@ code {
 }
 
 .form-control::placeholder {
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 .form-control:focus {
@@ -1103,7 +1103,7 @@ textarea.form-control {
 .empty-state {
     text-align: center;
     padding: 3rem 1.5rem;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 .tags-group {
@@ -1118,7 +1118,7 @@ textarea.form-control {
 }
 
 .text-muted {
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 /* ------------------------------------------------------------------
@@ -1223,7 +1223,7 @@ textarea.form-control {
 .specimen-stat-muted {
     font-size: 2rem;
     font-weight: 700;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     letter-spacing: -0.02em;
     margin: 0.25rem 0;
 }
@@ -1320,7 +1320,7 @@ textarea.form-control {
 .specimen-row-header th {
     padding: 0.85rem 1rem;
     background-color: var(--bg-surface, #f1ece6);
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
     font-weight: 600;
     font-size: 0.78rem;
     letter-spacing: 0.04em;
@@ -1485,7 +1485,7 @@ textarea.form-control {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--text-muted, #827b74);
+    color: var(--text-muted, #6e675e);
 }
 
 .site-footer {

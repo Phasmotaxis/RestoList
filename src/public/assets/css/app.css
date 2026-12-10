@@ -24,7 +24,7 @@
     --status-available: var(--status-success, #32845b);
     --status-reserved: var(--status-warning, #a56b14);
     --status-occupied: var(--status-error, #b34d40);
-    --status-blocked: var(--text-muted, #827b74);
+    --status-blocked: var(--text-muted, #6e675e);
     --status-cleaning: #7c3aed;
     --status-cleaning-fg: #ffffff;
 
@@ -370,13 +370,13 @@
 }
 
 /* ==========================================================================
- * PHASMOTAXIS B2C DESIGN SYSTEM
+ * LYRA PHASMA B2C DESIGN SYSTEM
  * Forest-green editorial storefront layered on top of the shared component
  * classes above. All storefront sections live inside .reference-page.
  * ========================================================================== */
 
 :root {
-    /* Brand palette (Phasmotaxis) */
+    /* Brand palette (Lyra Phasma) */
     --forest-deep: #172f23;
     --forest-hero: #203c2b;
     --forest-sidebar-top: #173328;
@@ -397,7 +397,7 @@
     --gold-cta-alias: #f5d17b;
     --gold-cta-alias-2: #f5ce76;
     --ink: #18251f;
-    --muted: #718078;
+    --muted: #5f6a63;
     --line: #e8ede8;
     --red: #c64c4c;
     --amber: #b7791f;
@@ -743,7 +743,7 @@
 
 .ref-field label {
     display: block;
-    font-size: 0.55rem;
+    font-size: 0.7rem;
     letter-spacing: 1px;
     color: #78816f;
     font-weight: 800;
@@ -800,7 +800,7 @@
     gap: 30px;
     padding-top: 20px;
     color: #aebfa7;
-    font-size: 0.55rem;
+    font-size: 0.7rem;
     letter-spacing: 1.2px;
     text-transform: uppercase;
     flex-wrap: wrap;
@@ -857,7 +857,7 @@
 }
 
 .ref-rating small {
-    font-size: 0.55rem;
+    font-size: 0.7rem;
     letter-spacing: 1px;
 }
 
@@ -882,7 +882,7 @@
 .ref-section-head p {
     font-size: 0.85rem;
     line-height: 1.9;
-    color: #778074;
+    color: var(--muted, #5f6a63);
     max-width: 420px;
 }
 
@@ -1227,7 +1227,7 @@
 
 .ref-review-empty p {
     max-width: 460px;
-    color: #778074;
+    color: var(--muted, #5f6a63);
     font-size: 0.75rem;
     line-height: 1.8;
 }
@@ -1757,7 +1757,7 @@
 }
 
 /* ==========================================================================
- * Responsive breakpoints (Phasmotaxis storefront)
+ * Responsive breakpoints (Lyra Phasma storefront)
  * ========================================================================== */
 @media (max-width: 1050px) {
     .ref-restaurants {
@@ -1851,7 +1851,7 @@
 
     .ref-trust {
         gap: 10px;
-        font-size: 0.5rem;
+        font-size: 0.65rem;
         letter-spacing: 0.5px;
     }
 

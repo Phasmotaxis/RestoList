@@ -1,8 +1,8 @@
 /* ==========================================================================
- * Phasmotaxis B2B ERP — Restaurant Operations Console
+ * Lyra Phasma B2B ERP — Restaurant Operations Console
  * Scoped companion stylesheet for staff/admin/superadmin surfaces.
  * Loads AFTER app.css so equal-specificity rules win. B2C (.ref-*) untouched.
- * Design tokens mirror the Phasmotaxis reference system.
+ * Design tokens mirror the Lyra Phasma reference system.
  * ========================================================================== */
 
 :root {
@@ -24,7 +24,7 @@
     --sage-display: #d7e7b6;
     --gold-cta: #f5cc70;
     --ink: #18251f;
-    --muted: #718078;
+    --muted: #5f6a63;
     --line: #e8ede8;
     --red: #c64c4c;
     --amber: #b7791f;
@@ -222,7 +222,7 @@
     align-items: center;
     gap: 12px;
     font-size: 12px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
 }
 
 .topbar-user {
@@ -274,7 +274,7 @@
 
 .erp-page-sub {
     margin: 0;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     font-size: 13px;
     line-height: 1.6;
     max-width: 70ch;
@@ -315,7 +315,7 @@
     font-weight: 700;
     letter-spacing: 0.7px;
     text-transform: uppercase;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     margin-bottom: 8px;
 }
 
@@ -339,7 +339,7 @@
     display: block;
     margin: 6px 0 0;
     font-size: 12px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     line-height: 1.5;
 }
 
@@ -349,7 +349,7 @@
 }
 
 .stat-value-accent { color: var(--green, #176b4b); }
-.stat-value-muted { color: var(--muted, #718078); }
+.stat-value-muted { color: var(--muted, #5f6a63); }
 .stat-value-success { color: var(--green, #176b4b); }
 
 /* --------------------------------------------------------------------------
@@ -425,7 +425,7 @@
 .data-table th,
 .erp-content table.table th {
     text-align: left;
-    color: #8a968e;
+    color: #5f6a63;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.8px;
@@ -535,7 +535,7 @@
 .status-counter.count-cleaning { border-color: #c9d8e8; }
 .status-counter.count-cleaning .counter-num { color: #4c6d91; }
 .status-counter.count-blocked { border-color: #d8d8d8; }
-.status-counter.count-blocked .counter-num { color: #718078; }
+.status-counter.count-blocked .counter-num { color: #5f6a63; }
 
 .live-table-grid {
     display: grid;
@@ -547,7 +547,7 @@
 .live-table-card {
     background: var(--paper, #fff);
     border: 1px solid var(--line, #e8ede8);
-    border-left: 4px solid var(--muted, #718078);
+    border-left: 4px solid var(--muted, #5f6a63);
     border-radius: 14px;
     padding: 15px 17px;
     box-shadow: 0 3px 14px rgba(20, 40, 29, 0.025);
@@ -559,7 +559,7 @@
     font-weight: 800;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     margin-bottom: 5px;
 }
 
@@ -576,7 +576,7 @@
     display: block;
     margin-top: 5px;
     font-size: 11px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
 }
 
 .live-table-card.lt-available { border-left-color: #34744d; }
@@ -587,11 +587,11 @@
 .live-table-card.lt-occupied .lt-num { color: #984d38; }
 .live-table-card.lt-cleaning { border-left-color: #4c6d91; }
 .live-table-card.lt-cleaning .lt-num { color: #4c6d91; }
-.live-table-card.lt-blocked { border-left-color: #718078; }
-.live-table-card.lt-blocked .lt-num { color: #718078; }
+.live-table-card.lt-blocked { border-left-color: #5f6a63; }
+.live-table-card.lt-blocked .lt-num { color: #5f6a63; }
 
 /* --------------------------------------------------------------------------
- * Forms & buttons (Phasmotaxis polish, scoped to ERP surfaces)
+ * Forms & buttons (Lyra Phasma polish, scoped to ERP surfaces)
  * -------------------------------------------------------------------------- */
 .erp-content .form-input,
 .erp-content .form-control,
@@ -726,12 +726,12 @@
     margin: 4px 0 0;
 }
 
-.erp-content .text-muted { color: var(--muted, #718078); }
+.erp-content .text-muted { color: var(--muted, #5f6a63); }
 .erp-content .text-center { text-align: center; }
 .erp-content .empty-state {
     padding: 30px;
     text-align: center;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
 }
 
 /* Specimen action list (legacy dashboard module hub) */
@@ -817,7 +817,7 @@
     display: block;
     margin-top: 3px;
     font-size: 12px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
 }
 
 .menu-entry .menu-entry-side {
@@ -898,7 +898,7 @@
     display: block;
     margin-top: 2px;
     font-size: 12px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
 }
 
 /* Toggle switch — pure CSS, checkbox stays a real input */
@@ -1069,7 +1069,7 @@
 .login-card .login-sub {
     margin: 6px 0 20px;
     font-size: 13px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     line-height: 1.6;
 }
 
@@ -1090,7 +1090,7 @@
     border-radius: 9px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -1160,7 +1160,7 @@
     font-weight: 800;
     letter-spacing: 0.9px;
     text-transform: uppercase;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     margin-bottom: 4px;
 }
 
@@ -1175,7 +1175,7 @@
 .login-foot {
     margin: 16px 0 0;
     font-size: 12px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
     text-align: center;
     line-height: 1.7;
 }
@@ -1199,7 +1199,7 @@
     gap: 14px;
     flex-wrap: wrap;
     font-size: 12px;
-    color: var(--muted, #718078);
+    color: var(--muted, #5f6a63);
 }
 
 .erp-footer .footer-brand {
