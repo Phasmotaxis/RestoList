@@ -72,7 +72,7 @@ class BookingFlowController
                     'restaurant_id' => 'string (required)',
                     'customer_email' => 'email (required)',
                     'party_size' => 'integer 1-20 (required)',
-                    'start_at_utc' => 'ISO 8601 UTC datetime (required)',
+                    'start_at_utc' => 'ISO 8601 datetime (required); naive = PHT wall time, explicit Z/offset = UTC',
                     'customer_name' => 'string (optional)',
                     'customer_phone' => 'string (optional)',
                     'notes' => 'string (optional)',

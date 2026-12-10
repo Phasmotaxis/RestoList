@@ -1202,7 +1202,9 @@ registerTest(
             'customer_name' => 'Jane Diner',
             'customer_phone' => '+63 912 345 6789',
             'party_size' => 2,
-            'start_at_utc' => $startUtc,
+            // Explicit Z suffix: naive datetimes are interpreted as PHT wall
+            // time (diner booking-form contract); API callers send UTC instants.
+            'start_at_utc' => $startUtc . 'Z',
             'notes' => 'Window seat requested',
         ];
 

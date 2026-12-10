@@ -1,8 +1,8 @@
 # Human-Centered UI/UX & Geometry Audit Report
 
-Run: 2026-12-11 06:56:36 | BASE=http://localhost:8080 | prefix=e2e-human-1796943356
+Run: 2026-12-11 07:00:34 | BASE=http://localhost:8080 | prefix=e2e-human-1796943595
 
-**PASS=95 FAIL=4 SKIP=0 INFO=0 TOTAL=99**
+**PASS=98 FAIL=0 SKIP=0 INFO=0 TOTAL=98**
 
 | # | Check | Status | Expected | Actual | Severity | Evidence |
 |---|-------|--------|----------|--------|----------|----------|
@@ -48,13 +48,9 @@ Run: 2026-12-11 06:56:36 | BASE=http://localhost:8080 | prefix=e2e-human-1796943
 | 40 | mobile booking form — submit inside viewport | PASS | submit horizontally within 390px viewport | submitBox={'x': 37, 'right': 353, 'y': 2920, 'bottom': 2964, 'w': 317, 'h': 44} | NIT |  |
 | 41 | slot picker — bounded height / scrollable | PASS | max-height bounded or overflow-y auto/scroll, height <400px | {"hidden": false, "chips": 45, "maxHeight": "216px", "overflowY": "auto", "height": 216, "scrollHeight": 250, "clientHeight": 216, "display": "flex"} | NIT |  |
 | 42 | contrast[default] — WCAG AA >=4.5:1 | PASS | all sampled text >=4.5:1 | checked selectors, absent=[] | NIT |  |
-| 43 | contrast[lyra] — WCAG AA >=4.5:1 | FAIL | all sampled text >=4.5:1 | 3 below: .restaurant-response 'Response from Management:
-
-Sal' ratio=1.11 fg=rgb(32, 60, 43) bg=rgb(42, 46, 69) / .restaurant-response p 'Salamat! See you again soon at' ratio=1.11 fg=rgb(32, 60, 43) bg=rgb(42, 46, 69) / #reviews h4 'Write a review' ratio=1.46 fg=rgb(32, 60, 43) bg=rgb(22, 24, 36) | MAJOR |  |
+| 43 | contrast[lyra] — WCAG AA >=4.5:1 | PASS | all sampled text >=4.5:1 | checked selectors, absent=[] | NIT |  |
 | 44 | contrast[hiraya] — WCAG AA >=4.5:1 | PASS | all sampled text >=4.5:1 | checked selectors, absent=[] | NIT |  |
-| 45 | contrast[katipunan] — WCAG AA >=4.5:1 | FAIL | all sampled text >=4.5:1 | 3 below: .restaurant-response 'Response from Management:
-
-Sal' ratio=1.12 fg=rgb(32, 60, 43) bg=rgb(44, 47, 51) / .restaurant-response p 'Salamat! See you again soon at' ratio=1.12 fg=rgb(32, 60, 43) bg=rgb(44, 47, 51) / #reviews h4 'Write a review' ratio=1.29 fg=rgb(32, 60, 43) bg=rgb(34, 36, 38) | MAJOR |  |
+| 45 | contrast[katipunan] — WCAG AA >=4.5:1 | PASS | all sampled text >=4.5:1 | checked selectors, absent=[] | NIT |  |
 | 46 | load /discover for cards | PASS | GET http://localhost:8080/discover -> (200,) non-blank | status=200 bytes=28269 | NIT |  |
 | 47 | /discover — exactly 8 restaurant cards | PASS | 8 cards | 8 cards | NIT |  |
 | 48 | /discover — distinct cover src per restaurant | PASS | 8 unique srcs | 8 unique of 8: ['/assets/images/adobo.jpg', '/assets/images/filipino-dining.jpg', '/assets/images/inasal.jpg', '/assets/images/kokok.webp', '/assets/images/lechon.jpg', '/assets/images/pandesal.jpg', '/assets/images/samgyup.jpg', '/assets/images/wings.jpg'] | NIT |  |
@@ -83,40 +79,32 @@ Sal' ratio=1.12 fg=rgb(32, 60, 43) bg=rgb(44, 47, 51) / .restaurant-response p '
 | 71 | auth-gate GET /loyalty/points | PASS | 401/403/4xx (no balance leak) | status=401 leak=False | NIT |  |
 | 72 | journey diner — KOKOKS detail opens | PASS | url contains tenant-kokoks-003 | http://localhost:8080/discover/tenant-kokoks-003 | BLOCKER |  |
 | 73 | journey diner — menu items render | PASS | >0 .digital-menu-item | 5 items | NIT |  |
-| 74 | journey diner — booking confirmation token URL | PASS | redirect to /bookings/<token> showing code + PHT | url=http://localhost:8080/bookings/d9e8096770d2f5158f48763c20c2eba52015 code=True pht=True ref=True | NIT |  |
-| 75 | journey review — submit accepted (201 JSON) | PASS | moderation accepted | landed_json=True url=http://localhost:8080/reviews | MINOR |  |
-| 76 | journey review — form lands on styled page | FAIL | redirect back to restaurant page | raw JSON response rendered to diner (no redirect/HTML fallback) | MINOR | e2e/pw/shots/human/review_json_landing.png |
-| 77 | journey review — pending review hidden publicly | PASS | approved=0 review absent from public page | visible=False | NIT |  |
-| 78 | journey review — DB row approved=0 | PASS | row exists with approved=0 | row=0864896f9554db66f34227061263689cb948	0 | NIT |  |
-| 79 | journey review — KOKOKS admin login | PASS | kokoks tenant admin session | url=http://localhost:8080/admin/dashboard | MAJOR |  |
-| 80 | journey review — moderation queue lists pending review | PASS | e2e-human review row visible | found=True | NIT |  |
-| 81 | journey review — admin UI offers Approve action | FAIL | Approve control in moderation UI | no approve form/button found (only Reject/Reply) — route exists but unreachable via UI | MAJOR | e2e/pw/shots/human/moderation_no_approve.png |
-| 82 | journey review — approved review appears publicly | PASS | approved=1 review visible on public page | visible=True | NIT |  |
-| 83 | journey waitlist — join lands on tracking view | PASS | queue position shown | url=http://localhost:8080/waitlist/e6f22ada95b17cdf5610310a5a56becf4135/position | NIT |  |
-| 84 | journey cleanup — booking cancelled | PASS | cancel submitted | clicked | NIT |  |
-| 85 | admin — login lands on /admin | PASS | /admin/dashboard | http://localhost:8080/admin/dashboard | NIT |  |
-| 86 | admin dashboard | PASS | GET http://localhost:8080/admin/dashboard -> (200,) non-blank | status=200 bytes=11950 | NIT |  |
-| 87 | admin — /admin/dashboard 200 | PASS | 200 | status via goto | BLOCKER |  |
-| 88 | admin users page | PASS | GET http://localhost:8080/admin/users -> (200,) non-blank | status=200 bytes=38113 | NIT |  |
-| 89 | admin — /admin/users paginates (50/page) | PASS | erp pager present (50/page) | pager=5 summary='Showing 1–50 of 1367 entries' | MAJOR |  |
-| 90 | admin restaurants page | PASS | GET http://localhost:8080/admin/restaurants -> (200,) non-blank | status=200 bytes=8017 | NIT |  |
-| 91 | admin — /admin/restaurants shows tenant view | PASS | 'My Restaurant' view, no superadmin chrome | ok=True my_restaurant=True superadmin_chrome=False | NIT |  |
-| 92 | admin — logout | PASS | session ended | http://localhost:8080/login | NIT |  |
-| 93 | superadmin — login | PASS | superadmin session | http://localhost:8080/superadmin/dashboard | BLOCKER |  |
-| 94 | superadmin users | PASS | GET http://localhost:8080/superadmin/users -> (200,) non-blank | status=200 bytes=35986 | NIT |  |
-| 95 | superadmin — /superadmin/users pager | PASS | users page with pager | pager=5 summary='Showing 1–50 of 15081 entries' | MAJOR |  |
-| 96 | superadmin orgs | PASS | GET http://localhost:8080/superadmin/organizations -> (200,) non-blank | status=200 bytes=16678 | NIT |  |
-| 97 | superadmin — /superadmin/organizations lists tenants | PASS | org list | status ok=True | MAJOR |  |
-| 98 | admin settings page | PASS | GET http://localhost:8080/admin/settings -> (200,) non-blank | status=200 bytes=6419 | NIT |  |
-| 99 | superadmin — /admin/settings (test-email) loads | PASS | settings page with email test | ok=True email_ui=True | NIT |  |
+| 74 | journey diner — booking confirmation token URL | PASS | redirect to /bookings/<token> showing code + PHT | url=http://localhost:8080/bookings/5627c3f2ad0c34f696bfd1ef8488c98f5ab7 code=True pht=True ref=True | NIT |  |
+| 75 | journey review — submit accepted (redirect/JSON) | PASS | moderation accepted | landed_json=False url=http://localhost:8080/discover/tenant-kokoks-003#reviews | MINOR |  |
+| 76 | journey review — pending review hidden publicly | PASS | approved=0 review absent from public page | visible=False | NIT |  |
+| 77 | journey review — DB row approved=0 | PASS | row exists with approved=0 | row=c696bacc73328bce235d52b2adb70d18569e	0 | NIT |  |
+| 78 | journey review — KOKOKS admin login | PASS | kokoks tenant admin session | url=http://localhost:8080/admin/dashboard | MAJOR |  |
+| 79 | journey review — moderation queue lists pending review | PASS | e2e-human review row visible | found=True | NIT |  |
+| 80 | journey review — admin UI offers Approve action | PASS | Approve control present | found | NIT |  |
+| 81 | journey review — approved review appears publicly | PASS | approved=1 review visible on public page | visible=True | NIT |  |
+| 82 | journey waitlist — join lands on tracking view | PASS | queue position shown | url=http://localhost:8080/waitlist/ed1c7a62aeb69276aec5751f070f840ca52d/position | NIT |  |
+| 83 | journey cleanup — booking cancelled | PASS | cancel submitted | clicked | NIT |  |
+| 84 | admin — login lands on /admin | PASS | /admin/dashboard | http://localhost:8080/admin/dashboard | NIT |  |
+| 85 | admin dashboard | PASS | GET http://localhost:8080/admin/dashboard -> (200,) non-blank | status=200 bytes=11939 | NIT |  |
+| 86 | admin — /admin/dashboard 200 | PASS | 200 | status via goto | BLOCKER |  |
+| 87 | admin users page | PASS | GET http://localhost:8080/admin/users -> (200,) non-blank | status=200 bytes=38113 | NIT |  |
+| 88 | admin — /admin/users paginates (50/page) | PASS | erp pager present (50/page) | pager=5 summary='Showing 1–50 of 1367 entries' | MAJOR |  |
+| 89 | admin restaurants page | PASS | GET http://localhost:8080/admin/restaurants -> (200,) non-blank | status=200 bytes=8017 | NIT |  |
+| 90 | admin — /admin/restaurants shows tenant view | PASS | 'My Restaurant' view, no superadmin chrome | ok=True my_restaurant=True superadmin_chrome=False | NIT |  |
+| 91 | admin — logout | PASS | session ended | http://localhost:8080/login | NIT |  |
+| 92 | superadmin — login | PASS | superadmin session | http://localhost:8080/superadmin/dashboard | BLOCKER |  |
+| 93 | superadmin users | PASS | GET http://localhost:8080/superadmin/users -> (200,) non-blank | status=200 bytes=35986 | NIT |  |
+| 94 | superadmin — /superadmin/users pager | PASS | users page with pager | pager=5 summary='Showing 1–50 of 15083 entries' | MAJOR |  |
+| 95 | superadmin orgs | PASS | GET http://localhost:8080/superadmin/organizations -> (200,) non-blank | status=200 bytes=16678 | NIT |  |
+| 96 | superadmin — /superadmin/organizations lists tenants | PASS | org list | status ok=True | MAJOR |  |
+| 97 | admin settings page | PASS | GET http://localhost:8080/admin/settings -> (200,) non-blank | status=200 bytes=6419 | NIT |  |
+| 98 | superadmin — /admin/settings (test-email) loads | PASS | settings page with email test | ok=True email_ui=True | NIT |  |
 
 ## Failures (severity-ranked)
 
-- **[MAJOR]** contrast[lyra] — WCAG AA >=4.5:1 — expected: all sampled text >=4.5:1 | actual: 3 below: .restaurant-response 'Response from Management:
-
-Sal' ratio=1.11 fg=rgb(32, 60, 43) bg=rgb(42, 46, 69) | .restaurant-response p 'Salamat! See you again soon at' ratio=1.11 fg=rgb(32, 60, 43) bg=rgb(42, 46, 69) | #reviews h4 'Write a review' ratio=1.46 fg=rgb(32, 60, 43) bg=rgb(22, 24, 36) | evidence: 
-- **[MAJOR]** contrast[katipunan] — WCAG AA >=4.5:1 — expected: all sampled text >=4.5:1 | actual: 3 below: .restaurant-response 'Response from Management:
-
-Sal' ratio=1.12 fg=rgb(32, 60, 43) bg=rgb(44, 47, 51) | .restaurant-response p 'Salamat! See you again soon at' ratio=1.12 fg=rgb(32, 60, 43) bg=rgb(44, 47, 51) | #reviews h4 'Write a review' ratio=1.29 fg=rgb(32, 60, 43) bg=rgb(34, 36, 38) | evidence: 
-- **[MAJOR]** journey review — admin UI offers Approve action — expected: Approve control in moderation UI | actual: no approve form/button found (only Reject/Reply) — route exists but unreachable via UI | evidence: e2e/pw/shots/human/moderation_no_approve.png
-- **[MINOR]** journey review — form lands on styled page — expected: redirect back to restaurant page | actual: raw JSON response rendered to diner (no redirect/HTML fallback) | evidence: e2e/pw/shots/human/review_json_landing.png
+None.
