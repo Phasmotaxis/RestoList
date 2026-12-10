@@ -78,6 +78,26 @@ All tokens are CSS custom properties; **zero hardcoded colors in views**. Two pa
 | `--red` | `#c64c4c` | danger/destructive |
 | `--amber` | `#b7791f` | warning/pending states |
 
+### 2.3a WCAG AA+ Form & Review Tokens
+
+Every theme overrides this set so labels, inputs, selects, review cards, and
+status pills stay ≥4.5:1 on both light and dark surfaces:
+
+| Token | Light default | Usage |
+|---|---|---|
+| `--input-bg` | `#fbfcfa` | form control / inset surface |
+| `--input-ink` | `#18251f` | typed values, selected options, control text |
+| `--input-border` | `#d7dfd7` | control borders |
+| `--label-ink` | `#46564a` | field labels, kickers, filter chips |
+| `--accent-ink` | `#176b4b` | links & outline buttons on any surface |
+| `--review-comment-ink` | `#26372d` | `.ref-review-comment` body text |
+| `--review-meta-strong` / `--review-meta-muted` | `#173328` / `#55635a` | reviewer name vs. meta line |
+| `--review-response-bg/-ink/-border` | `#eef4ef` / `#18251f` / `#176b4b` | `.restaurant-response` owner reply card |
+
+Dark themes (default@dark, lyra, hiraya, katipunan) redefine all of the above
+to light ink on dark surfaces; `--green-soft` is also redefined per theme so
+status pills never pair light text with a light tint.
+
 ### 2.4 Live Table Status Palette
 
 Status colors are a fixed semantic set — never theme them per tenant:
@@ -216,7 +236,7 @@ Warm `#fbf8ee` canvas, `overflow: hidden`, hosts the entire storefront.
 
 ### 5.6 Restaurant storefront — `.restaurant` detail + `.digital-menu-list`
 - `.digital-menu-list` rows: `.digital-menu-number` (01, 02…), `.digital-menu-copy` (item name + description), `.menu-availability` (● Available / Sold Out 86-status), `.digital-menu-price` (₱)
-- Reservation form (`.formgroup`, `.formgrid`): date, 15-min snapped time select, guests, zone, live-filtered Available-table select, name/email/phone, dietary notes, special request, optional deposit — CSRF field + `X-CSRF-Token` support
+- Reservation form (`.booking-form` inside `.review-form-card`-style panels): `SCHEDULE & PARTY` 2×2 grid — Date (PHT), Party Size (1–20), **Hour (`#bookingHour`, `09`–`22`) + 15-Minute Window (`#bookingMinute`, `00`/`15`/`30`/`45`)** in a `.time-split-group`, a `Pick Time ▾` trigger opening a CSP-safe sliding `.time-picker-modal` (two synchronized hour/quarter-hour columns + live availability pill), then `YOUR DETAILS` 2-column grid (name/email, phone/zone, full-width notes) and a full-width `Confirm Reservation` CTA. `app.js` syncs the hidden canonical `start_at_utc` field and fetches `/discover/{id}/availability` for the live pill; `BookingFlowController::create` accepts `date`+`hour`+`minute` (or `date`+`time`) as the canonical guest contract alongside `start_at`/`start_at_utc` — the split fields win so no-JS submissions cannot go stale against the server-prefilled hidden input.
 - "Find my booking" guest lookup/modify/cancel panel
 
 ### 5.7 `.ref-experience` — 3-step band
@@ -504,7 +524,8 @@ Three platform-level systems sit alongside the userspace design above. They shar
 The diner-facing surface was reworked around human needs rather than screen real estate:
 
 - **Responsive two-column booking card**: the restaurant storefront booking form is a single semantic card that reflows to two columns on tablet/desktop (details left, availability/table selection right) and stacks to one column under the mobile breakpoint. Party size, date, time, and table selection stay above the fold at every viewport in the §4.4 breakpoint ladder.
-- **WCAG AA contrast, machine-verified**: muted-text tokens were darkened (`#718078` → `#5f6a63`, ~3.6:1 → ~4.8:1 on ivory/cream) and micro-labels raised to a legible floor (0.7rem). Contrast is not asserted by inspection — the Playwright E2E suite computes rendered color pairs via the geometry/contrast audit and fails the build on any pair below 4.5:1.
+- **Hour + quarter-hour booking picker**: the 45-chip slot grid and redundant `datetime-local` input were deleted. Guests pick Date, Party Size, Hour (`09`–`22`), and a 15-minute window (`00–14`, `15–29`, `30–44`, `45–59`) via two selects or the sliding `.time-picker-modal`; a single-line availability pill (`✓ 6 tables available at 7:00 PM PHT`) reflects live `/discover/{id}/availability` data. The form works without JS (server composes `start_at` from `date`+`hour`+`minute`) and submits the canonical hidden `start_at_utc` when enhanced.
+- **WCAG AA contrast, machine-verified**: muted-text tokens were darkened (`#718078` → `#5f6a63`, ~3.6:1 → ~4.8:1 on ivory/cream) and micro-labels raised to a legible floor (0.7rem). A full-DOM `TreeWalker` scanner in `test_human_ui_ux.py` now walks **every visible text node and form control** on `/`, `/discover`, `/restaurants/{slug}`, `/login`, `/admin/dashboard`, and `/superadmin/dashboard` in **all 4 themes** (plus `prefers-color-scheme: dark`), computes WCAG 2.1 relative luminance with proper alpha compositing of translucent ancestor backgrounds, and fails the build on any pair below 4.5:1. A styled-assets gate (`>=2` stylesheets, `>50` cssRules, non-UA font, zero broken images) runs before every visual assertion so unstyled renders can never false-pass; `screenshot_routes.py` captures all 39 specimens against live HTTP with `/assets/*` response assertions — `file://` captures are banned.
 - **PHT diner-facing times**: all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM. Storage, slot keys, and `reservation_slots.slot_start_utc` remain UTC — localization is a presentation-layer concern only, keeping the §13 concurrency math timezone-free.
 - **`is_listed` directory curation**: a per-tenant flag decouples public discovery visibility from operational `is_active`. `/discover`, `sitemap.xml`, and JSON-LD emission all filter on `is_listed`, so the platform can curate the directory without deactivating a tenant's ERP.
 - **Distinct covers**: each featured restaurant carries unique cover artwork so discovery cards differentiate visually — status and identity are never conveyed by color alone (§9).
