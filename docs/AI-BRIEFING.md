@@ -64,9 +64,9 @@ Browser → Nginx (:8080) → src/public/index.php
 7. Pessimistic UI: never hide/update DOM before the server confirms (HTTP 2xx/redirect).
 8. CSRF: POST forms need `Session::csrfField()`; JS fetches need `eimsFetch()`.
 9. Git: stage explicit paths only (`git add path/to/file`), conventional commits (`feat(scope): ...`), never push to `main`, never `git add .`/`git commit -a`.
-10. **DPA 2012 pseudonymity**: never write real names/legal emails of teammates anywhere — handles only (Lyra Phasma, Yani, arezione, eyaa_b, Shiella, zylin, xxza, chyi).
+10. **DPA 2012 pseudonymity**: never write real names/legal emails anywhere — attribution uses the handle Lyra Phasma (@lyraphasma / whinee) only.
 11. Verify empirically: `php -l` every touched PHP file; run the relevant `just` recipe; exit code 0 or it's not done.
-12. **Git workflow (Golden Workflow from `docs/TEAM-ONBOARDING-GUIDE.md` Ch. 3)**: never commit to `main`; work on a feature branch (`feat/`, `fix/`, `docs/`, `test/` prefix); make atomic commits (one logical change each, explicit paths, conventional `type(scope): summary` messages, no ticket numbers in commit titles); open a PR and wait for review before merging. If the user hasn't created a branch yet, tell them to — or create one for them.
+12. **Git workflow (Golden Workflow from `AGENTS.md` and `CONTRIBUTING.md`)**: never commit to `main`; work on a feature branch (`feat/`, `fix/`, `docs/`, `test/` prefix); make atomic commits (one logical change each, explicit paths, conventional `type(scope): summary` messages, no ticket numbers in commit titles); open a PR and wait for review before merging. If the user hasn't created a branch yet, tell them to — or create one for them.
 13. **Permission mode**: the user runs you in bypass/autonomous mode on purpose — don't ask permission for routine reads/edits/tests; still confirm before destructive or irreversible actions (force-push, deleting files you didn't create, dropping tables).
 
 ## 5. "I Want to Change X" — Fast Pointers
@@ -111,7 +111,6 @@ Stack up for manual checking: `just doctor` → `just setup` → `just up` → h
 6. `docs/dev/specifications/architecture.md` — WHY decisions exist (ADRs)
 7. `docs/dev/specifications/contracts/*.md` — schema/RBAC contracts
 8. `docs/CHANGELOG.md` — what changed recently
-9. `docs/TEAM-ONBOARDING-GUIDE.md` — git/social workflow for humans
 
 ## 8. Anti-Patterns (things agents/humans commonly get wrong here)
 
@@ -123,12 +122,12 @@ Stack up for manual checking: `just doctor` → `just setup` → `just up` → h
 - ❌ `git add .`, `git commit -am`, pushing to `main`, ticket numbers in commit messages.
 - ❌ Claiming "done" without running the verification commands and seeing exit 0.
 - ❌ Inline styles, external CDNs/fonts/scripts, `$_GET` concatenated into SQL.
-- ❌ Writing teammates' real names/emails anywhere (DPA 2012).
+- ❌ Writing real names/legal emails anywhere (DPA 2012).
 
 ## 9. The One-Liner (copy-paste this to your AI agent)
 
 ```
-Read AGENTS.md, then docs/AI-BRIEFING.md, docs/CODE-MAP.md, and docs/MODIFICATION-GUIDES.md in this repo — they explain the full architecture, every file's purpose, and how to modify anything safely. Follow the Golden Git Workflow in docs/TEAM-ONBOARDING-GUIDE.md (feature branch, atomic conventional commits, PR — never commit to main). Then help me with: <DESCRIBE YOUR TASK>
+Read AGENTS.md, then docs/AI-BRIEFING.md, docs/CODE-MAP.md, and docs/MODIFICATION-GUIDES.md in this repo — they explain the full architecture, every file's purpose, and how to modify anything safely. Follow the Golden Git Workflow in AGENTS.md and CONTRIBUTING.md (feature branch, atomic conventional commits, PR — never commit to main). Then help me with: <DESCRIBE YOUR TASK>
 ```
 
 **Launch the agent in bypass mode** so it doesn't stop to ask permission on every edit: `devin --permission-mode bypass` (or `/bypass` inside a session). See [AI-TOOLING.md](AI-TOOLING.md) §1.4.

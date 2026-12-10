@@ -1,6 +1,6 @@
 # AI Tooling Guide — Orca + Devin CLI for the EIMS Team
 
-> **Purpose**: Step-by-step instructions for every teammate on how to (1) get AI coding help via **Devin CLI**, and (2) optionally orchestrate multiple agents in parallel via **Orca**. Written so a first-time user can follow it top to bottom.
+> **Purpose**: Step-by-step instructions for the project maintainer on how to (1) get AI coding help via **Devin CLI**, and (2) optionally orchestrate multiple agents in parallel via **Orca**. Written so a first-time user can follow it top to bottom.
 >
 > **The 10-second version**: install Devin CLI → `devin auth login` → `cd` into the repo → type `devin` → paste the one-liner from [AI-BRIEFING.md](AI-BRIEFING.md) §9 ("Read AGENTS.md, then docs/AI-BRIEFING.md, docs/CODE-MAP.md, and docs/MODIFICATION-GUIDES.md…") followed by your task. The repo's `AGENTS.md` + `CLAUDE.md` + `docs/` teach the agent the project layout automatically — you don't need to explain the codebase.
 
@@ -84,7 +84,7 @@ devin auth status        # shows account + auth state
 
 ### 1.4 Put Devin in BYPASS MODE (recommended for this repo)
 
-This project is doc-heavy and agent-friendly — teammates consistently report frustration with permission prompts on every file edit. **Run Devin in Bypass mode** so it edits/tests without asking each time:
+This project is doc-heavy and agent-friendly — the operator consistently reports frustration with permission prompts on every file edit. **Run Devin in Bypass mode** so it edits/tests without asking each time:
 
 ```bash
 # Start a session already in bypass mode
@@ -235,7 +235,7 @@ Your agent reads `AGENTS.md` automatically, but know these yourself so you can c
 - POST forms need `Session::csrfField()`; JS uses `eimsFetch()`
 - Git: explicit paths only (`git add src/app/Views/foo.php`), conventional commits (`feat(scope): ...`), never push to `main`, never `git add .`
 - Verification: `php -l` + `just test` must exit 0 before claiming done
-- **No real names/emails of teammates** in code/docs (DPA 2012) — handles only
+- **No real names/legal emails** in code/docs (DPA 2012) — handle only
 - Push only via the team's push policy; when in doubt, ask before pushing
 
 If your agent violates any of these, correct it — the docs (`docs/CODE-MAP.md`, `docs/MODIFICATION-GUIDES.md`) exist so neither you nor the agent has to guess.

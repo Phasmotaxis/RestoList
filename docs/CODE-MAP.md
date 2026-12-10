@@ -247,9 +247,7 @@ Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/un
 |---|---|
 | `docs/CODE-MAP.md` | **This file.** |
 | `docs/MODIFICATION-GUIDES.md` | Task recipes: "I want to change X → edit Y". |
-| `docs/AI-TOOLING.md` | Orca + Devin CLI guide for teammates and their agents. |
-| `docs/TEAM-ONBOARDING-GUIDE.md` | The big handbook: git workflow, environment setup, social protocol. |
-| `docs/TEAM-TASK-QUEUE.md`, `TEAM-ALLOCATION*.md` | Task assignment docs. |
+| `docs/AI-TOOLING.md` | Orca + Devin CLI guide for AI coding agents. |
 | `docs/GETTING-STARTED.md` + `docs/getting-started/` | Install runbooks per-OS. |
 | `docs/DEMO-RUNBOOK.md` | Panel-demo script. |
 | `docs/SPECIFICATION.md` | Locked product spec (what the system must do). |

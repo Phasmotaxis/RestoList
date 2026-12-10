@@ -121,7 +121,7 @@ _How to write to this section: Track active technical blockers, unresolved archi
     *   _Ratified Direction / Requirement:_ Complete or revert the theming refactor, then run `php -l` sweep + `just test` before marking any related work done; stage files explicitly per governance.
 3.  **Final Submission Pipeline (`Academics`):**
     *   _Ground Truth / Problem:_ Submission deadline December 18, 2026; 24-ticket queue (TSK-01–TSK-24) covers smoke QA, manual cross-platform QA, UI/UX polish, and final integration/submission — completion status per ticket not yet consolidated in this handoff.
-    *   _Ratified Direction / Requirement:_ Work the queue via `docs/TEAM-TASK-QUEUE.md`; each ticket's Definition of Done requires empirical verification before compaction into **Done**.
+    *   _Ratified Direction / Requirement:_ Retired — the team task queue was removed when the project moved to solo delivery; remaining submission work is tracked in `docs/dev/ai/tasks.md` and requires empirical verification before marking **Done**.
 
 * * *
 
@@ -149,7 +149,7 @@ _How to write to this section: Record completed, empirically verified (`exit cod
 *   **Failover Chaos Harness (TASK-008):** `test-failover-chaos.sh` proves MySQL kill → SQLite fallback with write persistence.
 *   **Stress Seeding & DB Benchmarking (TASK-009):** 100k+ row seeder + < 25 ms query SLA benchmark runner operational.
 *   **Accessible Theming Baseline (TASK-010, TASK-022):** Zero-inline-style token system + `lyra`/`hiraya`/`katipunan` themes + cookie/localStorage theme engine (ADR-012); WCAG AAA-grade contrast verified.
-*   **Onboarding Documentation Suite:** `AI-BRIEFING.md`, `CODE-MAP.md`, `MODIFICATION-GUIDES.md`, `AI-TOOLING.md`, `GROUPMATE-START-HERE.md` authored and linked from README/AGENTS.
+*   **Onboarding Documentation Suite:** `AI-BRIEFING.md`, `CODE-MAP.md`, `MODIFICATION-GUIDES.md`, `AI-TOOLING.md` authored and linked from README/AGENTS (groupmate onboarding docs later retired under solo delivery).
 *   **Userspace 2 Restaurant ERP (TASK-017):** Full controller/view suite — zones, tables, reservations, waitlist, 86-list, staff RBAC, analytics, review moderation — `just test-integration` 29/29.
 *   **Userspace 3 Customer Portal (TASK-018):** Discovery, slot availability, booking flow, menu sync, waitlist portal, reviews, deposits, loyalty, concierge — integration tests 30–38 pass.
 *   **Checkout & Dual-LEDGER Settlement (TASK-019):** `completeReservation`, `applyDeposit`, `earnPoints` pipeline — 41/41 integration, 82/82 hardening.
@@ -157,7 +157,7 @@ _How to write to this section: Record completed, empirically verified (`exit cod
 *   **Diagnostics & Auto-Escalation (TASK-021):** `ensure-docker.sh`, `doctor.sh` (18-point audit), `check-latex.sh`, adaptive `just test` host-PHP fallback, `just fix-docker`/`fix-perms`.
 *   **Security Hardening Wave (Unreleased):** Universal `CsrfMiddleware` pre-dispatch, `X-CSRF-Token` header support, CSRF fields on all POST forms, `/diagnostics/sabotage` gated behind `APP_DEBUG`, dead services removed.
 *   **PSR-4 Autoloader & Test Consolidation:** `src/app/autoload.php` replaced ~70 manual requires; `dev/tests/` is the single test tree; stale `tests/` mirror and `docker-compose.example.yaml` removed.
-*   **Task Queue Rewrite:** `TEAM-TASK-QUEUE.md` rewritten as 24 broad outcome-based tickets across 9 epics (incl. dedicated smoke-QA, manual QA, UI/UX, and submission epics).
+*   **Task Queue (retired):** `TEAM-TASK-QUEUE.md` was rewritten as 24 broad outcome-based tickets, then removed when delivery consolidated to a single author.
 
 * * *
 

@@ -2,7 +2,7 @@
 
 > **Purpose**: Task-based recipes for common modifications. Each entry lists the exact files to open, in order, plus the invariants that will break if you skip them. If your task isn't listed, find the nearest entry and read [CODE-MAP.md](CODE-MAP.md) §3–§5 for the file inventory.
 >
-> **Before ANY edit**: `git checkout main && git pull origin main && git checkout -b feat/your-change` (see [TEAM-ONBOARDING-GUIDE.md](TEAM-ONBOARDING-GUIDE.md) Chapter 3). Every PHP file must keep `declare(strict_types=1);`. Never `git add .`.
+> **Before ANY edit**: `git checkout main && git pull origin main && git checkout -b feat/your-change` (see [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md)). Every PHP file must keep `declare(strict_types=1);`. Never `git add .`.
 
 ---
 
@@ -215,4 +215,4 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 7. **`git add .`** → banned; stage exact paths.
 8. **Editing `tests/` but not `dev/tests/`** → check which runner the justfile recipe actually invokes; keep mirrors in sync.
 9. **Optimistic UI** (hiding a card before server 2xx) → banned; wait for the redirect/response.
-10. **Real names/emails of teammates anywhere** → DPA 2012 pseudonymity rule; use handles only (`Lyra Phasma`, `Yani`, `arezione`, `eyaa_b`, `Shiella`, `zylin`, `xxza`, `chyi`).
+10. **Real names/legal emails anywhere** → DPA 2012 pseudonymity rule; attribution uses `Lyra Phasma` (@lyraphasma / whinee) only.

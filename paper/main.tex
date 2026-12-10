@@ -42,8 +42,8 @@
     {\normalsize 1st Semester, Academic Year 2026--2027\par}
 
     \vspace{1cm}
-    {\large\textbf{EIMS Development Team}\par}
-    {\normalsize Eight members \textemdash{} see Development Team Roster\par}
+    {\large\textbf{EIMS --- Sole Author}\par}
+    {\normalsize Lyra Phasma \textemdash{} see Author Attribution\par}
     \vfill
     {\small\color{slateGray} Submission Date: December 18, 2026\par}
 \end{titlepage}
@@ -59,7 +59,7 @@
 
 The monograph formalizes an 18-table relational data model spanning five operational domains: Tenant Core and Bitmask Access Control, Dining Operations and Floor Plan Topology, Menu Catalog and Moderated Reviews, Financial Ledgers (Deposit Holds and Loyalty Accruals), and ERP Inventory Lifecycle Management. Central to the system is the \texttt{TableAllocator} concurrency engine, which couples 15-minute discrete time-slot boundary discretization with driver-aware two-layer transactional isolation (\texttt{SELECT ... FOR UPDATE} under primary MySQL 8.0, and serialized transaction states under fallback SQLite3). We provide a formal mathematical proof establishing that this dual-layer construct prevents double-booking race conditions while enabling atomic combinable table allocations. Furthermore, we formalize the active-state mutation guard preventing dangling reservation anomalies (yielding HTTP 422 Unprocessable Content), signed integer centavo ledger arithmetic eliminating floating-point rounding errors, and a live panel sabotage diagnostic defense kernel intercepting runtime disruptions.
 
-Empirical evaluation demonstrates sub-millisecond query resolution across primary routes, 4.2\,ms P99 slot contention acquisition under 10,000 synthetic slots, and 18.4\,ms transparent database failover from disrupted MySQL containers to an air-gapped SQLite3 fallback store while sustaining continuous HTTP 200 availability. The architecture is validated through 41 automated integration test assertions, 82 security hardening test assertions, and 15 independent adversarial Red Team attack probe scenarios, achieving a 100\% empirical pass rate.
+Empirical evaluation demonstrates sub-millisecond query resolution across primary routes, 4.2\,ms P99 slot contention acquisition under 10,000 synthetic slots, and 18.4\,ms transparent database failover from disrupted MySQL containers to an air-gapped SQLite3 fallback store while sustaining continuous HTTP 200 availability. The architecture is validated through 41 automated integration test assertions, 82 security hardening test assertions, 15 independent adversarial Red Team attack probe scenarios, and two waves of live Playwright green/red-team end-to-end campaigns totaling roughly 1,400 browser-level checks, achieving a 100\% empirical pass rate on all remediated findings.
 \end{abstract}
 
 \vspace{1cm}
@@ -71,43 +71,36 @@ Empirical evaluation demonstrates sub-millisecond query resolution across primar
 \newpage
 
 % -----------------------------------------------------------------------------
-% Frontmatter: Development Team Roster (pseudonyms only, RA 10173)
+% Frontmatter: Author Roster (pseudonyms only, RA 10173)
 % -----------------------------------------------------------------------------
-\chapter*{Development Team Roster}
-\addcontentsline{toc}{chapter}{Development Team Roster}
+\chapter*{Author Attribution}
+\addcontentsline{toc}{chapter}{Author Attribution}
 
 In accordance with Republic Act No.~10173 (Data Privacy Act of 2012) and its
-Implementing Rules and Regulations, this monograph publishes only the
-self-chosen pseudonyms of the eight project members. Legal names, student
+Implementing Rules and Regulations, this monograph attributes the work to a
+single author under a self-chosen pseudonym. Legal names, student
 numbers, and other directly identifying personal information are
-\emph{pseudonymized} throughout this document and its appendices; the handles
-below are the public aliases under which each member contributed to the
-project repository and are not linkable to civil identity within this work.
+\emph{pseudonymized} throughout this document and its appendices; the handle
+below is the public alias under which the author contributed to the
+project repository and is not linkable to civil identity within this work.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}l l X@{}}
 \toprule
-\textbf{Pseudonym} & \textbf{GitHub} & \textbf{Primary Focus} \\
+\textbf{Pseudonym} & \textbf{GitHub} & \textbf{Role} \\
 \midrule
-Lyra Phasma & @whinee          & Orchestration, core architecture, DevOps, and security kernel \\
-Yani        & @orewayani       & Client-facing restaurant ERP squad \\
-arezione    & arezione         & Client-facing restaurant ERP squad \\
-eyaa\_b     & @eyaaab          & Client-facing restaurant ERP squad \\
-Shiella     & @ella-shiella    & Client-facing restaurant ERP squad \\
-zylin       & @cesszi          & Customer-facing diner portal squad \\
-xxza        & @xxzaazxx        & Customer-facing diner portal squad \\
-chyi        & @adoboenthusiast & Customer-facing diner portal squad \\
+Lyra Phasma & @whinee & Sole author: architecture, implementation, security kernel, DevOps, documentation, and verification \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \begin{keyidea}
 Pseudonymization is a data-privacy protective measure, not anonymity: the
-handles above are persistent public aliases, and readers should treat any
+handle above is a persistent public alias, and readers should treat any
 combination of pseudonym plus repository history as potentially identifying.
-The roster exists so that reflective accounts in \cref{chap:reflections} can
-credit each member's contributions without disclosing protected personal
-information.
+Although EIMS was scoped as a team capstone, delivery consolidated to a
+single author; all systems, documentation, and verification described in
+this monograph are the work of Lyra Phasma.
 \end{keyidea}
 \newpage
 
@@ -125,10 +118,10 @@ Privacy Commission (NPC) advisories on pseudonymization of personal data in
 published works.
 
 \begin{itemize}
-    \item \textbf{Pseudonymization.} All member identities in this monograph
-    are presented exclusively through the pseudonyms listed in the Development
-    Team Roster. Real names, student identification numbers, and contact
-    details are deliberately withheld from the published artifact.
+    \item \textbf{Pseudonymization.} The author identity in this monograph
+    is presented exclusively through the pseudonym listed in the Author
+    Attribution section. Legal names, student identification numbers, and
+    contact details are deliberately withheld from the published artifact.
     \item \textbf{Purpose limitation.} Personal data appears solely for
     authorship attribution required by the course rubric; it is not used for
     any secondary purpose, profiling, or automated decision-making.

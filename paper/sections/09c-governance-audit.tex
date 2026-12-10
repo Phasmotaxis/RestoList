@@ -1,11 +1,11 @@
-\chapter{Engineering Governance: Contracts, Adversarial Audit, and Team Execution}
+\chapter{Engineering Governance: Contracts, Adversarial Audit, and Delivery Orchestration}
 \label{chap:governance_audit}
 
 This chapter consolidates the repository's governance documentation---the
 architecture decision records, subsystem contracts, adversarial audit
-reports, team allocation matrices, and privacy runbooks---into the
-analytical narrative of how the system was specified, attacked, remediated,
-and delivered by an eight-member team.
+reports, and privacy runbooks---into the analytical narrative of how the
+system was specified, attacked, remediated, and delivered by a single
+author operating under a strict multi-agent orchestration discipline.
 
 \section{Architectural Decision Records and Formal Contracts}
 \label{sec:adrs_contracts}
@@ -162,82 +162,70 @@ reduction now returns HTTP~422 whenever active future reservations
 future) reference the table, preventing dangling foreign keys at the
 application layer.
 
-\section{Team Collaboration, Onboarding, and Demonstration Protocol}
+\section{Solo Delivery and Multi-Agent Orchestration}
 \label{sec:team_execution}
 
-Delivery was organized as a two-layer orchestration: a Layer-1 master
-orchestrator owned the specification, kernel, and merge arbitration, while
-two parallel Layer-2 workers built the restaurant ERP and customer portal
-on isolated branches. In parallel, eight human teammates executed the
-non-kernel deliverables---video, QA, cultural data, documentation, defense
-choreography, and schema artifacts---tracked as a 54-ticket atomic task
-queue with messenger-based claiming.
+EIMS was scoped as a team capstone, but delivery consolidated to a single
+author---Lyra Phasma---who owned the specification, kernel, and every
+merge decision. To make solo authorship tractable at this scope, the work
+was decomposed across a strict multi-agent orchestration topology: a
+Layer-1 master orchestrator owned the specification and merge
+arbitration, Layer-2 workers built bounded subsystems on isolated git
+worktrees, and Layer-3 Devin subagents executed parallel fan-outs for UI
+construction, seed/test regeneration, and the adversarial E2E campaigns
+described below. Every agent operated under the Cartesian Zero-Trust
+Invariant---no self-reported completion claim was accepted without
+empirical reproduction---and all work landed through explicit-path,
+conventional commits on feature branches.
 
-\subsection{Eight-Member Accountability Matrix}
-Table~\ref{tab:team_matrix} records the final responsibility assignment.
-Pseudonyms are used throughout in compliance with Republic Act~10173; the
-front-matter roster carries the same identities with handles.
+\subsection{AI-Agent Accountability Model}
+Because delivery was solo, accountability is expressed through verifiable
+artifacts rather than a personnel roster: each agent's output is pinned to
+a branch, a commit series, and an empirically rerun test suite. Table~\ref{tab:agent_model}
+summarizes the delegation layers actually used.
 
 \begin{table}[htbp]
 \centering
-\caption{Team Accountability Matrix (Pseudonymized per RA~10173)}
-\label{tab:team_matrix}
+\caption{Multi-Agent Orchestration Layers (Solo Author + AI Workers)}
+\label{tab:agent_model}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Member} & \textbf{Role} & \textbf{Focus Squad} & \textbf{Signature Deliverable} \\
+\textbf{Layer} & \textbf{Scope} & \textbf{Guarantee Mechanism} \\
 \midrule
-Lyra Phasma (@lyraphasma / whinee) & Lead Systems Architect \& Project Lead & Kernel / orchestration & Core architecture, security kernel, DevOps, audit governance \\
-Yani (@orewayani) & Media \& Video Production Lead & Presentation & 10--15\,min demonstration video, OBS capture, subtitle sync \\
-arezione & Manual QA \& Windows/XAMPP Lead & Verification & Cross-platform manual QA on native XAMPP/WAMP \\
-Shiella (@ella-shiella) & Documentation Lead & Documentation & Illustrated end-user manual and technical docs \\
-eyaa\_b (@eyaaab) & Menu Curation \& Cultural Assets & Data & Authentic culinary catalog and seed data \\
-zylin (@cesszi) & Oral Defense \& Demo Coordinator & Presentation & Time-boxed live defense choreography \\
-xxza (@xxzaazxx) & Schema \& Data Dictionary Assistant & Data & Relational normalization analysis, query catalog \\
-chyi \seqsplit{(@adoboenthusiast)} & Deployment \& Logistics Specialist & Operations & Air-gapped packaging, USB demo drive, offline rehearsal \\
+L1 Orchestrator & Specification, kernel, merge arbitration, final gate & Direct commits on \texttt{main}; \texttt{just test} must exit 0 \\
+L2 Workers & Bounded subsystem builds in isolated worktrees & Branch-per-task, sequential merge, conflict resolution by orchestrator \\
+L3 Subagents & Parallel UI/seed/test fan-out and E2E red/green teams & Disjoint file ownership, artifact reports, empirical re-verification before merge \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Onboarding Protocol}
-New members followed the handbook in
-\cid{docs/TEAM-ONBOARDING-GUIDE.md}: environment bootstrap via
-\cid{just doctor}/\cid{just setup}, branch-per-task Git workflow with
-conventional commits, the quality-gate ladder (\cid{php -l} pre-flight,
-hardening suite, integration runner), PR review expectations, and explicit
-social protocols for the messenger-based task claiming used by the 54-ticket
-queue. The handbook's central rule mirrors the repository's own philosophy:
-no completion claim is accepted without empirical reproduction.
+\subsection{Live End-to-End Adversarial Campaign}
+After the Phasmotaxis UI overhaul merged, two waves of Playwright-based
+green/red teams executed against the live Docker stack---roughly 1,400
+browser-level checks across twelve specialized agents. Green teams
+regressed every prior fix and swept untouched surface area; red teams
+attacked state machines, injection surfaces, ledger integrity, and
+cross-tenant boundaries. The campaign's durable output is recorded in
+\cid{docs/ADVERSARIAL-TESTING.md}: every MAJOR/BLOCKER finding was fixed,
+re-verified, and locked behind the hardening invariants summarized in
+\cref{sec:audit_chronicle}---terminal-state guards on every lifecycle
+transition, settlement re-verification under \texttt{SELECT ... FOR UPDATE},
+org-scoped customer identity on all ledger endpoints, scalar-only request
+parsing, mandatory \texttt{ESCAPE '!'} LIKE clauses, CSV formula-injection
+neutralization, and waitlist hygiene on successful booking. The full spec
+scripts, severity-ranked reports, and raw results are committed under
+\cid{dev/e2e/pw/} so every claim in this chapter is reproducible.
 
-\subsection{Eight-Segment Picture-in-Picture Demonstration Protocol}
-The evaluation video is structured as eight speaker segments---one per
-member, each appearing as a picture-in-picture webcam overlay while the
-screen recording carries the live system. The segments map onto the
-six-phase runbook in \cid{docs/DEMO-RUNBOOK.md} plus bookend segments:
-
-\begin{enumerate}
-  \item \textbf{Lyra Phasma} --- opening: problem statement, clean-room
-        architecture, and the dual-driver resilience thesis.
-  \item \textbf{Yani} --- technology stack and multimedia pipeline
-        rationale (PHP~8.3 Alpine, Nginx, MySQL/SQLite failover, zero CDN).
-  \item \textbf{arezione} --- cross-platform QA evidence: native XAMPP
-        walkthrough and the portable archive.
-  \item \textbf{eyaa\_b} --- cultural menu data and multi-tenant seed
-        realism (Hiraya Bistro, Katipunan Grill).
-  \item \textbf{Shiella} --- user-manual walkthrough of each role's daily
-        workflow.
-  \item \textbf{zylin} --- live-defense choreography and the 5-minute
-        time-boxed runbook.
-  \item \textbf{xxza} --- relational schema, normalization, and the
-        concurrency proof for double-booking elimination.
-  \item \textbf{chyi} --- closing: air-gapped deployment logistics and the
-        chaos failover demonstration.
-\end{enumerate}
-
-Each segment carries an explicit speaking turn---the course rubric requires
-verifiable individual accountability, so no member's appearance is a
-voiceless screen recording---and the PiP framing keeps the human presenter
-visible while the ERP remains the visual subject.
+\subsection{Demonstration Protocol}
+The evaluator demonstration follows the six-phase runbook in
+\cid{docs/DEMO-RUNBOOK.md}: storefront discovery and booking, ERP live
+table management, reservation lifecycle, inventory/menu operations,
+waitlist backfill, and the chaos failover drill. Because delivery is
+solo, the defense presentation is a single continuous walkthrough rather
+than a segmented multi-presenter format; the same empirical-verification
+discipline applies---every demonstrated behavior must reproduce from the
+committed tree.
 
 \section{Data-Privacy Governance (RA~10173)}
 \label{sec:dpa_governance}
@@ -247,8 +235,8 @@ be published, all personal identifiers are governed under Republic Act No.~
 10173 (Data Privacy Act of 2012):
 
 \begin{itemize}
-  \item \textbf{Pseudonymity}: attribution uses only the handles listed in
-        Table~\ref{tab:team_matrix}; legal names and personal email
+  \item \textbf{Pseudonymity}: attribution uses only the author's handle
+        (Lyra Phasma / @whinee); legal names and personal email
         addresses appear nowhere in source, docs, paper, seeds, or history.
   \item \textbf{Secret scanning}: \cid{gitleaks} runs against full Git
         history and every tracked tree via \cid{.gitleaks.toml}; personal
@@ -268,8 +256,8 @@ be published, all personal identifiers are governed under Republic Act No.~
 
 \begin{tradeoffbox}
 Pseudonymity trades perfect legal-name attribution for statutory
-compliance and personal safety. The chosen handles are stable, public, and
-consistently mapped across the roster, reflections, and audit trail, so
-accountability is preserved without exposing government-issued identifiers
-in a permanently published artifact.
+compliance and personal safety. The chosen handle is stable and public,
+and consistently applied across the author attribution, reflections, and
+audit trail, so accountability is preserved without exposing
+government-issued identifiers in a permanently published artifact.
 \end{tradeoffbox}

@@ -2,9 +2,8 @@
 
 <!-- Provide a clear, concise 2-3 sentence overview of what this Pull Request introduces, modifies, or fixes. -->
 
-### Related Ticket / Issue
-- Resolves: `[INSERT TICKET ID or GITHUB ISSUE #, e.g. TSK-MEN-01 or #12]`
-- Epic / Track: `[e.g. Epic 1: Video, Epic 2: Slides, Epic 3: Curation, Client ERP, Customer Portal]`
+### Related Issue
+- Resolves: `[INSERT ISSUE #, e.g. #12]`
 
 ---
 
@@ -39,7 +38,7 @@ Please confirm that your changes strictly adhere to all EIMS engineering invaria
 Empirical verification is required before opening or merging a PR. Mark the checks you executed:
 
 - [ ] **PHP Syntax Pre-Flight**: `find src/ -name "*.php" -exec php -l {} \;` (0 syntax errors)
-- [ ] **Integration Test Suite**: `php tests/runner.php` (All tests passing with exit code 0)
+- [ ] **Full Test Pyramid**: `just test` (all suites passing with exit code 0)
 - [ ] **Zero Inline Styles Audit**: `grep -rn "style=" src/app/Views/` (0 matches found)
 
 ---
@@ -59,9 +58,9 @@ or verification links to Google Drive/Docs deliverables for non-code artifacts.
 
 ## Reviewer Sign-Off
 
-*To be completed by the designated peer reviewer or Project Lead prior to merge:*
+*To be completed by the reviewer prior to merge:*
 
 - [ ] Code follows project conventions and directory organization.
-- [ ] Definition of Done (DoD) from `docs/TEAM-TASK-QUEUE.md` is fully satisfied.
+- [ ] The stated scope of the linked issue is fully satisfied.
 - [ ] No regression introduced to existing test suites or database schema.
 - [ ] Approved for merge into `main`.

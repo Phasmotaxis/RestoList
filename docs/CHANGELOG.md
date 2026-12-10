@@ -15,7 +15,33 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed
+
+- Rebranded all customer-facing display strings from "Phasmotaxis" to "Lyra Phasma" (storefront wordmark `LYRA PHASMA`, ERP console brand `lyraphasma.`, page titles, footer/about copy, and CSS comments). The stylesheet `erp-phasmotaxis.css` was renamed to `erp-lyraphasma.css` with all references updated. Internal identifiers, routes, and repository naming are unchanged.
+
+### Fixed
+
+- WCAG AA contrast remediation: muted text tokens darkened from `#718078` (~3.6:1 on ivory/cream surfaces) to `#5f6a63` (~4.8:1) across `themes/default.css`, `app.css`, and `erp-lyraphasma.css`; unthemed `base.css` fallbacks moved from `#827b74` to `#6e675e`; ERP table headers `#8a968e` → `#5f6a63`; storefront muted literals `#778074` → `var(--muted)`.
+- Readability: storefront micro-labels (`.ref-field label`, `.ref-trust`, `.ref-rating small`) bumped from 0.55rem (~8.8px, below legible minimum) to 0.7rem, and the mobile `.ref-trust` override from 0.5rem to 0.65rem.
+- Rewrote `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `.github/ISSUE_TEMPLATE/task_ticket.md` for the solo-author/agent workflow, removing references to the retired team task queue, onboarding handbook, and Messenger claiming protocol.
+
+### Removed
+
+- Retired the group-delivery documentation suite now that the project is solo-authored: `docs/TEAM-ALLOCATION.md`, `docs/TEAM-ALLOCATION-TASKS.md`, `docs/TEAM-ONBOARDING-GUIDE.md`, `docs/TEAM-TASK-QUEUE.md`, and `docs/GROUPMATE-START-HERE.md`. All inbound links in `README.md`, `docs/AI-BRIEFING.md`, `docs/CODE-MAP.md`, `docs/MODIFICATION-GUIDES.md`, `docs/AI-TOOLING.md`, and `docs/PROJECT-CONTEXT-HANDOFF.md` were repointed to `AGENTS.md`/`CONTRIBUTING.md` or removed. The paper's roster, reflections, and governance chapters were rewritten for single-author attribution. Also removed the stale `CODEBASE-STATE-REPORT.md` snapshot superseded by `docs/CODE-MAP.md`.
+
+### Added
+
+- Added `docs/ADVERSARIAL-TESTING.md` documenting the two-wave Playwright green/red-team E2E campaign (~1,400 live checks), the defect taxonomy it produced, the hardening invariants it locked in, and how to re-run the suites under `dev/e2e/pw/`.
+- Added wave-2 E2E artifacts under `dev/e2e/pw/` (GT1 regression, GT2 coverage, RT1 fix-regression, RT2 injection, RT3 state-machine specs, reports, and raw results).
+
 ### Security
+
+- Closed reservation lifecycle holes found by the state-machine red team: guest cancel restricted to `pending`/`confirmed`; admin `update()` can no longer set `completed`/`no_show` or resurrect terminal reservations and now releases slots on `→cancelled`; admin `cancel`/`noShow` reject terminal states; checkout re-verifies status under `SELECT ... FOR UPDATE` inside the settlement transaction; `bill_centavos` clamped to ₱50,000.
+- Closed cross-tenant ledger theft: `customer_id` parameters in the loyalty and deposit portals must belong to the requesting org; deposit holds capped at ₱50,000 and loyalty earns at 10,000 points per call; successful guest bookings now remove the customer's open waitlist entries.
+- Hardened request parsing against array-parameter denial-of-service: `Request::getBody()` collapses non-scalar values (`table_ids` keeps flat scalars only) and `Request::getParam()` returns defaults for arrays, eliminating "Array to string conversion" HTTP 500s across all list and booking endpoints; `ListQuery::str()` guards remaining direct `$_GET` reads.
+- Neutralized CSV formula injection in `/user/export` (cells starting with `=`, `+`, `-`, `@`, tab, or CR are apostrophe-prefixed) and added `checkdate()` validation to `/discover/:id/availability` dates.
+- Fixed public menu HTML (`/menu/:id`, `/discover/:id/menu`) which rendered the 500 error card due to an unpopulated `$restaurantData`, and made `ReviewModerationController::approve` persist `reviews.approved = 1` (previously a no-op).
+- Discover search now uses proper `ESCAPE '!'` LIKE clauses (literal `%`/`_` matching) plus compact alphanumeric matching so `dostres`/`dos-tres` resolve "Dos Tres".
 
 - Added universal `App\Middleware\CsrfMiddleware` (`src/app/Middleware/CsrfMiddleware.php`) enforcing per-session CSRF token validation on every state-changing request (POST/PUT/PATCH/DELETE) before route dispatch, accepting `_csrf` POST fields or the `X-CSRF-Token` header with `hash_equals()` comparison, logging rejections to the audit trail, and rendering HTTP 403 on failure.
 - Extended `Session::verifyCsrf()` to also accept the `X-CSRF-Token` header for JSON/AJAX clients, and added `Session::verifyCsrf()` defense-in-depth calls to all POST handlers across DiningZones, DiningTables, Waitlist, MenuItem, StaffRBAC, Restaurant, ReviewModeration, ReviewSubmission, WaitlistPortal, and DepositPortal controllers.

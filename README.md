@@ -11,7 +11,7 @@
 - **Course**: DCIT 24 - Information Management
 - **Academic Term**: 1st Semester, Academic Year 2026-2027
 - **Submission Date**: December 18, 2026
-- **Author**: EIMS Development Team
+- **Author**: Lyra Phasma
 
 ---
 
@@ -20,17 +20,13 @@
 - **📋 Product Requirements**: [PRD](docs/PRD.md) — Phasmotaxis vision, three user spaces (B2C storefront, B2B ERP, SuperAdmin), FR/NFR tables, featured-restaurant showcase contract, eval accounts
 - **🎨 Design System & Architecture**: [DESIGN](docs/DESIGN.md) — Phasmotaxis color tokens, dual-voice typography, component catalog (.ref-*/.app-shell/.digital-menu-list), CSP rules, as-built system design
 - **📖 Unified Specification (locked)**: [SPECIFICATION](docs/SPECIFICATION.md) — canonical Waves 0–3 contract
-- **🚀 New Teammate? Start Here**: [Groupmate Quickstart TOC](docs/GROUPMATE-START-HERE.md) — the 5-step path from zero to first PR
 - **🗺️ Code Map (Where Every File Lives)**: [Code Map](docs/CODE-MAP.md) — annotated inventory of every file, directory, and the request lifecycle. **Start here if you're lost.**
 - **🔧 Modification Guides ("I Want to Change X")**: [Modification Guides](docs/MODIFICATION-GUIDES.md) — task recipes for front-of-house, routing, database, services, themes, and tests.
 - **🤖 AI Briefing (feed this to your agent)**: [AI Briefing](docs/AI-BRIEFING.md) — single doc + copy-paste prompt that teaches any AI agent the whole project
-- **🤖 AI Tooling (Orca + Devin CLI)**: [AI Tooling Guide](docs/AI-TOOLING.md) — sign-up, install, and orchestration instructions for teammates and their AI agents.
-- **Team Onboarding & Developer Handbook**: [Team Onboarding Guide](docs/TEAM-ONBOARDING-GUIDE.md) (Comprehensive developer handbook, Git workflow, atomic commits, PR guidelines, and social protocols)
+- **🤖 AI Tooling (Orca + Devin CLI)**: [AI Tooling Guide](docs/AI-TOOLING.md) — sign-up, install, and orchestration instructions for AI coding agents.
 - **Root Contributing Guidelines**: [Contributing Guide](CONTRIBUTING.md) (Golden workflow, quality gates, and code standards)
 - **Evaluator Demonstration Runbook**: [Demo Runbook](docs/DEMO-RUNBOOK.md)
 - **Academic Defense LaTeX Data Pack**: [LaTeX Telemetry & Data Pack](docs/LATEX-DATA-PACK.md)
-- **Teammate Task Allocation Matrix (30 Tasks, 6 Roles)**: [Team Workload Delegation Matrix](docs/TEAM-ALLOCATION-TASKS.md)
-- **24-Ticket Volunteer Task Queue (8 Members)**: [Team Task Queue](docs/TEAM-TASK-QUEUE.md)
 - **Deployment & Operations**: [Getting Started Runbook](docs/GETTING-STARTED.md)
 - **Architectural Rationale (WHY)**: [Architecture Decision Records](docs/dev/specifications/architecture.md)
 - **Active System Contracts (WHAT IS)**:
@@ -114,11 +110,6 @@ For full setup instructions, offline tar deployment, and panel defense procedure
 
 ---
 
-## 5. Team Collaboration & Onboarding
+## 5. Development & Contribution
 
-Made by Phasmotaxis!
-
-For all 8 student team members joining development, testing, copywriting, or video production:
-- **Comprehensive Onboarding Handbook**: Follow [docs/TEAM-ONBOARDING-GUIDE.md](docs/TEAM-ONBOARDING-GUIDE.md) for step-by-step guidance on Git branching, atomic commits, quality gates, and merge conflict resolution.
-- **Contributing Guidelines**: Review [CONTRIBUTING.md](CONTRIBUTING.md) for code invariants and PR review expectations.
-- **Volunteer Task Queue**: Pick up bite-sized atomic tasks from [docs/TEAM-TASK-QUEUE.md](docs/TEAM-TASK-QUEUE.md) and claim them via the Messenger protocol.
+- **Contributing Guidelines**: Review [CONTRIBUTING.md](CONTRIBUTING.md) for code invariants, the golden Git workflow (feature branch, atomic conventional commits, PR — never commit to `main`), and quality gates.
