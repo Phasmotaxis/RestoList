@@ -3,7 +3,7 @@
 <head>
     <meta name="apple-mobile-web-app-title" content="Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
     <meta name="twitter:title" content="Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
-    <meta property="og:site_name" content="Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
     <meta property="og:title" content="Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
     <title>Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama.</title>
 
@@ -13,26 +13,29 @@
     <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
 
     <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
-    <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
-    <meta property="og:url" content="https://eims-cvsu.lyra-on.top" />
-    <link rel="canonical" href="https://eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/" />
+    <meta property="og:url" content="http://localhost:8080/" />
+    <link rel="canonical" href="http://localhost:8080/" />
 
-    <meta name="twitter:card" content="/assets/images/banner.png" />
-    <meta name="twitter:image" content="/assets/images/banner.png" />
-    <meta property="og:image" content="/assets/images/banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta name="twitter:title" content="Panlasang Pinoy — Lasang Pinoy. Sarap Pinoy. Sama-sama." />
+    <meta name="twitter:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="800" />
 
     <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
 
-    <meta property="twitter:card" content="summary_large_image" />
-
     <meta property="og:type" content="website" />
 
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Panlasang Pinoy","url":"http://localhost:8080/","logo":"http://localhost:8080/assets/images/icons/logo.png"}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Panlasang Pinoy","url":"http://localhost:8080/","potentialAction":{"@type":"SearchAction","target":"http://localhost:8080/discover?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+    
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="bfd7e26ba8a7b06236fba540c6e8c51d6edb090e477c1bba6c1ad9973b6a218e" />
+    <meta name="csrf-token" content="9d8fc8a2c4a8489eae101728fc56e1c44f623ca4acafa25023badb96468cbaad" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -59,10 +62,10 @@
                 <div class="theme-switcher-container">
                     <label for="theme-select" class="theme-switcher-label">Theme:</label>
                     <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                        <option value="default" selected>Tablely (Warm)</option>
-                        <option value="lyra">Lyra (Platform Neon)</option>
-                        <option value="hiraya">Hiraya Bistro (Filipiniana)</option>
+                        <option value="default" selected>Panlasang Pinoy (Warm Heritage)</option>
+                        <option value="hiraya">Manila Bistro (Light)</option>
                         <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                        <option value="lyra">Midnight Salo-Salo (Dark)</option>
                     </select>
                 </div>
                 <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
@@ -72,7 +75,7 @@
             <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
                                     <a href="/" class="nav-item">Home</a>
                     <a href="/discover" class="nav-item">Discover Restaurants</a>
-                    <a href="/health" class="nav-item">Health Telemetry</a>
+                    <button type="button" class="nav-item" data-booking-lookup-open>Find My Booking</button>
                     <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="/login" class="nav-item">Sign In &rarr;</a>
                             </nav>
@@ -190,7 +193,7 @@
                                             <article class="restaurant" data-restaurant-id="tenant-hiraya-001" data-availability-url="/discover/tenant-hiraya-001/availability">
                     <a class="foodcover" href="/discover/tenant-hiraya-001" aria-label="View Hiraya Bistro &amp; Farm-to-Table">
                         <img src="/assets/images/filipino-dining.jpg" alt="Hiraya Bistro &amp; Farm-to-Table cover" loading="lazy">
-                        <span class="pill">Cafe &amp; Kape</span>
+                        <span class="pill">Cafe &amp;amp; Kape</span>
                     </a>
                     <div class="restaurant-body">
                         <div class="row">
@@ -207,10 +210,30 @@
                         </div>
                     </div>
                 </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-dostres-004" data-availability-url="/discover/tenant-dostres-004/availability">
+                    <a class="foodcover" href="/discover/tenant-dostres-004" aria-label="View Dos Tres">
+                        <img src="/assets/images/adobo.jpg" alt="Dos Tres cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/discover/tenant-dostres-004" class="link-plain">Dos Tres</a></h3>
+                            <b>&#9733; 4.8</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; 5 verified reviews</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-dostres-004">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
                                             <article class="restaurant" data-restaurant-id="tenant-kape-006" data-availability-url="/discover/tenant-kape-006/availability">
                     <a class="foodcover" href="/discover/tenant-kape-006" aria-label="View Kape &amp; Pandesal">
                         <img src="/assets/images/pandesal.jpg" alt="Kape &amp; Pandesal cover" loading="lazy">
-                        <span class="pill">Cafe &amp; Kape</span>
+                        <span class="pill">Cafe &amp;amp; Kape</span>
                     </a>
                     <div class="restaurant-body">
                         <div class="row">
@@ -227,29 +250,9 @@
                         </div>
                     </div>
                 </article>
-                                            <article class="restaurant" data-restaurant-id="tenant-dostres-004" data-availability-url="/discover/tenant-dostres-004/availability">
-                    <a class="foodcover" href="/discover/tenant-dostres-004" aria-label="View Dos Tres">
-                        <img src="/assets/images/filipino-dining.jpg" alt="Dos Tres cover" loading="lazy">
-                        <span class="pill">Filipino</span>
-                    </a>
-                    <div class="restaurant-body">
-                        <div class="row">
-                            <h3><a href="/discover/tenant-dostres-004" class="link-plain">Dos Tres</a></h3>
-                            <b>&#9733; 4.8</b>
-                        </div>
-                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
-                        <div class="meta">
-                            <span>&#9679; 9 verified reviews</span>
-                        </div>
-                        <div class="row">
-                            <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-dostres-004">View &amp; book</a>
-                        </div>
-                    </div>
-                </article>
                                             <article class="restaurant" data-restaurant-id="tenant-kripy-005" data-availability-url="/discover/tenant-kripy-005/availability">
                     <a class="foodcover" href="/discover/tenant-kripy-005" aria-label="View KripyPapi">
-                        <img src="/assets/images/filipino-dining.jpg" alt="KripyPapi cover" loading="lazy">
+                        <img src="/assets/images/lechon.jpg" alt="KripyPapi cover" loading="lazy">
                         <span class="pill">Filipino</span>
                     </a>
                     <div class="restaurant-body">
@@ -349,34 +352,34 @@
         </div>
         <div class="ref-review-grid">
                                                 <article class="ref-review-card">
-                        <div class="ref-review-stars" aria-label="5 out of 5 stars">
-                            ★★★★★                        </div>
-                        <p class="ref-review-comment">&ldquo;w3-gc1 excellent sinigang, friendly service, will return!&rdquo;</p>
+                        <div class="ref-review-stars" aria-label="4 out of 5 stars">
+                            ★★★★☆                        </div>
+                        <p class="ref-review-comment">&ldquo;A perfectly adequate dining experience overall.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified</strong>
-                            <span>Dos Tres</span>
+                            <span>KOKOKS</span>
                         </div>
-                        <small>2026-12-10 22:17:56</small>
-                    </article>
-                                    <article class="ref-review-card">
-                        <div class="ref-review-stars" aria-label="5 out of 5 stars">
-                            ★★★★★                        </div>
-                        <p class="ref-review-comment">&ldquo;w3-gc1 excellent sinigang, friendly service, will return!&rdquo;</p>
-                        <div class="ref-review-meta">
-                            <strong>Verified</strong>
-                            <span>Dos Tres</span>
-                        </div>
-                        <small>2026-12-10 22:16:04</small>
+                        <small>2026-12-10 22:13:00</small>
                     </article>
                                     <article class="ref-review-card">
                         <div class="ref-review-stars" aria-label="4 out of 5 stars">
                             ★★★★☆                        </div>
-                        <p class="ref-review-comment">&ldquo;w3-gc1 curl probe review for redirect check&rdquo;</p>
+                        <p class="ref-review-comment">&ldquo;Great lechon and friendly service. Picky eaters in our group all approved.&rdquo;</p>
                         <div class="ref-review-meta">
-                            <strong>Verified</strong>
-                            <span>Dos Tres</span>
+                            <strong>Verified Diner</strong>
+                            <span>KripyPapi</span>
                         </div>
-                        <small>2026-12-10 22:14:16</small>
+                        <small>2026-12-09 06:52:29</small>
+                    </article>
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="4 out of 5 stars">
+                            ★★★★☆                        </div>
+                        <p class="ref-review-comment">&ldquo;Great Korean BBQ experience with a view of the farm. A bit pricey but worth it.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>Samgyup sa Farm Fresca Indang</span>
+                        </div>
+                        <small>2026-12-09 06:52:29</small>
                     </article>
                                     </div>
     </section>

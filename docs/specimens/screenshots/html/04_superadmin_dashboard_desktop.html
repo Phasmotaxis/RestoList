@@ -3,7 +3,7 @@
 <head>
     <meta name="apple-mobile-web-app-title" content="SuperAdmin Console - EIMS" />
     <meta name="twitter:title" content="SuperAdmin Console - EIMS" />
-    <meta property="og:site_name" content="SuperAdmin Console - EIMS" />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
     <meta property="og:title" content="SuperAdmin Console - EIMS" />
     <title>SuperAdmin Console - EIMS</title>
 
@@ -13,26 +13,27 @@
     <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
 
     <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
-    <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
-    <meta property="og:url" content="https://eims-cvsu.lyra-on.top" />
-    <link rel="canonical" href="https://eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/superadmin/dashboard" />
+    <meta property="og:url" content="http://localhost:8080/superadmin/dashboard" />
+    <link rel="canonical" href="http://localhost:8080/superadmin/dashboard" />
 
-    <meta name="twitter:card" content="/assets/images/banner.png" />
-    <meta name="twitter:image" content="/assets/images/banner.png" />
-    <meta property="og:image" content="/assets/images/banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta name="twitter:title" content="SuperAdmin Console - EIMS" />
+    <meta name="twitter:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="800" />
 
     <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
 
-    <meta property="twitter:card" content="summary_large_image" />
-
     <meta property="og:type" content="website" />
 
+    
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="0ce43e7dadce3bc08e458c734789878e5f4c1c530d98c5176dfd0e0b3f58db6a" />
+    <meta name="csrf-token" content="535859a9a293b08c8440d2b9f797aad1894062e15f55ad0dc6569761a3f83fc2" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -61,7 +62,7 @@
                     <span class="side-user-role">Super Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="0ce43e7dadce3bc08e458c734789878e5f4c1c530d98c5176dfd0e0b3f58db6a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="535859a9a293b08c8440d2b9f797aad1894062e15f55ad0dc6569761a3f83fc2">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -94,12 +95,12 @@
     </div>
     <div class="stat">
         <span class="stat-label">Total Users</span>
-        <span class="stat-number">15078</span>
+        <span class="stat-number">15080</span>
         <span class="stat-desc">Global user accounts across tenants</span>
     </div>
     <div class="stat">
         <span class="stat-label">Audit Records</span>
-        <span class="stat-number stat-value-muted">26024</span>
+        <span class="stat-number stat-value-muted">26052</span>
         <span class="stat-desc">Total captured system actions</span>
     </div>
 </div>
@@ -114,7 +115,7 @@
         <li><a href="/superadmin/users" class="specimen-link-primary">All Users Directory &rarr;</a></li>
         <li><a href="/superadmin/audit-logs" class="specimen-link-primary">Global Security Logs &rarr;</a></li>
         <li><a href="/discover" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
-        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="0ce43e7dadce3bc08e458c734789878e5f4c1c530d98c5176dfd0e0b3f58db6a"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
+        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="535859a9a293b08c8440d2b9f797aad1894062e15f55ad0dc6569761a3f83fc2"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
     </ul>
 </section>
             </main>
