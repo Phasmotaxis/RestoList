@@ -734,10 +734,11 @@ def main():
                 except Exception:
                     pass
                 time.sleep(0.6)
-                # The endpoint returns raw JSON for a plain form POST (documented finding).
+                # Browser form POSTs redirect back to the restaurant page; API callers get JSON.
                 landed_json = '"approved"' in page.content() or '"moderation_status"' in page.content()
-                record("journey review — submit accepted (201 JSON)",
-                       "PASS" if landed_json or "pending" in page.content().lower() else "FAIL",
+                landed_back = "/discover/" in page.url or "/restaurants/" in page.url
+                record("journey review — submit accepted (redirect/JSON)",
+                       "PASS" if (landed_json or landed_back or "pending" in page.content().lower()) else "FAIL",
                        "moderation accepted", f"landed_json={landed_json} url={page.url}",
                        "MINOR")
                 if landed_json:

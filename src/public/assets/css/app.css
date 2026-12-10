@@ -1225,7 +1225,7 @@ button.nav-item {
     display: flex;
     flex-direction: column;
     gap: 3px;
-    color: var(--forest-ink);
+    color: var(--review-ink, #46564a);
     font-size: 0.72rem;
 }
 
@@ -1237,7 +1237,7 @@ button.nav-item {
 
 .ref-review-empty h3 {
     margin: 14px 0 7px;
-    color: var(--forest-ink);
+    color: var(--review-ink, #46564a);
     font: 500 1.3rem var(--font-serif);
 }
 
@@ -1246,6 +1246,11 @@ button.nav-item {
     color: var(--muted, #5f6a63);
     font-size: 0.75rem;
     line-height: 1.8;
+}
+
+#reviews h4,
+#reviews .review-form label {
+    color: var(--ink, #18251f);
 }
 
 /* Digital menu list */
