@@ -42,7 +42,7 @@ class ConciergeController
         $pdo = Database::getConnection();
 
         // Target restaurants
-        $restQuery = 'SELECT id, name, subdomain FROM tenants WHERE is_active = 1';
+        $restQuery = 'SELECT id, name, subdomain FROM tenants WHERE is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)';
         $params = [];
         if ($orgId !== '') {
             $restQuery .= ' AND (id = :id OR subdomain = :id)';
@@ -71,7 +71,7 @@ class ConciergeController
             }
 
             // 2. Average rating
-            $revStmt = $pdo->prepare('SELECT AVG(rating) as avg_rating FROM reviews WHERE org_id = :org_id AND (approved = 1 OR approved IS NULL)');
+            $revStmt = $pdo->prepare('SELECT AVG(rating) as avg_rating FROM reviews WHERE org_id = :org_id AND approved = 1');
             $revStmt->execute([':org_id' => $rId]);
             $avgRating = round((float) ($revStmt->fetch()['avg_rating'] ?? 0.0), 1);
 

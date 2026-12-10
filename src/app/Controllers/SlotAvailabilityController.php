@@ -48,7 +48,7 @@ class SlotAvailabilityController
         $pdo = Database::getConnection();
 
         // Verify restaurant exists
-        $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1');
+        $restStmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
         $restStmt->execute([':id' => $orgId]);
         $restaurant = $restStmt->fetch();
         if (!$restaurant) {
@@ -77,20 +77,27 @@ class SlotAvailabilityController
         // Combinable tables
         $combinableTables = array_values(array_filter($allTables, fn($t) => (int) ($t['is_combinable'] ?? 0) === 1));
 
-        // Generate 15-minute slot times from 11:00 to 22:00
-        $slots = [];
-        $startTime = new \DateTime("{$date} 11:00:00", new \DateTimeZone('UTC'));
-        $endTime = new \DateTime("{$date} 22:00:00", new \DateTimeZone('UTC'));
+        // Generate 15-minute slots across the restaurant's posted hours in
+        // Philippine time (PHT, Asia/Manila): 11:00-22:00 PHT. Slot instants
+        // are stored/compared in UTC; `time` stays the UTC HH:MM used by the
+        // booking form's start_at_utc contract, while `label`/`time_pht`
+        // carry the diner-facing PHT display values.
+        $phtTz = new \DateTimeZone('Asia/Manila');
+        $utcTz = new \DateTimeZone('UTC');
+        $windowStartPht = new \DateTime("{$date} 11:00:00", $phtTz);
+        $windowEndPht = new \DateTime("{$date} 22:00:00", $phtTz);
         $interval = new \DateInterval('PT15M');
 
-        // Preload all booked slots for the target date to avoid N+1 queries
-        $dayStart = "{$date} 00:00:00";
-        $dayEnd = "{$date} 23:59:59";
+        // Preload all booked slots covering the requested PHT day. The PHT day
+        // spans parts of two UTC dates, so bound the query by the converted
+        // UTC window instead of the raw date string.
+        $rangeStart = (new \DateTime("{$date} 00:00:00", $phtTz))->setTimezone($utcTz)->format('Y-m-d H:i:s');
+        $rangeEnd = (new \DateTime("{$date} 23:59:59", $phtTz))->setTimezone($utcTz)->format('Y-m-d H:i:s');
         $slotQuery = $pdo->prepare('SELECT table_id, slot_start_utc FROM reservation_slots WHERE org_id = :org_id AND slot_start_utc BETWEEN :start AND :end');
         $slotQuery->execute([
             ':org_id' => $orgId,
-            ':start' => $dayStart,
-            ':end' => $dayEnd,
+            ':start' => $rangeStart,
+            ':end' => $rangeEnd,
         ]);
 
         $occupiedMap = [];
@@ -98,10 +105,14 @@ class SlotAvailabilityController
             $occupiedMap[$row['slot_start_utc']][$row['table_id']] = true;
         }
 
-        $current = clone $startTime;
-        while ($current <= $endTime) {
-            $slotStartUtc = $current->format('Y-m-d H:i:s');
-            $timeDisplay = $current->format('H:i');
+        $slots = [];
+        $current = clone $windowStartPht;
+        while ($current <= $windowEndPht) {
+            $utcInstant = (clone $current)->setTimezone($utcTz);
+            $slotStartUtc = $utcInstant->format('Y-m-d H:i:s');
+            $timeDisplay = $utcInstant->format('H:i');
+            $timePht = $current->format('H:i');
+            $labelPht = $current->format('g:i A');
 
             $occupiedForThisSlot = $occupiedMap[$slotStartUtc] ?? [];
 
@@ -143,7 +154,10 @@ class SlotAvailabilityController
 
             $slots[] = [
                 'time' => $timeDisplay,
+                'time_pht' => $timePht,
+                'label' => $labelPht,
                 'slot_start_utc' => $slotStartUtc,
+                'start_at_utc' => $utcInstant->format('Y-m-d\\TH:i'),
                 'available' => $isAvailable,
                 'tables_available' => $totalAvailableUnits,
                 'status' => $statusColor,

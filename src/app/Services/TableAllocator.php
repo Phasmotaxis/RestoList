@@ -45,7 +45,8 @@ class TableAllocator
         string $endAt,
         int $partySize,
         ?string $customerId = null,
-        ?string $notes = null
+        ?string $notes = null,
+        ?string $customerEmail = null
     ): string {
         if (empty($tableIds)) {
             throw new Exception('At least one table must be specified');
@@ -117,12 +118,13 @@ class TableAllocator
             // Create reservation master record with explicit bound UTC timestamps.
             $nowUtc = gmdate('Y-m-d H:i:s');
             $resStmt = $pdo->prepare(
-                'INSERT INTO reservations (id, org_id, customer_id, party_size, start_at, end_at, status, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                'INSERT INTO reservations (id, org_id, customer_id, customer_email, party_size, start_at, end_at, status, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $resStmt->execute([
                 $reservationId,
                 $orgId,
                 $customerId,
+                $customerEmail !== null ? strtolower(trim($customerEmail)) : null,
                 $partySize,
                 $startAt,
                 $endAt,

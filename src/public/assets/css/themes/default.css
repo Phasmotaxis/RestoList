@@ -88,5 +88,15 @@
         --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
         --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
         --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
+
+        /* Menu / review / form ink tokens for dark surfaces */
+        --field-ivory: #1e2f24;
+        --menu-ink: #eef3ea;
+        --menu-muted: #a9b8ab;
+        --menu-price: #d7e7b6;
+        --menu-accent: #8ad3ab;
+        --menu-number: #8fa395;
+        --review-stars: #e8c37a;
+        --review-ink: #d5dfd2;
     }
 }

@@ -172,6 +172,7 @@ class Database
             name VARCHAR(255) NOT NULL,
             subdomain VARCHAR(64) NOT NULL UNIQUE,
             is_active BOOLEAN NOT NULL DEFAULT 1,
+            is_listed BOOLEAN NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );');

@@ -9,6 +9,7 @@ use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
+use App\Services\CustomerAccessService;
 use App\Services\FeatureFlagService;
 use App\Services\LoyaltyLedgerService;
 
@@ -48,9 +49,9 @@ class LoyaltyPortalController
         }
 
         if ($email === '') {
-            $currentUser = Session::get('user');
-            if ($currentUser && !empty($currentUser['id'])) {
-                return (string) $currentUser['id'];
+            $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+            if ($sessionCustomerId !== null) {
+                return $sessionCustomerId;
             }
             return '';
         }
@@ -111,6 +112,23 @@ class LoyaltyPortalController
         $customerId = trim((string) ($request->getParam('customer_id') ?? ''));
 
         $pdo = Database::getConnection();
+
+        // Authorization guard: loyalty ledgers are private. Callers must be an
+        // org member session or hold a booking token bound to this email.
+        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+        $bookingToken = trim((string) ($request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
+        if ($sessionCustomerId === null && !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
+            $response->json([
+                'error' => 'Authentication required',
+                'message' => 'Sign in or provide a valid booking token to view loyalty points.',
+            ], 401);
+            return;
+        }
+        // Authenticated members can only ever see their own ledger.
+        if ($sessionCustomerId !== null) {
+            $customerId = $sessionCustomerId;
+        }
+
         $customerId = $this->resolveCustomerId($pdo, $orgId, $customerId, $email, false);
 
         if ($customerId === '') {
@@ -121,6 +139,17 @@ class LoyaltyPortalController
                 'ledger' => [],
             ], 200);
             return;
+        }
+
+        // Token-authorized guests may only touch the account bound to their email.
+        if ($sessionCustomerId === null) {
+            $mailStmt = $pdo->prepare('SELECT email FROM users WHERE id = :id AND tenant_id = :org_id');
+            $mailStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            $mailRow = $mailStmt->fetch();
+            if (!$mailRow || !hash_equals(strtolower((string) $mailRow['email']), strtolower($email))) {
+                $response->json(['error' => 'Forbidden', 'message' => 'Booking token does not match this customer account.'], 403);
+                return;
+            }
         }
 
         // Calculate running balance and fetch recent ledger history via LoyaltyLedgerService
@@ -176,6 +205,24 @@ class LoyaltyPortalController
         }
 
         $pdo = Database::getConnection();
+
+        // Authorization guard: point redemption spends customer value, so
+        // callers must be an org member session or hold a booking token bound
+        // to this email.
+        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+        $bookingToken = trim((string) ($request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
+        if ($sessionCustomerId === null && !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
+            $response->json([
+                'error' => 'Authentication required',
+                'message' => 'Sign in or provide a valid booking token to redeem loyalty points.',
+            ], 401);
+            return;
+        }
+        // Authenticated members can only ever act on their own ledger.
+        if ($sessionCustomerId !== null) {
+            $customerId = $sessionCustomerId;
+        }
+
         $customerId = $this->resolveCustomerId($pdo, $orgId, $customerId, $email);
 
         if ($customerId === '') {
@@ -185,6 +232,17 @@ class LoyaltyPortalController
         if (!empty($errors)) {
             $response->json(['error' => 'Validation failed', 'fields' => $errors], 422);
             return;
+        }
+
+        // Token-authorized guests may only touch the account bound to their email.
+        if ($sessionCustomerId === null) {
+            $mailStmt = $pdo->prepare('SELECT email FROM users WHERE id = :id AND tenant_id = :org_id');
+            $mailStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            $mailRow = $mailStmt->fetch();
+            if (!$mailRow || !hash_equals(strtolower((string) $mailRow['email']), strtolower($email))) {
+                $response->json(['error' => 'Forbidden', 'message' => 'Booking token does not match this customer account.'], 403);
+                return;
+            }
         }
 
         // Check sufficient point balance via LoyaltyLedgerService
@@ -272,11 +330,40 @@ class LoyaltyPortalController
         }
 
         $pdo = Database::getConnection();
+
+        // Authorization guard: point awards credit customer value, so callers
+        // must be an org member session or hold a booking token bound to this
+        // email.
+        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
+        $bookingToken = trim((string) ($request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
+        if ($sessionCustomerId === null && !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
+            $response->json([
+                'error' => 'Authentication required',
+                'message' => 'Sign in or provide a valid booking token to award loyalty points.',
+            ], 401);
+            return;
+        }
+        // Authenticated members can only ever act on their own ledger.
+        if ($sessionCustomerId !== null) {
+            $customerId = $sessionCustomerId;
+        }
+
         $customerId = $this->resolveCustomerId($pdo, $orgId, $customerId, $email);
 
         if ($customerId === '') {
             $response->json(['error' => 'Customer identification is required'], 400);
             return;
+        }
+
+        // Token-authorized guests may only touch the account bound to their email.
+        if ($sessionCustomerId === null) {
+            $mailStmt = $pdo->prepare('SELECT email FROM users WHERE id = :id AND tenant_id = :org_id');
+            $mailStmt->execute([':id' => $customerId, ':org_id' => $orgId]);
+            $mailRow = $mailStmt->fetch();
+            if (!$mailRow || !hash_equals(strtolower((string) $mailRow['email']), strtolower($email))) {
+                $response->json(['error' => 'Forbidden', 'message' => 'Booking token does not match this customer account.'], 403);
+                return;
+            }
         }
 
         $ledgerId = LoyaltyLedgerService::earnPoints($orgId, $customerId, $points, $reason);

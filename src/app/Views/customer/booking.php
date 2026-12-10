@@ -15,7 +15,7 @@ require_once __DIR__ . '/../layouts/header.php';
         <div>
             <div class="ref-kicker dark">Reserve</div>
             <h2><?= $bookingRestaurantName !== '' ? htmlspecialchars($bookingRestaurantName, ENT_QUOTES, 'UTF-8') : 'Reserve a Table' ?></h2>
-            <p>Real-time table reservation with instant atomic confirmation. Times are snapped to 15-minute intervals (UTC).</p>
+            <p>Real-time table reservation with instant atomic confirmation. Times are shown in Philippine time (PHT) and snapped to 15-minute intervals.</p>
         </div>
     </div>
 

@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     start_at DATETIME NOT NULL,
     end_at DATETIME NOT NULL,
     status VARCHAR(32) NOT NULL DEFAULT 'pending',
+    customer_email VARCHAR(255) NULL,
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

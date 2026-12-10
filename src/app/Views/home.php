@@ -24,11 +24,11 @@ try {
 
     $featStmt = $pdo->query(
         "SELECT t.id, t.name, t.subdomain,
-                (SELECT COUNT(*) FROM reviews r WHERE r.org_id = t.id AND (r.approved = 1 OR r.approved IS NULL)) AS review_count,
-                (SELECT AVG(rating) FROM reviews r WHERE r.org_id = t.id AND (r.approved = 1 OR r.approved IS NULL)) AS avg_rating
+                (SELECT COUNT(*) FROM reviews r WHERE r.org_id = t.id AND r.approved = 1) AS review_count,
+                (SELECT AVG(rating) FROM reviews r WHERE r.org_id = t.id AND r.approved = 1) AS avg_rating
          FROM tenants t
-         WHERE t.is_active = 1
-         ORDER BY COALESCE((SELECT AVG(rating) FROM reviews r WHERE r.org_id = t.id AND (r.approved = 1 OR r.approved IS NULL)), 0) DESC, t.name ASC
+         WHERE t.is_active = 1 AND (t.is_listed = 1 OR t.is_listed IS NULL)
+         ORDER BY COALESCE((SELECT AVG(rating) FROM reviews r WHERE r.org_id = t.id AND r.approved = 1), 0) DESC, t.name ASC
          LIMIT 6"
     );
     $featuredRestaurants = $featStmt ? $featStmt->fetchAll() : [];
@@ -38,14 +38,14 @@ try {
          FROM reviews r
          INNER JOIN tenants t ON r.org_id = t.id
          LEFT JOIN users u ON r.customer_id = u.id
-         WHERE (r.approved = 1 OR r.approved IS NULL)
+         WHERE r.approved = 1
          ORDER BY r.created_at DESC
          LIMIT 3"
     );
     $previewReviews = $revStmt ? $revStmt->fetchAll() : [];
 
     $aggStmt = $pdo->query(
-        "SELECT COUNT(*) AS cnt, AVG(rating) AS avg_rating FROM reviews WHERE (approved = 1 OR approved IS NULL)"
+        "SELECT COUNT(*) AS cnt, AVG(rating) AS avg_rating FROM reviews WHERE approved = 1"
     );
     $agg = $aggStmt ? $aggStmt->fetch() : null;
     if ($agg) {
@@ -188,7 +188,7 @@ require_once __DIR__ . '/layouts/header.php';
                 <article class="restaurant" data-restaurant-id="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>" data-availability-url="<?= htmlspecialchars(Request::url('/discover/' . urlencode($rid) . '/availability'), ENT_QUOTES, 'UTF-8') ?>">
                     <a class="foodcover" href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>" aria-label="View <?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?>">
                         <img src="<?= htmlspecialchars($cover, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?> cover" loading="lazy">
-                        <span class="pill"><?= $cuisine ?></span>
+                        <span class="pill"><?= htmlspecialchars($cuisine, ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
                     <div class="restaurant-body">
                         <div class="row">
@@ -197,7 +197,7 @@ require_once __DIR__ . '/layouts/header.php';
                         </div>
                         <div class="muted small">Indang Cavite &middot; <?= eims_price_tier($restaurant) ?></div>
                         <div class="meta">
-                            <span>&#9679; <?= $reviewCount > 0 ? $reviewCount . ' verified review' . ($reviewCount === 1 ? '' : 's') : 'New to Panlasang Pinoy' ?></span>
+                            <span>&#9679; <?= $reviewCount > 0 ? (int) $reviewCount . ' verified review' . ($reviewCount === 1 ? '' : 's') : 'New to Panlasang Pinoy' ?></span>
                         </div>
                         <div class="row">
                             <span class="small muted avail-count">Checking live availability&hellip;</span>

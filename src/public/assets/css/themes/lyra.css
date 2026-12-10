@@ -66,4 +66,13 @@
     --line: #3a3f63;
     --green-soft: #2a2440;
     --sage-display: #b9a8d9;
+
+    /* B2C content ink (menu list, review cards) on dark surfaces */
+    --menu-ink: #ffffff;
+    --menu-muted: #e6d9f5;
+    --menu-price: #d9c8f0;
+    --menu-accent: #b9a8d9;
+    --menu-number: #9a8fc4;
+    --review-stars: #e8c37a;
+    --review-ink: #e8e6f2;
 }

@@ -28,6 +28,8 @@ if (!function_exists('eims_restaurant_cover')) {
             ]))
         );
 
+        // Order matters: specific cuisine keywords must precede generic ones
+        // (e.g. 'samgyup sa farm' must hit samgyup before 'farm').
         $map = [
             'kokok' => '/assets/images/kokok.webp',
             'inasal' => '/assets/images/inasal.jpg',
@@ -36,11 +38,19 @@ if (!function_exists('eims_restaurant_cover')) {
             'sisig' => '/assets/images/sisig.jpg',
             'pandesal' => '/assets/images/pandesal.jpg',
             'kape' => '/assets/images/pandesal.jpg',
-            'wing' => '/assets/images/wings.jpg',
             'samgyup' => '/assets/images/samgyup.jpg',
             'samg' => '/assets/images/samgyup.jpg',
             'bulgogi' => '/assets/images/samgyup.jpg',
             'halo' => '/assets/images/halo-halo.svg',
+            'wing' => '/assets/images/wings.jpg',
+            'grill' => '/assets/images/inasal.jpg',
+            'smokehouse' => '/assets/images/inasal.jpg',
+            'carinderia' => '/assets/images/adobo.jpg',
+            'dos tres' => '/assets/images/adobo.jpg',
+            'kripy' => '/assets/images/lechon.jpg',
+            'papi' => '/assets/images/lechon.jpg',
+            'bistro' => '/assets/images/filipino-dining.jpg',
+            'farm' => '/assets/images/adobo.jpg',
         ];
 
         foreach ($map as $needle => $path) {
@@ -70,6 +80,39 @@ if (!function_exists('eims_price_tier')) {
             return str_contains($name, 'wings') ? '₱' : '₱₱₱';
         }
         return '₱₱';
+    }
+}
+
+if (!function_exists('eims_tz_pht')) {
+    /**
+     * Shared Asia/Manila timezone for diner-facing time display (PHT = UTC+8).
+     */
+    function eims_tz_pht(): \DateTimeZone
+    {
+        return new \DateTimeZone('Asia/Manila');
+    }
+}
+
+if (!function_exists('eims_format_pht_utc')) {
+    /**
+     * Format a stored UTC timestamp for diners in Philippine time.
+     * Accepts 'Y-m-d H:i:s' or 'Y-m-d\TH:i[:s]' input; returns e.g.
+     * "Dec 10, 2026 · 7:00 PM PHT". Returns the raw input on parse failure.
+     */
+    function eims_format_pht_utc(?string $utcDateTime): string
+    {
+        $raw = trim((string) $utcDateTime);
+        if ($raw === '') {
+            return '';
+        }
+        try {
+            $normalized = str_replace('T', ' ', $raw);
+            $dt = new \DateTime($normalized, new \DateTimeZone('UTC'));
+            $pht = $dt->setTimezone(eims_tz_pht());
+            return $pht->format('M j, Y') . ' · ' . $pht->format('g:i A') . ' PHT';
+        } catch (\Throwable $e) {
+            return $raw;
+        }
     }
 }
 

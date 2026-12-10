@@ -52,3 +52,15 @@
     --hero-gradient: linear-gradient(110deg, #3a2418, #6d4a2e);
     --hero-text-muted: #ead9c4;
 }
+
+/* B2C content ink (menu list, review cards) — warm heritage tones on ivory */
+[data-theme="hiraya"] {
+    --field-ivory: #f4eee2;
+    --menu-ink: #3a2a1e;
+    --menu-muted: #6d5a48;
+    --menu-price: #4a3524;
+    --menu-accent: #7a5a2e;
+    --menu-number: #8a7458;
+    --review-stars: #8a5a17;
+    --review-ink: #4a3a2c;
+}
