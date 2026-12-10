@@ -26,12 +26,11 @@ $pricePhp = static function (int $centavos): string {
 };
 ?>
 <div class="reference-page">
-<h1 class="visually-hidden"><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></h1>
 <section class="ref-discover">
     <div class="ref-section-head">
         <div>
             <div class="ref-kicker dark"><?= htmlspecialchars((string) ($restaurantData['cuisine'] ?? 'Filipino'), ENT_QUOTES, 'UTF-8') ?> &middot; <?= htmlspecialchars((string) ($restaurantData['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?></div>
-            <h2><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></h2>
+            <h1><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></h1>
             <p>
                 &#9733; <?= htmlspecialchars(number_format((float) ($restaurantData['average_rating'] ?? 0.0), 1), ENT_QUOTES, 'UTF-8') ?>
                 (<?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews)

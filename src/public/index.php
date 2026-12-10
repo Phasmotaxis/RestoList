@@ -59,6 +59,8 @@ use App\Controllers\DepositPortalController;
 use App\Controllers\LoyaltyPortalController;
 use App\Controllers\ConciergeController;
 use App\Controllers\CustomerController;
+use App\Controllers\EmailVerificationController;
+use App\Controllers\SeoController;
 use App\Middleware\CsrfMiddleware;
 
 // Initialize Live Panel Sabotage Defense Kernel (global error/exception handler).
@@ -85,6 +87,19 @@ $router->post('/login', [AuthController::class, 'login']);
 
 // 3. Authentication: Logout (Authenticated)
 $router->post('/logout', [AuthController::class, 'logout']);
+
+// 3a. Email Verification & Staff Invite Acceptance (Public)
+$router->get('/verify-email', [EmailVerificationController::class, 'verify']);
+$router->post('/verify-email/resend', [EmailVerificationController::class, 'resend']);
+$router->get('/invite/:token', function (Request $req, Response $res, array $params): void {
+    // Staff invite emails link here; the token consumer lives behind /verify-email.
+    $token = preg_replace('/[^a-f0-9]/', '', (string) ($params['token'] ?? ''));
+    $res->redirect('/verify-email?token=' . $token);
+});
+
+// 3b. Tenant Settings: mail transport diagnostics (Admin+)
+$router->get('/admin/settings', [AdminController::class, 'settings']);
+$router->post('/admin/settings/test-email', [AdminController::class, 'testEmail']);
 
 // 4-7. SuperAdmin Cross-Tenant Subsystem (ROLE_SUPERADMIN only)
 $router->get('/superadmin/dashboard', [SuperAdminController::class, 'dashboard']);
@@ -238,6 +253,10 @@ $router->get('/customer/dashboard', [CustomerController::class, 'dashboard']);
 $router->get('/discover', [DiscoveryController::class, 'index']);
 $router->get('/discover/search', [DiscoveryController::class, 'search']);
 $router->get('/discover/:id', [DiscoveryController::class, 'show']);
+
+// Public SEO directory: semantic slug routes alongside /discover (same views).
+$router->get('/restaurants', [DiscoveryController::class, 'directory']);
+$router->get('/restaurants/:slug', [DiscoveryController::class, 'showBySlug']);
 $router->get('/discover/:id/availability', [SlotAvailabilityController::class, 'getSlots']);
 $router->get('/discover/:id/menu', [MenuSyncController::class, 'getMenu']);
 $router->get('/discover/:id/reviews', [ReviewSubmissionController::class, 'index']);
@@ -268,6 +287,10 @@ $router->post('/loyalty/redeem', [LoyaltyPortalController::class, 'redeem']);
 $router->post('/loyalty/earn', [LoyaltyPortalController::class, 'earn']);
 
 $router->get('/concierge/recommendations', [ConciergeController::class, 'getRecommendations']);
+
+// 11b. SEO surfaces: dynamic sitemap.xml and robots.txt (public).
+$router->get('/sitemap.xml', [SeoController::class, 'sitemap']);
+$router->get('/robots.txt', [SeoController::class, 'robots']);
 
 // 12. Healthcheck Telemetry Probe (Public JSON endpoint for orchestration).
 $router->get('/health', function (Request $req, Response $res): void {
