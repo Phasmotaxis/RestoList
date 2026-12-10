@@ -139,6 +139,12 @@ class ReviewModerationController
 
         Audit::record($orgId, 'APPROVE_REVIEW', 'reviews', $reviewId, 'Review approved by manager');
 
+        if (!$this->isJsonRequest()) {
+            Session::set('review_flash_notice', 'Review approved and published.');
+            $response->redirect('/admin/restaurants/' . rawurlencode($orgId) . '/reviews');
+            return;
+        }
+
         $response->json([
             'id' => $reviewId,
             'status' => 'approved'
@@ -172,6 +178,12 @@ class ReviewModerationController
         );
 
         Audit::record($orgId, 'REJECT_REVIEW', 'reviews', $reviewId, 'Review rejected and purged');
+
+        if (!$this->isJsonRequest()) {
+            Session::set('review_flash_notice', 'Review rejected and removed.');
+            $response->redirect('/admin/restaurants/' . rawurlencode($orgId) . '/reviews');
+            return;
+        }
 
         $response->json([
             'id' => $reviewId,
@@ -214,6 +226,12 @@ class ReviewModerationController
         );
 
         Audit::record($orgId, 'REPLY_REVIEW', 'reviews', $reviewId, json_encode(['response_length' => strlen($reply)]));
+
+        if (!$this->isJsonRequest()) {
+            Session::set('review_flash_notice', 'Management response published.');
+            $response->redirect('/admin/restaurants/' . rawurlencode($orgId) . '/reviews');
+            return;
+        }
 
         $response->json([
             'id' => $reviewId,

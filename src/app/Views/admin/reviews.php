@@ -7,6 +7,8 @@ $title = $title ?? 'Review Moderation - Admin';
 require_once __DIR__ . '/../layouts/erp-header.php';
 $reviews = $reviews ?? [];
 $orgId = $orgId ?? (string) Session::get('tenant_id');
+$reviewFlash = Session::get('review_flash_notice');
+Session::remove('review_flash_notice');
 ?>
 <div class="erp-page-head">
     <div>
@@ -18,6 +20,9 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
 
 <section class="panel">
     <h3>Feedback Queue</h3>
+    <?php if ($reviewFlash): ?>
+        <p class="pill-badge status-pill--success"><?= htmlspecialchars((string) $reviewFlash, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
     <div class="tablewrap">
         <table class="erp-table">
             <thead>
@@ -43,6 +48,11 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
                             <td>⭐ <?= (int)$rev['rating'] ?>/5</td>
                             <td>
                                 <?= htmlspecialchars((string)($rev['comment'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                                <?php if ((int) ($rev['approved'] ?? 0) === 1): ?>
+                                    <span class="pill-badge status-pill--success">Published</span>
+                                <?php else: ?>
+                                    <span class="pill-badge status-pill--warning">Pending</span>
+                                <?php endif; ?>
                                 <?php if (!empty($rev['is_spam_suspect'])): ?>
                                     <span class="pill-badge status-pill--error">Suspect</span>
                                 <?php endif; ?>
@@ -59,6 +69,12 @@ $orgId = $orgId ?? (string) Session::get('tenant_id');
                                 <?php endif; ?>
                             </td>
                             <td>
+                                <?php if ((int) ($rev['approved'] ?? 0) !== 1): ?>
+                                <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8')?>/reviews/<?= htmlspecialchars((string)$rev['id'], ENT_QUOTES, 'UTF-8') ?>/approve" class="inline-form">
+                                    <?= Session::csrfField() ?>
+                                    <button type="submit" class="btn-sm">Approve</button>
+                                </form>
+                                <?php endif; ?>
                                 <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8')?>/reviews/<?= htmlspecialchars((string)$rev['id'], ENT_QUOTES, 'UTF-8') ?>/reject" class="inline-form" data-confirm="Purge this review?">
                                     <?= Session::csrfField() ?>
                                     <button type="submit" class="btn-danger-sm" >Reject</button>

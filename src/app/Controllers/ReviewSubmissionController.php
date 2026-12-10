@@ -231,6 +231,11 @@ class ReviewSubmissionController
             "Review {$reviewId} submitted with rating {$rating}/5 (approved: {$approvedStatus})" . ($isSpam ? " - Auto-moderated: {$spamReason}" : '')
         );
 
+        if (!$this->isJsonRequest()) {
+            $response->redirect('/discover/' . rawurlencode($orgId) . '#reviews');
+            return;
+        }
+
         $response->json([
             'id' => $reviewId,
             'org_id' => $orgId,
