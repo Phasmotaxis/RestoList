@@ -166,14 +166,20 @@ screenshot:
         echo "[ERROR] Python 3 is required for specimen capture."; \
         exit 1; \
     fi
-    @if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1 && ! command -v chromium-browser >/dev/null 2>&1; then \
-        echo "[WARN] No system Chromium/Chrome binary found in PATH."; \
-        echo "  Playwright browser install: uv run playwright install chromium"; \
-        echo "  Or install via package manager:"; \
-        echo "    Fedora: sudo dnf install chromium"; \
-        echo "    Ubuntu: sudo apt install chromium-browser"; \
+    @if [ -x /tmp/eims-pw-venv/bin/python ]; then \
+        echo "[INFO] Capturing styled live-HTTP specimens via Playwright venv (/tmp/eims-pw-venv)..."; \
+        /tmp/eims-pw-venv/bin/python dev/scripts/py/screenshot_routes.py; \
+    elif python3 -c "import playwright" >/dev/null 2>&1; then \
+        echo "[NOTICE] /tmp/eims-pw-venv missing; running via system python3 playwright..."; \
+        python3 dev/scripts/py/screenshot_routes.py; \
+    elif ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q app >/dev/null 2>&1 && docker compose exec -T app python3 -c "import playwright" >/dev/null 2>&1; then \
+        echo "[NOTICE] Running specimen capture inside Docker app container..."; \
+        docker compose exec -T app python3 /var/www/dev/scripts/py/screenshot_routes.py; \
+    else \
+        echo "[ERROR] Cannot capture styled specimens: no Playwright runtime found."; \
+        echo "Actionable fix: provision /tmp/eims-pw-venv (playwright + chromium)."; \
+        exit 1; \
     fi
-    python3 dev/scripts/py/screenshot_routes.py
 
 # Compile academic defense LaTeX monograph via XeLaTeX with toolchain pre-flight
 paper:

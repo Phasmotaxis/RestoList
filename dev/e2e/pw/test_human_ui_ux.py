@@ -154,21 +154,178 @@ JS_BOOKING_GEOMETRY = """() => {
     return {count: rects.length, overlaps, submitBox, narrow, iw: window.innerWidth, ih: window.innerHeight};
 }"""
 
-JS_SLOT_PICKER = """() => {
-    const p = document.querySelector('[data-slot-picker]');
-    if (!p) return {error: 'no slot picker'};
-    const cs = getComputedStyle(p);
-    const r = p.getBoundingClientRect();
+JS_TIME_PICKER = """() => {
+    const hour = document.getElementById('bookingHour');
+    const minute = document.getElementById('bookingMinute');
+    const modal = document.querySelector('[data-time-picker-modal]');
+    const openBtn = document.querySelector('[data-time-picker-open]');
+    const pill = document.querySelector('[data-availability-pill]');
+    const startAt = document.querySelector('[data-start-at]');
+    const date = document.querySelector('[data-book-date]');
+    if (!hour || !minute || !modal || !openBtn) return {error: 'missing picker controls'};
     return {
-        hidden: p.hidden,
-        chips: p.querySelectorAll('.slot-chip').length,
-        maxHeight: cs.maxHeight,
-        overflowY: cs.overflowY,
-        height: r.height,
-        scrollHeight: p.scrollHeight,
-        clientHeight: p.clientHeight,
-        display: cs.display
+        hourOptions: hour.options.length,
+        hourMin: hour.options[0] ? hour.options[0].value : '',
+        hourMax: hour.options[hour.options.length - 1] ? hour.options[hour.options.length - 1].value : '',
+        minuteOptions: [...minute.options].map(o => o.value),
+        modalHidden: modal.classList.contains('hidden'),
+        pillText: pill ? pill.textContent.trim() : '',
+        pillHidden: pill ? pill.hidden : true,
+        startAt: startAt ? startAt.value : '',
+        date: date ? date.value : ''
     };
+}"""
+
+JS_MODAL_INTERACTION = """() => {
+    const modal = document.querySelector('[data-time-picker-modal]');
+    const hour = document.getElementById('bookingHour');
+    const minute = document.getElementById('bookingMinute');
+    const startAt = document.querySelector('[data-start-at]');
+    const openBtn = document.querySelector('[data-time-picker-open]');
+    if (!modal || !hour || !minute || !openBtn) return {error: 'missing controls'};
+    openBtn.click();
+    const opened = !modal.classList.contains('hidden');
+    const hourBtn = modal.querySelector('[data-picker-hour="18"]');
+    const minBtn = modal.querySelector('[data-picker-minute="30"]');
+    if (hourBtn) hourBtn.click();
+    if (minBtn) minBtn.click();
+    const done = modal.querySelector('[data-time-picker-done]');
+    if (done) done.click();
+    const closed = modal.classList.contains('hidden');
+    return {
+        opened, closed,
+        hour: hour.value, minute: minute.value,
+        startAt: startAt ? startAt.value : '',
+        activeCount: modal.querySelectorAll('.time-picker-item.is-active').length
+    };
+}"""
+
+JS_FULL_CONTRAST = """() => {
+    // Full-DOM visible-text + form-control contrast scanner (WCAG 2.x).
+    function visibleRect(el) {
+        if (!el || !el.getClientRects) return null;
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        if (!(r.width > 0 && r.height > 0)) return null;
+        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.visibility === 'collapse') return null;
+        if (el.closest('[hidden], [aria-hidden="true"], script, style, noscript, svg')) return null;
+        return r;
+    }
+    function effBg(el) {
+        // Composite the ancestor background stack over white. Translucent
+        // layers (rgba alpha < 1) blend with whatever sits beneath them;
+        // an opaque layer short-circuits the walk. Gradient/image
+        // backgrounds are unresolvable -> 'IMAGE'.
+        const layers = [];
+        let e = el;
+        while (e && e !== document.documentElement) {
+            const cs = getComputedStyle(e);
+            if (cs.backgroundImage && cs.backgroundImage !== 'none') return 'IMAGE';
+            const c = cs.backgroundColor;
+            const m = c && c.match(/rgba?\\(([^)]+)\\)/);
+            if (m) {
+                const p = m[1].split(',').map(s => parseFloat(s));
+                const alpha = p.length >= 4 ? p[3] : 1;
+                if (alpha > 0) {
+                    layers.push([p[0], p[1], p[2], alpha]);
+                    if (alpha >= 1) break;
+                }
+            }
+            e = e.parentElement;
+        }
+        // layers[0] = nearest (topmost). Composite bottom-up over white.
+        let r = 255, g = 255, b = 255;
+        for (let i = layers.length - 1; i >= 0; i--) {
+            const L = layers[i];
+            r = Math.round(L[0] * L[3] + r * (1 - L[3]));
+            g = Math.round(L[1] * L[3] + g * (1 - L[3]));
+            b = Math.round(L[2] * L[3] + b * (1 - L[3]));
+        }
+        return 'rgb(' + r + ', ' + g + ', ' + b + ')';
+    }
+    const out = {scanned: 0, skippedImage: 0, failures: []};
+    function check(el, kind, text) {
+        if (!visibleRect(el)) return;
+        const cs = getComputedStyle(el);
+        const color = cs.color;
+        const bg = effBg(el);
+        if (bg === 'IMAGE') { out.skippedImage++; return; }
+        out.scanned++;
+        out.failures.push({kind, tag: el.tagName.toLowerCase(),
+            cls: (typeof el.className === 'string' ? el.className : '').slice(0, 60),
+            id: el.id || '', text: String(text || '').trim().replace(/\\s+/g, ' ').slice(0, 60),
+            color, bg});
+    }
+    // 1) Visible text nodes
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+            const p = n.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const t = (n.nodeValue || '').trim();
+            if (!t) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName ? p.tagName.toLowerCase() : '';
+            if (['script','style','noscript','svg'].includes(tag)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+        const p = node.parentElement;
+        if (!p || !visibleRect(p)) continue;
+        check(p, 'text', node.nodeValue);
+    }
+    // 2) Form controls & buttons (their own text/value vs effective bg)
+    document.querySelectorAll('input, select, textarea, button').forEach(el => {
+        if (el.type === 'hidden') return;
+        if (!visibleRect(el)) return;
+        const label = el.innerText || el.value || el.getAttribute('placeholder') || el.name || '';
+        check(el, 'control', label);
+    });
+    return out;
+}"""
+
+JS_FORM_ROW_AUDIT = """() => {
+    // Per-form grid audit: control sizes, same-row top alignment, button count.
+    const forms = [...document.querySelectorAll('form[data-booking-form], .review-form-card .review-form, form.review-form')];
+    const report = [];
+    forms.forEach((form, fi) => {
+        const ctrls = [...form.querySelectorAll('input, select, textarea')].filter(el => {
+            if (el.type === 'hidden') return false;
+            const r = el.getBoundingClientRect();
+            const cs = getComputedStyle(el);
+            return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden';
+        });
+        const small = ctrls.filter(el => {
+            const r = el.getBoundingClientRect();
+            return r.width < 160 || r.height < 38;
+        }).map(el => el.tagName.toLowerCase() + '#' + (el.id || el.name) + ' ' + Math.round(el.getBoundingClientRect().width) + 'x' + Math.round(el.getBoundingClientRect().height));
+        // Same-row alignment: group .formgroup by rounded top; compare control tops.
+        const groups = [...form.querySelectorAll('.formgroup')].filter(g => {
+            const r = g.getBoundingClientRect();
+            return r.height > 0;
+        });
+        const misaligned = [];
+        for (let i = 0; i < groups.length; i++) {
+            for (let j = i + 1; j < groups.length; j++) {
+                const a = groups[i].getBoundingClientRect();
+                const b = groups[j].getBoundingClientRect();
+                // same visual row => tops within 2px
+                if (Math.abs(a.top - b.top) <= 2) {
+                    const ca = groups[i].querySelector('input, select, textarea');
+                    const cb = groups[j].querySelector('input, select, textarea');
+                    if (ca && cb) {
+                        const ta = ca.getBoundingClientRect().top, tb = cb.getBoundingClientRect().top;
+                        if (Math.abs(ta - tb) > 2) {
+                            misaligned.push((ca.id || ca.name) + ' vs ' + (cb.id || cb.name) + ' dt=' + Math.round(ta - tb));
+                        }
+                    }
+                }
+            }
+        }
+        const btnCount = form.querySelectorAll('button').length;
+        report.push({form: fi, controls: ctrls.length, small, misaligned, buttons: btnCount});
+    });
+    return report;
 }"""
 
 JS_CONTRAST_SNAPSHOT = """(selectors) => {
@@ -200,6 +357,22 @@ JS_CONTRAST_SNAPSHOT = """(selectors) => {
         if (!out[sel].length) out[sel] = 'ABSENT';
     }
     return out;
+}"""
+
+JS_STYLED_GATE = """() => {
+    // Prove real CSS/assets loaded before any visual assertion: >=2
+    // stylesheets, >50 parsed rules, non-UA-default font, zero broken imgs.
+    let rules = 0;
+    for (const s of document.styleSheets) {
+        try { rules += s.cssRules.length; } catch (e) {}
+    }
+    const ff = getComputedStyle(document.body).fontFamily || '';
+    const imgs = [...document.querySelectorAll('img')].filter(i => {
+        const r = i.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+    });
+    const broken = imgs.filter(i => !(i.complete && i.naturalWidth > 0)).length;
+    return {sheets: document.styleSheets.length, rules, font: ff, broken};
 }"""
 
 JS_H1_COUNT = """() => document.querySelectorAll('h1').length"""
@@ -405,30 +578,76 @@ def main():
                         fail_shot(pg, f"booking_geom_{label}")
             ctx.close()
 
-        # Slot picker boundedness on desktop
+        # Time picker: hour 09-22 + 15-min buckets + modal + live pill
         try:
             page.goto(f"{BASE}/discover/{RID}", wait_until="domcontentloaded", timeout=25000)
             page.wait_for_load_state("networkidle", timeout=10000)
-            # give the slot picker fetch a moment
-            try:
-                page.wait_for_selector("[data-slot-picker] .slot-chip", timeout=8000)
-            except Exception:
-                pass
-            sp = page.evaluate(JS_SLOT_PICKER)
-            if "error" in sp:
-                record("slot picker bounded", "SKIP", "picker present", sp["error"], "NIT")
+            tp = page.evaluate(JS_TIME_PICKER)
+            if "error" in tp:
+                record("time picker controls", "FAIL", "picker controls present", tp["error"], "BLOCKER")
             else:
-                bounded_css = sp["maxHeight"] not in ("none", "") and sp["overflowY"] in ("auto", "scroll")
-                small_h = sp["height"] < 400
-                ok = bounded_css or small_h
-                record("slot picker — bounded height / scrollable",
-                       "PASS" if ok else "FAIL",
-                       "max-height bounded or overflow-y auto/scroll, height <400px",
-                       json.dumps(sp), "MINOR" if not ok else "NIT")
-                if not ok:
-                    fail_shot(page, "slot_picker_unbounded")
+                ok_hours = tp["hourMin"] == "09" and tp["hourMax"] == "22" and tp["hourOptions"] == 14
+                ok_min = tp["minuteOptions"] == ["00", "15", "30", "45"]
+                ok_modal = tp["modalHidden"] is True
+                record("time picker — hour 09-22 & minute buckets",
+                       "PASS" if (ok_hours and ok_min and ok_modal) else "FAIL",
+                       "14 hour options 09..22, minutes [00,15,30,45], modal initially hidden",
+                       json.dumps({k: tp[k] for k in ("hourOptions", "hourMin", "hourMax", "minuteOptions", "modalHidden")}),
+                       "MAJOR" if not (ok_hours and ok_min and ok_modal) else "NIT")
+                inter = page.evaluate(JS_MODAL_INTERACTION)
+                if "error" in inter:
+                    record("time picker modal interaction", "FAIL", "modal opens/closes", inter["error"], "MAJOR")
+                else:
+                    ok_inter = (inter["opened"] and inter["closed"]
+                                and inter["hour"] == "18" and inter["minute"] == "30"
+                                and inter["startAt"].endswith("T18:30"))
+                    record("time picker modal — syncs selects + hidden start_at",
+                           "PASS" if ok_inter else "FAIL",
+                           "modal opens, hour=18 minute=30, start_at ends T18:30, closes",
+                           json.dumps(inter), "MAJOR" if not ok_inter else "NIT")
+                # live availability pill after availability fetch settles
+                try:
+                    page.wait_for_selector("[data-availability-pill]:not([hidden])", timeout=8000)
+                except Exception:
+                    pass
+                tp2 = page.evaluate(JS_TIME_PICKER)
+                record("time picker — live availability pill",
+                       "PASS" if tp2.get("pillText") else "FAIL",
+                       "non-empty availability pill text",
+                       f"pillHidden={tp2.get('pillHidden')} text={tp2.get('pillText')!r}",
+                       "MINOR")
+            # No slot-chip regression: zero .slot-chip / [data-slot-picker] nodes
+            leftovers = page.evaluate("() => document.querySelectorAll('.slot-chip, [data-slot-picker], input[type=datetime-local]').length")
+            record("time picker — slot grid & datetime-local removed",
+                   "PASS" if leftovers == 0 else "FAIL",
+                   "0 .slot-chip/[data-slot-picker]/datetime-local nodes", f"{leftovers} leftover nodes",
+                   "MAJOR" if leftovers else "NIT")
+            if "error" in tp or leftovers:
+                fail_shot(page, "time_picker")
         except Exception as e:
-            record("slot picker bounded", "FAIL", "probe ran", str(e)[:120], "MINOR")
+            record("time picker", "FAIL", "probe ran", str(e)[:120], "MINOR")
+
+        # Form row alignment + button-count audit (desktop)
+        try:
+            page.goto(f"{BASE}/discover/{RID}", wait_until="domcontentloaded", timeout=25000)
+            page.wait_for_load_state("networkidle", timeout=8000)
+            audit = page.evaluate(JS_FORM_ROW_AUDIT)
+            for rep in audit:
+                tag = f"form#{rep['form']}"
+                record(f"{tag} — controls >=160x38",
+                       "PASS" if not rep["small"] else "FAIL",
+                       "all inputs/selects/textareas >=160w x38h",
+                       f"small={rep['small'][:6]}", "MAJOR" if rep["small"] else "NIT")
+                record(f"{tag} — same-row control tops aligned ±2px",
+                       "PASS" if not rep["misaligned"] else "FAIL",
+                       "no >2px top drift between row siblings",
+                       f"misaligned={rep['misaligned'][:6]}", "MAJOR" if rep["misaligned"] else "NIT")
+                record(f"{tag} — button count <= 4",
+                       "PASS" if rep["buttons"] <= 4 else "FAIL",
+                       "<=4 buttons (no slot-chip tower)", f"{rep['buttons']} buttons",
+                       "MAJOR" if rep["buttons"] > 4 else "NIT")
+        except Exception as e:
+            record("form row audit", "FAIL", "probe ran", str(e)[:120], "MINOR")
 
         # =================================================================
         # PHASE 3 — CONTRAST across all 4 themes on KOKOKS detail page
@@ -492,6 +711,118 @@ def main():
             page.evaluate("() => { if (window.EIMS_THEME) window.EIMS_THEME.set('default'); }")
         except Exception:
             pass
+
+        # =================================================================
+        # PHASE 3B — FULL-DOM contrast scanner: EVERY visible text node and
+        # form control must be >= 4.5:1 across pages x themes.
+        # =================================================================
+        FULL_THEMES = ["default", "lyra", "hiraya", "katipunan"]
+
+        def styled_gate(pg, label):
+            # Fail fast if CSS/assets never loaded — every downstream visual
+            # assertion is meaningless on an unstyled Times New Roman page.
+            try:
+                st = pg.evaluate(JS_STYLED_GATE)
+            except Exception as e:
+                record(f"styled assets — {label}", "FAIL", "probe ran", str(e)[:120], "BLOCKER")
+                return False
+            problems = []
+            if st["sheets"] < 2:
+                problems.append(f"only {st['sheets']} stylesheet(s)")
+            if st["rules"] <= 50:
+                problems.append(f"only {st['rules']} cssRules parsed")
+            if "times" in st["font"].lower():
+                problems.append(f"UA-default font: {st['font']}")
+            if st["broken"]:
+                problems.append(f"{st['broken']} broken img(s)")
+            record(f"styled assets — {label}", "PASS" if not problems else "FAIL",
+                   ">=2 stylesheets, >50 cssRules, themed font, 0 broken imgs",
+                   f"sheets={st['sheets']} rules={st['rules']} font={st['font'][:40]} broken={st['broken']}"
+                   + (" | " + "; ".join(problems) if problems else ""),
+                   "BLOCKER" if problems else "NIT")
+            return not problems
+
+        def run_full_contrast(pg, label):
+            try:
+                data = pg.evaluate(JS_FULL_CONTRAST)
+            except Exception as e:
+                record(f"fullDOM contrast — {label}", "FAIL", "scanner ran", str(e)[:120], "MAJOR")
+                return False
+            bad = []
+            for it in data["failures"]:
+                ratio = contrast_ratio(it["color"], it["bg"])
+                if ratio is not None and ratio < 4.5:
+                    bad.append(
+                        f"{it['kind']}<{it['tag']}#{it['id'] or it['cls'][:24]}> "
+                        f"'{it['text'][:35]}' ratio={ratio:.2f} fg={it['color']} bg={it['bg']}"
+                    )
+            record(f"fullDOM contrast — {label}", "PASS" if not bad else "FAIL",
+                   "every visible text/control >=4.5:1",
+                   f"scanned={data['scanned']} imgSkipped={data['skippedImage']} violations={len(bad)}"
+                   + (" | " + " ;; ".join(bad[:6]) if bad else ""),
+                   "MAJOR" if bad else "NIT")
+            return not bad
+
+        def set_theme(pg, theme):
+            pg.evaluate(
+                "(t) => { document.documentElement.setAttribute('data-theme', t); "
+                "try { localStorage.setItem('eims-theme', t); } catch (e) {} }", theme)
+            pg.wait_for_timeout(200)
+
+        # Public pages x all themes (unauthenticated context)
+        PUBLIC_SCAN = ["/", "/discover", "/restaurants/kokoks", "/restaurants/dos-tres", "/login"]
+        for path in PUBLIC_SCAN:
+            try:
+                page.goto(BASE + path, wait_until="domcontentloaded", timeout=25000)
+                page.wait_for_load_state("networkidle", timeout=8000)
+            except Exception as e:
+                record(f"fullDOM contrast {path}", "FAIL", "page loads", str(e)[:120], "BLOCKER")
+                continue
+            styled_gate(page, path)
+            for theme in FULL_THEMES:
+                set_theme(page, theme)
+                run_full_contrast(page, f"{theme} {path}")
+
+        # Admin + superadmin dashboards x all themes (authenticated contexts)
+        for role, creds, paths in [
+            ("admin", ADMIN, ["/admin/dashboard"]),
+            ("superadmin", SUPERADMIN, ["/superadmin/dashboard"]),
+        ]:
+            rctx = browser.new_context(viewport={"width": 1440, "height": 900})
+            rp = rctx.new_page()
+            try:
+                login(rp, creds["email"], creds["password"])
+                for path in paths:
+                    try:
+                        rp.goto(BASE + path, wait_until="domcontentloaded", timeout=25000)
+                        rp.wait_for_load_state("networkidle", timeout=8000)
+                    except Exception as e:
+                        record(f"fullDOM contrast {role}{path}", "FAIL", "page loads", str(e)[:120], "BLOCKER")
+                        continue
+                    styled_gate(rp, f"{role}{path}")
+                    for theme in FULL_THEMES:
+                        set_theme(rp, theme)
+                        run_full_contrast(rp, f"{theme} {role}{path}")
+            finally:
+                rctx.close()
+
+        # Default theme under OS dark color-scheme (prefers-color-scheme: dark)
+        dctx = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="dark")
+        dp = dctx.new_page()
+        try:
+            for path in ["/", "/discover", "/restaurants/kokoks", "/login"]:
+                try:
+                    dp.goto(BASE + path, wait_until="domcontentloaded", timeout=25000)
+                    dp.wait_for_load_state("networkidle", timeout=8000)
+                except Exception as e:
+                    record(f"fullDOM contrast dark-scheme {path}", "FAIL", "page loads", str(e)[:120], "BLOCKER")
+                    continue
+                styled_gate(dp, f"dark-scheme {path}")
+                dp.evaluate("() => document.documentElement.setAttribute('data-theme', 'default')")
+                dp.wait_for_timeout(200)
+                run_full_contrast(dp, f"default@dark {path}")
+        finally:
+            dctx.close()
 
         # =================================================================
         # PHASE 4 — LISTING: exactly 8 cards, distinct covers, hours text
@@ -668,27 +999,30 @@ def main():
                     tomorrow = (date.today() + timedelta(days=1)).isoformat()
                     page.fill("#book-date", tomorrow)
                     page.select_option("#book-party", "2")
-                    # wait for slot chips then pick one (fills start_at_utc correctly)
-                    try:
-                        page.wait_for_selector("[data-slot-picker] .slot-chip", timeout=10000)
-                        chips = page.locator("[data-slot-picker] .slot-chip")
-                        if chips.count() > 0:
-                            chips.first.click()
-                            page.wait_for_timeout(300)
-                    except Exception:
-                        # fallback: choose a valid preferred time so start_at_utc syncs
-                        try:
-                            page.select_option("#book-time", index=1)
-                            page.wait_for_timeout(300)
-                        except Exception:
-                            pass
+                    # hour + 15-min selects sync the hidden canonical field
+                    page.select_option("#bookingHour", "19")
+                    page.select_option("#bookingMinute", "30")
+                    page.wait_for_timeout(300)
+                    # exercise the sliding time-picker modal end-to-end
+                    page.click("[data-time-picker-open]")
+                    page.wait_for_selector("[data-time-picker-modal]:not(.hidden)", timeout=8000)
+                    page.click("[data-picker-hour='20']")
+                    page.click("[data-picker-minute='45']")
+                    page.click("[data-time-picker-done]")
+                    page.wait_for_timeout(300)
+                    hour_val = page.input_value("#bookingHour")
+                    minute_val = page.input_value("#bookingMinute")
+                    start_val = page.evaluate("() => document.querySelector('[data-start-at]').value")
+                    record("journey diner — time picker modal syncs selects+start_at",
+                           "PASS" if (hour_val == "20" and minute_val == "45" and start_val) else "FAIL",
+                           "hour=20 minute=45 start_at_utc populated",
+                           f"hour={hour_val} minute={minute_val} start_at={start_val[:25]}",
+                           "BLOCKER" if not start_val else "MAJOR")
                     page.fill("#book-email", f"{PREFIX}-diner@example.com")
                     page.fill("#book-name", f"{PREFIX} Diner")
                     page.fill("#book-phone", "+639170000000")
-                    # ensure start_at_utc is populated
-                    start_val = page.input_value("#book-start")
                     if not start_val:
-                        page.evaluate(f"() => {{ const el = document.getElementById('book-start'); el.value = '{tomorrow}T03:00'; el.dispatchEvent(new Event('input', {{bubbles:true}})); el.dispatchEvent(new Event('change', {{bubbles:true}})); }}")
+                        page.evaluate(f"() => {{ const el = document.querySelector('[data-start-at]'); el.value = '{tomorrow}T12:45'; el.dispatchEvent(new Event('input', {{bubbles:true}})); el.dispatchEvent(new Event('change', {{bubbles:true}})); }}")
                     page.click("form[data-booking-form] button[type=submit]")
                     try:
                         page.wait_for_url(re.compile(r"/bookings/[^/]+$"), timeout=20000)

@@ -13,8 +13,6 @@ and emits docs/dev/audit/accessibility-report.md.
 import http.cookiejar
 import os
 import re
-import shutil
-import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -128,23 +126,100 @@ def check_accessibility(html_content: str, route_name: str) -> dict:
     }
 
 
-def capture_chrome_screenshots(html_file: Path, png_file: Path, width: int, height: int) -> bool:
-    chrome_bin = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
-    if not chrome_bin:
-        return False
+STYLED_DOM_ASSERT_JS = """() => {
+    // Prove real CSS loaded: >=2 stylesheets, >50 parsed rules, themed font,
+    // zero broken visible images.
+    let rules = 0;
+    for (const s of document.styleSheets) {
+        try { rules += s.cssRules.length; } catch (e) { /* cross-origin */ }
+    }
+    const ff = getComputedStyle(document.body).fontFamily || '';
+    const imgs = [...document.querySelectorAll('img')].filter(i => {
+        const r = i.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+    });
+    const broken = imgs.filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src') || '');
+    return {
+        sheets: document.styleSheets.length,
+        rules: rules,
+        font: ff,
+        imgCount: imgs.length,
+        broken: broken.slice(0, 5),
+    };
+}"""
 
-    cmd = [
-        chrome_bin,
-        "--headless",
-        "--disable-gpu",
-        "--no-sandbox",
-        "--disable-software-rasterizer",
-        f"--window-size={width},{height}",
-        f"--screenshot={png_file}",
-        f"file://{html_file.resolve()}",
-    ]
-    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return res.returncode == 0 and png_file.exists()
+
+def jar_to_playwright_cookies(cj):
+    """Convert an http.cookiejar.CookieJar into Playwright cookie dicts."""
+    cookies = []
+    if cj is None:
+        return cookies
+    # The app emits PHPSESSID under an odd cookie domain (e.g. "localhost.local")
+    # that urllib tolerates but Playwright rejects for the real host. Bind via
+    # `url` so the session cookie always applies to BASE_URL.
+    for c in cj:
+        ck = {
+            "name": c.name,
+            "value": c.value,
+            "url": BASE_URL,
+        }
+        if c.secure:
+            ck["secure"] = True
+        if c.has_nonstandard_attr("HttpOnly"):
+            ck["httpOnly"] = True
+        if c.expires and c.expires > 0:
+            ck["expires"] = int(c.expires)
+        cookies.append(ck)
+    return cookies
+
+
+def capture_live_specimen(browser, page_url, cookies, png_file: Path, width: int, height: int):
+    """Capture a styled PNG against live HTTP.
+
+    Returns (ok, problems): fails if any /assets/css|js|img request errors,
+    stylesheets did not parse, the body font fell back to a UA default, or a
+    visible <img> is broken. Never renders file:// snapshots (root-relative
+    asset URLs would 404 and produce unstyled Times New Roman captures).
+    """
+    context = browser.new_context(viewport={"width": width, "height": height})
+    try:
+        if cookies:
+            context.add_cookies(cookies)
+        page = context.new_page()
+        asset_failures = []
+
+        def on_response(resp):
+            u = resp.url
+            if "/assets/" in u and resp.status >= 400:
+                asset_failures.append(f"HTTP {resp.status} {u}")
+
+        def on_request_failed(req):
+            if "/assets/" in req.url:
+                asset_failures.append(f"FAILED {req.url} ({req.failure})")
+
+        page.on("response", on_response)
+        page.on("requestfailed", on_request_failed)
+        page.goto(page_url, wait_until="networkidle", timeout=45000)
+        content_type = page.evaluate("() => document.contentType || ''")
+        if "html" not in content_type:
+            # Non-HTML probes (e.g. /health JSON) have no stylesheets by design.
+            page.screenshot(path=str(png_file))
+            return True, []
+        state = page.evaluate(STYLED_DOM_ASSERT_JS)
+        page.screenshot(path=str(png_file))
+    finally:
+        context.close()
+
+    problems = list(asset_failures)
+    if state["sheets"] < 2:
+        problems.append(f"only {state['sheets']} stylesheet(s) loaded")
+    if state["rules"] <= 50:
+        problems.append(f"only {state['rules']} cssRules parsed (unstyled render)")
+    if "times" in state["font"].lower():
+        problems.append(f"body font fell back to UA default: {state['font']}")
+    if state["broken"]:
+        problems.append(f"{len(state['broken'])} broken img(s): {', '.join(state['broken'])}")
+    return (not problems), problems
 
 
 def run_specimen_pipeline():
@@ -167,7 +242,21 @@ def run_specimen_pipeline():
     failures = 0
     a11y_results = {}
 
-    for route in ROUTES:
+    # Live-HTTP styled capture via Playwright (mandatory: file:// renders are
+    # unstyled and must never be used for specimens).
+    pw = None
+    browser = None
+    try:
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        browser = pw.chromium.launch()
+    except Exception as e:
+        print(f"[ERROR] Playwright runtime unavailable for styled specimen capture: {e}")
+        print("[ERROR] Provision /tmp/eims-pw-venv (playwright + chromium) and re-run `just screenshot`.")
+        return False
+
+    try:
+      for route in ROUTES:
         path = route["path"]
         name = route["name"]
         role = route.get("auth")
@@ -225,12 +314,21 @@ def run_specimen_pipeline():
                 f.write(html_text)
 
             png_dest = PNG_DIR / f"{name}_{vp_name}.png"
-            captured = capture_chrome_screenshots(html_dest, png_dest, w, h)
-            if not captured:
-                # If headless chrome capture is not available, touch or generate visual placeholder
-                if not png_dest.exists():
-                    with open(png_dest, "wb") as f:
-                        f.write(b"")
+            cookies = jar_to_playwright_cookies(sessions.get(role, (None, None))[1])
+            try:
+                ok, problems = capture_live_specimen(browser, url, cookies, png_dest, w, h)
+            except Exception as e:
+                ok, problems = False, [f"capture exception: {e}"]
+            if not ok:
+                print(f"[FAIL] {name}_{vp_name} styled specimen: {'; '.join(problems)}")
+                failures += 1
+            else:
+                print(f"[PASS] {name}_{vp_name} styled specimen ({w}x{h})")
+    finally:
+        if browser:
+            browser.close()
+        if pw:
+            pw.stop()
 
     # Generate Accessibility Report
     generate_accessibility_report(a11y_results)
