@@ -1164,7 +1164,7 @@ textarea.form-control {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    color: var(--accent-tertiary, #b98a2f);
+    color: var(--review-stars, #8a5a17);
     font-size: 0.875rem;
     font-weight: 600;
 }
@@ -1186,11 +1186,11 @@ textarea.form-control {
 .restaurant-response {
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
-    background-color: var(--response-bg, var(--bg-surface, #f1ece6));
-    border-left: 3px solid var(--accent-secondary, #32845b);
+    background-color: var(--review-response-bg, var(--bg-surface, #eef4ef));
+    border-left: 3px solid var(--review-response-border, var(--accent-secondary, #176b4b));
     border-radius: var(--radius-sm, 8px);
     font-size: 0.9rem;
-    color: var(--review-ink, var(--ink, #46564a));
+    color: var(--review-response-ink, var(--ink, #18251f));
 }
 
 .restaurant-response strong,

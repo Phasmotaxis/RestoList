@@ -60,7 +60,20 @@
     --menu-muted: #6d5a48;
     --menu-price: #4a3524;
     --menu-accent: #7a5a2e;
-    --menu-number: #8a7458;
+    --menu-number: #6d5a3c;
     --review-stars: #8a5a17;
     --review-ink: #4a3a2c;
+
+    /* WCAG AA+ form & review tokens (warm heritage light surface) */
+    --input-bg: #f4eee2;
+    --input-ink: #24160e;
+    --input-border: #d8cbb2;
+    --label-ink: #5c4436;
+    --accent-ink: #8c3b2d;
+    --review-comment-ink: #33241a;
+    --review-meta-strong: #24160e;
+    --review-meta-muted: #6d5a48;
+    --review-response-bg: #f3ead8;
+    --review-response-ink: #24160e;
+    --review-response-border: #8c3b2d;
 }

@@ -89,6 +89,15 @@
         --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
         --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
 
+        /* B2C page surfaces & ink (app.css :root defaults are light) */
+        --cream-b2c: #101a13;
+        --sand-discover: #16241b;
+        --card-cream: #16241b;
+        --paper: #16241b;
+        --ink: #eef3ea;
+        --muted: #a9b8ab;
+        --line: #2c4033;
+
         /* Menu / review / form ink tokens for dark surfaces */
         --field-ivory: #1e2f24;
         --menu-ink: #eef3ea;
@@ -98,5 +107,21 @@
         --menu-number: #8fa395;
         --review-stars: #e8c37a;
         --review-ink: #d5dfd2;
+
+        /* WCAG AA+ form & review tokens on dark surfaces */
+        --input-bg: #1e2f24;
+        --input-ink: #eef3ea;
+        --input-border: #3a5244;
+        --label-ink: #c4d2c3;
+        --accent-ink: #8ad3ab;
+        --review-comment-ink: #dfe8da;
+        --review-meta-strong: #eef3ea;
+        --review-meta-muted: #a9b8ab;
+        --review-response-bg: #1c2f24;
+        --review-response-ink: #eef3ea;
+        --review-response-border: #6fc496;
+
+        /* Soft green surfaces used by status pills & availability badges */
+        --green-soft: #1c2f24;
     }
 }

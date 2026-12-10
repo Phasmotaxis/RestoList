@@ -106,7 +106,7 @@ require __DIR__ . '/../partials/header.php';
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">panlasangpinoy<span class="erp-brand-dot">.</span></a>
+            <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
             <nav aria-label="ERP Main Menu">
                 <?php if ($isSuperAdmin): ?>
                     <div class="side-label">Main Menu</div>
@@ -188,7 +188,7 @@ require __DIR__ . '/../partials/header.php';
         </aside>
         <div class="erp-main">
             <header class="topbar">
-                <span class="topbar-brand">panlasangpinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
                     <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true"><?= htmlspecialchars($erpUserInitial, ENT_QUOTES, 'UTF-8') ?></span><?= htmlspecialchars($erpUserName, ENT_QUOTES, 'UTF-8') ?></span>
                     <span class="topbar-role"><?= htmlspecialchars($erpRoleLabel, ENT_QUOTES, 'UTF-8') ?></span>

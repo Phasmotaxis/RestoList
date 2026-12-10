@@ -194,7 +194,7 @@
 
 .topbar {
     height: 76px;
-    background: rgba(255, 255, 255, 0.95);
+    background: color-mix(in srgb, var(--input-bg, #ffffff) 95%, transparent);
     border-bottom: 1px solid var(--line, #e8ede8);
     display: flex;
     align-items: center;
@@ -210,11 +210,11 @@
     font-size: 14px;
     font-weight: 800;
     letter-spacing: -0.2px;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
 }
 
 .topbar-brand .erp-brand-dot {
-    color: var(--green, #176b4b);
+    color: var(--accent-ink, var(--green, #176b4b));
 }
 
 .topbar-meta {
@@ -238,7 +238,7 @@
     height: 34px;
     border-radius: 50%;
     background: var(--lime, #dff27b);
-    color: var(--forest-ink, #29462f);
+    color: #29462f;
     display: grid;
     place-items: center;
     font-weight: 900;
@@ -269,7 +269,7 @@
     font-size: 29px;
     letter-spacing: -1.1px;
     margin: 0 0 6px;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
 }
 
 .erp-page-sub {
@@ -378,7 +378,7 @@
     margin: 0 0 14px;
     font-size: 15px;
     letter-spacing: -0.3px;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
 }
 
 .panel-head h3 { margin-bottom: 0; }
@@ -493,8 +493,8 @@
 
 .status-pill--accent {
     background: var(--green-soft, #e8f2eb);
-    border-color: #bcd8c6;
-    color: var(--green, #176b4b);
+    border-color: var(--line, #bcd8c6);
+    color: var(--accent-ink, var(--green, #176b4b));
 }
 
 /* --------------------------------------------------------------------------
@@ -756,8 +756,8 @@
     padding: 13px 15px;
     border: 1px solid var(--line, #e8ede8);
     border-radius: 12px;
-    background: #fbfcfa;
-    color: var(--forest-ink, #29462f);
+    background: var(--input-bg, #fbfcfa);
+    color: var(--input-ink, var(--ink, #29462f));
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
@@ -766,9 +766,9 @@
 
 .specimen-link-primary:hover,
 .specimen-link-primary:focus-visible {
-    border-color: #bcd8c6;
+    border-color: var(--input-border, #bcd8c6);
     background: var(--green-soft, #e8f2eb);
-    color: var(--green, #176b4b);
+    color: var(--accent-ink, var(--green, #176b4b));
     text-decoration: none;
 }
 
@@ -829,7 +829,7 @@
 
 .menu-entry .menu-entry-price {
     font-weight: 800;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
     font-size: 14px;
 }
 
@@ -1069,7 +1069,7 @@
     margin: 0;
     font-size: 27px;
     letter-spacing: -1px;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
 }
 
 .login-card .login-sub {
@@ -1109,7 +1109,7 @@
 
 .portal-tab.active {
     background: var(--paper, #fff);
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
     box-shadow: 0 2px 8px rgba(20, 40, 29, 0.08);
 }
 
@@ -1119,11 +1119,11 @@
 
 .login-card .form-input {
     width: 100%;
-    border: 1px solid #e2e9e2;
+    border: 1px solid var(--input-border, #e2e9e2);
     border-radius: 11px;
-    background: #fbfcfa;
+    background: var(--input-bg, #fbfcfa);
     padding: 11px 13px;
-    color: var(--ink, #18251f);
+    color: var(--input-ink, var(--ink, #18251f));
 }
 
 .login-card .form-input:focus {
@@ -1150,14 +1150,14 @@
 }
 
 .demo-creds {
-    background: #f5f8f4;
-    border: 1px solid #e7eee7;
+    background: var(--sand-discover, #f5f8f4);
+    border: 1px solid var(--line, #e7eee7);
     border-radius: 12px;
     padding: 13px 15px;
     font-size: 12px;
     line-height: 1.9;
     margin-top: 18px;
-    color: #4a5a4e;
+    color: var(--muted, #4a5a4e);
 }
 
 .demo-creds .demo-title {
@@ -1171,11 +1171,11 @@
 }
 
 .demo-creds code {
-    background: #eef3ec;
+    background: var(--input-bg, #eef3ec);
     border-radius: 5px;
     padding: 1px 5px;
     font-size: 11px;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
 }
 
 .login-foot {
@@ -1187,7 +1187,7 @@
 }
 
 .login-foot a {
-    color: var(--green, #176b4b);
+    color: var(--accent-ink, var(--green, #176b4b));
     font-weight: 700;
 }
 
@@ -1210,7 +1210,7 @@
 
 .erp-footer .footer-brand {
     font-weight: 800;
-    color: var(--forest-ink, #29462f);
+    color: var(--ink, #29462f);
 }
 
 /* --------------------------------------------------------------------------
@@ -1241,9 +1241,9 @@
 }
 
 .specimen-button-danger {
-    background: #fff0ee;
-    color: var(--red, #c64c4c);
-    border-color: #f0cfc9;
+    background: color-mix(in srgb, var(--status-error, #c64c4c) 12%, var(--card-cream, #fff));
+    color: var(--status-error, #984d38);
+    border-color: color-mix(in srgb, var(--status-error, #c64c4c) 35%, transparent);
 }
 
 .specimen-button-outline-danger {

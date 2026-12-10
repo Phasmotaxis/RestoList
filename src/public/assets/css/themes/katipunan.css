@@ -29,7 +29,7 @@
     /* Status Tokens */
     --status-success: #4ade80;    /* Fresh bamboo leaf green */
     --status-warning: #f59e0b;    /* Warm ember amber */
-    --status-error: #ef4444;      /* Scorching coal red */
+    --status-error: #f87171;      /* Scorching coal red (lightened for WCAG AA on dark surfaces) */
 
     /* Focus & Accessibility */
     --focus-ring: 0 0 0 3px rgba(255, 109, 0, 0.45);
@@ -75,4 +75,17 @@
     --menu-number: #8a9299;
     --review-stars: #fbbf24;
     --review-ink: #e5e7eb;
+
+    /* WCAG AA+ form & review tokens on dark surfaces */
+    --input-bg: #2c2f33;
+    --input-ink: #f5f6f7;
+    --input-border: #4a4e55;
+    --label-ink: #d1d5db;
+    --accent-ink: #4ade80;
+    --review-comment-ink: #e5e7eb;
+    --review-meta-strong: #f5f6f7;
+    --review-meta-muted: #9ca3af;
+    --review-response-bg: #24282b;
+    --review-response-ink: #f5f6f7;
+    --review-response-border: #4ade80;
 }

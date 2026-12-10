@@ -75,4 +75,17 @@
     --menu-number: #9a8fc4;
     --review-stars: #e8c37a;
     --review-ink: #e8e6f2;
+
+    /* WCAG AA+ form & review tokens on dark surfaces */
+    --input-bg: #2a2e45;
+    --input-ink: #ffffff;
+    --input-border: #3a3f63;
+    --label-ink: #e6d9f5;
+    --accent-ink: #d9c8f0;
+    --review-comment-ink: #ece7f7;
+    --review-meta-strong: #ffffff;
+    --review-meta-muted: #dec1cf;
+    --review-response-bg: #221d38;
+    --review-response-ink: #ffffff;
+    --review-response-border: #ae89ff;
 }

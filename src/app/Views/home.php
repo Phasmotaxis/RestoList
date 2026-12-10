@@ -205,7 +205,7 @@ require_once __DIR__ . '/layouts/header.php';
                 if (str_contains($haystack, 'pizza') || str_contains($haystack, 'italian')) {
                     $cuisine = 'Italian';
                 } elseif (str_contains($haystack, 'bistro') || str_contains($haystack, 'cafe') || str_contains($haystack, 'kape')) {
-                    $cuisine = 'Cafe &amp; Kape';
+                    $cuisine = 'Cafe & Kape';
                 } elseif (str_contains($haystack, 'samgyup') || str_contains($haystack, 'korean') || str_contains($haystack, 'bulgogi')) {
                     $cuisine = 'Korean Grill';
                 }
