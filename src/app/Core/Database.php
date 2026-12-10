@@ -323,9 +323,18 @@ class Database
                 return $cache[$key] = false;
             }
 
-            $stmt = $pdo->prepare('SHOW COLUMNS FROM `' . str_replace('`', '', $table) . '` LIKE :col');
-            $stmt->execute([':col' => $column]);
-            return $cache[$key] = (bool) $stmt->fetch();
+            // SHOW COLUMNS ... LIKE does not accept bound parameters in MySQL;
+            // identifiers are whitelisted before literal interpolation.
+            if (!preg_match('/^[A-Za-z0-9_]+$/', $table) || !preg_match('/^[A-Za-z0-9_]+$/', $column)) {
+                return $cache[$key] = false;
+            }
+            $stmt = $pdo->prepare(
+                'SELECT COUNT(*) AS c FROM information_schema.COLUMNS'
+                . ' WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :tbl AND COLUMN_NAME = :col'
+            );
+            $stmt->execute([':tbl' => $table, ':col' => $column]);
+            $row = $stmt->fetch();
+            return $cache[$key] = (int) ($row['c'] ?? 0) > 0;
         } catch (\Throwable $e) {
             return $cache[$key] = false;
         }
