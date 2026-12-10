@@ -7,10 +7,10 @@
     <meta property="og:title" content="Tenant Administration - EIMS" />
     <title>Tenant Administration - EIMS</title>
 
-    <meta name="author" content="EIMS Development Team">
+    <meta name="author" content="Phasmotaxis Team">
 
-    <meta name="description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
-    <meta property="og:description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
 
     <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
     <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
@@ -32,12 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="17e3a4d7f7d5766a827db2343f362b7e285dce964a897ffcd22d26c6400966ef" />
+    <meta name="csrf-token" content="e34a24e90677cfceaa821fb64b92ecfb65eab0d986ad9560339ab55d3ec7212c" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
-    <link rel="stylesheet" href="/assets/css/erp-lyraphasma.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -46,9 +46,10 @@
     <script defer src="/assets/js/app.js"></script>
 </head>
 <body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="/discover">lyraphasma<span class="erp-brand-dot">.</span></a>
+            <a class="erp-brand" href="/discover">panlasangpinoy<span class="erp-brand-dot">.</span></a>
             <nav aria-label="ERP Main Menu">
                                     <div class="side-label">Main Menu</div>
                     <ul class="side-nav">
@@ -66,19 +67,19 @@
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="17e3a4d7f7d5766a827db2343f362b7e285dce964a897ffcd22d26c6400966ef">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="e34a24e90677cfceaa821fb64b92ecfb65eab0d986ad9560339ab55d3ec7212c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
         <div class="erp-main">
             <header class="topbar">
-                <span class="topbar-brand">lyraphasma<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <span class="topbar-brand">panlasangpinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
                     <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">M</span>Main Admin</span>
                     <span class="topbar-role">Admin</span>
                 </div>
             </header>
-            <main class="erp-content">
+            <main class="erp-content" id="main-content">
 <div class="erp-page-head">
     <div>
         <h1>Tenant Administration: CvSU Main Institutional Commissary</h1>
@@ -89,7 +90,7 @@
 <div class="stats stats-compact">
     <div class="stat">
         <span class="stat-label">Scoped Users</span>
-        <span class="stat-number">3</span>
+        <span class="stat-number">1367</span>
         <span class="stat-desc">Users within this organization</span>
     </div>
     <div class="stat">
@@ -119,7 +120,7 @@
         <li><a href="/admin/reviews" class="specimen-link-primary">Customer Review Moderation &rarr;</a></li>
         <li><a href="/admin/users" class="specimen-link-primary">Manage Tenant Users &amp; Accounts &rarr;</a></li>
         <li><a href="/discover" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
-        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="17e3a4d7f7d5766a827db2343f362b7e285dce964a897ffcd22d26c6400966ef"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
+        <li><form method="POST" action="/logout" class="specimen-inline-form"><input type="hidden" name="_csrf" value="e34a24e90677cfceaa821fb64b92ecfb65eab0d986ad9560339ab55d3ec7212c"><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
     </ul>
 </section>
 
@@ -143,61 +144,61 @@
                             <td><code>AUTH_LOGOUT</code></td>
                             <td>users</td>
                             <td>User logged out</td>
-                            <td>2026-12-10 18:23:44</td>
+                            <td>2026-12-10 22:20:59</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-10 18:23:41</td>
+                            <td>2026-12-10 22:20:55</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-10 18:23:41</td>
+                            <td>2026-12-10 22:20:55</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-10 18:23:41</td>
-                        </tr>
-                                            <tr>
-                            <td><code>AUTH_LOGOUT</code></td>
-                            <td>users</td>
-                            <td>User logged out</td>
-                            <td>2026-12-10 18:16:52</td>
+                            <td>2026-12-10 22:20:55</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-10 18:16:46</td>
+                            <td>2026-12-10 22:20:29</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-10 18:16:46</td>
+                            <td>2026-12-10 22:20:24</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-10 18:16:46</td>
-                        </tr>
-                                            <tr>
-                            <td><code>AUTH_LOGOUT</code></td>
-                            <td>users</td>
-                            <td>User logged out</td>
-                            <td>2026-12-09 08:57:06</td>
+                            <td>2026-12-10 22:19:33</td>
                         </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>users</td>
                             <td>User logged in successfully</td>
-                            <td>2026-12-09 08:57:03</td>
+                            <td>2026-12-10 22:18:48</td>
+                        </tr>
+                                            <tr>
+                            <td><code>AUTH_LOGIN</code></td>
+                            <td>users</td>
+                            <td>User logged in successfully</td>
+                            <td>2026-12-10 22:17:18</td>
+                        </tr>
+                                            <tr>
+                            <td><code>AUTH_LOGIN</code></td>
+                            <td>users</td>
+                            <td>User logged in successfully</td>
+                            <td>2026-12-10 22:16:56</td>
                         </tr>
                                     </tbody>
             </table>
@@ -207,8 +208,8 @@
         </div>
     </div>
     <footer class="erp-footer">
-        <span class="footer-brand">lyraphasma.</span>
-        <span>&copy; 2026 EIMS Development Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+        <span class="footer-brand">panlasangpinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
     </footer>
     <script defer src="/assets/js/erp-confirm.js"></script>
 </body>

@@ -1,0 +1,1178 @@
+[
+ {
+  "name": "auth.login.superadmin@cvsu.edu.ph",
+  "expected": "land on /superadmin/dashboard",
+  "actual": "http=200 url=http://localhost:8080/superadmin/dashboard",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.login.admin@cvsu.edu.ph",
+  "expected": "land on /admin/dashboard",
+  "actual": "http=200 url=http://localhost:8080/admin/dashboard",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.login.user@cvsu.edu.ph",
+  "expected": "land on /user/dashboard",
+  "actual": "http=200 url=http://localhost:8080/user/dashboard",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.login.stress.002350@kokoks.cvsu.edu.ph",
+  "expected": "land on /admin/dashboard",
+  "actual": "http=200 url=http://localhost:8080/admin/dashboard",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.login.stress.000630@dos-tres.cvsu.edu.ph",
+  "expected": "land on /admin/tables",
+  "actual": "http=200 url=http://localhost:8080/admin/tables",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.login.stress.000110@conc-org.cvsu.edu.ph",
+  "expected": "land on /admin/menu/86",
+  "actual": "http=200 url=http://localhost:8080/admin/menu/86",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.session_fixation.rotate",
+  "expected": "PHPSESSID changes on login",
+  "actual": "old=703627ef81\u2026 new=86f8650080\u2026 changed=True",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.session_fixation.old_sid_dead",
+  "expected": "pre-login SID replay rejected",
+  "actual": "http=200 url=http://localhost:8080/login",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.logout.no_csrf",
+  "expected": "POST /logout w/o token -> 403",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.logout.session_survives_bad_csrf",
+  "expected": "session alive after rejected logout",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.logout.kills_session",
+  "expected": "post-logout /user/dashboard -> login",
+  "actual": "logout=200 then http=200 url=http://localhost:8080/login",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.logout.get_404",
+  "expected": "GET /logout -> 404",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.enumeration.message",
+  "expected": "identical 401 for existing vs fake email",
+  "actual": "exist=401 nonexist=401 same=True",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.reset.absent",
+  "expected": "no password-reset routes",
+  "actual": "all 404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "auth.throttle.xff_spoof",
+  "expected": "XFF must not rotate IP throttle bucket",
+  "actual": "latest ip subject='172.18.0.1'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.restaurant show",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.restaurant edit",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.reservations list",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.zones",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.tables",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.menu",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.inventory",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.purchase-orders",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.staff",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.reviews",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.analytics",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.get.waitlist",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.rename",
+  "expected": "403/404/422",
+  "actual": "http=403 body='{\\n    \"error\": \"Forbidden\"\\n}'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.delete",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.zone delete",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.table delete",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.menu delete",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.review approve",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta '",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.res cancel",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta '",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.res confirm",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta '",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.res checkout",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta '",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.post.res no-show",
+  "expected": "403/404/422",
+  "actual": "http=403 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta '",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.rename_noop_verify",
+  "expected": "dostres name unchanged",
+  "actual": "name='Dos Tres'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.flatres.cancel",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.flatres.confirm",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.flatres.checkout",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.flatres.no-show",
+  "expected": "denied",
+  "actual": "http=200",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.edit.kokoks-admin",
+  "expected": "404/403",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.update.kokoks-admin",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.delete.kokoks-admin",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.edit.dostres-customer",
+  "expected": "404/403",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.update.dostres-customer",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.delete.dostres-customer",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.edit.superadmin",
+  "expected": "404/403",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.update.superadmin",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.usermgmt.delete.superadmin",
+  "expected": "denied",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.kadmin.tenant-dostres-004",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.kadmin.tables",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.kadmin.menu",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "bola.kadmin.reservations",
+  "expected": "403/404",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.customer.get./admin/users",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.customer.get./admin/restaurants",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.customer.get./superadmin/users",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.customer.get./superadmin/organizations",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.customer.post.admin_users",
+  "expected": "denied",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./admin/users",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./admin/restaurants",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./superadmin/users",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./superadmin/organizations",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.post.admin_users",
+  "expected": "denied",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.foh.get./admin/users",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.foh.get./admin/restaurants",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.foh.get./superadmin/users",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.foh.get./superadmin/organizations",
+  "expected": "denied/redirect",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.foh.post.admin_users",
+  "expected": "denied",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.menu86",
+  "expected": "kitchen views 86 board",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.reservations_read",
+  "expected": "kitchen read-only reservation list allowed",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.post.reservations",
+  "expected": "kitchen cannot create reservation",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./admin/inventory",
+  "expected": "403",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./admin/purchase-orders",
+  "expected": "403",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./admin/staff",
+  "expected": "403",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.get./admin/users",
+  "expected": "403",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.kitchen.post.menu",
+  "expected": "kitchen cannot create menu",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.foh.post.inventory",
+  "expected": "FOH denied inventory",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.flag_off.inventory",
+  "expected": "403 flag off; param cannot enable",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.flag_off.purchase_orders",
+  "expected": "403 flag off",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.flag_on.inventory",
+  "expected": "kokoks admin inventory reachable",
+  "actual": "http=201",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./bookings",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./reviews",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./waitlist/kokoks/join",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./loyalty/earn",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./deposits/hold",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./admin/users",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./superadmin/organizations",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.none./logout",
+  "expected": "403 without token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.wrong_token",
+  "expected": "403 invalid token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "csrf.cross_session",
+  "expected": "403 cross-session token",
+  "actual": "http=403",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.discover_search.0",
+  "expected": "clean",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.superadmin_users.0",
+  "expected": "200 clean",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.discover_search.1",
+  "expected": "clean",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.superadmin_users.1",
+  "expected": "200 clean",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.discover_search.2",
+  "expected": "clean",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.superadmin_users.2",
+  "expected": "200 clean",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.sort./discover?sort=name;DROP",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.sort./discover?sort[]=x&dir[]=y",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.sort./superadmin/users?sort=role_mask--&dir=DESC",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.sort./admin/users?sort[]=x",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.sort./admin/reservations?sort[]=x&dir[]=x",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.sort./admin/waitlist?sort[]=x",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./discover/'%20OR%201=1--",
+  "expected": "no 500",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./menu/'%20OR%201=1--",
+  "expected": "no 500",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./bookings/'%20OR%201=1--",
+  "expected": "no 500",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./discover/kokoks/availability?date=2027-13-45",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./discover/kokoks/availability?date=2027-02-30",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./discover/kokoks/availability?date=' OR 1=1--",
+  "expected": "no 500",
+  "actual": "http=0",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./discover/kokoks/availability?party_size=2abc",
+  "expected": "no 500",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.path./waitlist/'%20OR%201=1--/join",
+  "expected": "no 500",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.party_size_juggling",
+  "expected": "'2abc' handling",
+  "actual": "http=200 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta name=\"apple-mobile-web-app-title\" conte'",
+  "severity": "PASS",
+  "note": "carried MINOR if 201"
+ },
+ {
+  "name": "inject.hpp_login",
+  "expected": "array email clean 4xx",
+  "actual": "http=401",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.crlf_header",
+  "expected": "no CRLF header injection",
+  "actual": "injected=False",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.content_type.json_bookings",
+  "expected": "JSON booking clean",
+  "actual": "http=201",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "inject.content_type.form_loyalty",
+  "expected": "form loyalty clean",
+  "actual": "http=201",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "xss.create_user_raw",
+  "expected": "user create",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "xss.stored_admin_list",
+  "expected": "escaped in /admin/users",
+  "actual": "raw=False",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "xss.stored_superadmin_list",
+  "expected": "escaped in /superadmin/users",
+  "actual": "raw=False",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "xss.json_api",
+  "expected": "json returns raw name (consumer must escape)",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": "obs: API returns unescaped name; SPA consumers must escape"
+ },
+ {
+  "name": "csv.formula_injection",
+  "expected": "formula cell apostrophe-prefixed",
+  "actual": "bad_lines=['\"First Name\",\"\\'=HYPERLINK(\"\"http://evil.example\"\",\"\"x\"\")\"']",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "xss.review_render",
+  "expected": "review payload escaped",
+  "actual": "raw=False",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "xss.reflected_search",
+  "expected": "search reflected escaped",
+  "actual": "raw=False",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "xss.rename_render",
+  "expected": "tenant rename escaped publicly",
+  "actual": "http=200 raw=True",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "mass.assign.create_user",
+  "expected": "extra params ignored; tenant=session",
+  "actual": "http=200 row='tenant-cvsu-main-001\\t4'",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.update_role.superadmin_bit",
+  "expected": "1->[reject] []->[reject] 2->[allow admin]",
+  "actual": "http=422 mask=4",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.update_role.array_role",
+  "expected": "1->[reject] []->[reject] 2->[allow admin]",
+  "actual": "http=422 mask=4",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.update_role.admin_bit_allowed",
+  "expected": "1->[reject] []->[reject] 2->[allow admin]",
+  "actual": "http=200 mask=2",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "rbac.self_role_change",
+  "expected": "admin cannot change own role",
+  "actual": "http=422 mask=2",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "attach.foreign_customer_id",
+  "expected": "foreign customer_id rejected (422)",
+  "actual": "http=201 body='{\\n    \"id\": \"b98c10195af61ab34b4e77f90564731c52b0\",\\n    \"org_id\": \"tenant-kokoks-003\",\\n    \"table_ids\": [\\n        \"tbl-kok-01\"\\n   '",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "attach.foreign_customer_id.persisted",
+  "expected": "reservation must not bind foreign user",
+  "actual": "res=b98c10195af61ab34b4e77f90564731c52b0 customer_id='210098e407bcab18c3f9f28da0d41dcf1168' foreign=210098e407bcab18c3f9f28da0d41dcf1168",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "privacy.deposit_balance_unauth",
+  "expected": "deposit balance should require auth",
+  "actual": "http=200 body='{\\n    \"org_id\": \"tenant-kokoks-003\",\\n    \"customer_id\": \"usr-0067bf382181\",\\n    \"balance_centavos\": 0,\\n    \"ba'",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "privacy.loyalty_points_unauth",
+  "expected": "loyalty points should require auth",
+  "actual": "http=200 body='{\\n    \"org_id\": \"tenant-kokoks-003\",\\n    \"customer_id\": \"usr-0067bf382181\",\\n    \"balance_points\": 0,\\n    \"ledg'",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "sideeffect.get_creates_user",
+  "expected": "GET must not create users",
+  "actual": "http=200 before=0 after=1",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "ledger.victim_deposit_setup",
+  "expected": "victim deposit held (self-mint, known design)",
+  "actual": "http=201 balance=500000",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "ledger.attacker_booking",
+  "expected": "attacker books with victim email",
+  "actual": "http=200 res=None",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "leak./.env",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./.git/HEAD",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./.git/config",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./docker-compose.yaml",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./docker-compose.yml",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./phpinfo.php",
+  "expected": "404/403",
+  "actual": "http=404 len=153",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./info.php",
+  "expected": "404/403",
+  "actual": "http=404 len=153",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./server-status",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./storage/fallback.sqlite",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./storage/sessions/",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./.htaccess",
+  "expected": "404/403",
+  "actual": "http=403 len=153",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./composer.json",
+  "expected": "404/403",
+  "actual": "http=404 len=9016",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak./src/app/Core/Database.php",
+  "expected": "404/403",
+  "actual": "http=404 len=153",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak.health_verbose",
+  "expected": "/health verbosity",
+  "actual": "body='{\\n    \"status\": \"healthy\",\\n    \"driver\": \"mysql\",\\n    \"resilient\": true,\\n    \"timestamp\": 1796940982,\\n    \"system\": \"Panlasang Pinoy\",\\n    \"database\": \"connecte'",
+  "severity": "PASS",
+  "note": "KNOWN NIT: verbose telemetry"
+ },
+ {
+  "name": "leak.sabotage_404",
+  "expected": "sabotage -> 404",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak.error_500_verbose",
+  "expected": "500 page no path/stack leak",
+  "actual": "http=201 leak=False",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "leak.headers",
+  "expected": "server header",
+  "actual": "server=nginx/1.25.5 xpb=PHP/8.3.37",
+  "severity": "PASS",
+  "note": "obs"
+ },
+ {
+  "name": "sa.org_create",
+  "expected": "create org 302",
+  "actual": "http=200 id=tenant-4b81df6a32273703",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "sa.org_dup_subdomain",
+  "expected": "dup subdomain -> clean 4xx",
+  "actual": "http=200",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "sa.org_bad_subdomain",
+  "expected": "invalid subdomain rejected",
+  "actual": "http=200 created=True",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "perf.massdata",
+  "expected": "15k-user/25k-log queries responsive",
+  "actual": "max=0.05s t1=[(0.02, 200), (0.02, 200)] t4=[(0.01, 200), (0.01, 200)] t5=[(0.05, 200)] t6=[(0.01, 200), (0.01, 200)]",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "perf.like_wildcard",
+  "expected": "%% escaped literal",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "token.booking_view",
+  "expected": "view by token",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "token.booking_guess",
+  "expected": "random token 404",
+  "actual": "http=404",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "token.confirm_after_cancel",
+  "expected": "confirm on terminal -> 4xx",
+  "actual": "http=409",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "token.checkout_after_cancel",
+  "expected": "checkout on terminal -> 4xx",
+  "actual": "http=422",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "token.view_after_cancel",
+  "expected": "cancelled booking still viewable (KNOWN bearer)",
+  "actual": "http=200",
+  "severity": "PASS",
+  "note": "documented MINOR m9"
+ },
+ {
+  "name": "token.waitlist_join",
+  "expected": "join returns token",
+  "actual": "http=200 body='<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta name=\"apple-mobile-'",
+  "severity": "FAIL",
+  "note": ""
+ },
+ {
+  "name": "ratelimit.brute_force",
+  "expected": "throttle trips within ~10 failures",
+  "actual": "codes=[401, 401, 401, 429, 429, 429, 429]",
+  "severity": "PASS",
+  "note": ""
+ },
+ {
+  "name": "ratelimit.post_block_valid",
+  "expected": "valid pw 429 while blocked",
+  "actual": "http=429",
+  "severity": "PASS",
+  "note": "uniform anti-enumeration"
+ },
+ {
+  "name": "ratelimit.public_post_flood",
+  "expected": "25 invalid public POSTs",
+  "actual": "uniq=[422] first5=[422, 422, 422, 422, 422]",
+  "severity": "PASS",
+  "note": "no app throttle on public POSTs (INFO)"
+ }
+]

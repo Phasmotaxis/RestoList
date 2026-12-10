@@ -7,10 +7,10 @@
     <meta property="og:title" content="Global Audit Logs - SuperAdmin" />
     <title>Global Audit Logs - SuperAdmin</title>
 
-    <meta name="author" content="EIMS Development Team">
+    <meta name="author" content="Phasmotaxis Team">
 
-    <meta name="description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
-    <meta property="og:description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
 
     <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
     <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
@@ -32,12 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="becc277eda5f8312c49867fea80a6d2d558f281f84add144865fe8856a988c5c" />
+    <meta name="csrf-token" content="5b6fb38b14d43edb57767b2f7c620206c66edb6a0cecb647f79b688762129189" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
-    <link rel="stylesheet" href="/assets/css/erp-lyraphasma.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -46,9 +46,10 @@
     <script defer src="/assets/js/app.js"></script>
 </head>
 <body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="/discover">lyraphasma<span class="erp-brand-dot">.</span></a>
+            <a class="erp-brand" href="/discover">panlasangpinoy<span class="erp-brand-dot">.</span></a>
             <nav aria-label="ERP Main Menu">
                                     <div class="side-label">Main Menu</div>
                     <ul class="side-nav">
@@ -60,19 +61,19 @@
                     <span class="side-user-role">Super Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="becc277eda5f8312c49867fea80a6d2d558f281f84add144865fe8856a988c5c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="5b6fb38b14d43edb57767b2f7c620206c66edb6a0cecb647f79b688762129189">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
         <div class="erp-main">
             <header class="topbar">
-                <span class="topbar-brand">lyraphasma<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <span class="topbar-brand">panlasangpinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
                     <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>System SuperAdmin</span>
                     <span class="topbar-role">Super Admin</span>
                 </div>
             </header>
-            <main class="erp-content">
+            <main class="erp-content" id="main-content">
 <div class="erp-page-head">
     <div><h1>Global Security Audit Stream</h1>
     <p class="erp-page-sub">System-wide immutable security and administrative event ledger</p></div>
@@ -97,465 +98,474 @@
             </thead>
             <tbody>
                                     <tr>
-                        <td><code>log-7e2b6be006f7ed30</code></td>
+                        <td><code>log-258d853ce807cab3</code></td>
                         <td><code class="code-action">AUTH_LOGOUT</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-user-003</td>
                         <td>User logged out</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:23:44</td>
+                        <td>2026-12-10 22:20:59</td>
                     </tr>
                                     <tr>
-                        <td><code>log-862bfc01d7326779</code></td>
+                        <td><code>log-79241cab83490b04</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-user-003</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:23:41</td>
+                        <td>2026-12-10 22:20:55</td>
                     </tr>
                                     <tr>
-                        <td><code>log-a75499bfceef6e32</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-superadmin-001</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:23:41</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-a57fc2afdf349260</code></td>
+                        <td><code>log-578329e27f17f13f</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-admin-002</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:23:41</td>
+                        <td>2026-12-10 22:20:55</td>
                     </tr>
                                     <tr>
-                        <td><code>log-ebae2a58fe683cf7</code></td>
-                        <td><code class="code-action">AUTH_LOGOUT</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-user-003</td>
-                        <td>User logged out</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:16:52</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-35c0bcc63b32e7da</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-admin-002</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:16:46</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-995e4bf914ecefc8</code></td>
+                        <td><code>log-2dcddcc363a91c5d</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-superadmin-001</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:16:46</td>
+                        <td>2026-12-10 22:20:55</td>
                     </tr>
                                     <tr>
-                        <td><code>log-0645f1bde85b003f</code></td>
+                        <td><code>log-8b29f82259561fea</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-user-003</td>
+                        <td><span class="pill-badge status-pill--info">Dos Tres</span></td>
+                        <td>users:usr-057a4dc71c34</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-10 18:16:46</td>
+                        <td>2026-12-10 22:20:40</td>
                     </tr>
                                     <tr>
-                        <td><code>log-e7080103f63665f9</code></td>
-                        <td><code class="code-action">AUTH_LOGOUT</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-user-003</td>
-                        <td>User logged out</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:57:06</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-fb2e41a68064d652</code></td>
+                        <td><code>log-59d0fbcb588cbdff</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-admin-002</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:57:03</td>
+                        <td>2026-12-10 22:20:29</td>
                     </tr>
                                     <tr>
-                        <td><code>log-c4582842fbb721c4</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-user-003</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:57:03</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-28a80887d7cb8a06</code></td>
+                        <td><code>log-853b2fb5c4958a5a</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-superadmin-001</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:57:02</td>
+                        <td>2026-12-10 22:20:24</td>
                     </tr>
                                     <tr>
-                        <td><code>log-a796e90da925de4c</code></td>
-                        <td><code class="code-action">APPROVE_REVIEW</code></td>
+                        <td><code>log-89be837b34b81a72</code></td>
+                        <td><code class="code-action">CREATE</code></td>
                         <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reviews:d5c9a3b5d35ba26d40dcd0a8e53977bac74a</td>
-                        <td>Review approved by manager</td>
+                        <td>review:cfdf1f89544e61125e62ed6e1172d3a02a01</td>
+                        <td>Review cfdf1f89544e61125e62ed6e1172d3a02a01 submitted with rating 5/5 (approved: 1)</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:40</td>
+                        <td>2026-12-10 22:19:53</td>
                     </tr>
                                     <tr>
-                        <td><code>log-c0a73c966716d159</code></td>
+                        <td><code>log-53ecbafa45d6dd3f</code></td>
+                        <td><code class="code-action">HOLD</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>deposit_ledger:24c4b011cf2df30be91ecf75e881a32d8249</td>
+                        <td>Held deposit of 10000 centavos for customer usr-customer-001</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:53</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-411edf6c0426b1da</code></td>
+                        <td><code class="code-action">EARN</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>loyalty_ledger:68f1659c48968675bf00f8350e70378b5b0f</td>
+                        <td>Awarded 10 points to customer usr-customer-001</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:53</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-1b99c9a8083c6dbf</code></td>
+                        <td><code class="code-action">REDEEM</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>loyalty_ledger:e31fd4e3c90546bfd385a4c4884f96625950</td>
+                        <td>Redeemed 5 points for customer usr-customer-001</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:53</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-39695d0aa7c70b6a</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>waitlist_entry:2388fe434dad79b0fc50bf3ddaaea003f241</td>
+                        <td>Guest w3-gc2-wl-1796940875@example.com joined waitlist at position 2 for party of 2</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:51</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0cb21353ccc5dee2</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>waitlist_entry:2388fe434dad79b0fc50bf3ddaaea003f241</td>
+                        <td>Guest left waitlist queue 2388fe434dad79b0fc50bf3ddaaea003f241</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:51</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-6a9ac3e75838f32f</code></td>
+                        <td><code class="code-action">CONFIRM</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>reservation:c84a19463f24cfbdff1afa8a725dfe0d7b41</td>
+                        <td>Reservation c84a19463f24cfbdff1afa8a725dfe0d7b41 confirmed via email link verification</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:50</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-5885fa5fdbdaf496</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>reservation:c84a19463f24cfbdff1afa8a725dfe0d7b41</td>
+                        <td>Reservation c84a19463f24cfbdff1afa8a725dfe0d7b41 allocated for party of 2 at 2027-02-09 19:00:00</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:50</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-15a9465702171e8d</code></td>
+                        <td><code class="code-action">CHECKOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>reservation:c84a19463f24cfbdff1afa8a725dfe0d7b41</td>
+                        <td>Reservation c84a19463f24cfbdff1afa8a725dfe0d7b41 checked out and completed</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:50</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-01bcfe1f5f637fab</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:19:33</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-00335e0014b2c874</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:18:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c409c591c2e13be3</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">Dos Tres</span></td>
+                        <td>review:e710355242132f79dab6f36799a4a00ee5bc</td>
+                        <td>Review e710355242132f79dab6f36799a4a00ee5bc submitted with rating 5/5 (approved: 1)</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:56</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-48b59d73beb8853d</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:810ed0b312d03279ac44e6301f0278884766</td>
+                        <td>Guest left waitlist queue 810ed0b312d03279ac44e6301f0278884766</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:53</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-9555eb38e17bf2a3</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:810ed0b312d03279ac44e6301f0278884766</td>
+                        <td>Guest w3-gc1-waitlist@example.com joined waitlist at position 2 for party of 2</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:52</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-fff7499f171c0229</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>reservation:93639f84f974937e34a3edf7735ad95efdd3</td>
+                        <td>Reservation 93639f84f974937e34a3edf7735ad95efdd3 cancelled and slots released</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:49</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0521a2e820746fc0</code></td>
+                        <td><code class="code-action">CONFIRM</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>reservation:93639f84f974937e34a3edf7735ad95efdd3</td>
+                        <td>Reservation 93639f84f974937e34a3edf7735ad95efdd3 confirmed via email link verification</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:48</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-b3a66970e62d36df</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>reservation:93639f84f974937e34a3edf7735ad95efdd3</td>
+                        <td>Reservation 93639f84f974937e34a3edf7735ad95efdd3 allocated for party of 2 at 2026-12-11 11:00:00</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:46</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c468c85fdcbad410</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:18</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-e98218cbdb2b4538</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:181ad107481c7b8c6ee3ed030f8085dff894</td>
+                        <td>Guest left waitlist queue 181ad107481c7b8c6ee3ed030f8085dff894</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:14</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-d8b7b6ab8f02aefe</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:181ad107481c7b8c6ee3ed030f8085dff894</td>
+                        <td>Guest w3-rt4-6940977-wl2@x.com joined waitlist at position 2 for party of 2</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:14</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-cbb433c8bd2eca4d</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:181ad107481c7b8c6ee3ed030f8085dff894</td>
+                        <td>Guest left waitlist queue 181ad107481c7b8c6ee3ed030f8085dff894</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:14</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c0fbda788bd9f049</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:1496f5ffe8ee4eba4dd39b0d11451b4a0baf</td>
+                        <td>Reservation 1496f5ffe8ee4eba4dd39b0d11451b4a0baf cancelled and slots released</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:14</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-54ecd50ca2f61bbe</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:319b01698b83faaae670dba23ca711742851</td>
+                        <td>Reservation 319b01698b83faaae670dba23ca711742851 cancelled and slots released</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:14</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-dba210f727baabe8</code></td>
+                        <td><code class="code-action">CONFIRM</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservations:3a90bf63bc80916b17337a26afb54b7a99c4</td>
+                        <td>Status updated to confirmed</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:07</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-83c70ad208a63eca</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>users:usr-19c66d23cb24</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:07</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-7e6d9fc41206481a</code></td>
+                        <td><code class="code-action">CHECKOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservations:3a90bf63bc80916b17337a26afb54b7a99c4</td>
+                        <td>{&quot;status&quot;:&quot;completed&quot;,&quot;bill_centavos&quot;:300000,&quot;deposit_applied_centavos&quot;:300000,&quot;loyalty_points_awarded&quot;:3000}</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:17:07</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-d8a40661a7c16e58</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:56</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-95355453ae97b690</code></td>
                         <td><code class="code-action">UPDATE</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>tenants:tenant-cvsu-main-001</td>
                         <td>{&quot;name&quot;:&quot;CvSU Main Institutional Commissary&quot;}</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:33</td>
+                        <td>2026-12-10 22:16:56</td>
                     </tr>
                                     <tr>
-                        <td><code>log-0ed43c11b7a9fba7</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-superadmin-001</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:33</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-451eba6a6538c077</code></td>
-                        <td><code class="code-action">USER_DELETE</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-a36755e160e5</td>
-                        <td>Admin deleted a tenant user</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:32</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-bb0e39691f583c47</code></td>
-                        <td><code class="code-action">USER_CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-a36755e160e5</td>
-                        <td>Admin provisioned a tenant user</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:30</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-f316f44f8ec0c6e8</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-admin-002</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:29</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-dc76c5ef0a400b4f</code></td>
-                        <td><code class="code-action">EARN</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:1989cc652dfbd04d1d3dd907f42deb8e6dcb</td>
-                        <td>Awarded 40 points to customer a18e733bd95bd952aa6f74378111beeac9ec</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:28</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-2e1bc25c27124b23</code></td>
-                        <td><code class="code-action">REDEEM</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:fa850985c5f79f0d53bd4b6b21552e1a9c92</td>
-                        <td>Redeemed 40 points for customer a18e733bd95bd952aa6f74378111beeac9ec</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:28</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-c96ecd6768bd2d83</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-user-003</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:28</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-fe75a20e9db8e983</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>review:d5c9a3b5d35ba26d40dcd0a8e53977bac74a</td>
-                        <td>Review d5c9a3b5d35ba26d40dcd0a8e53977bac74a submitted with rating 1/5 (approved: 0) - Auto-moderated: Contains promotional hyperlink or URL</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:23</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-ec78fc747a2935bc</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>review:37430c9ff67faaef9179ca7b2280ae444343</td>
-                        <td>Review 37430c9ff67faaef9179ca7b2280ae444343 submitted with rating 5/5 (approved: 1)</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:22</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-7c9804eeb737c444</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reservation:0fbacce1b3e4805c16ed5096acff0239986a</td>
-                        <td>Reservation 0fbacce1b3e4805c16ed5096acff0239986a allocated for party of 2 at 2027-01-23 11:00:00</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:21</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-71c043e01c9ceb8d</code></td>
-                        <td><code class="code-action">EARN</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:208a555785870d2f31153d297a1599483f64</td>
-                        <td>Awarded 120 points to customer a18e733bd95bd952aa6f74378111beeac9ec</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:21</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-3d1e2620bdd254a3</code></td>
-                        <td><code class="code-action">CONFIRM</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reservation:0fbacce1b3e4805c16ed5096acff0239986a</td>
-                        <td>Reservation 0fbacce1b3e4805c16ed5096acff0239986a confirmed via email link verification</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:21</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-76f16350e8b808ab</code></td>
-                        <td><code class="code-action">REDEEM</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:b9843cc2b3c95797607749c7dc7c6fef812e</td>
-                        <td>Redeemed 50 points for customer a18e733bd95bd952aa6f74378111beeac9ec</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:21</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-151bfbd7f39c6526</code></td>
-                        <td><code class="code-action">CHECKOUT</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reservation:0fbacce1b3e4805c16ed5096acff0239986a</td>
-                        <td>Reservation 0fbacce1b3e4805c16ed5096acff0239986a checked out and completed</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:21</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-bff60ffe73089734</code></td>
-                        <td><code class="code-action">HOLD</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>deposit_ledger:65c6789f76f3e0ca90c7ed9ebd3a7b80e83a</td>
-                        <td>Held deposit of 5000 centavos for customer a786d241157ebc963d4402be8c1a4ae84667</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:55:21</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-bfc6474e87e19da3</code></td>
-                        <td><code class="code-action">APPROVE_REVIEW</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reviews:4e85e7fa9aa82bee1f6d1fecb2e362591325</td>
-                        <td>Review approved by manager</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:54</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-71ff925af8f02499</code></td>
+                        <td><code>log-8814f4ee5f99b835</code></td>
                         <td><code class="code-action">UPDATE</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>tenants:tenant-cvsu-main-001</td>
-                        <td>{&quot;name&quot;:&quot;CvSU Main Institutional Commissary&quot;}</td>
+                        <td>{&quot;name&quot;:&quot;&amp;#60;b onmouseover=alert(1)&amp;#62;w3rt4x&amp;#60;\/b&amp;#62;&quot;}</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:45</td>
+                        <td>2026-12-10 22:16:56</td>
                     </tr>
                                     <tr>
-                        <td><code>log-53a8a602b5f19ebe</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-superadmin-001</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:45</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-49e0887fd3014f65</code></td>
-                        <td><code class="code-action">USER_DELETE</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-f89d0be926a5</td>
-                        <td>Admin deleted a tenant user</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:44</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-f0e24520eb6c06fe</code></td>
-                        <td><code class="code-action">USER_CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-f89d0be926a5</td>
-                        <td>Admin provisioned a tenant user</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:42</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-8a4baf71f7be96a6</code></td>
-                        <td><code class="code-action">REDEEM</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:ef1a038a2566f498c47162abbbeeb13d4c0e</td>
-                        <td>Redeemed 40 points for customer c77afa2072ab0698de4470e05d4428f273af</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:41</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-2d8fececaa28cb1e</code></td>
+                        <td><code>log-0a59c65c96ab4a82</code></td>
                         <td><code class="code-action">AUTH_LOGIN</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
                         <td>users:usr-admin-002</td>
                         <td>User logged in successfully</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:41</td>
+                        <td>2026-12-10 22:16:23</td>
                     </tr>
                                     <tr>
-                        <td><code>log-9d5fdb8b8bf2d417</code></td>
-                        <td><code class="code-action">EARN</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:9b988663f6ce4d3543ebfbf582eed2d757ec</td>
-                        <td>Awarded 40 points to customer c77afa2072ab0698de4470e05d4428f273af</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:41</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-737a48857cbca43c</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-user-003</td>
-                        <td>User logged in successfully</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:40</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-665e32a8e35325f0</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>review:4e85e7fa9aa82bee1f6d1fecb2e362591325</td>
-                        <td>Review 4e85e7fa9aa82bee1f6d1fecb2e362591325 submitted with rating 1/5 (approved: 0) - Auto-moderated: Contains promotional hyperlink or URL</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:35</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-2fa07071e1c2565c</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>review:34064fcd6c738ac38843c1a20df127080751</td>
-                        <td>Review 34064fcd6c738ac38843c1a20df127080751 submitted with rating 5/5 (approved: 1)</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:34</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-89fe3b6f14a4069b</code></td>
-                        <td><code class="code-action">REDEEM</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:f0b3ab70ed9453387c6920fd8849566697fd</td>
-                        <td>Redeemed 50 points for customer c77afa2072ab0698de4470e05d4428f273af</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:33</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-45732836f8d91cc4</code></td>
-                        <td><code class="code-action">CHECKOUT</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reservation:116d54b0acc5e372407b9d21ccc92a0423e5</td>
-                        <td>Reservation 116d54b0acc5e372407b9d21ccc92a0423e5 checked out and completed</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:33</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-2ec7f452ffa42431</code></td>
-                        <td><code class="code-action">CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reservation:116d54b0acc5e372407b9d21ccc92a0423e5</td>
-                        <td>Reservation 116d54b0acc5e372407b9d21ccc92a0423e5 allocated for party of 2 at 2027-01-23 11:00:00</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:33</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-c4fa06ae155b128b</code></td>
-                        <td><code class="code-action">EARN</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>loyalty_ledger:728c1908e42044254ec7a1d5e46b20e77a40</td>
-                        <td>Awarded 120 points to customer c77afa2072ab0698de4470e05d4428f273af</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:33</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-97d8c53aba7c03e2</code></td>
-                        <td><code class="code-action">CONFIRM</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>reservation:116d54b0acc5e372407b9d21ccc92a0423e5</td>
-                        <td>Reservation 116d54b0acc5e372407b9d21ccc92a0423e5 confirmed via email link verification</td>
-                        <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:33</td>
-                    </tr>
-                                    <tr>
-                        <td><code>log-8decff71803befae</code></td>
+                        <td><code>log-e790b450ad3b8d2c</code></td>
                         <td><code class="code-action">HOLD</code></td>
-                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
-                        <td>deposit_ledger:1e1a29a48f38ee50f93941e16bb9958f2be1</td>
-                        <td>Held deposit of 5000 centavos for customer 8fd851540874be0dc8d1aaf24aec17f73629</td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>deposit_ledger:f09a57eb6f0b4e707a65aba7be3a090c3039</td>
+                        <td>Held deposit of 500000 centavos for customer 381a5167a61b87c29286ed932eccfa41f99d</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:33</td>
+                        <td>2026-12-10 22:16:22</td>
                     </tr>
                                     <tr>
-                        <td><code>log-395e8a7c7dd6a223</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-superadmin-001</td>
-                        <td>User logged in successfully</td>
+                        <td><code>log-e1997b71f81a6fa8</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:7fb7cb2970edbaf50d7f579954631d439f26</td>
+                        <td>Guest w3-rt4-6940977-wl@x.com joined waitlist at position 1 for party of 2</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:54:00</td>
+                        <td>2026-12-10 22:16:22</td>
                     </tr>
                                     <tr>
-                        <td><code>log-7774a4cb90b04bda</code></td>
-                        <td><code class="code-action">USER_CREATE</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-711203f5d238</td>
-                        <td>Admin provisioned a tenant user</td>
+                        <td><code>log-6c3dfd66c159b7a0</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:319b01698b83faaae670dba23ca711742851</td>
+                        <td>Reservation 319b01698b83faaae670dba23ca711742851 allocated for party of 2 at 2027-07-06 10:00:00</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:53:28</td>
+                        <td>2026-12-10 22:16:22</td>
                     </tr>
                                     <tr>
-                        <td><code>log-6c8e3bfeefe016ae</code></td>
-                        <td><code class="code-action">AUTH_LOGIN</code></td>
-                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-admin-002</td>
-                        <td>User logged in successfully</td>
+                        <td><code>log-5300628656c21694</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:f0c308c8a7134cec87a54e0d7b4b7d5fcd35</td>
+                        <td>Reservation f0c308c8a7134cec87a54e0d7b4b7d5fcd35 allocated for party of 2 at 2027-06-15 11:00:00</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:53:28</td>
+                        <td>2026-12-10 22:16:22</td>
                     </tr>
                                     <tr>
-                        <td><code>log-8317e20fdc4637af</code></td>
+                        <td><code>log-3c8dbc47d1de9948</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:3a90bf63bc80916b17337a26afb54b7a99c4</td>
+                        <td>Reservation 3a90bf63bc80916b17337a26afb54b7a99c4 allocated for party of 2 at 2027-07-02 12:00:00</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:22</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-30e988c29d284710</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:bcc5160f3ba460499c638cbefe27604a3c4b</td>
+                        <td>Reservation bcc5160f3ba460499c638cbefe27604a3c4b cancelled and slots released</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:22</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-10d5bbb68d300df4</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:bcc5160f3ba460499c638cbefe27604a3c4b</td>
+                        <td>Reservation bcc5160f3ba460499c638cbefe27604a3c4b allocated for party of 2 at 2027-07-04 18:00:00</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:22</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-f1b8dbf759a0810e</code></td>
                         <td><code class="code-action">USER_DELETE</code></td>
                         <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
-                        <td>users:usr-711203f5d238</td>
+                        <td>users:usr-ceebc263c335</td>
                         <td>Admin deleted a tenant user</td>
                         <td><code>172.18.0.1</code></td>
-                        <td>2026-12-09 08:53:28</td>
+                        <td>2026-12-10 22:16:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-e501407c183ba46b</code></td>
+                        <td><code class="code-action">USER_UPDATE</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-dda83dd26293</td>
+                        <td>Role mask: 4 -&gt; 2</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-cabb267f0d4afa2d</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservations:b98c10195af61ab34b4e77f90564731c52b0</td>
+                        <td>{&quot;table_ids&quot;:[&quot;tbl-kok-01&quot;],&quot;party_size&quot;:2,&quot;start_at_utc&quot;:&quot;2027-07-01 12:00:00&quot;,&quot;end_at_utc&quot;:&quot;2027-07-01 13:30:00&quot;,&quot;customer_email&quot;:&quot;w3rt4-foreign@x.com&quot;}</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-60a4abec4c7b02dd</code></td>
+                        <td><code class="code-action">USER_DELETE</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-dda83dd26293</td>
+                        <td>Admin deleted a tenant user</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-471245f6e8a41ca1</code></td>
+                        <td><code class="code-action">USER_DELETE</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-a6d16e515450</td>
+                        <td>Admin deleted a tenant user</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-45063077b5363875</code></td>
+                        <td><code class="code-action">USER_DELETE</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-d311c6832d75</td>
+                        <td>Admin deleted a tenant user</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 22:16:21</td>
                     </tr>
                             </tbody>
         </table>
     </div>
+    <nav class="erp-pager" aria-label="Pagination">
+    <p class="erp-pager-summary">Showing 1&ndash;50 of 26015 entries</p>
+    <div class="erp-pager-links">
+                            <a class="erp-pager-num is-current" href="?page=0" aria-current="page">1</a>
+                    <a class="erp-pager-num" href="?page=1">2</a>
+                    <a class="erp-pager-num" href="?page=2">3</a>
+                            <a class="btn-secondary erp-pager-btn" href="?page=1">Next &rarr;</a>
+            </div>
+</nav>
 </section>
             </main>
         </div>
     </div>
     <footer class="erp-footer">
-        <span class="footer-brand">lyraphasma.</span>
-        <span>&copy; 2026 EIMS Development Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+        <span class="footer-brand">panlasangpinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
     </footer>
     <script defer src="/assets/js/erp-confirm.js"></script>
 </body>

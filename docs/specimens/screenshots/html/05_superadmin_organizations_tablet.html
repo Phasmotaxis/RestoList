@@ -7,10 +7,10 @@
     <meta property="og:title" content="Tenant Organizations - SuperAdmin" />
     <title>Tenant Organizations - SuperAdmin</title>
 
-    <meta name="author" content="EIMS Development Team">
+    <meta name="author" content="Phasmotaxis Team">
 
-    <meta name="description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
-    <meta property="og:description" content="Enterprise Information Management System for Multi-Tenant Data Governance" />
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
 
     <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
     <meta name="twitter:url" content="https://eims-cvsu.lyra-on.top" />
@@ -32,12 +32,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="becc277eda5f8312c49867fea80a6d2d558f281f84add144865fe8856a988c5c" />
+    <meta name="csrf-token" content="5b6fb38b14d43edb57767b2f7c620206c66edb6a0cecb647f79b688762129189" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
     <link rel="stylesheet" href="/assets/css/app.css" />
-    <link rel="stylesheet" href="/assets/css/erp-lyraphasma.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
     <link rel="stylesheet" href="/assets/css/themes/default.css" />
     <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
     <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
@@ -46,9 +46,10 @@
     <script defer src="/assets/js/app.js"></script>
 </head>
 <body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="/discover">lyraphasma<span class="erp-brand-dot">.</span></a>
+            <a class="erp-brand" href="/discover">panlasangpinoy<span class="erp-brand-dot">.</span></a>
             <nav aria-label="ERP Main Menu">
                                     <div class="side-label">Main Menu</div>
                     <ul class="side-nav">
@@ -60,19 +61,19 @@
                     <span class="side-user-role">Super Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="becc277eda5f8312c49867fea80a6d2d558f281f84add144865fe8856a988c5c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="5b6fb38b14d43edb57767b2f7c620206c66edb6a0cecb647f79b688762129189">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
         <div class="erp-main">
             <header class="topbar">
-                <span class="topbar-brand">lyraphasma<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <span class="topbar-brand">panlasangpinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
                     <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>System SuperAdmin</span>
                     <span class="topbar-role">Super Admin</span>
                 </div>
             </header>
-            <main class="erp-content">
+            <main class="erp-content" id="main-content">
 <div class="erp-page-head">
     <div><h1>Tenant Organizations</h1>
     <p class="erp-page-sub">Global multi-tenant provisioning and quota management</p></div>
@@ -87,7 +88,7 @@
         <span class="pill-badge status-pill--accent">Onboarding</span>
     </div>
     <form method="POST" action="/superadmin/organizations" class="form-grid-org" novalidate>
-        <input type="hidden" name="_csrf" value="becc277eda5f8312c49867fea80a6d2d558f281f84add144865fe8856a988c5c">        <div>
+        <input type="hidden" name="_csrf" value="5b6fb38b14d43edb57767b2f7c620206c66edb6a0cecb647f79b688762129189">        <div>
             <label for="name" class="form-label">Organization Name</label>
             <input type="text" id="name" name="name" class="form-input" required maxlength="255" value="" placeholder="e.g. CvSU Silang Campus" aria-describedby="name_error">
                     </div>
@@ -119,6 +120,36 @@
                 </tr>
             </thead>
             <tbody>
+                                    <tr>
+                        <td><code>tenant-379328920f69f34a</code></td>
+                        <td class="text-bold">w3-rt4-6940977 Bad</td>
+                        <td><code>Bad Sub!/@#</code></td>
+                        <td>
+                                                            <span class="pill-badge status-pill--error">Disabled</span>
+                                                    </td>
+                        <td>2026-12-10 22:16:22</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-379328920f69f34a" class="btn-sm">Edit</a></td>
+                    </tr>
+                                    <tr>
+                        <td><code>tenant-4b81df6a32273703</code></td>
+                        <td class="text-bold">w3-rt4-6940977 Org</td>
+                        <td><code>w3-rt4-6940977-6940977</code></td>
+                        <td>
+                                                            <span class="pill-badge status-pill--error">Disabled</span>
+                                                    </td>
+                        <td>2026-12-10 22:16:22</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-4b81df6a32273703" class="btn-sm">Edit</a></td>
+                    </tr>
+                                    <tr>
+                        <td><code>tenant-47b4301345632350</code></td>
+                        <td class="text-bold">w3-gc4-1796940643-upd</td>
+                        <td><code>w3-gc4-1796940643</code></td>
+                        <td>
+                                                            <span class="pill-badge status-pill--error">Disabled</span>
+                                                    </td>
+                        <td>2026-12-10 22:10:51</td>
+                        <td><a href="/superadmin/organizations/edit?id=tenant-47b4301345632350" class="btn-sm">Edit</a></td>
+                    </tr>
                                     <tr>
                         <td><code>tenant-dostres-004</code></td>
                         <td class="text-bold">Dos Tres</td>
@@ -237,8 +268,8 @@
         </div>
     </div>
     <footer class="erp-footer">
-        <span class="footer-brand">lyraphasma.</span>
-        <span>&copy; 2026 EIMS Development Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+        <span class="footer-brand">panlasangpinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
     </footer>
     <script defer src="/assets/js/erp-confirm.js"></script>
 </body>

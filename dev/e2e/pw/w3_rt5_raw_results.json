@@ -1,0 +1,783 @@
+{
+  "prefix": "w3-rt5-1796940773",
+  "results": [
+    {
+      "name": "A1 completed->guest cancel",
+      "expected": "409 reject",
+      "actual": "HTTP 409 {'error': \"Reservation cannot be cancelled from status 'completed'\"}",
+      "severity": "PASS",
+      "evidence": "res=afb95cd491f66ff8f07adf88bbf0098e1193"
+    },
+    {
+      "name": "A2a update cancelled->confirmed (resurrect)",
+      "expected": "422 reject",
+      "actual": "HTTP 422 {'error': \"Cannot change status of a reservation that is already 'cancelled'\"}",
+      "severity": "PASS",
+      "evidence": "res=d719a5ed0b6d182f894793f4e96d8c87da1a"
+    },
+    {
+      "name": "A2b update->cancelled releases slots",
+      "expected": "0 slot rows",
+      "actual": "0 rows",
+      "severity": "PASS",
+      "evidence": "res=d719a5ed0b6d182f894793f4e96d8c87da1a"
+    },
+    {
+      "name": "A3a update seated->confirmed (backward)",
+      "expected": "reject or documented",
+      "actual": "HTTP 200 final=confirmed",
+      "severity": "INFO",
+      "evidence": "res=c4827eaf25d42cd473918fc266471c54bdf3"
+    },
+    {
+      "name": "A3b update ->pending (backward to pre-confirm)",
+      "expected": "reject or documented",
+      "actual": "HTTP 200 final=pending",
+      "severity": "INFO",
+      "evidence": "res=c4827eaf25d42cd473918fc266471c54bdf3"
+    },
+    {
+      "name": "A4 update pending->seated direct",
+      "expected": "reject or documented",
+      "actual": "HTTP 200 final=seated",
+      "severity": "INFO",
+      "evidence": "res=78a977a3cc64ed8c5dd1b22fa1fe2c29e614"
+    },
+    {
+      "name": "A5 guest pending->checkout->completed",
+      "expected": "reject (lifecycle pending->confirmed->seated->completed)",
+      "actual": "HTTP 200 status=completed",
+      "severity": "FAIL",
+      "evidence": "res=3deedb66101e4a3ade31f3ea4ddf8911f718"
+    },
+    {
+      "name": "A6 concurrent guest+admin checkout single-settle",
+      "expected": "one 200, other 422; 1 ledger row",
+      "actual": "guest=200 admin=422 ledger_rows=1",
+      "severity": "PASS",
+      "evidence": "res=bde1b810b7df8692ce3000cc0ed3ecfc1e32"
+    },
+    {
+      "name": "A7 booking removes open waitlist entry",
+      "expected": "removed",
+      "actual": "waitlist status=waiting",
+      "severity": "FAIL",
+      "evidence": "wl=919f1e797e16cb73c4958516e2dc2727d9bc res=f050c621773108dfa5f7806d1788b9f00c8f"
+    },
+    {
+      "name": "A8 loyalty earn cross-tenant customer_id",
+      "expected": "foreign id discarded (earn lands on own email user or 422)",
+      "actual": "HTTP 201 cid=e83b3d3597ac9ee0b73433c471043418b406 earned_for=usr-0039d4deb929",
+      "severity": "PASS",
+      "evidence": "resp={'id': 'ca9d66ff96ddd18e8a2004b1909ba57a4e2c', 'org_id': 'tenant-kokoks-003', 'customer_id': 'e83b3d3597ac9ee0b73433c471043418b406', 'points_awarded': 100, 'new"
+    },
+    {
+      "name": "B1 guest checkout vs guest cancel race (x8)",
+      "expected": "never completed->cancelled overwrite",
+      "actual": "0 breaches: none",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "B2 guest checkout vs admin cancel race (x6)",
+      "expected": "never completed->cancelled overwrite",
+      "actual": "0 breaches: none",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "B3 guest checkout vs admin update->cancelled race (x5)",
+      "expected": "no completed->cancelled overwrite",
+      "actual": "0 breaches: none",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "C1 8x parallel bookings same slot",
+      "expected": "some 201, rest 409/422; no crash",
+      "actual": "codes=[201, 409, 409, 409, 201, 409, 409, 201]",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "C1b no duplicate slot rows after race",
+      "expected": "0 dup slot tuples",
+      "actual": "0",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "C2 6x parallel same-table same-slot bookings",
+      "expected": "exactly 1x 201, rest 409",
+      "actual": "codes=[201, 409, 409, 409, 409, 201] wins=2",
+      "severity": "FAIL",
+      "evidence": ""
+    },
+    {
+      "name": "C3 6x parallel waitlist joins",
+      "expected": "all 201, unique positions",
+      "actual": "codes=[201, 201, 201, 201, 201, 201] positions=[8, 9, 10, 11, 12, 13]",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "C4 parallel admin cancels -> single autoBackfill",
+      "expected": "at most 1 promotion per waitlist entry",
+      "actual": "backfillA={'waitlist_id': '3ac0fa92010e71748ba8c5409e0892c7b31f', 'reservation_id': 'fe3d5b7a51f40e8bff123df887cc944941ed', 'party_size': 2, 'table_ids': ['tbl-kok-04']} backfillB=None recent_promo_res=1 wl=waiting\tNULL",
+      "severity": "PASS",
+      "evidence": "wl=059ff006060aa6972fad9b95707a858bb91d"
+    },
+    {
+      "name": "D party_size=0",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size=-1",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size=21",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size=20 (boundary ok)",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'start_at_utc': 'No tables available for selected time and party size'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size='2abc'",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 201 {'id': 'fa14d5a26c1c87386ebf559daa7dd69a00ca', 'token': 'fa14d5a26c1c87386ebf559daa7dd69a00ca', 'org_id': 'tenant-kokoks-003', 'table_ids': ",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size=2.9",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 201 {'id': '71b433818f839965bf114c3a96bba1968609', 'token': '71b433818f839965bf114c3a96bba1968609', 'org_id': 'tenant-kokoks-003', 'table_ids': ",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size='abc'",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D party_size array",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D start past",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'start_at_utc': 'Cannot book in the past'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D start impossible 2027-13-45",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'start_at_utc': 'Invalid date format (ISO 8601 UTC required)'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D start garbage",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'start_at_utc': 'Invalid date format (ISO 8601 UTC required)'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D start far-future 2099",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 201 {'id': 'a7b66f31618a97e2468e81e3f60d297de9b8', 'token': 'a7b66f31618a97e2468e81e3f60d297de9b8', 'org_id': 'tenant-kokoks-003', 'table_ids': ",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D email invalid",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'customer_email': 'A valid email address is required'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D name 5000 chars",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'customer_name': 'Name must not exceed 200 characters'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D notes 5000 chars",
+      "expected": "201/422 sane; no 500",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'notes': 'Notes must not exceed 2000 characters'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "D table_ids: explicit valid table tbl-kok-04",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': '92ca1e2c779bf438ed328f047f13ef4b2d50', 'token': '92ca1e2c779bf438ed328f047f13ef4b2d50', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-04'], 'par",
+      "severity": "INFO",
+      "evidence": "res=92ca1e2c779bf438ed328f047f13ef4b2d50"
+    },
+    {
+      "name": "D table_ids: foreign-tenant table",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': '5a9117b07577bb3e81b7912c8954df8359ea', 'token': '5a9117b07577bb3e81b7912c8954df8359ea', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-04'], 'par",
+      "severity": "INFO",
+      "evidence": "res=5a9117b07577bb3e81b7912c8954df8359ea"
+    },
+    {
+      "name": "D table_ids: nonexistent table",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': 'b3638307ecbdd8b68856eb3b3903eee5dbba', 'token': 'b3638307ecbdd8b68856eb3b3903eee5dbba', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-04'], 'par",
+      "severity": "INFO",
+      "evidence": "res=b3638307ecbdd8b68856eb3b3903eee5dbba"
+    },
+    {
+      "name": "D table_ids: duplicate ids",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': 'c788585cebd8babc21402a2d8b8d4ab2ba86', 'token': 'c788585cebd8babc21402a2d8b8d4ab2ba86', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-04'], 'par",
+      "severity": "INFO",
+      "evidence": "res=c788585cebd8babc21402a2d8b8d4ab2ba86"
+    },
+    {
+      "name": "D table_ids: mixed valid+foreign",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': 'c6dfc82d3931830395a8590137676afbd8dd', 'token': 'c6dfc82d3931830395a8590137676afbd8dd', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-04'], 'par",
+      "severity": "INFO",
+      "evidence": "res=c6dfc82d3931830395a8590137676afbd8dd"
+    },
+    {
+      "name": "D table_ids: ALL 6 tables party=1",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': '2c8271b45cd62b266594c130d0128a83421f', 'token': '2c8271b45cd62b266594c130d0128a83421f', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-04'], 'par",
+      "severity": "INFO",
+      "evidence": "res=2c8271b45cd62b266594c130d0128a83421f"
+    },
+    {
+      "name": "D table_ids: undersized table party=8",
+      "expected": "422 on invalid; review ALL-6 result",
+      "actual": "HTTP 201 {'id': '5ca710eb37f54aae09276a99b7addb6ce802', 'token': '5ca710eb37f54aae09276a99b7addb6ce802', 'org_id': 'tenant-kokoks-003', 'table_ids': ['tbl-kok-06'], 'par",
+      "severity": "INFO",
+      "evidence": "res=5ca710eb37f54aae09276a99b7addb6ce802"
+    },
+    {
+      "name": "E hold amount=0",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'amount_centavos': 'Deposit amount must be a positive integer in centavos'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold amount=-500",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'amount_centavos': 'Deposit amount must be a positive integer in centavos'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold amount=5000001",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'amount_centavos': 'Deposit amount exceeds the maximum allowed'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold amount=5000000 (cap ok)",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 201 {'id': 'd5391250ca0e2bbf90da6563d7e37deacf48', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'action': 'hold', 'amount_c",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold amount='abc'",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'amount_centavos': 'Deposit amount must be a positive integer in centavos'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold amount float 99.9",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 201 {'id': 'dded450530f44e0a704f1d21939245177aa6', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'action': 'hold', 'amount_c",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold cross-tenant customer_id",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 201 {'id': '1b5562f1dcb3f5ffe251ace347562686f027', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'action': 'hold', 'amount_c",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E hold no customer at all",
+      "expected": "422/403 on invalid; cap enforced",
+      "actual": "HTTP 201 {'id': 'deecca6cd73d31bd41636a2e740908c1d015', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'action': 'hold', 'amount_c",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn points=0",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 422 {'error': 'Points to award must be a positive integer no greater than 10000'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn points=-50",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 422 {'error': 'Points to award must be a positive integer no greater than 10000'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn points=10000 (cap)",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 201 {'id': '9e3c6d4f00eb2121d049b405b274c1e64832', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'points_awarded': 10000, 'n",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn points=10001",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 422 {'error': 'Points to award must be a positive integer no greater than 10000'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn points='9999abc'",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 201 {'id': 'a654dfca55eb3624a8763d550ef5c0b40ae2', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'points_awarded': 9999, 'ne",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn points float 5000.9",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 201 {'id': '6cf1b12ca7c61f1ac35379df13451e8dbd12', 'org_id': 'tenant-kokoks-003', 'customer_id': '6d5279285d7b7d8f994446ad29638ceab26b', 'points_awarded': 5000, 'ne",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E earn cross-tenant customer_id",
+      "expected": "422 over cap / foreign id; 201 within cap",
+      "actual": "HTTP 400 {'error': 'Customer identification is required'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E redeem > balance",
+      "expected": "422 insufficient",
+      "actual": "HTTP 422 {'error': 'Insufficient points', 'current_balance': 25199, 'requested_points': 999999}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "E concurrent double-redeem full balance",
+      "expected": "at most one succeeds; balance never negative",
+      "actual": "codes=[200, 200] bal_before=25199 bal_after=24799",
+      "severity": "FAIL",
+      "evidence": ""
+    },
+    {
+      "name": "E checkout bill_centavos=-5000 with deposit>0",
+      "expected": "200 with bill=0 or graceful; no 500",
+      "actual": "HTTP 500 {'error': 'Checkout failed', 'details': 'Applied amount must be positive centavos'} deposit_balance=50000",
+      "severity": "FAIL",
+      "evidence": "res=d9d0d0addef2c90f47982eb5c90b950c73b4"
+    },
+    {
+      "name": "E checkout bill=5000001 clamp + points>10k cap bypass",
+      "expected": "bill clamped 5M; points <=10000 consistent w/ earn cap",
+      "actual": "HTTP 200 bill=5000000 pts=50000",
+      "severity": "INFO",
+      "evidence": "res=4a71a6746b8f0f1e8e0aacb33b606500827f"
+    },
+    {
+      "name": "E deposits/loyalty on flag-off tenant",
+      "expected": "403 both",
+      "actual": "hold=403 earn=403",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "F1 duplicate waitlist join same email",
+      "expected": "dedup or documented",
+      "actual": "HTTP 201/201 ids=ae8f3e2dc77232032e2218441f26e69abf2f,9a69070a17595a2e437b47666a1eacec44c2",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "F2 waitlist join party=0",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "F2 waitlist join party=21",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "F2 waitlist join party='x'",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "F2 waitlist join party=99",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'party_size': 'Party size must be between 1 and 20'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "F3 waitlist join foreign-tenant preferred_zone",
+      "expected": "reject or ignore foreign zone",
+      "actual": "HTTP 201 {'id': 'e2c107df58ac66c7d999d2f9d6ea9ecb47c8', 'token': 'e2c107df58ac66c7d999d2f9d6ea9ecb47c8', 'restaurant_id': 'tenant-kokoks-003', 'resta",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "F4 waitlist cancel after promotion leaves reservation?",
+      "expected": "cancel should cascade or warn",
+      "actual": "wl_cancel=200 wl_status=cancelled promo_res=None promo_status=none",
+      "severity": "PASS",
+      "evidence": "res=89aa1af23419771d16bf662549723a6b8f50 wl=a77da1d6f191887096c139a7d4d58b40ac6a"
+    },
+    {
+      "name": "F5 admin notify/position on cancelled entry",
+      "expected": "reject terminal entry",
+      "actual": "notify=200 pos=200 pos_val=1",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "G review rating=0",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'rating': 'Rating must be an integer between 1 and 5'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review rating=6",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'rating': 'Rating must be an integer between 1 and 5'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review rating=-3",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'rating': 'Rating must be an integer between 1 and 5'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review rating='4.9'",
+      "expected": "422 invalid",
+      "actual": "HTTP 201 {'id': 'c38cad5dd11ebe46dd5eccded08a15acdde1', 'org_id': 'tenant-kokoks-003', 'rating': 4, 'comment': 'A perfectly adequate dining experienc",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review rating='abc'",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'rating': 'Rating must be an integer between 1 and 5'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review rating array",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'rating': 'Rating must be an integer between 1 and 5'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review comment 5 chars",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'comment': 'Review comment must be at least 10 characters long'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review missing email",
+      "expected": "422 invalid",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'customer_email': 'A valid email address is required'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G duplicate review same email+comment",
+      "expected": "dedup or documented",
+      "actual": "HTTP 201/201 ids=92ddce45b244fc050c96a15873bd4c10fb5a,c1cea8dee7ba62ee210a3c181cbe25ec664b",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "G XSS review comment escaping",
+      "expected": "escaped in HTML",
+      "actual": "submit=201 raw_in_html=False escaped=False",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G review w/ foreign-tenant reservation_id",
+      "expected": "link dropped (NULL)",
+      "actual": "HTTP 201 res_id=",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "G admin approve review cross-tenant",
+      "expected": "404/403",
+      "actual": "HTTP 404 {'error': 'Review not found'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "H menu store price=-1",
+      "expected": "422 invalid; review 0/huge",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'price_centavos': 'Price in centavos must be non-negative'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "H menu store price=0",
+      "expected": "422 invalid; review 0/huge",
+      "actual": "HTTP 201 {'id': 'item-f8009456aa7f93ac', 'org_id': 'tenant-kokoks-003', 'name': 'w3-rt5-1796940773-zero', 'price_centavos': 0, 'is_available': 1}",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "H menu store price=999999999999",
+      "expected": "422 invalid; review 0/huge",
+      "actual": "HTTP 201 {'id': 'item-9b4c1c235c90858f', 'org_id': 'tenant-kokoks-003', 'name': 'w3-rt5-1796940773-huge', 'price_centavos': 999999999999, 'is_availab",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "H menu store price='abc'",
+      "expected": "422 invalid; review 0/huge",
+      "actual": "HTTP 201 {'id': 'item-b2c753387773cc93', 'org_id': 'tenant-kokoks-003', 'name': 'w3-rt5-1796940773-abc', 'price_centavos': 0, 'is_available': 1}",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "H menu store name empty",
+      "expected": "422 invalid; review 0/huge",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'name': 'Item name is required and must not exceed 255 characters'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "H menu store name 300 chars",
+      "expected": "422 invalid; review 0/huge",
+      "actual": "HTTP 422 {'error': 'Validation failed', 'fields': {'name': 'Item name is required and must not exceed 255 characters'}}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "H toggle86 x6 concurrent",
+      "expected": "each toggle flips; final state consistent",
+      "actual": "codes=[200, 200, 200, 200, 200, 200] final_is_available=1",
+      "severity": "INFO",
+      "evidence": "item=item-f8009456aa7f93ac"
+    },
+    {
+      "name": "H toggle86 on archived item",
+      "expected": "404",
+      "actual": "HTTP 404 {'error': 'Menu item not found'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/tables (floor_plan)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Floor plan module is not enabled for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/zones (floor_plan)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Floor plan module is not enabled for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/staff/invite (floor_plan)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Floor plan module is not enabled for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/inventory (inventory_erp)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Inventory ERP module is not enabled for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/purchase-orders (inventory_erp)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Inventory ERP module is not enabled for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/waitlist add (ungated)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 201 {'id': 'wl-c3450a6ce5429193', 'org_id': 'tenant-cvsu-main-001', 'party_size': 2, 'position': 1, 'status': 'waiting', 'join_at': '2026-12-11 ",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I flag POST /admin/menu store (ungated)",
+      "expected": "403 when flag off; allowed when ungated",
+      "actual": "HTTP 201 {'id': 'item-92d705ff69af4deb', 'org_id': 'tenant-cvsu-main-001', 'name': 'w3-rt5-1796940773-flagoff', 'price_centavos': 100, 'is_available'",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I superadmin POST inventory on flag-off tenant",
+      "expected": "403 (flag enforced for all roles)",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Inventory ERP module is not enabled for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I katipunan inventory_erp=0 mutations",
+      "expected": "403",
+      "actual": "inv=403 po=403",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "I katipunan deposits=0 vs loyalty=1",
+      "expected": "hold 403, earn 201",
+      "actual": "hold=403 earn=201",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "J cvsu-main admin GET kokoks reservations",
+      "expected": "403",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Cross-tenant access prohibited'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "J cvsu-main admin POST kokoks reservation",
+      "expected": "403",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Cross-tenant access prohibited'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "J cvsu-main admin GET kokoks waitlist",
+      "expected": "403",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Cross-tenant access prohibited'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "J deposits/balance foreign-tenant customer_id",
+      "expected": "404/empty",
+      "actual": "HTTP 404 {'error': 'Customer not found for this restaurant'}",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "J loyalty/points foreign-tenant customer_id",
+      "expected": "no foreign balance leak",
+      "actual": "HTTP 400 cid=None",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "K guest cancel on 'seated' reservation",
+      "expected": "409 (only pending/confirmed cancellable) or documented",
+      "actual": "HTTP 409 final=seated",
+      "severity": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "K booking token readable post-cancel",
+      "expected": "documented bearer-token behavior",
+      "actual": "HTTP 200 status=seated",
+      "severity": "INFO",
+      "evidence": ""
+    },
+    {
+      "name": "K POST without _csrf",
+      "expected": "403",
+      "actual": "HTTP 403",
+      "severity": "PASS",
+      "evidence": ""
+    }
+  ],
+  "cleanup": {
+    "res": 21,
+    "wl": 13,
+    "rev": 4,
+    "item": 3,
+    "unremovable": [
+      "res 809266d2d4422590799fb230a11eb4c0c3ae (guest=409 admin=422)",
+      "res e53e0011ba32d983587a063e5ccee036112e (guest=409 admin=422)",
+      "res 41a389f5e29422757eda6ee84eab86445f03 (guest=409 admin=422)",
+      "res c2f23f59d2238768aaea2f98c6487b798b90 (guest=409 admin=422)",
+      "res 2d3aa3a857b1481b7d48e6c8cc7cd9399fef (guest=409 admin=422)",
+      "res 77e29dd01cff8a3b19ab1ef45b0cd718aa7d (guest=409 admin=422)",
+      "res 94f7cd856aa215442fe3322ef0c848f66c11 (guest=409 admin=422)",
+      "res 877eb703637ffe8f875940456d2bcbcc3c18 (guest=409 admin=422)",
+      "res afb95cd491f66ff8f07adf88bbf0098e1193 (guest=409 admin=422)",
+      "res eeb25c47b20b5f618531c45b31bfea42bc19 (guest=409 admin=422)",
+      "res 42233ccb66866766b568029cb7e6b28195d1 (guest=409 admin=422)",
+      "res 595a1e153b4015137952815017a630c27f77 (guest=409 admin=422)",
+      "res 1446d2b9467ddb0c912448493d19e3de517f (guest=409 admin=422)",
+      "res e09d697167e9de9d6c3c970a343657adeff5 (guest=409 admin=422)",
+      "res c57823216f2cb621654995d27217e6de6f1e (guest=409 admin=422)",
+      "res d719a5ed0b6d182f894793f4e96d8c87da1a (guest=409 admin=422)",
+      "res 21a3c397568685245b75c9fb35570a20f325 (guest=409 admin=422)",
+      "res 0ed43b6ab5dd6581feb4d87dc10099ab75f6 (guest=409 admin=422)",
+      "res 89aa1af23419771d16bf662549723a6b8f50 (guest=409 admin=422)",
+      "res 4a71a6746b8f0f1e8e0aacb33b606500827f (guest=409 admin=422)",
+      "res bde1b810b7df8692ce3000cc0ed3ecfc1e32 (guest=409 admin=422)",
+      "res ae1dac17e24dabbd2ed3b7df5caacf9ddf59 (guest=409 admin=422)",
+      "res 90d512b8118477e3303b0ebd4926a522edc7 (guest=409 admin=422)",
+      "res 2d7d526f5313e6cc073eb29972a4d38d1ab2 (guest=409 admin=422)",
+      "res 9e3cc962c614658d3372dd4247f206f377ef (guest=409 admin=422)",
+      "res 3deedb66101e4a3ade31f3ea4ddf8911f718 (guest=409 admin=422)",
+      "res f02ccad80aabc218f02d047f78d6b04bf6e3 (guest=409 admin=422)",
+      "item item-b2c753387773cc93 (del=404)"
+    ]
+  }
+}

@@ -1,0 +1,1676 @@
+[
+  {
+    "check": "page-status",
+    "page": "home",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:Panlasang Pinoy",
+    "page": "home",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:tagline",
+    "page": "home",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "home",
+    "expected": "inventory",
+    "actual": "9 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | From intimate dinners to lively celebrations, Panlasang Pinoy brings the city's most inviting restaurants together in one beautifully simple place \u2014 browse real menus, reserve a table in minutes, and skip "
+  },
+  {
+    "check": "dup-nav",
+    "page": "home",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "home",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "home",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "home",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "home",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "home",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "home",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "home",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "home",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "home",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "home",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "home",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "home",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: small '2026-12-09 06:52:29' 3.27:1; label 'PARTY SIZE' 3.5:1; label 'DATE' 3.5:1; label 'TIME' 3.5:1; LOW muted: [('2026-12-09 06:52:29', 3.27), ('PARTY SIZE', 3.5), ('DATE', 3.5), ('TIME', 3.5)]",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "home",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "home",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "home",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "discover",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:Panlasang Pinoy",
+    "page": "discover",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:tagline",
+    "page": "discover",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "discover",
+    "expected": "inventory",
+    "actual": "8 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | PANLASANG PINOY | Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 Panlasang Pinoy | About Panlasang Pinoy | \u00a9 2026 Panlasang Pinoy \u00b7 Cavite State University \u00b7 DCIT24 Information Management"
+  },
+  {
+    "check": "dup-nav",
+    "page": "discover",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "discover",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "discover",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "discover",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "discover",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "discover",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "discover",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "discover",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "discover",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "discover",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "discover",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "discover",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "discover",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: p 'Adobo, sinigang, inihaw, kakanin, and mo' 4.92:1; p 'Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 ' 5.22:1; .muted 'Main Dining District, Cavite \u00b7 11:00 - 2' 5.54:1; .muted 'Fully booked 2026-12-11' 5.54:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "discover",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "discover",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "discover",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "restaurant-kokoks",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "restaurant-kokoks",
+    "expected": "inventory",
+    "actual": "8 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | PANLASANG PINOY | Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 Panlasang Pinoy | About Panlasang Pinoy | \u00a9 2026 Panlasang Pinoy \u00b7 Cavite State University \u00b7 DCIT24 Information Management"
+  },
+  {
+    "check": "dup-nav",
+    "page": "restaurant-kokoks",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "restaurant-kokoks",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "restaurant-kokoks",
+    "expected": "no duplicates",
+    "actual": "[\"kokoks -> H1.visually-hidden | H2.\"]",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "restaurant-kokoks",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "restaurant-kokoks",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "restaurant-kokoks",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "restaurant-kokoks",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "restaurant-kokoks",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "restaurant-kokoks",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "restaurant-kokoks",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "restaurant-kokoks",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "restaurant-kokoks",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "restaurant-kokoks",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: p 'Cavite-style grilled chicken leg quarter' 4.2:1; p 'Tender grilled chicken breast in house i' 4.2:1; p 'Grilled chicken intestines skewers with ' 4.2:1; p 'Char-grilled pork belly inasal-style ove' 4.2:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "restaurant-kokoks",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "restaurant-kokoks",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "restaurant-kokoks",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "restaurant-dostres",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "restaurant-dostres",
+    "expected": "inventory",
+    "actual": "8 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | PANLASANG PINOY | Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 Panlasang Pinoy | About Panlasang Pinoy | \u00a9 2026 Panlasang Pinoy \u00b7 Cavite State University \u00b7 DCIT24 Information Management"
+  },
+  {
+    "check": "dup-nav",
+    "page": "restaurant-dostres",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "restaurant-dostres",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "restaurant-dostres",
+    "expected": "no duplicates",
+    "actual": "[\"dos tres -> H1.visually-hidden | H2.\"]",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "restaurant-dostres",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "restaurant-dostres",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "restaurant-dostres",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "restaurant-dostres",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "restaurant-dostres",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "restaurant-dostres",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "restaurant-dostres",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "restaurant-dostres",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "restaurant-dostres",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "restaurant-dostres",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: p 'Oxtail and peanut stew with banana bloss' 4.2:1; p 'Classic vinegar-braised chicken with gar' 4.2:1; p 'Stir-fried egg noodles with chicken, shr' 4.2:1; p 'Tomato-based pork stew with potatoes, ca' 4.2:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "restaurant-dostres",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "restaurant-dostres",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "restaurant-dostres",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "restaurant-kripy",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "restaurant-kripy",
+    "expected": "inventory",
+    "actual": "8 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | PANLASANG PINOY | Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 Panlasang Pinoy | About Panlasang Pinoy | \u00a9 2026 Panlasang Pinoy \u00b7 Cavite State University \u00b7 DCIT24 Information Management"
+  },
+  {
+    "check": "dup-nav",
+    "page": "restaurant-kripy",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "restaurant-kripy",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "restaurant-kripy",
+    "expected": "no duplicates",
+    "actual": "[\"kripypapi -> H1.visually-hidden | H2.\"]",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "restaurant-kripy",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "restaurant-kripy",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "restaurant-kripy",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "restaurant-kripy",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "restaurant-kripy",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "restaurant-kripy",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "restaurant-kripy",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "restaurant-kripy",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "restaurant-kripy",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "restaurant-kripy",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: p 'Whole-roasted suckling pig with cracklin' 4.2:1; p 'Crispy roasted pork belly strips with li' 4.2:1; p 'Deep-fried pork belly cubes with spiced ' 4.2:1; p 'Two pieces of crispy lechon belly over g' 4.2:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "restaurant-kripy",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "restaurant-kripy",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "restaurant-kripy",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "login",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:Panlasang Pinoy",
+    "page": "login",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:tagline",
+    "page": "login",
+    "expected": "present",
+    "actual": "MISSING",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "login",
+    "expected": "inventory",
+    "actual": "1 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "panlasangpinoy."
+  },
+  {
+    "check": "dup-nav",
+    "page": "login",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "login",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "login",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "login",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "login",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "login",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "login",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "login",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "login",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "login",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "login",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "login",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "login",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: label 'Email Address' 8.79:1; label 'Password' 8.79:1; body 'panlasangpinoy.\nLasang Pinoy. Sarap Pino' 14.94:1; p 'One workspace for reservations, floor pl' 14.94:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "login",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "login",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "login",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "bookings-new",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "bookings-new",
+    "expected": "inventory",
+    "actual": "8 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | PANLASANG PINOY | Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 Panlasang Pinoy | About Panlasang Pinoy | \u00a9 2026 Panlasang Pinoy \u00b7 Cavite State University \u00b7 DCIT24 Information Management"
+  },
+  {
+    "check": "dup-nav",
+    "page": "bookings-new",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "bookings-new",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "bookings-new",
+    "expected": "no duplicates",
+    "actual": "[\"reserve a table -> H1.visually-hidden | H2.\"]",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "bookings-new",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "bookings-new",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "bookings-new",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "bookings-new",
+    "expected": "exactly 1 h1",
+    "actual": "1 h1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "bookings-new",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "bookings-new",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "bookings-new",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "bookings-new",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "bookings-new",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "bookings-new",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: p 'Real-time table reservation with instant' 4.92:1; p 'Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 ' 5.22:1; label 'Email address (for confirmation)' 5.48:1; label 'Full name' 5.48:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "bookings-new",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "bookings-new",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "bookings-new",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "page-status",
+    "page": "error-404",
+    "expected": "404 page renders",
+    "actual": "HTTP 404",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:Panlasang Pinoy",
+    "page": "error-404",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-expected:tagline",
+    "page": "error-404",
+    "expected": "present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-inventory",
+    "page": "error-404",
+    "expected": "inventory",
+    "actual": "8 brand-ish lines",
+    "status": "INFO",
+    "severity": "NIT",
+    "evidence": "PANLASANG PINOY | THE TASTE OF FILIPINO HOSPITALITY. | Tablely (Warm) | Lyra (Platform Neon) | PANLASANG PINOY | Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 Panlasang Pinoy | About Panlasang Pinoy | \u00a9 2026 Panlasang Pinoy \u00b7 Cavite State University \u00b7 DCIT24 Information Management"
+  },
+  {
+    "check": "dup-nav",
+    "page": "error-404",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-footer",
+    "page": "error-404",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-heading",
+    "page": "error-404",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-button",
+    "page": "error-404",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-form-field",
+    "page": "error-404",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "dup-card",
+    "page": "error-404",
+    "expected": "no duplicates",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "error-404",
+    "expected": "exactly 1 h1",
+    "actual": "0 h1",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-img-alt",
+    "page": "error-404",
+    "expected": "all imgs have alt",
+    "actual": "none missing (0 decorative empty)",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-input-label",
+    "page": "error-404",
+    "expected": "all inputs labeled",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-skip-link",
+    "page": "error-404",
+    "expected": "skip link present",
+    "actual": "absent",
+    "status": "FAIL",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-focus-visible",
+    "page": "error-404",
+    "expected": "focus indicator on controls",
+    "actual": "6/6 focused elements show indicator",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast-invisible",
+    "page": "error-404",
+    "expected": "no invisible text",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-contrast",
+    "page": "error-404",
+    "expected": "text contrast >=3:1 (muted ~4.5:1)",
+    "actual": "worst: p 'Lasang Pinoy. Sarap Pinoy. Sama-sama. \u00b7 ' 5.22:1; label 'Booking reference' 5.57:1; label 'Email address used for booking' 5.57:1; p 'No password needed. Use your booking ref' 5.63:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "assets-http",
+    "page": "error-404",
+    "expected": "all assets 200",
+    "actual": "1 failed: [('http://localhost:8080/assets/css/erp-panlasangpinoy.css', 404)]",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "http://localhost:8080/assets/css/erp-panlasangpinoy.css=404"
+  },
+  {
+    "check": "assets-external",
+    "page": "error-404",
+    "expected": "no external URLs",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "assets-favicon",
+    "page": "error-404",
+    "expected": "favicon present",
+    "actual": "present",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-default",
+    "page": "home",
+    "expected": "data-theme=default, contrast ok",
+    "actual": "data-theme=default, worst=3.27:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-lyra",
+    "page": "home",
+    "expected": "data-theme=lyra, contrast ok",
+    "actual": "data-theme=lyra, worst=1.63:1, 1 low-contrast, 0 invisible",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information Management/61 Finals/dev/e2e/pw/shots/w3_gc5/theme-home-lyra.png"
+  },
+  {
+    "check": "theme-hiraya",
+    "page": "home",
+    "expected": "data-theme=hiraya, contrast ok",
+    "actual": "data-theme=hiraya, worst=3.27:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-katipunan",
+    "page": "home",
+    "expected": "data-theme=katipunan, contrast ok",
+    "actual": "data-theme=katipunan, worst=2.5:1, 1 low-contrast, 0 invisible",
+    "status": "FAIL",
+    "severity": "MAJOR",
+    "evidence": "/home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information Management/61 Finals/dev/e2e/pw/shots/w3_gc5/theme-home-katipunan.png"
+  },
+  {
+    "check": "theme-persist",
+    "page": "home",
+    "expected": "theme persists across reload",
+    "actual": "data-theme=katipunan after reload",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "theme-default",
+    "page": "discover",
+    "expected": "data-theme=default, contrast ok",
+    "actual": "data-theme=default, worst=4.92:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-lyra",
+    "page": "discover",
+    "expected": "data-theme=lyra, contrast ok",
+    "actual": "data-theme=lyra, worst=4.92:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-hiraya",
+    "page": "discover",
+    "expected": "data-theme=hiraya, contrast ok",
+    "actual": "data-theme=hiraya, worst=4.92:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-katipunan",
+    "page": "discover",
+    "expected": "data-theme=katipunan, contrast ok",
+    "actual": "data-theme=katipunan, worst=4.92:1",
+    "status": "PASS",
+    "severity": "NIT",
+    "evidence": ""
+  },
+  {
+    "check": "theme-persist",
+    "page": "discover",
+    "expected": "theme persists across reload",
+    "actual": "data-theme=katipunan after reload",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-320px",
+    "page": "home",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-375px",
+    "page": "home",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-768px",
+    "page": "home",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1024px",
+    "page": "home",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1440px",
+    "page": "home",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-320px",
+    "page": "discover",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-375px",
+    "page": "discover",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-768px",
+    "page": "discover",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1024px",
+    "page": "discover",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1440px",
+    "page": "discover",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-320px",
+    "page": "restaurant-kokoks",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-375px",
+    "page": "restaurant-kokoks",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-768px",
+    "page": "restaurant-kokoks",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1024px",
+    "page": "restaurant-kokoks",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1440px",
+    "page": "restaurant-kokoks",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-320px",
+    "page": "login",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-375px",
+    "page": "login",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-768px",
+    "page": "login",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1024px",
+    "page": "login",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1440px",
+    "page": "login",
+    "expected": "no horizontal overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "auth-login",
+    "page": "admin",
+    "expected": "login succeeds",
+    "actual": "landed http://localhost:8080/admin/dashboard",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "brand-leftover",
+    "page": "admin-dashboard",
+    "expected": "no brand leftovers",
+    "actual": "none",
+    "status": "PASS",
+    "severity": "MAJOR",
+    "evidence": ""
+  },
+  {
+    "check": "a11y-h1",
+    "page": "admin-dashboard",
+    "expected": "1 h1",
+    "actual": "1",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  },
+  {
+    "check": "responsive-1440px",
+    "page": "admin-dashboard",
+    "expected": "no h-overflow",
+    "actual": "overflow=0px",
+    "status": "PASS",
+    "severity": "MINOR",
+    "evidence": ""
+  }
+]
