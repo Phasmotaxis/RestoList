@@ -111,12 +111,25 @@ class StaffRBACController
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
 
+        $pageSize = 50;
+        $page = max(0, (int) ($_GET['page'] ?? 0));
+        $countRow = Database::executeQuery(
+            'SELECT COUNT(*) AS total FROM users WHERE tenant_id = :org_id',
+            ['org_id' => $orgId]
+        )->fetch();
+        $totalCount = (int) ($countRow['total'] ?? 0);
+        $totalPages = (int) ceil($totalCount / $pageSize);
+        if ($page >= $totalPages && $totalPages > 0) {
+            $page = $totalPages - 1;
+        }
+
         $stmt = Database::executeQuery(
             'SELECT id, email, first_name, last_name, role_mask, created_at
              FROM users
              WHERE tenant_id = :org_id
-             ORDER BY last_name ASC, first_name ASC',
-            ['org_id' => $orgId]
+             ORDER BY last_name ASC, first_name ASC
+             LIMIT :limit OFFSET :offset',
+            ['org_id' => $orgId, 'limit' => $pageSize, 'offset' => $page * $pageSize]
         );
         $staff = $stmt->fetchAll();
 
@@ -136,16 +149,23 @@ class StaffRBACController
         );
         $pendingInvites = $invitesStmt->fetchAll();
 
+        $staffFlashErrors = Session::get('staff_flash_errors');
+        Session::remove('staff_flash_errors');
+        $staffFlashNotice = Session::get('staff_flash_notice');
+        Session::remove('staff_flash_notice');
+
         if ($this->isJsonRequest()) {
             $response->json([
                 'org_id' => $orgId,
                 'staff' => $staff,
-                'pending_invites' => $pendingInvites
+                'pending_invites' => $pendingInvites,
+                'pagination' => ['page' => $page, 'total_pages' => $totalPages, 'total_count' => $totalCount]
             ], 200);
             return;
         }
 
         $title = 'Staff & Role-Based Access Control';
+        $pagerQuery = [];
         require_once __DIR__ . '/../Views/admin/staff.php';
     }
 
@@ -186,6 +206,7 @@ class StaffRBACController
 
         $email = trim((string) ($body['email'] ?? ''));
         $roleMask = (int) ($body['role_mask'] ?? RoleMiddleware::ROLE_FRONTOFHOUSE);
+        $backUrl = '/admin/restaurants/' . urlencode($orgId) . '/staff';
 
         $fields = [];
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -198,6 +219,11 @@ class StaffRBACController
         }
 
         if (!empty($fields)) {
+            if (!$this->isJsonRequest()) {
+                Session::set('staff_flash_errors', $fields);
+                $response->redirect($backUrl);
+                return;
+            }
             $response->json(['error' => 'Validation failed', 'fields' => $fields], 422);
             return;
         }
@@ -225,6 +251,12 @@ class StaffRBACController
             'role_label' => self::ASSIGNABLE_ROLES[$roleMask]
         ]));
 
+        if (!$this->isJsonRequest()) {
+            Session::set('staff_flash_notice', 'Staff invite dispatched to ' . $email . '.');
+            $response->redirect($backUrl);
+            return;
+        }
+
         $response->json([
             'id' => $inviteId,
             'email' => $email,
@@ -245,6 +277,7 @@ class StaffRBACController
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $userId = (string) ($params['user_id'] ?? $request->getParam('user_id') ?? '');
+        $backUrl = '/admin/restaurants/' . urlencode($orgId) . '/staff';
 
         $stmt = Database::executeQuery(
             'SELECT * FROM users WHERE id = :id AND tenant_id = :org_id',
@@ -253,12 +286,22 @@ class StaffRBACController
         $user = $stmt->fetch();
 
         if (!$user) {
+            if (!$this->isJsonRequest()) {
+                Session::set('staff_flash_errors', ['_form' => 'Staff user not found in this organization.']);
+                $response->redirect($backUrl);
+                return;
+            }
             $response->json(['error' => 'Staff user not found in this organization'], 404);
             return;
         }
 
         // Protection: Cannot revoke a SuperAdmin via tenant admin endpoint
         if (((int) $user['role_mask'] & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN) {
+            if (!$this->isJsonRequest()) {
+                Session::set('staff_flash_errors', ['_form' => 'SuperAdmin privileges cannot be modified by tenant admins.']);
+                $response->redirect($backUrl);
+                return;
+            }
             $response->json(['error' => 'SuperAdmin privileges cannot be modified by tenant admins'], 403);
             return;
         }
@@ -269,6 +312,12 @@ class StaffRBACController
         );
 
         Audit::record($orgId, 'REVOKE_STAFF', 'users', $userId, 'Staff permissions revoked (role_mask set to 0)');
+
+        if (!$this->isJsonRequest()) {
+            Session::set('staff_flash_notice', 'Staff access revoked.');
+            $response->redirect($backUrl);
+            return;
+        }
 
         $response->json(['status' => 'revoked', 'user_id' => $userId], 200);
     }
@@ -282,11 +331,17 @@ class StaffRBACController
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         $orgId = $this->getAuthorizedOrgId($request, $params);
         $userId = (string) ($params['user_id'] ?? $request->getParam('user_id') ?? '');
+        $backUrl = '/admin/restaurants/' . urlencode($orgId) . '/staff';
         $body = $request->getBody();
 
         $newRole = (int) ($body['role_mask'] ?? 0);
 
         if (!array_key_exists($newRole, self::ASSIGNABLE_ROLES) || ($newRole & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN) {
+            if (!$this->isJsonRequest()) {
+                Session::set('staff_flash_errors', ['role_mask' => 'Invalid or forbidden role selected.']);
+                $response->redirect($backUrl);
+                return;
+            }
             $response->json(['error' => 'Validation failed', 'fields' => ['role_mask' => 'Invalid or forbidden role mask']], 422);
             return;
         }
@@ -298,11 +353,21 @@ class StaffRBACController
         $user = $stmt->fetch();
 
         if (!$user) {
+            if (!$this->isJsonRequest()) {
+                Session::set('staff_flash_errors', ['_form' => 'Staff user not found in this organization.']);
+                $response->redirect($backUrl);
+                return;
+            }
             $response->json(['error' => 'Staff user not found in this organization'], 404);
             return;
         }
 
         if (((int) $user['role_mask'] & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN) {
+            if (!$this->isJsonRequest()) {
+                Session::set('staff_flash_errors', ['_form' => 'SuperAdmin privileges cannot be modified by tenant admins.']);
+                $response->redirect($backUrl);
+                return;
+            }
             $response->json(['error' => 'SuperAdmin privileges cannot be modified by tenant admins'], 403);
             return;
         }
@@ -317,6 +382,12 @@ class StaffRBACController
             'after' => $newRole,
             'role_label' => self::ASSIGNABLE_ROLES[$newRole]
         ]));
+
+        if (!$this->isJsonRequest()) {
+            Session::set('staff_flash_notice', 'Role updated to ' . self::ASSIGNABLE_ROLES[$newRole] . '.');
+            $response->redirect($backUrl);
+            return;
+        }
 
         $response->json([
             'status' => 'updated',

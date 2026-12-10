@@ -101,7 +101,8 @@ class BookingFlowController
 
         $orgId = trim((string) ($body['org_id'] ?? $body['restaurant_id'] ?? $request->getParam('restaurant_id') ?? ''));
         $email = trim((string) ($body['customer_email'] ?? $body['email'] ?? ''));
-        $partySize = (int) ($body['party_size'] ?? 0);
+        $rawPartySize = $body['party_size'] ?? 0;
+        $partySize = is_numeric($rawPartySize) ? (int) $rawPartySize : 0;
         $startAtStr = trim((string) ($body['start_at_utc'] ?? $body['start_at'] ?? ''));
         $customerName = trim((string) ($body['customer_name'] ?? $body['name'] ?? ''));
         $customerPhone = trim((string) ($body['customer_phone'] ?? $body['phone'] ?? ''));
@@ -216,42 +217,18 @@ class BookingFlowController
             $tableIds = array_column($validTables, 'id');
         }
 
-        // Link or create diner user record
-        $userStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND tenant_id = :org_id');
-        $userStmt->execute([':email' => $email, ':org_id' => $orgId]);
-        $userRow = $userStmt->fetch();
-
+        // Bind a customer identity only when the booking email matches the
+        // authenticated session user. Unauthenticated guests get customer_id
+        // NULL so checkout cannot attach another customer's deposit/loyalty
+        // ledger to a reservation made under their email address.
         $customerId = null;
-        if ($userRow) {
-            $customerId = $userRow['id'];
-        } else {
-            $customerId = bin2hex(random_bytes(18));
-            $nameParts = explode(' ', $customerName, 2);
-            $firstName = $nameParts[0] !== '' ? $nameParts[0] : 'Guest';
-            $lastName = $nameParts[1] ?? 'Diner';
-            $insUser = $pdo->prepare('INSERT INTO users (id, tenant_id, email, password_hash, first_name, last_name, role_mask, created_at) VALUES (?, ?, ?, ?, ?, ?, 4, CURRENT_TIMESTAMP)');
-            try {
-                $insUser->execute([
-                    $customerId,
-                    $orgId,
-                    $email,
-                    password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT),
-                    substr($firstName, 0, 128),
-                    substr($lastName, 0, 128),
-                ]);
-            } catch (\PDOException $e) {
-                // Concurrent booking with same email won the insert race — reuse that account.
-                $userStmt->execute([':email' => $email, ':org_id' => $orgId]);
-                $userRow = $userStmt->fetch();
-                if (!$userRow) {
-                    $anyUser = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
-                    $anyUser->execute([':email' => $email]);
-                    $userRow = $anyUser->fetch();
-                }
-                if (!$userRow) {
-                    throw $e;
-                }
-                $customerId = (string) $userRow['id'];
+        $sessionUserId = (string) (Session::get('user_id') ?? '');
+        $sessionEmail = strtolower(trim((string) (Session::get('email') ?? '')));
+        if ($sessionUserId !== '' && $sessionEmail !== '' && hash_equals($sessionEmail, strtolower($email))) {
+            $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
+            $ownStmt->execute([':id' => $sessionUserId, ':org_id' => $orgId]);
+            if ($ownStmt->fetch()) {
+                $customerId = $sessionUserId;
             }
         }
 

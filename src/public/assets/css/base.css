@@ -1514,3 +1514,23 @@ textarea.form-control {
     white-space: nowrap;
     border: 0;
 }
+
+/* Skip link — visible only on keyboard focus (WCAG 2.4.1) */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.6rem 1rem;
+    background: var(--accent-primary, #176b4b);
+    color: var(--on-accent, #ffffff);
+    border-radius: var(--radius-sm, 8px);
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+.skip-link:focus-visible {
+    top: 0.75rem;
+    outline: 3px solid var(--focus-ring-fallback, rgba(184, 92, 56, 0.35));
+    outline-offset: 2px;
+}

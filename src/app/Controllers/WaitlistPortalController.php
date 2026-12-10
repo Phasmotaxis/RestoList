@@ -94,7 +94,8 @@ class WaitlistPortalController
         $pdo = Database::getConnection();
 
         $email = trim((string) ($body['customer_email'] ?? $body['email'] ?? ''));
-        $partySize = (int) ($body['party_size'] ?? 0);
+        $rawPartySize = $body['party_size'] ?? 0;
+        $partySize = is_numeric($rawPartySize) ? (int) $rawPartySize : 0;
         $preferredZone = trim((string) ($body['preferred_zone'] ?? ''));
 
         // Validation

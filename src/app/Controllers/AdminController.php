@@ -302,25 +302,38 @@ class AdminController
         $tenantId = Session::get('tenant_id');
         $list = ListQuery::fromRequest(self::SORT_COLUMNS, self::ROLE_FILTERS);
 
-        $sql = 'SELECT u.id, u.email, u.first_name, u.last_name, u.role_mask, u.created_at FROM users u WHERE u.tenant_id = :tenant_id';
+        $where = 'u.tenant_id = :tenant_id';
         $params = ['tenant_id' => $tenantId];
         if ($list['q'] !== '') {
             // Each named placeholder is used once; PDO with emulated prepares off rejects reuse.
-            $sql .= " AND (u.email LIKE :q_email ESCAPE '!' OR u.first_name LIKE :q_first ESCAPE '!' OR u.last_name LIKE :q_last ESCAPE '!')";
+            $where .= " AND (u.email LIKE :q_email ESCAPE '!' OR u.first_name LIKE :q_first ESCAPE '!' OR u.last_name LIKE :q_last ESCAPE '!')";
             $params += ['q_email' => $list['likePattern'], 'q_first' => $list['likePattern'], 'q_last' => $list['likePattern']];
         }
         if ($list['roleMask'] !== null) {
-            $sql .= ' AND u.role_mask = :role_mask';
+            $where .= ' AND u.role_mask = :role_mask';
             $params['role_mask'] = $list['roleMask'];
         }
-        $sql .= " ORDER BY {$list['orderBy']}";
+
+        $pageSize = 50;
+        $page = max(0, (int) ($_GET['page'] ?? 0));
+        $countRow = Database::executeQuery("SELECT COUNT(*) AS total FROM users u WHERE {$where}", $params)->fetch();
+        $totalCount = (int) ($countRow['total'] ?? 0);
+        $totalPages = (int) ceil($totalCount / $pageSize);
+        if ($page >= $totalPages && $totalPages > 0) {
+            $page = $totalPages - 1;
+        }
+
+        $sql = "SELECT u.id, u.email, u.first_name, u.last_name, u.role_mask, u.created_at FROM users u WHERE {$where} ORDER BY {$list['orderBy']} LIMIT :limit OFFSET :offset";
+        $params['limit'] = $pageSize;
+        $params['offset'] = $page * $pageSize;
         $users = Database::executeQuery($sql, $params)->fetchAll();
 
         if ($this->isJsonRequest()) {
-            $response->json($errors === [] ? ['users' => $users] : ['errors' => $errors], $status);
+            $response->json($errors === [] ? ['users' => $users, 'pagination' => ['page' => $page, 'total_pages' => $totalPages, 'total_count' => $totalCount]] : ['errors' => $errors], $status);
         }
 
         $sortLabels = ['name' => 'Name', 'email' => 'Email', 'role' => 'Role', 'created' => 'Registered'];
+        $pagerQuery = array_filter(['q' => $list['q'], 'role' => $list['role'], 'sort' => $list['sort'], 'dir' => $list['dir']], static fn ($v) => $v !== '' && $v !== null);
         http_response_code($status);
         require_once __DIR__ . '/../Views/admin/users.php';
     }

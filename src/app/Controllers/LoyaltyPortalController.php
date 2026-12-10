@@ -36,7 +36,7 @@ class LoyaltyPortalController
     /**
      * Resolve or register customer by email.
      */
-    private function resolveCustomerId(\PDO $pdo, string $orgId, string $customerId, string $email): string
+    private function resolveCustomerId(\PDO $pdo, string $orgId, string $customerId, string $email, bool $allowCreate = true): string
     {
         if ($customerId !== '') {
             $ownStmt = $pdo->prepare('SELECT id FROM users WHERE id = :id AND tenant_id = :org_id');
@@ -60,6 +60,10 @@ class LoyaltyPortalController
         $uRow = $uStmt->fetch();
         if ($uRow) {
             return (string) $uRow['id'];
+        }
+
+        if (!$allowCreate) {
+            return '';
         }
 
         $newId = bin2hex(random_bytes(18));
@@ -107,10 +111,15 @@ class LoyaltyPortalController
         $customerId = trim((string) ($request->getParam('customer_id') ?? ''));
 
         $pdo = Database::getConnection();
-        $customerId = $this->resolveCustomerId($pdo, $orgId, $customerId, $email);
+        $customerId = $this->resolveCustomerId($pdo, $orgId, $customerId, $email, false);
 
         if ($customerId === '') {
-            $response->json(['error' => 'Customer identification (customer_id or email) is required'], 400);
+            $response->json([
+                'org_id' => $orgId,
+                'customer_id' => null,
+                'balance_points' => 0,
+                'ledger' => [],
+            ], 200);
             return;
         }
 

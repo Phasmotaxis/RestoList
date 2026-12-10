@@ -228,7 +228,8 @@ class ReservationController
             $tableIds = [(string) $body['table_id']];
         }
 
-        $partySize = (int) ($body['party_size'] ?? 0);
+        $rawPartySize = $body['party_size'] ?? 0;
+        $partySize = is_numeric($rawPartySize) ? (int) $rawPartySize : 0;
         $rawStart = (string) ($body['start_at_utc'] ?? $body['start_at'] ?? '');
         $rawEnd = (string) ($body['end_at_utc'] ?? $body['end_at'] ?? '');
         $notes = (string) ($body['notes'] ?? '');
@@ -307,6 +308,18 @@ class ReservationController
             }
         }
         $tableIds = array_column($validTables, 'id');
+
+        if ($customerId !== null && $customerId !== '') {
+            $custStmt = Database::getConnection()->prepare('SELECT id FROM users WHERE id = ? AND tenant_id = ?');
+            $custStmt->execute([$customerId, $orgId]);
+            if (!$custStmt->fetch()) {
+                $response->json([
+                    'error' => 'Validation failed',
+                    'fields' => ['customer_id' => 'Customer not found in this organization'],
+                ], 422);
+                return;
+            }
+        }
 
         try {
             $resId = TableAllocator::allocateReservation(

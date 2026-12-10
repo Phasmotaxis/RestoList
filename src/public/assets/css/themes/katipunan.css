@@ -52,3 +52,18 @@
     --hero-gradient: linear-gradient(110deg, #141517, #33200f);
     --hero-text-muted: #d8c4ae;
 }
+
+/* B2C storefront surfaces adapt to the dark theme (app.css :root defaults are light) */
+[data-theme="katipunan"] {
+    --cream-b2c: #18191a;
+    --sand-discover: #1f2122;
+    --field-ivory: #222426;
+    --card-cream: #222426;
+    --paper: #2a2d2f;
+    --canvas-erp: #1c1e20;
+    --ink: #f5f6f7;
+    --muted: #9ca3af;
+    --line: #3a3d42;
+    --green-soft: #1d3524;
+    --sage-display: #8fae7f;
+}

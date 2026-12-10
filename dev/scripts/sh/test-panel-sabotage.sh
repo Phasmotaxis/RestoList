@@ -92,7 +92,7 @@ if [ "$USE_DOCKER" = true ]; then
         ob_start();
         require "/var/www/html/app/Views/partials/header.php";
         $output = ob_get_clean();
-        if (strpos($output, "Enterprise Information Management System") !== false && strpos($output, "eims-cvsu.lyra-on.top") !== false) {
+        if (strpos($output, "Panlasang Pinoy") !== false && strpos($output, "eims-cvsu.lyra-on.top") !== false) {
             echo "[HEADER_CONFIRMED]";
         } else {
             echo "[HEADER_FAILED] " . $output;
@@ -112,7 +112,7 @@ else
         ob_start();
         require "src/app/Views/partials/header.php";
         $output = ob_get_clean();
-        if (strpos($output, "Enterprise Information Management System") !== false && strpos($output, "eims-cvsu.lyra-on.top") !== false) {
+        if (strpos($output, "Panlasang Pinoy") !== false && strpos($output, "eims-cvsu.lyra-on.top") !== false) {
             echo "[HEADER_CONFIRMED]";
         } else {
             echo "[HEADER_FAILED] " . $output;

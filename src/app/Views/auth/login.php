@@ -7,6 +7,7 @@ require_once __DIR__ . '/../layouts/auth-header.php';
 <div class="login-screen">
     <div class="login-left">
         <div class="login-brand">panlasangpinoy<span class="erp-brand-dot">.</span></div>
+        <p class="login-brand-tag">The taste of Filipino hospitality.</p>
         <h1>Lasang Pinoy. Sarap Pinoy.<br>Sama-sama.</h1>
         <p class="login-tagline">One workspace for reservations, floor plans, menu control, inventory, and staff access — built for Filipino restaurants that run on heart and hustle.</p>
         <ul class="login-points">

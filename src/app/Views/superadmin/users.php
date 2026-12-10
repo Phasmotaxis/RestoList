@@ -91,6 +91,7 @@ require_once __DIR__ . '/../layouts/erp-header.php';
             </tbody>
         </table>
     </div>
+    <?php require __DIR__ . '/../partials/pagination.php'; ?>
     <?php endif; ?>
 </section>
 <?php

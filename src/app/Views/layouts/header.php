@@ -59,6 +59,7 @@ $pageTitle = $title ?? null;
 require __DIR__ . '/../partials/header.php';
 ?>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
@@ -155,4 +156,4 @@ require __DIR__ . '/../partials/header.php';
             </nav>
         </div>
     </header>
-    <main class="container">
+    <main class="container" id="main-content">

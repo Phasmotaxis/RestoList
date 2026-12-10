@@ -129,8 +129,12 @@ class SuperAdminController
         $subdomain = trim((string) ($body['subdomain'] ?? ''));
 
         if (empty($name) || empty($subdomain)) {
-            $response->setStatusCode(422);
-            $response->json(['error' => 'Name and subdomain are required']);
+            $response->json(['error' => 'Name and subdomain are required'], 422);
+            return;
+        }
+
+        if (!preg_match('/^[a-z0-9][a-z0-9-]{0,62}$/', $subdomain)) {
+            $response->json(['error' => 'Subdomain must be lowercase alphanumeric with hyphens (e.g. bistro-sample)'], 422);
             return;
         }
 
@@ -148,8 +152,7 @@ class SuperAdminController
             $response->redirect('/superadmin/organizations');
         } catch (\Throwable $e) {
             error_log('[ERROR] Create organization failed: ' . $e->getMessage());
-            $response->setStatusCode(500);
-            $response->json(['error' => 'Failed to create organization']);
+            $response->json(['error' => 'Failed to create organization'], 500);
         }
     }
 
@@ -165,8 +168,7 @@ class SuperAdminController
 
         $tenantId = trim(ListQuery::str($_GET['id'] ?? ''));
         if (empty($tenantId)) {
-            $response->setStatusCode(400);
-            $response->json(['error' => 'Tenant ID is required']);
+            $response->json(['error' => 'Tenant ID is required'], 400);
             return;
         }
 
@@ -178,16 +180,14 @@ class SuperAdminController
             $tenant = $stmt->fetch();
 
             if (!$tenant) {
-                $response->setStatusCode(404);
-                $response->json(['error' => 'Organization not found']);
+                $response->json(['error' => 'Organization not found'], 404);
                 return;
             }
 
             require_once __DIR__ . '/../Views/superadmin/organization_edit.php';
         } catch (\Throwable $e) {
             error_log('[ERROR] Edit organization form failed: ' . $e->getMessage());
-            $response->setStatusCode(500);
-            $response->json(['error' => 'Failed to load organization']);
+            $response->json(['error' => 'Failed to load organization'], 500);
         }
     }
 
@@ -208,8 +208,12 @@ class SuperAdminController
         $subdomain = trim((string) ($body['subdomain'] ?? ''));
 
         if (empty($tenantId) || empty($name) || empty($subdomain)) {
-            $response->setStatusCode(422);
-            $response->json(['error' => 'All fields are required']);
+            $response->json(['error' => 'All fields are required'], 422);
+            return;
+        }
+
+        if (!preg_match('/^[a-z0-9][a-z0-9-]{0,62}$/', $subdomain)) {
+            $response->json(['error' => 'Subdomain must be lowercase alphanumeric with hyphens (e.g. bistro-sample)'], 422);
             return;
         }
 
@@ -229,8 +233,7 @@ class SuperAdminController
             $response->redirect('/superadmin/organizations');
         } catch (\Throwable $e) {
             error_log('[ERROR] Update organization failed: ' . $e->getMessage());
-            $response->setStatusCode(500);
-            $response->json(['error' => 'Failed to update organization']);
+            $response->json(['error' => 'Failed to update organization'], 500);
         }
     }
 
@@ -246,25 +249,41 @@ class SuperAdminController
 
         $list = ListQuery::fromRequest(self::SORT_COLUMNS, self::ROLE_FILTERS);
 
+        $where = '1 = 1';
+        $params = [];
+        if ($list['q'] !== '') {
+            $where .= " AND (u.email LIKE :q_email ESCAPE '!' OR u.first_name LIKE :q_first ESCAPE '!' OR u.last_name LIKE :q_last ESCAPE '!')";
+            $params += ['q_email' => $list['likePattern'], 'q_first' => $list['likePattern'], 'q_last' => $list['likePattern']];
+        }
+        if ($list['roleMask'] !== null) {
+            $where .= ' AND u.role_mask = :role_mask';
+            $params['role_mask'] = $list['roleMask'];
+        }
+
+        $pageSize = 50;
+        $page = max(0, (int) ($_GET['page'] ?? 0));
         try {
-            $sql = 'SELECT u.id, u.tenant_id, u.email, u.first_name, u.last_name, u.role_mask, u.created_at FROM users u WHERE 1 = 1';
-            $params = [];
-            if ($list['q'] !== '') {
-                $sql .= " AND (u.email LIKE :q_email ESCAPE '!' OR u.first_name LIKE :q_first ESCAPE '!' OR u.last_name LIKE :q_last ESCAPE '!')";
-                $params += ['q_email' => $list['likePattern'], 'q_first' => $list['likePattern'], 'q_last' => $list['likePattern']];
+            $countRow = Database::executeQuery("SELECT COUNT(*) AS total FROM users u LEFT JOIN tenants t ON t.id = u.tenant_id WHERE {$where}", $params)->fetch();
+            $totalCount = (int) ($countRow['total'] ?? 0);
+            $totalPages = (int) ceil($totalCount / $pageSize);
+            if ($page >= $totalPages && $totalPages > 0) {
+                $page = $totalPages - 1;
             }
-            if ($list['roleMask'] !== null) {
-                $sql .= ' AND u.role_mask = :role_mask';
-                $params['role_mask'] = $list['roleMask'];
-            }
-            $sql .= " ORDER BY {$list['orderBy']} LIMIT 100";
+
+            $sql = "SELECT u.id, u.tenant_id, t.name AS tenant_name, u.email, u.first_name, u.last_name, u.role_mask, u.created_at FROM users u LEFT JOIN tenants t ON t.id = u.tenant_id WHERE {$where} ORDER BY {$list['orderBy']} LIMIT :limit OFFSET :offset";
+            $params['limit'] = $pageSize;
+            $params['offset'] = $page * $pageSize;
             $users = Database::executeQuery($sql, $params)->fetchAll() ?: [];
         } catch (\Throwable $e) {
             error_log('[ERROR] Users list query failed: ' . $e->getMessage());
             $users = [];
+            $totalCount = 0;
+            $totalPages = 0;
+            $page = 0;
         }
 
         $sortLabels = ['name' => 'Name', 'email' => 'Email', 'role' => 'Role', 'created' => 'Registered'];
+        $pagerQuery = array_filter(['q' => $list['q'], 'role' => $list['role'], 'sort' => $list['sort'], 'dir' => $list['dir']], static fn ($v) => $v !== '' && $v !== null);
         require_once __DIR__ . '/../Views/superadmin/users.php';
     }
 

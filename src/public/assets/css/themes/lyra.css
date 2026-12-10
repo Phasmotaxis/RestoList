@@ -52,3 +52,18 @@
     --hero-gradient: linear-gradient(110deg, #1a1428, #3d2350);
     --hero-text-muted: #d9c8f0;
 }
+
+/* B2C storefront surfaces adapt to the dark theme (app.css :root defaults are light) */
+[data-theme="lyra"] {
+    --cream-b2c: #191a28;
+    --sand-discover: #1f2033;
+    --field-ivory: #23253a;
+    --card-cream: #23253a;
+    --paper: #2a2d45;
+    --canvas-erp: #1e2030;
+    --ink: #ffffff;
+    --muted: #dec1cf;
+    --line: #3a3f63;
+    --green-soft: #2a2440;
+    --sage-display: #b9a8d9;
+}

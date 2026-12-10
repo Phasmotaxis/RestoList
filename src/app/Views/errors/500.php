@@ -4,7 +4,7 @@ require_once __DIR__ . '/../layouts/header.php';
 ?>
 <section class="card card-error">
     <div class="card-header">
-        <h2 class="error-title">500 Internal Server Error</h2>
+        <h1 class="error-title">500 Internal Server Error</h1>
         <span class="pill-badge status-pill--error">System Fault</span>
     </div>
     <p>An unexpected error occurred. Give this request ID to the administrator:</p>

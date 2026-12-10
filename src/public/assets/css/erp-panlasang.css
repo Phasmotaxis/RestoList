@@ -999,6 +999,12 @@
 .login-brand .erp-brand-dot {
     color: var(--lime, #dff27b);
 }
+.login-brand-tag {
+    color: #9db4a4;
+    font-size: 0.85rem;
+    letter-spacing: 0.4px;
+    margin: -26px 0 30px;
+}
 
 .login-left h1 {
     font-size: clamp(38px, 4.6vw, 58px);
@@ -1294,4 +1300,54 @@
 @media (max-width: 480px) {
     .stats { grid-template-columns: 1fr 1fr; }
     .portal-tabs { flex-direction: column; }
+}
+
+/* Shared pagination bar (admin/superadmin rosters) */
+.erp-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle, rgba(128, 128, 128, 0.18));
+}
+.erp-pager-summary {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--muted, #5f6a63);
+}
+.erp-pager-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+.erp-pager-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--border-subtle, rgba(128, 128, 128, 0.25));
+    border-radius: var(--radius-sm, 8px);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-primary, inherit);
+    text-decoration: none;
+}
+.erp-pager-num:hover {
+    border-color: var(--accent-primary, #176b4b);
+    color: var(--accent-primary, #176b4b);
+}
+.erp-pager-num.is-current {
+    background: var(--accent-primary, #176b4b);
+    border-color: var(--accent-primary, #176b4b);
+    color: var(--on-accent, #ffffff);
+}
+.erp-pager-btn {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.7rem;
 }

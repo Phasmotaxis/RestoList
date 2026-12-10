@@ -4,7 +4,7 @@ require_once __DIR__ . '/../layouts/header.php';
 ?>
 <section class="card card-error">
     <div class="card-header">
-        <h2 class="error-title">404 Page Not Found</h2>
+        <h1 class="error-title">404 Page Not Found</h1>
         <span class="pill-badge status-pill--warning">Missing Resource</span>
     </div>
     <p>The requested endpoint or resource could not be found.</p>

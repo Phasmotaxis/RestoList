@@ -17,13 +17,20 @@ This software uses [Semantic Versioning v2.0.0](https://semver.org/spec/v2.0.0.h
 
 ### Changed
 
-- Rebranded all customer-facing display strings from "Phasmotaxis" to "Lyra Phasma" (storefront wordmark `LYRA PHASMA`, ERP console brand `lyraphasma.`, page titles, footer/about copy, and CSS comments). The stylesheet `erp-phasmotaxis.css` was renamed to `erp-lyraphasma.css` with all references updated. Internal identifiers, routes, and repository naming are unchanged.
+- Rebranded all customer-facing display strings from "Lyra Phasma" to "Panlasang Pinoy": `PANLASANG PINOY` storefront wordmark, `panlasangpinoy.` ERP console brand, page titles, footer/about copy, stylesheet renamed to `erp-panlasang.css`, and header brand tag now renders the tagline "The taste of Filipino hospitality." from system config. Author/copyright metadata now reads "Phasmotaxis Team" (`system.author`, `pdfauthor`, paper title page).
+
+### Added
+
+- Added `dev/scripts/py/seed_users_stress.py`, a mass-account stress seeder that distributes configurable volumes of users (default 15,000) and audit logs (default 25,000) across existing tenants without polluting `/discover`; all seeded accounts share the `Password123!` bcrypt hash for evaluation login.
 
 ### Fixed
 
-- WCAG AA contrast remediation: muted text tokens darkened from `#718078` (~3.6:1 on ivory/cream surfaces) to `#5f6a63` (~4.8:1) across `themes/default.css`, `app.css`, and `erp-lyraphasma.css`; unthemed `base.css` fallbacks moved from `#827b74` to `#6e675e`; ERP table headers `#8a968e` → `#5f6a63`; storefront muted literals `#778074` → `var(--muted)`.
+- WCAG AA contrast remediation: muted text tokens darkened from `#718078` (~3.6:1 on ivory/cream surfaces) to `#5f6a63` (~4.8:1) across `themes/default.css`, `app.css`, and `erp-panlasang.css`; unthemed `base.css` fallbacks moved from `#827b74` to `#6e675e`; ERP table headers `#8a968e` → `#5f6a63`; storefront muted literals `#778074` → `var(--muted)`.
 - Readability: storefront micro-labels (`.ref-field label`, `.ref-trust`, `.ref-rating small`) bumped from 0.55rem (~8.8px, below legible minimum) to 0.7rem, and the mobile `.ref-trust` override from 0.5rem to 0.65rem.
 - Rewrote `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `.github/ISSUE_TEMPLATE/task_ticket.md` for the solo-author/agent workflow, removing references to the retired team task queue, onboarding handbook, and Messenger claiming protocol.
+- Wave-3 QA remediation: `/admin/users`, `/admin/staff`, `/superadmin/users`, and `/superadmin/audit-logs` are now paginated (50 rows/page) via a shared `partials/pagination.php` component instead of rendering thousands of rows; `/superadmin/users` Tenant column now JOINs `tenants` for real names; staff roster surfaces pending invites and flash feedback, and staff invite/revoke/role POSTs redirect for browsers instead of returning raw JSON.
+- Security: guest bookings no longer bind `reservations.customer_id` by unverified email — only an authenticated session user whose email matches gets bound, closing a cross-customer deposit/loyalty theft path at checkout; admin reservation `customer_id` is now validated to belong to the organization; `GET /loyalty/points` no longer auto-creates guest users; SuperAdmin org create/update now validates subdomain format and returns proper 4xx/5xx JSON statuses; `party_size` rejects non-numeric input on booking, waitlist, and admin reservation writes.
+- UX/a11y: skip-link added to storefront and ERP layouts (WCAG 2.4.1); dead "Cancel Reservation"/"Leave Queue" controls hidden on terminal-state pages; dead "Edit" link hidden for SuperAdmin rows in the tenant user roster; error pages use `h1`; login page shows the brand tagline.
 
 ### Removed
 

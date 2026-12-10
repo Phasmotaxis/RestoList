@@ -120,12 +120,13 @@ $e = static fn (string $field): string => htmlspecialchars((string) ($errors[$fi
                         <td><?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><span class="pill-badge <?= ($mask & 2) ? 'status-pill--info' : 'status-pill--accent' ?>"><?= htmlspecialchars($roleLabel, ENT_QUOTES, 'UTF-8') ?> (<?= $mask ?>)</span></td>
                         <td><?= htmlspecialchars($u['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><a href="/admin/users/edit?id=<?= urlencode($u['id']) ?>" class="link-nav">Edit</a></td>
+                        <td><?php if (!($mask & 1)): ?><a href="/admin/users/edit?id=<?= urlencode($u['id']) ?>" class="link-nav">Edit</a><?php else: ?><span class="text-muted">—</span><?php endif; ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </div>
+    <?php require __DIR__ . '/../partials/pagination.php'; ?>
     <?php endif; ?>
 </section>
 <?php

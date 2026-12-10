@@ -52,10 +52,12 @@ use App\Core\Request;
 
         <div class="action-group">
             <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Return to Discovery</a>
+            <?php if (in_array(strtolower((string) ($responseData['status'] ?? '')), ['pending', 'confirmed'], true)): ?>
             <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . urlencode($responseData['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form" data-confirm="Are you sure you want to cancel this reservation?">
                 <?= \App\Core\Session::csrfField() ?>
                 <button type="submit" class="btn-danger-outline">Cancel Reservation</button>
             </form>
+            <?php endif; ?>
         </div>
     </section>
 </section>

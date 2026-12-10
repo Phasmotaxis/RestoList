@@ -89,6 +89,7 @@ $erpNavLink = static function (string $href, string $label, string $icon, string
 require __DIR__ . '/../partials/header.php';
 ?>
 <body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
             <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">panlasangpinoy<span class="erp-brand-dot">.</span></a>
@@ -171,4 +172,4 @@ require __DIR__ . '/../partials/header.php';
                     <span class="topbar-role"><?= htmlspecialchars($erpRoleLabel, ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             </header>
-            <main class="erp-content">
+            <main class="erp-content" id="main-content">

@@ -42,6 +42,11 @@ require_once __DIR__ . '/../layouts/erp-header.php';
             </tbody>
         </table>
     </div>
+    <?php
+    $pageSize = 50;
+    $pagerQuery = [];
+    require __DIR__ . '/../partials/pagination.php';
+    ?>
 </section>
 <?php
 require_once __DIR__ . '/../layouts/erp-footer.php';
