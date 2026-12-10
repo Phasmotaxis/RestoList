@@ -197,7 +197,42 @@ The login surface is the split-screen `.login-screen`: left forest-gradient `pha
 ## 9. Out of Scope
 
 - Real payment gateway integration (deposits/loyalty are ledger-level, not PCI-bound).
-- Real-time push notifications (email delivery is stubbed; concierge is deterministic rule-based).
+- Real-time push notifications beyond transactional email (the Gmail SMTP mailer covers booking confirmations, verification, and alerts; concierge remains deterministic rule-based).
 - Drag-and-drop floor plan editing UI (backend supports coordinates; UI is grid-based).
 - External POS hardware integration.
 - LLM/AI concierge — `/api/concierge` is deterministic and offline-safe by design.
+
+---
+
+## 10. Cross-Cutting Quality: Human-Centered UX, Transactional Email & Discoverability
+
+Three platform-level quality pillars govern the public diner surface and its operational support systems. They are specified here as product requirements; implementation details live in [DESIGN.md](DESIGN.md) §19 and the ADR ledger.
+
+### 10.1 Human-Centered UI/UX Overhaul
+
+| ID | Requirement | Acceptance Criteria |
+|----|-------------|---------------------|
+| FR-UX-01 | Responsive two-column booking card | The restaurant storefront booking form reflows into a two-column card on tablet/desktop and a single stacked column on mobile, keeping party size, date, time, and table selection above the fold. |
+| FR-UX-02 | WCAG AA contrast, machine-verified | All diner-facing text pairs meet ≥ 4.5:1 contrast; an automated Playwright geometry/contrast audit asserts computed color pairs across breakpoints on every E2E run — contrast is verified empirically, not by inspection. |
+| FR-UX-03 | PHT diner-facing times | All customer-visible times render in Philippine Time (UTC+8) using 12-hour clock format with AM/PM; storage and slot math remain UTC internally. |
+| FR-UX-04 | Directory curation via `is_listed` | Each tenant carries an `is_listed` flag controlling public discovery visibility, letting the platform curate the `/discover` directory independently of operational `is_active` state. |
+| FR-UX-05 | Distinct restaurant covers | Each featured restaurant presents unique cover artwork so discovery cards are visually distinguishable without relying on color alone. |
+
+### 10.2 Transactional Email Architecture (Gmail SMTP)
+
+| ID | Requirement | Acceptance Criteria |
+|----|-------------|---------------------|
+| FR-EM-01 | `MailerService` transport | Centralized mailer supporting Gmail SMTP over STARTTLS (port 587) and SSL (port 465); credentials sourced from environment configuration, never hardcoded. |
+| FR-EM-02 | Air-gap log-mode fallback | When SMTP is unreachable or credentials are absent (offline evaluation), the mailer degrades to log mode: messages are written to `notification_logs` with full payload instead of failing the request — booking flows never break on mail outage. |
+| FR-EM-03 | Email verification tokens | Account-facing flows issue single-use, expiring verification tokens; verification state is persisted and audited. |
+| FR-EM-04 | `notification_logs` audit trail | Every send attempt (delivered, logged, or failed) writes an append-only `notification_logs` row with recipient, template, status, and timestamp for defense-day auditability. |
+
+### 10.3 Search Engine Optimization Pillar
+
+| ID | Requirement | Acceptance Criteria |
+|----|-------------|---------------------|
+| FR-SEO-01 | Semantic slug routing | Public restaurant pages resolve at `/restaurants/{slug}` using human-readable slugs derived from tenant names, while surrogate integer IDs remain valid for API/ERP references. |
+| FR-SEO-02 | Canonical URL normalization | `/discover` and `/restaurants` surfaces emit self-referencing canonical URLs; duplicate/parameterized variants collapse to a single canonical to prevent index dilution. |
+| FR-SEO-03 | Schema.org structured data | Restaurant pages embed JSON-LD `Restaurant` entities (name, cuisine, address, aggregate rating, menu URL) for rich-result eligibility. |
+| FR-SEO-04 | Dynamic `sitemap.xml` / `robots.txt` | `sitemap.xml` enumerates all `is_listed` public routes with lastmod; `robots.txt` permits crawling of public surfaces and disallows authenticated/ERP paths. |
+| FR-SEO-05 | Zero render-blocking assets | All CSS/JS/fonts ship locally from `src/public/assets/` with deferred/non-blocking loading — consistent with the air-gap CSP invariant. |

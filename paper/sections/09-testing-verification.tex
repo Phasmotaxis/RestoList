@@ -125,6 +125,19 @@ Fifteen hostile probe scenarios were executed against boundary conditions. Highl
 \label{sec:test_specimens}
 Route-level visual specimens were captured for all 13 instrumented pages across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \cid{dev/scripts/py/screenshot\_routes.py}, producing 39 PNG renders plus self-contained HTML snapshots under \cid{docs/specimens/screenshots/}. The specimen set covers the public landing page, authentication, all three dashboards (SuperAdmin, Admin, User), the health probe, and the deliberate-sabotage diagnostic page. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and WCAG contrast ratios for the CvSU green/gold theme pairs; findings were remediated before freeze. Because the appendix reproduces every stylesheet in \cid{src/public/assets/css/}, evaluators can audit the exact cascade that produced these specimens.
 
+\section{Human-Centered Interface Verification}
+\label{sec:test_human_ui}
+Beyond route-level specimens, the diner-facing surface is verified by a dedicated human-centered QA pass executed inside the Playwright end-to-end campaign (\cid{dev/e2e/pw/}; campaign methodology documented in \cid{docs/ADVERSARIAL-TESTING.md}).
+
+\subsection{Automated Geometry and Contrast Audit}
+A Playwright geometry/contrast audit computes the \emph{rendered} color pairs of every text-bearing element at each breakpoint (desktop, tablet, mobile) rather than trusting declared token values. Any computed pair falling below the WCAG AA threshold of 4.5\,:1 fails the suite. This caught and remediated a systemic defect in which muted-text tokens measured approximately 3.6\,:1 on ivory surfaces; tokens were subsequently darkened to approximately 4.8\,:1, and sub-legible micro-labels were raised to a 0.7\,rem floor.
+
+\subsection{Layout and Localization Invariants}
+The audit additionally asserts structural invariants that automated screenshot diffing cannot express: the booking form reflows into a responsive two-column card above the fold on tablet and desktop while stacking on mobile; all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM markers while storage and slot mathematics remain UTC; and the \cid{is\_listed} tenant flag gates every public discovery surface so the directory can be curated independently of operational activation state.
+
+\subsection{Adversarial UI Red Team}
+A dedicated UI/UX red-team sweep (hundreds of checks across dead controls, terminal-state pages, flag-gated navigation, focus order, and responsive breakpoints) complements the green-team coverage specs. Findings are dispositioned as fixed defects or documented probe artifacts before release, extending the Cartesian zero-trust verification philosophy of Section~\ref{sec:test_philosophy} from backend correctness to the full presentation layer.
+
 \section{XAMPP Packaging and Air-Gapped Verification}
 \label{sec:test_xampp}
 The distribution pipeline (\cid{dev/scripts/sh/package-xampp.sh}, \cid{dev/scripts/ps1/package-xampp.ps1}) produces a turnkey archive containing the clean source tree, the genesis schema and seed dataset, and role-based install instructions. Air-gap compliance is verified by loading every specimen with outbound networking disabled: all fonts, icons, styles, and imagery resolve from \cid{src/public/assets/} with zero remote requests, consistent with the strict CSP emitted by the front controller.

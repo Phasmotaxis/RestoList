@@ -56,14 +56,23 @@ Stress seeder: `dev/scripts/py/seed_users_stress.py` (`--users`, `--audit-logs`,
 
 ## 6. Known Open Items
 
-- Unauthenticated `/deposits/hold` + `/loyalty/earn` — bounded (₱50k/10k caps, org-scoped) but self-mintable by PRD design; needs auth or payment-verification product decision. Related: ledger GETs disclose any customer's balance by email (RT4 F2).
+- Unauthenticated `/deposits/hold` + `/loyalty/earn` — **partially remediated in wave-3**: `customer_id` must belong to the requesting org, holds capped at ₱50,000, earns capped at 10,000 points/call, and guest bookings no longer bind `customer_id` by unverified email. Remaining gap: holds are still self-mintable by PRD design pending a product decision; session/token-gated deposit & loyalty portal access is in flight on a parallel worker branch (fixed-pending-merge). Related: ledger GETs disclose any customer's balance by email (RT4 F2).
 - `Request::getBody()` entity-encodes input → double-encoded mojibake in places; JSON path skips it. Root fix = decode-on-read audit.
 - Reviews auto-publish: public review list shows `approved = 1 OR approved IS NULL` (GC1 residue: a few `w3-gc1*` reviews remain visible pending moderation).
-- Stray non-restaurant tenants (`conc-org-001`, `tenant-cvsu-educ-002`) appear in `/discover` — test-data artifacts, candidates for `is_active=0`.
+- Stray non-restaurant tenants (`conc-org-001`, `tenant-cvsu-educ-002`) appear in `/discover` — test-data artifacts; `is_listed` directory-curation flag (in flight) is the intended fix, candidates for `is_active=0`/`is_listed=0`.
 - Dark themes: cream-token surfaces (`--card-cream`, `--field-ivory`) can lose contrast under dark theme variants — partially remediated, worth a dedicated pass.
 - NITs: `?format=json` content-negotiation inconsistency, cuisine chips derive from filtered set, `/health` verbosity, theme option still labeled "Lyra (Platform Neon)", `dining_zones` registry empty for some tenants, no guest booking-modify UI, no discover sort control.
 
-## 7. Repository Layout (abridged)
+## 7. L3 Overhaul Wave — UI/UX, SMTP/SEO, Human E2E Suite & Docs (in flight / landing)
+
+Parallel worker branches are completing the final quality wave; items below are **not yet merged to `main`** at report time and are tracked under `docs/CHANGELOG.md` `[Unreleased]`:
+
+- **Human-centered UI/UX overhaul**: responsive two-column booking card, WCAG AA contrast remediation verified by an automated Playwright geometry/contrast audit (≥4.5:1 enforced in CI-style E2E), PHT 12-hour diner-facing times (UTC storage unchanged), `is_listed` per-tenant directory curation, distinct restaurant covers.
+- **Gmail SMTP transactional email**: `MailerService` with STARTTLS/SSL, log-mode offline fallback (mail outage can never 500 a booking), single-use email verification tokens, `notification_logs` append-only audit.
+- **SEO engineering pillar**: `/restaurants/{slug}` semantic slug routing vs surrogate keys, canonical URL normalization across `/discover`↔`/restaurants`, Schema.org JSON-LD `Restaurant`, dynamic `sitemap.xml`/`robots.txt`, semantic landmarks, zero render-blocking assets.
+- **Docs/paper wave (this branch, `feat/l3-changelog-docs-paper-seo`)**: `docs/CHANGELOG.md` rewritten to strict Keep-a-Changelog 1.1.0 + SemVer (releases 1.0.0–1.3.0); PRD §10 / DESIGN §19 document the three pillars above; monograph gains SEO-architecture and human-centered QA sections with regenerated appendix.
+
+## 8. Repository Layout (abridged)
 
 - `src/app/` — Controllers, Core (Router/Database/Request/Response/Session/Config/ErrorHandler), Middleware, Services (TableAllocator…), Views
 - `src/public/assets/` — css (`base.css`, `app.css`, `erp-panlasang.css`, `themes/*`), js (`app.js`, `theme-engine.js`), images
@@ -74,4 +83,4 @@ Stress seeder: `dev/scripts/py/seed_users_stress.py` (`--users`, `--audit-logs`,
 - `docs/` — PRD, DESIGN, CHANGELOG, ADVERSARIAL-TESTING, CODE-MAP, MODIFICATION-GUIDES, AI-BRIEFING, specimens
 - `dist/` — `dcit24-resto-erp-xampp.zip` turnkey package
 
-_Sections 2, 3, 5 finalized after the wave-3 campaign completes._
+_Report finalized 2026-12-11 post wave-3; §7 tracks the parallel L3 overhaul branches pending merge._

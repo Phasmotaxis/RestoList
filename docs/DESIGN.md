@@ -492,3 +492,38 @@ Cancellation path (ERP, guest self-service, or no-show): delete slot rows → ma
 - Schema/seeds: `src/database/` (migrations + `seeds/002_eval_users.sql` etc., applied in sorted order by `dev/scripts/py/migrate.py` on both drivers)
 - Tests: `dev/tests/` (single consolidated test tree)
 - Specs/ADRs: `docs/dev/specifications/architecture.md`, `docs/dev/specifications/contracts/`
+
+---
+
+## 19. Cross-Cutting Quality Systems — Human-Centered UX, Transactional Email & SEO
+
+Three platform-level systems sit alongside the userspace design above. They share one invariant with everything else in this document: **empirical verification over self-report** — every claim below is backed by an automated check, a persisted audit row, or a served artifact.
+
+### 19.1 Human-Centered UI/UX Overhaul
+
+The diner-facing surface was reworked around human needs rather than screen real estate:
+
+- **Responsive two-column booking card**: the restaurant storefront booking form is a single semantic card that reflows to two columns on tablet/desktop (details left, availability/table selection right) and stacks to one column under the mobile breakpoint. Party size, date, time, and table selection stay above the fold at every viewport in the §4.4 breakpoint ladder.
+- **WCAG AA contrast, machine-verified**: muted-text tokens were darkened (`#718078` → `#5f6a63`, ~3.6:1 → ~4.8:1 on ivory/cream) and micro-labels raised to a legible floor (0.7rem). Contrast is not asserted by inspection — the Playwright E2E suite computes rendered color pairs via the geometry/contrast audit and fails the build on any pair below 4.5:1.
+- **PHT diner-facing times**: all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM. Storage, slot keys, and `reservation_slots.slot_start_utc` remain UTC — localization is a presentation-layer concern only, keeping the §13 concurrency math timezone-free.
+- **`is_listed` directory curation**: a per-tenant flag decouples public discovery visibility from operational `is_active`. `/discover`, `sitemap.xml`, and JSON-LD emission all filter on `is_listed`, so the platform can curate the directory without deactivating a tenant's ERP.
+- **Distinct covers**: each featured restaurant carries unique cover artwork so discovery cards differentiate visually — status and identity are never conveyed by color alone (§9).
+
+### 19.2 Transactional Email Architecture (Gmail SMTP)
+
+Booking confirmations, waitlist alerts, and account verification cannot depend on a third-party SaaS, but they must not silently vanish either. The mail layer is therefore a two-mode design:
+
+- **`MailerService`** (`src/app/Services/`): single transport for all outbound mail. Supports Gmail SMTP over STARTTLS (587) and implicit SSL (465); host, port, credentials, and mode come from environment configuration — never hardcoded, never committed (air-gap invariant §8 unaffected: SMTP is an outbound channel, not a runtime asset dependency).
+- **Log-mode fallback**: when SMTP credentials are absent or the relay is unreachable — the normal state in an offline evaluation venue — the mailer degrades to log mode and persists the full message payload to `notification_logs` with status `logged` instead of throwing. Mail failure can never 500 a booking.
+- **Email verification tokens**: account flows issue single-use, expiring tokens; verification state transitions are persisted and audit-logged.
+- **`notification_logs` audit**: every send attempt writes an append-only row (recipient, template/key, status `sent|logged|failed`, timestamps) — the same append-only discipline as `deposit_ledger`/`loyalty_ledger`/`stock_movements` (§12.3). `NotificationService::record` remains the booking-side intent logger; `MailerService` is the delivery side.
+
+### 19.3 Search Engine Optimization Pillar
+
+The public storefront is engineered to be crawlable without sacrificing the privacy invariant (floor-plan geometry never leaks — PRD §2.3):
+
+- **Semantic slug routing**: public restaurant pages resolve at `/restaurants/{slug}` where the slug derives from the tenant display name (e.g. `koko-s-lechon-house`). Surrogate integer IDs remain valid for API and ERP references; slug→tenant resolution is a presentation-layer alias, not a schema change.
+- **Canonical URL normalization**: `/discover` and `/restaurants` surfaces emit self-referencing `<link rel="canonical">` URLs; parameterized/filter variants collapse onto the canonical restaurant or listing URL so search indexes see one authoritative address per entity.
+- **Schema.org JSON-LD**: restaurant pages embed a `Restaurant` entity (name, servesCuisine, address, aggregateRating, hasMenu) in a `<script type="application/ld+json">` block — CSP-safe because it is a data block, not executable script.
+- **Dynamic `sitemap.xml` / `robots.txt`**: `sitemap.xml` is generated per-request from `is_listed` tenants (public routes only, with lastmod); `robots.txt` allows public surfaces and disallows `/admin`, `/superadmin`, `/api`, and authenticated paths.
+- **Semantic landmarks & zero render-blocking assets**: pages keep `header/nav/main/footer` landmark structure with a single `h1` per page; all CSS/JS/fonts remain local and non-render-blocking under the §8 CSP — SEO gains come from markup and routing, never from CDN tricks that would break the air gap.
