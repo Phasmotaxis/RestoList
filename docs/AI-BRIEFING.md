@@ -23,7 +23,7 @@ Eval logins (all `Password123!`): `superadmin@cvsu.edu.ph`, `manager@hirayabistr
 Browser → Nginx (:8080) → src/public/index.php
    1. ErrorHandler::register()          (global crash shield)
    2. Security headers (CSP 'self', nosniff, DENY framing)
-   3. ~70 require_once                  (THIS FILE IS THE AUTOLOADER — no Composer!)
+   3. src/app/autoload.php            (single PSR-4-style autoloader for App\ — no Composer!)
    4. $router->get/post(...)            (the ENTIRE route table lives here)
    5. CsrfMiddleware::handle()          (rejects bad POST/PUT/PATCH/DELETE globally)
    6. $router->resolve()                (exact match → :param regex, deepest first)
@@ -33,7 +33,7 @@ Browser → Nginx (:8080) → src/public/index.php
 
 **Consequences you must respect:**
 - New URL ⇒ add a `$router->get/post` line in `src/public/index.php`.
-- New controller ⇒ create the file AND add `require_once` + `use` in `index.php`. Forgetting this = fatal "class not found".
+- New `App\` class ⇒ just create the file in the right `src/app/` subdirectory — `autoload.php` maps `App\<Subdir>\<Class>` → `app/<Subdir>/<Class>.php` automatically; never add `require_once` lines for classes. Controllers still `require` their view templates by path. Forgetting the autoload require in a brand-new entry point = fatal "class not found".
 - Views are plain PHP `require`d inside layouts — NOT a template engine. Escape every dynamic value with `htmlspecialchars($v, ENT_QUOTES, 'UTF-8')`, build URLs with `\App\Core\Request::url('/path')`, include `<?= \App\Core\Session::csrfField() ?>` in every POST form.
 
 ## 3. Repository Map (condensed — full detail in CODE-MAP.md)
@@ -41,14 +41,14 @@ Browser → Nginx (:8080) → src/public/index.php
 | Area | Path | Role |
 |---|---|---|
 | Entry point + routes | `src/public/index.php` | Front controller, route table, security headers |
-| Web assets | `src/public/assets/` | `css/base.css` (design tokens), `app.css`, `style.css`, `themes/{lyra,hiraya,katipunan,default}.css`, `theme-engine.js`, `js/app.js` (`window.eimsFetch` CSRF wrapper — use it for ALL fetch POSTs) |
+| Web assets | `src/public/assets/` | `css/base.css` (design tokens), `app.css`, `erp-panlasang.css` (ERP shell), `diagnostic.css`, `themes/{lyra,hiraya,katipunan,default}.css`, `theme-engine.js`, `js/app.js` (`window.eimsFetch` CSRF wrapper — use it for ALL fetch POSTs) |
 | Framework core | `src/app/Core/` | `Config` (YAML-ish reader), `Database` (MySQL→SQLite failover, `executeQuery()` is THE query API), `SafePDO`, `ErrorHandler`, `Request`, `Response`, `Router`, `Session` (CSRF + fixation defense), `Validator`, `ListQuery`, `Audit` (append-only log), `LoginThrottle` |
 | Guards | `src/app/Middleware/` | `CsrfMiddleware` (global), `AuthMiddleware`, `RoleMiddleware` (bitmask RBAC: SUPERADMIN=1, ADMIN=2, USER=4, FRONTOFHOUSE=8, KITCHEN=16, CUSTOMER=32 — never renumber) |
-| Controllers | `src/app/Controllers/` (27 files) | One per feature area; signature `(Request $r, Response $res, array $params = [])`; each `require`s its view(s) |
-| Business logic | `src/app/Services/` (6 files) | `TableAllocator` (atomic 15-min slot booking, double-booking proof), `DepositLedgerService`, `LoyaltyLedgerService`, `StockLedgerService` (all append-only, integer centavos/points), `FeatureFlagService` (per-tenant module toggles), `NotificationService` (mocked logging only) |
-| Views | `src/app/Views/` | `layouts/header.php` (nav + theme resolution on EVERY page), `partials/header.php` (`<head>` + csrf-token meta), `home.php`, `auth/login.php`, `dashboards/{admin,superadmin,user}.php`, `admin/*` (11 module pages), `superadmin/*` (4), `customer/*` (5), `errors/{403,404,500}.php` |
+| Controllers | `src/app/Controllers/` (26 files) | One per feature area; signature `(Request $r, Response $res, array $params = [])`; each `require`s its view(s) |
+| Business logic | `src/app/Services/` (6 files) | `TableAllocator` (atomic 15-min slot booking, double-booking proof), `DepositLedgerService`, `LoyaltyLedgerService`, `StockLedgerService` (all append-only, integer centavos/points), `FeatureFlagService` (per-tenant module toggles), `NotificationService` (booking-intent logging; Gmail SMTP `MailerService` delivery layer landing — see `docs/CHANGELOG.md` `[Unreleased]`) |
+| Views | `src/app/Views/` | `layouts/header.php` (nav + theme resolution on EVERY page), `partials/{header,pagination,booking_form,restaurant_helpers}.php`, `home.php`, `auth/login.php`, `dashboards/{admin,superadmin,user}.php`, `admin/*` (13 pages), `superadmin/*` (4), `customer/*` (5), `errors/{403,404,500}.php` |
 | Database | `src/database/` | `dcit24_resto_erp.sql` (master ~22-table schema; DDL above the `REALISTIC SEED DATASET` marker), `migrations/001–009`, `seeds/*.sql`, `bootstrap_superadmin.php` |
-| Tooling/tests | `dev/` | `scripts/{sh,py,php,ps1}/` (doctor, ensure-docker, chaos/sabotage/smoke/static tests, migrate.py, screenshot/e2e/stress/benchmark), `tests/` canonical + `tests/` legacy mirror |
+| Tooling/tests | `dev/` | `scripts/{sh,py,php,ps1}/` (doctor, ensure-docker, chaos/sabotage/smoke/static tests, migrate.py, screenshot/e2e/stress/benchmark, check_links, generate_paper_appendices), `tests/` **single canonical test tree** (the old root `tests/` mirror was deleted), `e2e/pw/` Playwright campaign specs |
 | Automation | `justfile` | ALL commands go through `just` (`just --list`). Never run docker/php test commands raw. |
 | Docs | `docs/` | This briefing → `CODE-MAP.md` (every file) → `MODIFICATION-GUIDES.md` (task recipes) → `SPECIFICATION.md` (requirements) → `dev/specifications/architecture.md` (ADRs/WHY) → `CHANGELOG.md` (WHEN) |
 | Agent rules | `AGENTS.md`, `CLAUDE.md` | Non-negotiable invariants — read before editing |
@@ -78,12 +78,12 @@ Full recipes in [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md). TL;DR:
 - **Any `/admin/*` page** → matching `Views/admin/*.php` + its `Controllers/*Controller.php` (the `require_once .../Views/...` line inside the controller tells you the exact view)
 - **Public discover/booking/waitlist** → `Views/customer/*.php` + `Controllers/{Discovery,BookingFlow,WaitlistPortal,SlotAvailability,MenuSync,ReviewSubmission,DepositPortal,LoyaltyPortal,Concierge}Controller.php`
 - **Colors/theme/tenant branding** → `assets/css/base.css` tokens → `themes/*.css` → `theme-engine.js` + `layouts/header.php` resolution → `dev/values/constants/main.yaml`
-- **Add a route** → `src/public/index.php` `$router->get/post(...)`; new controller needs `require_once`+`use` there too
+- **Add a route** → `src/public/index.php` `$router->get/post(...)`; new `App\` classes autoload — no `require_once`/`use` needed
 - **Add a table/column** → new `src/database/migrations/010_*.sql` (ANSI, dual-driver) + update `dcit24_resto_erp.sql` DDL section → `just migrate`
 - **Business rules** (slots, deposits, points, stock, flags) → `src/app/Services/*.php`
 - **Nav/header on every page** → `Views/layouts/header.php`; `<head>` meta → `Views/partials/header.php`
 - **Site name/domain/banner** → `dev/values/constants/main.yaml` (`system.*`)
-- **Tests** → `dev/tests/` canonical (`tests/` is a legacy mirror — check the justfile recipe before editing); commands: `just lint`, `just test-unit`, `just test-integration`, `just test-hardening`, `just test-static`, `just test`, `just test-all`
+- **Tests** → `dev/tests/` is the ONLY test tree; commands: `just lint`, `just test-unit`, `just test-integration`, `just test-hardening`, `just test-static`, `just test`, `just test-all`
 - **Docs you must update with your change** → architecture change: `dev/specifications/architecture.md`; contract/schema: `dev/specifications/contracts/` + `dev/ai/tasks.md`; anything shipped: `docs/CHANGELOG.md` `[Unreleased]`; file added/moved: this map's sibling `CODE-MAP.md`
 
 ## 6. Verification Checklist (run before claiming done)
@@ -114,10 +114,10 @@ Stack up for manual checking: `just doctor` → `just setup` → `just up` → h
 
 ## 8. Anti-Patterns (things agents/humans commonly get wrong here)
 
-- ❌ Assuming Composer/autoloading exists — it doesn't; `index.php` `require_once`s everything.
+- ❌ Assuming Composer/autoloading exists — it doesn't; `src/app/autoload.php` is a hand-rolled PSR-4 autoloader required once per entry point, and every entry point must `require` it.
 - ❌ `fetch()` for POSTs — use `window.eimsFetch` (CSRF header).
 - ❌ Hardcoding `/path` URLs in views — use `Request::url()` (XAMPP subfolder support).
-- ❌ Editing `tests/` only — verify which tree the justfile recipe actually runs (`dev/tests/` is canonical).
+- ❌ Looking for a root `tests/` tree — it was deleted; `dev/tests/` is the single test tree the justfile recipes run.
 - ❌ Direct booking SQL — go through `TableAllocator` or you reintroduce double-booking races.
 - ❌ `git add .`, `git commit -am`, pushing to `main`, ticket numbers in commit messages.
 - ❌ Claiming "done" without running the verification commands and seeing exit 0.

@@ -142,7 +142,7 @@
 | Loyalty earn/redeem/balance | `src/app/Services/LoyaltyLedgerService.php` |
 | Stock movements, low-stock alerts, PO receiving | `src/app/Services/StockLedgerService.php` (+ `InventoryController`, `PurchaseOrderController`) |
 | Feature flags / toggling modules per tenant | `src/app/Services/FeatureFlagService.php` (+ `org_feature_flags` table) |
-| Notifications (currently mocked/logged only) | `src/app/Services/NotificationService.php` |
+| Notifications (booking-intent logging; SMTP delivery via `MailerService` landing — see CHANGELOG `[Unreleased]`) | `src/app/Services/NotificationService.php` |
 | Concierge recommendations scoring | `src/app/Controllers/ConciergeController.php` |
 | Review anti-spam heuristics | `src/app/Controllers/ReviewSubmissionController.php` |
 

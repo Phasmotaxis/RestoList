@@ -145,7 +145,7 @@ Convention: every public method signature is `(Request $request, Response $respo
 | `DepositLedgerService.php` | `App\Services\DepositLedgerService` | Append-only deposit ledger in integer **centavos** (no floats): `holdDeposit`, `forfeitDeposit`, `refundDeposit`, `recordRefund`, `applyDeposit`, `getBalance`, `getLedger`. Enforces non-negative balances. | Deposit/billing money logic. |
 | **`LoyaltyLedgerService.php`** | `App\Services\LoyaltyLedgerService` | Append-only loyalty points: `earnPoints`, `redeemPoints` (atomic, prevents double-spend races), `getBalance` via `SUM(points_delta)`, `getLedger`. | Loyalty points logic. |
 | `StockLedgerService.php` | `App\Services\StockLedgerService` | Append-only `stock_movements` + updates `ingredients.on_hand`: `recordMovement($orgId,$ingredientId,$delta,$reason)` — reasons: `receipt`, `adjustment`, `waste`, `sample`, `menu_use`; `getOnHand`, `getMovementHistory`, `getLowStockIngredients`. | Inventory/stock logic. |
-| `NotificationService.php` | `App\Services\NotificationService` | `record()` writes notification intent into `notification_logs` with status `mocked` — **no real SMS/email is sent**; failures are swallowed so notifications never break bookings. | When a real gateway is added. |
+| `NotificationService.php` | `App\Services\NotificationService` | `record()` writes notification intent into `notification_logs` — booking-side intent logging; failures are swallowed so notifications never break bookings. Delivery side: `MailerService` (Gmail SMTP STARTTLS/SSL + log-mode fallback + verification tokens) is landing — see `docs/CHANGELOG.md` `[Unreleased]`. | When a real gateway is added. |
 
 ### 3.6 `src/app/Views/` — HTML Templates (plain PHP + `require`)
 
@@ -156,6 +156,9 @@ Views are **not** auto-escaped by a framework — every dynamic value MUST be wr
 | `layouts/header.php` | Top of EVERY page: starts session, computes role booleans, **resolves active theme** (cookie → session tenant → URI → default), renders `<head>` + nav bar with role-aware links + theme switcher. | Changing global nav, theme resolution logic, or anything on every page. |
 | `layouts/footer.php` | `</main>`, footer, loads `app.js`. | Rarely. |
 | `partials/header.php` | `<head>` meta/OG tags fed by `Config::get('system.*')`; emits the `csrf-token` meta tag that `eimsFetch` reads. | SEO/meta or CSRF meta changes. |
+| `partials/pagination.php` | Shared 50-per-page pager used by `/admin/users`, `/admin/staff`, `/superadmin/users`, `/superadmin/audit-logs`. | Any paginated roster. |
+| `partials/booking_form.php` | Shared booking-form partial (party size, date, 15-min time, table select, CSRF). | Booking form fields/UX. |
+| `partials/restaurant_helpers.php` | Shared restaurant display helpers (covers, meta, availability badges). | Storefront card/detail rendering. |
 | `home.php` | Public landing page (`/`). | Landing page content. |
 | `auth/login.php` | Login form (email, password, CSRF field). | Login page look/fields. |
 | `dashboards/admin.php` | Restaurant-admin dashboard cards linking to the 8 ERP modules. | Admin dashboard. |
@@ -190,6 +193,7 @@ Views are **not** auto-escaped by a framework — every dynamic value MUST be wr
 | `migrations/001…009*.sql` | Numbered incremental migrations (tenants → roles → users → audit → flags → zones → reservations → menu ledger → notifications). `dev/scripts/py/migrate.py` applies them in order. | Adding a new table/column — create `010_*.sql`, don't edit shipped migrations. |
 | `seeds/init_seed.sql` | Baseline seed data. | Baseline data changes. |
 | `seeds/002_eval_users.sql` | The 6 demo/eval accounts (all `Password123!`) + Hiraya Bistro/Katipunan Grill tenants. Applied in sorted order by `migrate.py --seed`. | Adding demo users/tenants. |
+| `seeds/003_featured_partners.sql` | Six featured Filipino partner restaurants (KOKOKS, Dos Tres, KripyPapi, Kape & Pandesal, On D Wings, Samgyup sa Farm Fresca Indang) as tenants with zones, tables, menus, reviews. | Changing the showcase seed set. |
 | `bootstrap_superadmin.php` | CLI script to create the first SuperAdmin with an operator-supplied password. | First-deploy provisioning. |
 | `eims.db` | A checked-in SQLite database file (dev convenience). | Usually regenerated, not hand-edited. |
 
@@ -215,6 +219,8 @@ Views are **not** auto-escaped by a framework — every dynamic value MUST be wr
 | `dev/scripts/py/test_e2e.py` | `just test-e2e` — full user-journey test against running stack. | E2E scenarios. |
 | `dev/scripts/py/screenshot_routes.py` | `just screenshot` — captures all routes to `docs/specimens/screenshots/` + a11y assertions (needs Chromium/Playwright). | Screenshot/a11y suite. |
 | `dev/scripts/py/seed_stress.py` | `just seed-stress` — 100k+ record stress seeder. | Load testing. |
+| `dev/scripts/py/seed_users_stress.py` | Mass-account stress seeder (default 15k users / 25k audit logs across tenants, `Password123!`, excluded from `/discover`). | User/audit volume testing. |
+| `dev/e2e/pw/` | Playwright green/red-team E2E campaign specs, reports, and screenshots (`g*`, `rt*`, `w3_*` waves; see `docs/ADVERSARIAL-TESTING.md`). | E2E coverage and QA artifacts. |
 | `dev/scripts/py/benchmark_queries.py` | `just benchmark-db` — query latency benchmark (requires MySQL container). | DB benchmarking. |
 | `dev/scripts/py/check_links.py` | `just check-links` — verifies markdown links aren't broken. | Link checker. |
 | `dev/scripts/py/extract_paper_specs.py`, `generate_paper_appendices.py` | Paper tooling: extract specs, generate LaTeX appendices. | Thesis automation. |
@@ -239,7 +245,7 @@ Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/un
 
 | Path | What it is |
 |---|---|
-| `paper/main.tex` + `sections/`, `appendix/`, `figures/`, `fonts/`, `specs/` | The ~60-page defense monograph. Build with `just paper` (XeLaTeX via latexmk; never pdfLaTeX). |
+| `paper/main.tex` + `sections/`, `appendix/`, `figures/`, `fonts/`, `specs/` | The ~1,100-page defense monograph (main body + live-inclusion annotated-source appendix). Build with `just paper` (XeLaTeX via latexmk; never pdfLaTeX); regenerate appendix via `python3 dev/scripts/py/generate_paper_appendices.py`. |
 
 ## 8. `docs/` — Documentation Hub
 
