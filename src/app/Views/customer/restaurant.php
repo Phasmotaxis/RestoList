@@ -134,32 +134,34 @@ $pricePhp = static function (int $centavos): string {
 
         <hr>
 
-        <h4>Write a review</h4>
-        <form method="POST" action="<?= htmlspecialchars(Request::url('/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="review-form">
-            <?= \App\Core\Session::csrfField() ?>
-            <input type="hidden" name="org_id" value="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>">
-            <div class="formgrid">
-                <div class="formgroup">
-                    <label for="rev-email">Your email (required)</label>
-                    <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
+        <div class="review-form-card">
+            <h4>Write a review</h4>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="review-form">
+                <?= \App\Core\Session::csrfField() ?>
+                <input type="hidden" name="org_id" value="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>">
+                <div class="formgrid">
+                    <div class="formgroup">
+                        <label for="rev-email">Your email (required)</label>
+                        <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
+                    </div>
+                    <div class="formgroup">
+                        <label for="rev-rating">Rating</label>
+                        <select id="rev-rating" name="rating" required class="form-control">
+                            <option value="5">5 - Exceptional</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Satisfactory</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="formgroup">
-                    <label for="rev-rating">Rating</label>
-                    <select id="rev-rating" name="rating" required class="form-control">
-                        <option value="5">5 - Exceptional</option>
-                        <option value="4">4 - Very Good</option>
-                        <option value="3">3 - Satisfactory</option>
-                        <option value="2">2 - Fair</option>
-                        <option value="1">1 - Poor</option>
-                    </select>
+                <div class="formgroup formgroup--full">
+                    <label for="rev-comment">Review comments (minimum 10 characters)</label>
+                    <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
                 </div>
-            </div>
-            <div class="formgroup">
-                <label for="rev-comment">Review comments (minimum 10 characters)</label>
-                <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
-            </div>
-            <button type="submit" class="btn-primary">Submit Review</button>
-        </form>
+                <button type="submit" class="btn-primary">Submit Review</button>
+            </form>
+        </div>
     </section>
 </section>
 </div>

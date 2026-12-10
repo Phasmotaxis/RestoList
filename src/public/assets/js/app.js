@@ -211,103 +211,80 @@
     }
 
     /* ------------------------------------------------------------------
-     * Booking slot picker (progressive enhancement over datetime-local)
+     * Booking time picker (PHT hour + 15-minute window selects + modal)
      * ------------------------------------------------------------------ */
     function initBookingForms() {
         document.querySelectorAll('[data-booking-form]').forEach(function (form) {
             var availabilityBase = form.getAttribute('data-availability-base') || '';
-            if (!availabilityBase) { return; }
-
             var dateInput = form.querySelector('[data-book-date]');
-            var timeSelect = form.querySelector('[data-book-time]');
             var partySelect = form.querySelector('[data-party-size]');
+            var hourSelect = form.querySelector('[data-book-hour]');
+            var minuteSelect = form.querySelector('[data-book-minute]');
             var startInput = form.querySelector('[data-start-at]');
-            var picker = form.querySelector('[data-slot-picker]');
+            var pill = form.querySelector('[data-availability-pill]');
             var note = form.querySelector('[data-availability-note]');
-            if (!dateInput || !startInput || !picker) { return; }
+            if (!dateInput || !hourSelect || !minuteSelect || !startInput) { return; }
 
             var loadSeq = 0;
+            var lastSlots = [];
 
-            // The booking form is PHT-native: diners see and submit Philippine
-            // time (UTC+8, no DST). Server slots expose start_at_utc as a UTC
-            // 'YYYY-MM-DDTHH:MM' wall string; convert it to the matching PHT
-            // wall time for the datetime-local input.
-            function utcToPhtLocal(utcStr) {
-                var d = new Date(String(utcStr) + ':00Z');
-                if (isNaN(d.getTime())) { return null; }
-                d.setUTCHours(d.getUTCHours() + 8);
-                var p = function (n) { return String(n).padStart(2, '0'); };
-                return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate())
-                    + 'T' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+            function selectedPht() {
+                return (hourSelect.value || '19') + ':' + (minuteSelect.value || '00');
             }
 
-            function applySlot(date, phtTime, slotStartUtc) {
-                startInput.value = utcToPhtLocal(slotStartUtc) || (date + 'T' + phtTime);
-                if (timeSelect) {
-                    var opt = Array.prototype.find.call(timeSelect.options, function (o) { return o.value === phtTime; });
-                    if (opt) { timeSelect.value = phtTime; }
+            function syncStartAt() {
+                var date = dateInput.value;
+                if (!date) { return; }
+                startInput.value = date + 'T' + selectedPht();
+            }
+
+            function hourLabel(hhmm) {
+                var parts = String(hhmm || '').split(':');
+                var h = parseInt(parts[0], 10);
+                var m = parts[1] || '00';
+                if (isNaN(h)) { return hhmm || ''; }
+                var suffix = h < 12 ? 'AM' : 'PM';
+                var h12 = h % 12 === 0 ? 12 : h % 12;
+                return h12 + ':' + m + ' ' + suffix;
+            }
+
+            function refreshPill() {
+                if (!pill) { return; }
+                var pht = selectedPht();
+                var slot = null;
+                for (var i = 0; i < lastSlots.length; i++) {
+                    if (lastSlots[i].time_pht === pht || lastSlots[i].time === pht) { slot = lastSlots[i]; break; }
                 }
-                picker.querySelectorAll('.slot-chip').forEach(function (chip) {
-                    chip.classList.toggle('is-selected', chip.getAttribute('data-slot-time') === phtTime);
-                });
+                if (!slot) {
+                    pill.textContent = 'Outside posted dining hours — availability unchecked.';
+                    pill.className = 'availability-pill availability-pill--muted';
+                    pill.hidden = false;
+                    return;
+                }
+                if (slot.available) {
+                    pill.textContent = '✓ ' + (slot.tables_available > 1 ? slot.tables_available + ' tables' : 'A table') + ' available at ' + hourLabel(pht) + ' PHT';
+                    pill.className = 'availability-pill availability-pill--ok';
+                } else {
+                    pill.textContent = 'Fully booked at ' + hourLabel(pht) + ' PHT — pick another time.';
+                    pill.className = 'availability-pill availability-pill--full';
+                }
+                pill.hidden = false;
             }
 
-            function loadSlots() {
+            function loadAvailability() {
                 var date = dateInput.value;
                 var party = partySelect ? partySelect.value : '2';
-                if (!date) { return; }
+                if (!date || !availabilityBase) { return; }
                 var seq = ++loadSeq;
-                picker.hidden = false;
                 if (note) { note.hidden = true; }
-                picker.innerHTML = '';
-                var loading = document.createElement('span');
-                loading.className = 'availability-note';
-                loading.textContent = 'Checking live table availability…';
-                picker.appendChild(loading);
 
                 getJson(availabilityBase + '?date=' + encodeURIComponent(date) + '&party_size=' + encodeURIComponent(party))
                     .then(function (payload) {
                         if (seq !== loadSeq) { return; }
-                        picker.innerHTML = '';
                         var slots = Array.isArray(payload.slots) ? payload.slots : [];
+                        lastSlots = slots;
                         var available = slots.filter(function (s) { return s.available; });
-                        var bookable = available.filter(function (s) {
-                            return /^\d{2}:\d{2}$/.test(s.time_pht || s.time || '');
-                        });
-
-                        if (!bookable.length) {
-                            var none = document.createElement('span');
-                            none.className = 'availability-note';
-                            none.textContent = 'No tables free on this date for that party size — try another day or join the waitlist.';
-                            picker.appendChild(none);
-                            if (note) {
-                                note.textContent = 'Fully booked for ' + date + '.';
-                                note.hidden = false;
-                            }
-                            return;
-                        }
-
-                        bookable.forEach(function (slot) {
-                            var chip = document.createElement('button');
-                            chip.type = 'button';
-                            chip.className = 'slot-chip';
-                            var phtTime = slot.time_pht || slot.time;
-                            chip.setAttribute('data-slot-time', phtTime);
-                            var chipLabel = slot.label || phtTime;
-                            chip.textContent = chipLabel + (slot.tables_available > 1 ? ' · ' + slot.tables_available + ' tables' : '');
-                            chip.title = slot.message || '';
-                            chip.addEventListener('click', function () { applySlot(date, phtTime, slot.start_at_utc); });
-                            picker.appendChild(chip);
-                        });
-
-                        // Keep the preferred-time select in sync when untouched.
-                        if (timeSelect && !timeSelect.dataset.touched) {
-                            var first = bookable[0].time_pht || bookable[0].time;
-                            if (timeSelect.querySelector('option[value="' + first + '"]')) {
-                                timeSelect.value = first;
-                            }
-                        }
-
+                        refreshPill();
                         if (note) {
                             note.textContent = available.length + ' of ' + slots.length + ' time slots have tables free on ' + date + '.';
                             note.hidden = false;
@@ -315,33 +292,58 @@
                     })
                     .catch(function () {
                         if (seq !== loadSeq) { return; }
-                        picker.innerHTML = '';
-                        var err = document.createElement('span');
-                        err.className = 'availability-note';
-                        err.textContent = 'Live availability is unreachable — you can still pick an exact time below.';
-                        picker.appendChild(err);
+                        lastSlots = [];
+                        refreshPill();
                     });
             }
 
-            [dateInput, partySelect].forEach(function (el) {
-                if (el) { el.addEventListener('change', loadSlots); }
+            function onScheduleChange() {
+                syncStartAt();
+                loadAvailability();
+            }
+
+            [dateInput, partySelect, hourSelect, minuteSelect].forEach(function (el) {
+                if (el) { el.addEventListener('change', onScheduleChange); }
             });
-            if (timeSelect) {
-                timeSelect.addEventListener('change', function () {
-                    timeSelect.dataset.touched = '1';
-                    var date = dateInput.value;
-                    if (date && /^\d{2}:\d{2}$/.test(timeSelect.value)) {
-                        startInput.value = date + 'T' + timeSelect.value;
+
+            // Interactive sliding time-picker modal (progressive enhancement).
+            var modal = document.querySelector('[data-time-picker-modal]');
+            var openBtn = form.querySelector('[data-time-picker-open]');
+            if (modal && openBtn) {
+                function markActive() {
+                    modal.querySelectorAll('[data-picker-hour]').forEach(function (b) {
+                        b.classList.toggle('is-active', b.getAttribute('data-picker-hour') === hourSelect.value);
+                    });
+                    modal.querySelectorAll('[data-picker-minute]').forEach(function (b) {
+                        b.classList.toggle('is-active', b.getAttribute('data-picker-minute') === minuteSelect.value);
+                    });
+                }
+                openBtn.addEventListener('click', function () {
+                    markActive();
+                    modal.classList.remove('hidden');
+                    var first = modal.querySelector('.time-picker-item.is-active') || modal.querySelector('.time-picker-item');
+                    if (first) { first.focus(); }
+                });
+                modal.addEventListener('click', function (event) {
+                    var hourBtn = event.target.closest('[data-picker-hour]');
+                    var minBtn = event.target.closest('[data-picker-minute]');
+                    if (hourBtn) {
+                        hourSelect.value = hourBtn.getAttribute('data-picker-hour');
+                        hourSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                        markActive();
+                    } else if (minBtn) {
+                        minuteSelect.value = minBtn.getAttribute('data-picker-minute');
+                        minuteSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                        markActive();
+                    } else if (event.target.closest('[data-time-picker-done]') || event.target.closest('[data-modal-close]')) {
+                        modal.classList.add('hidden');
                     }
                 });
             }
 
-            // Initial population + prefill sync.
-            if (dateInput.value) {
-                var initialTime = timeSelect ? timeSelect.value : '';
-                if (initialTime) { startInput.value = dateInput.value + 'T' + initialTime; }
-                loadSlots();
-            }
+            // Initial sync + availability fetch.
+            syncStartAt();
+            if (dateInput.value) { loadAvailability(); }
         });
     }
 

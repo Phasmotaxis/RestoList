@@ -72,7 +72,12 @@ class BookingFlowController
                     'restaurant_id' => 'string (required)',
                     'customer_email' => 'email (required)',
                     'party_size' => 'integer 1-20 (required)',
-                    'start_at_utc' => 'ISO 8601 datetime (required); naive = PHT wall time, explicit Z/offset = UTC',
+                    'start_at_utc' => 'ISO 8601 datetime (optional when date+hour+minute given); naive = PHT wall time, explicit Z/offset = UTC',
+                    'date' => 'YYYY-MM-DD in PHT (alternative to start_at_utc)',
+                    'hour' => 'HH 09-22 in PHT (paired with minute)',
+                    'minute' => '00|15|30|45 in PHT (paired with hour)',
+                    'time' => 'HH:MM in PHT (alternative to hour+minute)',
+                    'preferred_zone' => 'dining_zones.id (optional)',
                     'customer_name' => 'string (optional)',
                     'customer_phone' => 'string (optional)',
                     'notes' => 'string (optional)',
@@ -106,6 +111,20 @@ class BookingFlowController
         $rawPartySize = $body['party_size'] ?? 0;
         $partySize = is_numeric($rawPartySize) ? (int) $rawPartySize : 0;
         $startAtStr = trim((string) ($body['start_at_utc'] ?? $body['start_at'] ?? ''));
+        // Guest time-picker contract: split PHT fields (date + hour + minute,
+        // or date + time) are the canonical guest-facing input. Prefer them
+        // over start_at_utc so no-JS submissions cannot go stale against the
+        // server-prefilled hidden field.
+        $dateStr = trim((string) ($body['date'] ?? ''));
+        $hourStr = trim((string) ($body['hour'] ?? ''));
+        $minuteStr = trim((string) ($body['minute'] ?? ''));
+        $timeStr = trim((string) ($body['time'] ?? ''));
+        if ($timeStr === '' && $hourStr !== '' && $minuteStr !== '') {
+            $timeStr = $hourStr . ':' . $minuteStr;
+        }
+        if ($dateStr !== '' && preg_match('/^\d{2}:\d{2}$/', $timeStr)) {
+            $startAtStr = $dateStr . 'T' . $timeStr;
+        }
         $customerName = trim((string) ($body['customer_name'] ?? $body['name'] ?? ''));
         $customerPhone = trim((string) ($body['customer_phone'] ?? $body['phone'] ?? ''));
         $notes = trim((string) ($body['notes'] ?? ''));
@@ -242,6 +261,24 @@ class BookingFlowController
         $combinedNotes = "Guest: {$customerName} | Phone: {$customerPhone}";
         if ($notes !== '') {
             $combinedNotes .= " | Notes: {$notes}";
+        }
+
+        // Preferred dining zone preference (reservations has no dedicated
+        // column; the zone name is folded into notes for staff visibility).
+        $preferredZoneId = trim((string) ($body['preferred_zone'] ?? ''));
+        if ($preferredZoneId !== '') {
+            try {
+                $zoneStmt = $pdo->prepare(
+                    'SELECT z.name FROM dining_zones z WHERE z.id = :zid AND z.org_id = :org AND z.archived_at IS NULL'
+                );
+                $zoneStmt->execute([':zid' => $preferredZoneId, ':org' => $orgId]);
+                $zoneName = (string) ($zoneStmt->fetchColumn() ?: '');
+                if ($zoneName !== '') {
+                    $combinedNotes .= " | Zone: {$zoneName}";
+                }
+            } catch (\Throwable $e) {
+                // Zone lookup is advisory only.
+            }
         }
 
         // Atomically allocate reservation
