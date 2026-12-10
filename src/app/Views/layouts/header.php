@@ -89,10 +89,10 @@ require __DIR__ . '/../partials/header.php';
                 <div class="theme-switcher-container">
                     <label for="theme-select" class="theme-switcher-label">Theme:</label>
                     <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
-                        <option value="default"<?= $activeTheme === 'default' ? ' selected' : '' ?>>Warm Neutral</option>
-                        <option value="lyra"<?= $activeTheme === 'lyra' ? ' selected' : '' ?>>Platform Neon</option>
-                        <option value="hiraya"<?= $activeTheme === 'hiraya' ? ' selected' : '' ?>>Filipiniana Heritage</option>
-                        <option value="katipunan"<?= $activeTheme === 'katipunan' ? ' selected' : '' ?>>Rustic Smokehouse</option>
+                        <option value="default"<?= $activeTheme === 'default' ? ' selected' : '' ?>>Panlasang Pinoy (Warm Heritage)</option>
+                        <option value="hiraya"<?= $activeTheme === 'hiraya' ? ' selected' : '' ?>>Manila Bistro (Light)</option>
+                        <option value="katipunan"<?= $activeTheme === 'katipunan' ? ' selected' : '' ?>>Katipunan Grill (Rustic Smokehouse)</option>
+                        <option value="lyra"<?= $activeTheme === 'lyra' ? ' selected' : '' ?>>Midnight Salo-Salo (Dark)</option>
                     </select>
                 </div>
                 <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
