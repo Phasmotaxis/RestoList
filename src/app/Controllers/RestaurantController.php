@@ -66,7 +66,12 @@ class RestaurantController
         }
 
         $title = 'Restaurants';
-        require_once __DIR__ . '/../Views/superadmin/organizations.php';
+        if (($userMask & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN) {
+            $tenants = $restaurants;
+            require_once __DIR__ . '/../Views/superadmin/organizations.php';
+        } else {
+            require_once __DIR__ . '/../Views/admin/restaurants.php';
+        }
     }
 
     /**

@@ -4,14 +4,31 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../Core/Session.php';
 require_once __DIR__ . '/../../Core/Request.php';
 require_once __DIR__ . '/../../Middleware/RoleMiddleware.php';
+require_once __DIR__ . '/../../Services/FeatureFlagService.php';
 
 use App\Core\Session;
 use App\Core\Request;
 use App\Middleware\RoleMiddleware;
+use App\Services\FeatureFlagService;
 
 Session::start();
 $userMask = (int) (Session::get('role_mask') ?? 0);
 $isLoggedIn = Session::get('user_id') !== null;
+
+// Feature-flag gating for nav links (mirrors layouts/erp-header.php)
+$navTenantId = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
+$navModuleFlag = static function (string $flag) use ($navTenantId): bool {
+    if ($navTenantId === '') {
+        return true;
+    }
+    try {
+        return FeatureFlagService::isEnabled($navTenantId, $flag);
+    } catch (\Throwable $e) {
+        return true;
+    }
+};
+$navFloorPlanEnabled = $navModuleFlag('enable_floor_plan');
+$navInventoryEnabled = $navModuleFlag('enable_inventory_erp');
 
 $isSuperAdmin = ($userMask & RoleMiddleware::ROLE_SUPERADMIN) === RoleMiddleware::ROLE_SUPERADMIN;
 $isAdmin = ($userMask & RoleMiddleware::ROLE_ADMIN) === RoleMiddleware::ROLE_ADMIN;
@@ -101,12 +118,16 @@ require __DIR__ . '/../partials/header.php';
                     </form>
                 <?php elseif ($isAdmin): ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Dashboard</a>
+                    <?php if ($navFloorPlanEnabled): ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Tables & Floor</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Zones</a>
+                    <?php endif; ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Reservations</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Waitlist</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Menu & 86</a>
+                    <?php if ($navFloorPlanEnabled): ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Staff RBAC</a>
+                    <?php endif; ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Analytics</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Reviews</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Users</a>
@@ -116,8 +137,10 @@ require __DIR__ . '/../partials/header.php';
                         <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                 <?php elseif ($isFoh): ?>
+                    <?php if ($navFloorPlanEnabled): ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Floor Plan & Tables</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Dining Zones</a>
+                    <?php endif; ?>
                     <a href="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Reservations</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Waitlist Queue</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Menu Availability</a>

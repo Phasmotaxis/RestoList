@@ -457,7 +457,7 @@ def main():
 
         # reviews endpoint (JSON API — 400 without params is acceptable)
         rstat, _ = visit(page, f"{BASE}/reviews?restaurant_id=tenant-hiraya-001", "reviews")
-        if rstat >= 400 or page.evaluate("() => (document.body.innerText||'').trim().startsWith('{') or (document.body.innerText||'').trim().startsWith('[')"):
+        if rstat >= 400 or page.evaluate("() => (document.body.innerText||'').trim().startsWith('{') || (document.body.innerText||'').trim().startsWith('[')"):
             rec("reviews page", "INFO", "200 JSON API or param-required 4xx", f"status={rstat}", "NIT")
         else:
             page_audit(page, "reviews")
