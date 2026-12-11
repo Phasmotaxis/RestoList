@@ -783,6 +783,46 @@ def main():
                 set_theme(page, theme)
                 run_full_contrast(page, f"{theme} {path}")
 
+        # Login portal tabs: Admin | Super Admin | Customer must share one
+        # crisp line — identical heights, single-line text, aligned tops.
+        JS_PORTAL_TABS = """() => [...document.querySelectorAll('.portal-tab')].map(t => {
+            const r = t.getBoundingClientRect();
+            const cs = getComputedStyle(t);
+            const lh = parseFloat(cs.lineHeight) || 16;
+            // Measure the text node's own box: wrapped labels produce ~2x
+            // line-height; min-height padding on the <a> must not count.
+            let textH = 0;
+            if (t.firstChild && t.firstChild.nodeType === Node.TEXT_NODE) {
+                const range = document.createRange();
+                range.selectNodeContents(t.firstChild);
+                textH = range.getBoundingClientRect().height;
+            }
+            return {text: t.textContent.trim(), h: Math.round(r.height * 10) / 10,
+                    top: Math.round(r.top * 10) / 10, lh: lh,
+                    textH: Math.round(textH * 10) / 10};
+        })"""
+        for vw, label in [({"width": 1440, "height": 900}, "desktop"),
+                          ({"width": 390, "height": 844}, "mobile")]:
+            tctx = browser.new_context(viewport=vw)
+            tp = tctx.new_page()
+            try:
+                tp.goto(BASE + "/login", wait_until="domcontentloaded", timeout=25000)
+                tp.wait_for_load_state("networkidle", timeout=8000)
+                tabs = tp.evaluate(JS_PORTAL_TABS)
+                hs = [t["h"] for t in tabs]
+                tops = [t["top"] for t in tabs]
+                ok = (len(tabs) == 3 and max(hs) - min(hs) <= 1.0
+                      and max(hs) <= 48.0 and max(tops) - min(tops) <= 1.0
+                      and all(t["textH"] <= 1.5 * t["lh"] for t in tabs))
+                record(f"login portal tabs ({label}) — 3 tabs, equal height, single line",
+                       "PASS" if ok else "FAIL",
+                       "3 tabs |Δh|<=1px, h<=48px, aligned tops, no wrap",
+                       str(tabs)[:220], "MAJOR")
+            except Exception as e:
+                record(f"login portal tabs ({label})", "FAIL", "tabs measurable", str(e)[:120], "BLOCKER")
+            finally:
+                tctx.close()
+
         # Admin + superadmin dashboards x all themes (authenticated contexts)
         for role, creds, paths in [
             ("admin", ADMIN, ["/admin/dashboard"]),
@@ -985,8 +1025,8 @@ def main():
             else:
                 kok.locator("h3 a, .link-plain").first.click()
                 page.wait_for_load_state("domcontentloaded", timeout=15000)
-                record("journey diner — KOKOKS detail opens", "PASS" if RID in page.url else "FAIL",
-                       f"url contains {RID}", page.url, "BLOCKER")
+                record("journey diner — KOKOKS detail opens", "PASS" if "/restaurants/kokoks" in page.url else "FAIL",
+                       "url is canonical /restaurants/kokoks", page.url, "BLOCKER")
                 # menu items render
                 menu_count = page.locator(".digital-menu-item").count()
                 record("journey diner — menu items render", "PASS" if menu_count > 0 else "FAIL",

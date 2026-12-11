@@ -28,30 +28,63 @@ A11Y_REPORT = REPO_ROOT / "docs" / "dev" / "audit" / "accessibility-report.md"
 VIEWPORTS = [
     {"name": "desktop", "width": 1440, "height": 900},
     {"name": "tablet", "width": 768, "height": 1024},
-    {"name": "mobile", "width": 375, "height": 812},
+    {"name": "mobile", "width": 390, "height": 844},
 ]
 
+# Full-stack route matrix: public/diner, restaurant ERP, and platform
+# superadmin userspaces. Every entry renders a complete PHP view; styled
+# PNG specimens are captured against live HTTP for each viewport.
 ROUTES = [
+    # --- Public & diner userspace -------------------------------------
     {"path": "/", "name": "01_public_landing", "auth": None, "expected_status": 200},
-    {"path": "/login", "name": "02_auth_login", "auth": None, "expected_status": 200},
-    {"path": "/logout", "name": "03_auth_logout", "auth": "user", "expected_status": 200, "method": "POST"},
-    {"path": "/superadmin/dashboard", "name": "04_superadmin_dashboard", "auth": "superadmin", "expected_status": 200},
-    {"path": "/superadmin/organizations", "name": "05_superadmin_organizations", "auth": "superadmin", "expected_status": 200},
-    {"path": "/superadmin/users", "name": "06_superadmin_users", "auth": "superadmin", "expected_status": 200},
-    {"path": "/superadmin/audit-logs", "name": "07_superadmin_audit_logs", "auth": "superadmin", "expected_status": 200},
-    {"path": "/admin/dashboard", "name": "08_admin_dashboard", "auth": "admin", "expected_status": 200},
-    {"path": "/admin/users", "name": "09_admin_users", "auth": "admin", "expected_status": 200},
-    {"path": "/user/dashboard", "name": "10_user_dashboard", "auth": "user", "expected_status": 200},
-    {"path": "/user/export", "name": "11_user_export", "auth": "user", "expected_status": 200},
-    {"path": "/health", "name": "12_health_probe", "auth": None, "expected_status": 200},
+    {"path": "/restaurants", "name": "02_restaurants_directory", "auth": None, "expected_status": 200},
+    {"path": "/restaurants/kokoks", "name": "03_restaurant_kokoks", "auth": None, "expected_status": 200},
+    {"path": "/restaurants/dos-tres", "name": "04_restaurant_dostres", "auth": None, "expected_status": 200},
+    {"path": "/bookings/new", "name": "05_booking_new", "auth": None, "expected_status": 200},
+    {"path": "/bookings/0ed43b6ab5dd6581feb4d87dc10099ab75f6", "name": "06_booking_confirmation", "auth": None, "expected_status": 200},
+    {"path": "/waitlist/tenant-kokoks-003/join", "name": "07_waitlist_join", "auth": None, "expected_status": 200},
+    {"path": "/customer/dashboard", "name": "08_customer_dashboard", "auth": "customer", "expected_status": 200},
+    {"path": "/login", "name": "09_auth_login", "auth": None, "expected_status": 200},
+    {"path": "/logout", "name": "10_auth_logout_confirm", "auth": "user", "expected_status": 200},
+    {"path": "/discover", "name": "11_discover_legacy", "auth": None, "expected_status": 200},
+    # --- Restaurant client ERP userspace -------------------------------
+    {"path": "/admin/dashboard", "name": "12_admin_dashboard", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/restaurants", "name": "13_admin_restaurants", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/reservations", "name": "14_admin_reservations", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/tables", "name": "15_admin_tables", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/zones", "name": "16_admin_zones", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/menu", "name": "17_admin_menu", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/menu/86", "name": "18_admin_menu_86", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/inventory", "name": "19_admin_inventory", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/purchase-orders", "name": "20_admin_purchase_orders", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/waitlist", "name": "21_admin_waitlist", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/staff", "name": "22_admin_staff", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/analytics", "name": "23_admin_analytics", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/reviews", "name": "24_admin_reviews", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/settings", "name": "25_admin_settings", "auth": "admin", "expected_status": 200},
+    {"path": "/admin/users", "name": "26_admin_users", "auth": "admin", "expected_status": 200},
+    # --- Platform superadmin userspace ---------------------------------
+    {"path": "/superadmin/dashboard", "name": "27_superadmin_dashboard", "auth": "superadmin", "expected_status": 200},
+    {"path": "/superadmin/organizations", "name": "28_superadmin_organizations", "auth": "superadmin", "expected_status": 200},
+    {"path": "/superadmin/users", "name": "29_superadmin_users", "auth": "superadmin", "expected_status": 200},
+    {"path": "/superadmin/audit-logs", "name": "30_superadmin_audit_logs", "auth": "superadmin", "expected_status": 200},
+    # --- Customer account userspace ------------------------------------
+    {"path": "/user/dashboard", "name": "31_user_dashboard", "auth": "user", "expected_status": 200},
+    # --- Infrastructure probes ------------------------------------------
+    {"path": "/health", "name": "32_health_probe", "auth": None, "expected_status": 200},
+    {"path": "/sitemap.xml", "name": "33_sitemap_xml", "auth": None, "expected_status": 200},
+    {"path": "/robots.txt", "name": "34_robots_txt", "auth": None, "expected_status": 200},
     # Sabotage route is gated behind APP_DEBUG: 500 in debug, 404 in production.
-    {"path": "/diagnostics/sabotage", "name": "13_diagnostics_sabotage", "auth": None, "expected_statuses": [404, 500]},
+    {"path": "/diagnostics/sabotage", "name": "35_diagnostics_sabotage", "auth": None, "expected_statuses": [404, 500]},
 ]
 
 CREDENTIALS = {
     "superadmin": ("superadmin@cvsu.edu.ph", "Password123!"),
-    "admin": ("admin@cvsu.edu.ph", "Password123!"),
+    # KOKOKS tenant admin: all ERP feature flags (floor plan, inventory,
+    # deposits, loyalty) enabled, so every /admin/* view renders fully.
+    "admin": ("stress.002350@kokoks.cvsu.edu.ph", "Password123!"),
     "user": ("user@cvsu.edu.ph", "Password123!"),
+    "customer": ("customer@cvsu.edu.ph", "Password123!"),
 }
 
 
@@ -215,7 +248,13 @@ def capture_live_specimen(browser, page_url, cookies, png_file: Path, width: int
         problems.append(f"only {state['sheets']} stylesheet(s) loaded")
     if state["rules"] <= 50:
         problems.append(f"only {state['rules']} cssRules parsed (unstyled render)")
-    if "times" in state["font"].lower():
+    # Unstyled renders resolve to a generic/UA font stack. A themed serif
+    # stack legitimately ends in "Times New Roman" as a fallback, so only
+    # fail when the PRIMARY family is a generic or UA-default font.
+    first_font = state["font"].split(",")[0].strip().strip('"').strip("'").lower()
+    generic_fonts = {"serif", "sans-serif", "monospace", "cursive", "fantasy",
+                     "system-ui", "times new roman", "times", "arial", "helvetica"}
+    if first_font in generic_fonts:
         problems.append(f"body font fell back to UA default: {state['font']}")
     if state["broken"]:
         problems.append(f"{len(state['broken'])} broken img(s): {', '.join(state['broken'])}")
@@ -334,8 +373,9 @@ def run_specimen_pipeline():
     generate_accessibility_report(a11y_results)
 
     print("================================================================================")
+    total_png = len(ROUTES) * len(VIEWPORTS)
     if failures == 0:
-        print("[SUCCESS] All 13 canonical routes verified; 39 HTML & PNG specimens generated.")
+        print(f"[SUCCESS] All {len(ROUTES)} canonical routes verified; {total_png} HTML & PNG specimens generated.")
         return True
     else:
         print(f"[ERROR] {failures} route assertions failed.", file=sys.stderr)
@@ -356,7 +396,7 @@ def generate_accessibility_report(a11y_results: dict):
         "---",
         "",
         "## 1. Executive Summary",
-        "This accessibility audit evaluates all 13 canonical system routes across desktop, tablet, and mobile DOM specimens against WCAG 2.1 AA/AAA standards.",
+        "This accessibility audit evaluates all " + str(len(ROUTES)) + " canonical system routes across desktop, tablet, and mobile DOM specimens against WCAG 2.1 AA/AAA standards.",
         "",
         "### Key Principles Enforced",
         "1. **Contrast Ratios**: Body text meets or exceeds 4.5:1; UI boundaries and headers meet >= 3:1 in both Default and Lyra themes.",
@@ -393,9 +433,9 @@ def generate_accessibility_report(a11y_results: dict):
         "Viewports Tested:",
         "1. `desktop`: 1440 x 900",
         "2. `tablet`: 768 x 1024",
-        "3. `mobile`: 375 x 812",
+        "3. `mobile`: 390 x 844",
         "",
-        "Total Generated Specimens: `39 HTML files` + `39 PNG renders` across 13 routes.",
+        f"Total Generated Specimens: `{len(ROUTES)} HTML files` + `{len(ROUTES) * len(VIEWPORTS)} PNG renders` across {len(ROUTES)} routes.",
     ])
 
     with open(A11Y_REPORT, "w", encoding="utf-8") as f:

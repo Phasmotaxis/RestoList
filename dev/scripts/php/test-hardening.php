@@ -232,8 +232,10 @@ $regen = strpos($authSrc, 'Session::regenerate()');
 $setUser = strpos($authSrc, "Session::set('user_id'");
 check('login regenerates the session before storing user_id', $regen !== false && $setUser !== false && $regen < $setUser);
 $indexSrc = (string) file_get_contents($appDir . '/public/index.php');
-check('GET /logout is not routed', !str_contains($indexSrc, "\$router->get('/logout'"));
+check('GET /logout routes to non-mutating confirm', str_contains($indexSrc, "\$router->get('/logout', [AuthController::class, 'logoutConfirm'])"));
 check('POST /logout is routed', str_contains($indexSrc, "\$router->post('/logout'"));
+$confirmSrc = substr((string) file_get_contents($appDir . '/app/Controllers/AuthController.php'), strpos((string) file_get_contents($appDir . '/app/Controllers/AuthController.php'), 'function logoutConfirm'));
+check('logoutConfirm never destroys session', !str_contains($confirmSrc, 'Session::destroy()'));
 
 // --- Brute force: a spoofed X-Forwarded-For is trusted only from a trusted proxy ---
 \App\Core\Config::load($devDir . '/values/constants/main.yaml');

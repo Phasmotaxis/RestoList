@@ -294,14 +294,22 @@ SYMBOLA_LISTINGS_CODEPOINTS = {
 SYMBOLA_RANGES = [(0x1F000, 0x1FAFF)]
 
 
+# Astral-plane codepoints that already have a literate replacement in the
+# dcitcode listings style (see the {emoji} entries in paper/preamble.tex).
+# These render correctly inside \lstinputlisting, so they must NOT force the
+# fvextra \VerbatimInput path — fvextra's breakanywhere empirically fails on
+# attribute/string-dense lines and produces Overfull \hbox warnings.
+LITERATE_ASTRAL = {0x1F44D, 0x1F3AF, 0x1F680, 0x1F449, 0x1F517}
+
+
 def needs_symbola(text: str) -> bool:
-    # Only astral-plane emoji force \VerbatimInput: every SYMBOLA_CODEPOINTS
-    # glyph already has a literate replacement in the dcitcode listings style,
-    # and listings breaks long lines far more reliably than fvextra on
-    # attribute/string-dense sources.
+    # Only astral-plane codepoints WITHOUT a literate replacement force
+    # \VerbatimInput + \newunicodechar Symbola fallbacks. Covered emoji
+    # (e.g. U+1F517 link glyph in HTML specimens) stay on \lstinputlisting,
+    # which breaks long lines far more reliably than fvextra.
     for ch in text:
         o = ord(ch)
-        if any(lo <= o <= hi for lo, hi in SYMBOLA_RANGES):
+        if any(lo <= o <= hi for lo, hi in SYMBOLA_RANGES) and o not in LITERATE_ASTRAL:
             return True
     return False
 
