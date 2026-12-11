@@ -3,6 +3,8 @@
 /* Contrast: Body text >= 7:1 (WCAG AAA Conformance) */
 
 [data-theme="hiraya"] {
+    color-scheme: light;
+
     /* Surfaces & Backgrounds */
     --bg-primary: #fbf9f4;        /* Warm ivory capiz / linen */
     --bg-secondary: #f4eee2;      /* Parian parchment */

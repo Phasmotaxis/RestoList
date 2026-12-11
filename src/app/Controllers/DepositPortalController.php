@@ -130,7 +130,7 @@ class DepositPortalController
             $formattedHistory[] = [
                 'id' => $row['id'],
                 'amount_centavos' => $cents,
-                'amount_formatted' => sprintf('$%.2f', $cents / 100.0),
+                'amount_formatted' => sprintf('₱%.2f', $cents / 100.0),
                 'action' => $row['action'],
                 'reason' => $row['reason'],
                 'created_at' => $row['created_at'],
@@ -141,7 +141,7 @@ class DepositPortalController
             'org_id' => $orgId,
             'customer_id' => $customerId,
             'balance_centavos' => $balanceCentavos,
-            'balance_formatted' => sprintf('$%.2f', $balanceCentavos / 100.0),
+            'balance_formatted' => sprintf('₱%.2f', $balanceCentavos / 100.0),
             'ledger' => $formattedHistory,
         ], 200);
     }

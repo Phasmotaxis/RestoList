@@ -251,7 +251,9 @@ $router->post('/admin/restaurants/:id/reviews/:review_id/reply', [ReviewModerati
 
 $router->get('/customer', [CustomerController::class, 'index']);
 $router->get('/customer/dashboard', [CustomerController::class, 'dashboard']);
-$router->get('/discover', [DiscoveryController::class, 'index']);
+$router->get('/discover', function (Request $req, Response $res): void {
+    $res->redirect(\App\Core\Request::url('/restaurants'), 301);
+});
 $router->get('/discover/search', [DiscoveryController::class, 'search']);
 $router->get('/discover/:id', [DiscoveryController::class, 'show']);
 

@@ -3,6 +3,8 @@
 /* Contrast: Body text >= 4.5:1 (WCAG AA/AAA Conformance) */
 
 [data-theme="lyra"] {
+    color-scheme: dark;
+
     /* Surfaces & Backgrounds */
     --bg-primary: #191a28;        /* Deep twilight violet */
     --bg-secondary: #161824;      /* Card slate / Sidebar background */

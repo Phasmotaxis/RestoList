@@ -5,6 +5,8 @@
  * Contrast: Body text >= 7:1 (WCAG AAA Conformance) */
 
 :root {
+    color-scheme: light;
+
     /* Surfaces & Backgrounds */
     --bg-primary: #fbf8ee;        /* Warm ivory canvas */
     --bg-secondary: #ffffff;      /* Card / header surface */
@@ -57,6 +59,8 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not([data-theme="lyra"]):not([data-theme="hiraya"]):not([data-theme="katipunan"]) {
+        color-scheme: dark;
+
         --bg-primary: #101a13;
         --bg-secondary: #16241b;
         --bg-surface: #1e2f24;

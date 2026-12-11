@@ -3,6 +3,8 @@
 /* Contrast: Body text >= 7:1 (WCAG AAA Conformance) */
 
 [data-theme="katipunan"] {
+    color-scheme: dark;
+
     /* Surfaces & Backgrounds */
     --bg-primary: #18191a;        /* Rustic charcoal black */
     --bg-secondary: #222426;      /* Cast iron skillet slate */

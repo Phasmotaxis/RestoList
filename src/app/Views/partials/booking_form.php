@@ -65,12 +65,34 @@ if ($bookingRestaurantId !== '') {
     }
 }
 $prefillZone = (string) ($bookingPrefill['preferred_zone'] ?? $_GET['zone'] ?? '');
+
+$activeRestaurants = [];
+if ($bookingRestaurantId === '') {
+    try {
+        $rStmt = \App\Core\Database::getConnection()->query('SELECT id, name FROM tenants WHERE is_active = 1 AND (is_listed = 1 OR is_listed IS NULL) ORDER BY name ASC');
+        $activeRestaurants = $rStmt->fetchAll() ?: [];
+    } catch (\Throwable $e) {
+        $activeRestaurants = [];
+    }
+}
 ?>
 <form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/bookings'), ENT_QUOTES, 'UTF-8') ?>" class="booking-form" data-booking-form
       data-restaurant-id="<?= htmlspecialchars($bookingRestaurantId, ENT_QUOTES, 'UTF-8') ?>"
       data-availability-base="<?= htmlspecialchars($availabilityBase, ENT_QUOTES, 'UTF-8') ?>">
     <?= \App\Core\Session::csrfField() ?>
+    <?php if ($bookingRestaurantId === ''): ?>
+    <div class="formgroup" style="margin-bottom: 1.5rem;">
+        <label for="book-restaurant">Select Restaurant</label>
+        <select id="book-restaurant" name="restaurant_id" class="form-control" required>
+            <option value="">-- Choose a restaurant partner --</option>
+            <?php foreach ($activeRestaurants as $rst): ?>
+                <option value="<?= htmlspecialchars((string) $rst['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $rst['name'], ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?php else: ?>
     <input type="hidden" name="restaurant_id" value="<?= htmlspecialchars($bookingRestaurantId, ENT_QUOTES, 'UTF-8') ?>">
+    <?php endif; ?>
     <input type="hidden" name="start_at_utc" data-start-at value="<?= htmlspecialchars($prefillStartAt, ENT_QUOTES, 'UTF-8') ?>">
 
     <fieldset class="booking-fieldset">

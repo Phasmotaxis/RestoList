@@ -51,7 +51,20 @@ class CustomerController
      */
     public function dashboard(Request $request, Response $response): void
     {
-        $this->discovery->index($request, $response);
+        $user = Session::user();
+        if (!$user) {
+            $response->redirect(\App\Core\Request::url('/login'));
+            return;
+        }
+        $pdo = Database::getConnection();
+        $customerId = $user['id'] ?? '';
+
+        $resStmt = $pdo->prepare('SELECT r.*, t.name as restaurant_name FROM reservations r INNER JOIN tenants t ON r.org_id = t.id WHERE r.customer_id = :cid ORDER BY r.start_at DESC LIMIT 10');
+        $resStmt->execute([':cid' => $customerId]);
+        $reservations = $resStmt->fetchAll() ?: [];
+
+        $title = 'Diner Dashboard - EIMS';
+        require_once __DIR__ . '/../Views/customer/dashboard.php';
     }
 
     /**
