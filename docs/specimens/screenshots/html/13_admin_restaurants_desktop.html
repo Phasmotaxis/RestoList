@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Restaurants" />
+    <meta name="twitter:title" content="Restaurants" />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
+    <meta property="og:title" content="Restaurants" />
+    <title>Restaurants</title>
+
+    <meta name="author" content="Phasmotaxis Team">
+
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/admin/restaurants" />
+    <meta property="og:url" content="http://localhost:8080/admin/restaurants" />
+    <link rel="canonical" href="http://localhost:8080/admin/restaurants" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta name="twitter:title" content="Restaurants" />
+    <meta name="twitter:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="og:type" content="website" />
+
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510" />
+    <meta name="app-url-base" content="/" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar erp-sidebar">
+            <a class="erp-brand" href="/restaurants">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
+            <nav aria-label="ERP Main Menu">
+                                    <div class="side-label">Main Menu</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link" href="/admin/dashboard"><span class="side-ico" aria-hidden="true">⌂</span><span>Dashboard</span></a></li>                                                <li><a class="side-link" href="/admin/tables"><span class="side-ico" aria-hidden="true">◫</span><span>Tables &amp; Floor</span></a></li>                        <li><a class="side-link" href="/admin/zones"><span class="side-ico" aria-hidden="true">▤</span><span>Zones</span></a></li>                                                <li><a class="side-link" href="/admin/reservations"><span class="side-ico" aria-hidden="true">◷</span><span>Reservations</span></a></li>                        <li><a class="side-link" href="/admin/waitlist"><span class="side-ico" aria-hidden="true">☷</span><span>Waitlist</span></a></li>                        <li><a class="side-link" href="/admin/menu"><span class="side-ico" aria-hidden="true">♨</span><span>Menu &amp; 86</span></a></li>                    </ul>
+                                        <div class="side-label">Stock</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link" href="/admin/inventory"><span class="side-ico" aria-hidden="true">⚖</span><span>Inventory</span></a></li>                        <li><a class="side-link" href="/admin/purchase-orders"><span class="side-ico" aria-hidden="true">⛟</span><span>Purchase Orders</span></a></li>                    </ul>
+                                        <div class="side-label">Manage</div>
+                    <ul class="side-nav">
+                                                <li><a class="side-link" href="/admin/staff"><span class="side-ico" aria-hidden="true">⚿</span><span>Staff RBAC</span></a></li>                                                <li><a class="side-link" href="/admin/analytics"><span class="side-ico" aria-hidden="true">↗</span><span>Analytics</span></a></li>                        <li><a class="side-link" href="/admin/reviews"><span class="side-ico" aria-hidden="true">✎</span><span>Reviews</span></a></li>                        <li><a class="side-link" href="/admin/users"><span class="side-ico" aria-hidden="true">☰</span><span>Users</span></a></li>                        <li><a class="side-link" href="/restaurants"><span class="side-ico" aria-hidden="true">⌂</span><span>Marketplace</span></a></li>                    </ul>
+                            </ul>
+            <div class="side-bottom">
+                <div class="side-user">
+                    <span class="side-user-name">Fe22 Padilla36</span>
+                    <span class="side-user-role">Admin</span>
+                </div>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                </form>
+            </div>
+        </aside>
+        <div class="erp-main">
+            <header class="topbar">
+                <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <div class="topbar-meta">
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">F</span>Fe22 Padilla36</span>
+                    <span class="topbar-role">Admin</span>
+                </div>
+            </header>
+            <main class="erp-content" id="main-content">
+<div class="erp-page-head">
+    <div>
+        <h1>My Restaurant</h1>
+        <p class="erp-page-sub">Manage your tenant workspace and operational modules</p>
+    </div>
+    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>Your Tenant</h3>
+        <span class="pill-badge status-pill--info">Directory</span>
+    </div>
+    <div class="tablewrap">
+        <table class="erp-table">
+            <thead>
+                <tr>
+                    <th>Restaurant</th>
+                    <th>Subdomain</th>
+                    <th>Status</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td class="text-bold">KOKOKS</td>
+                        <td><code>kokoks</code></td>
+                        <td>
+                                                            <span class="pill-badge status-pill--success">Active</span>
+                                                    </td>
+                        <td>
+                            <a href="/admin/restaurants/tenant-kokoks-003/reservations" class="btn-sm">Reservations</a>
+                            <a href="/admin/restaurants/tenant-kokoks-003/menu" class="btn-sm">Menu</a>
+                            <a href="/admin/restaurants/tenant-kokoks-003/waitlist" class="btn-sm">Waitlist</a>
+                                                        <a href="/admin/restaurants/tenant-kokoks-003/tables" class="btn-sm">Tables</a>
+                            <a href="/admin/restaurants/tenant-kokoks-003/zones" class="btn-sm">Zones</a>
+                            <a href="/admin/restaurants/tenant-kokoks-003/staff" class="btn-sm">Staff</a>
+                                                                                    <a href="/admin/restaurants/tenant-kokoks-003/inventory" class="btn-sm">Inventory</a>
+                            <a href="/admin/restaurants/tenant-kokoks-003/purchase-orders" class="btn-sm">Orders</a>
+                                                        <a href="/admin/restaurants/tenant-kokoks-003/analytics" class="btn-sm">Analytics</a>
+                                                        <a href="/restaurants/kokoks" class="btn-sm" target="_blank" rel="noopener">Storefront &nearr;</a>
+                        </td>
+                    </tr>
+                                            </tbody>
+        </table>
+    </div>
+</section>
+            </main>
+        </div>
+    </div>
+    <footer class="erp-footer">
+        <span class="footer-brand">PanlasangPinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+    </footer>
+    <script defer src="/assets/js/erp-confirm.js"></script>
+</body>
+</html>

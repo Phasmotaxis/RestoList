@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Settings - Admin" />
+    <meta name="twitter:title" content="Settings - Admin" />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
+    <meta property="og:title" content="Settings - Admin" />
+    <title>Settings - Admin</title>
+
+    <meta name="author" content="Phasmotaxis Team">
+
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/admin/settings" />
+    <meta property="og:url" content="http://localhost:8080/admin/settings" />
+    <link rel="canonical" href="http://localhost:8080/admin/settings" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta name="twitter:title" content="Settings - Admin" />
+    <meta name="twitter:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="og:type" content="website" />
+
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510" />
+    <meta name="app-url-base" content="/" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar erp-sidebar">
+            <a class="erp-brand" href="/restaurants">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
+            <nav aria-label="ERP Main Menu">
+                                    <div class="side-label">Main Menu</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link" href="/admin/dashboard"><span class="side-ico" aria-hidden="true">⌂</span><span>Dashboard</span></a></li>                                                <li><a class="side-link" href="/admin/tables"><span class="side-ico" aria-hidden="true">◫</span><span>Tables &amp; Floor</span></a></li>                        <li><a class="side-link" href="/admin/zones"><span class="side-ico" aria-hidden="true">▤</span><span>Zones</span></a></li>                                                <li><a class="side-link" href="/admin/reservations"><span class="side-ico" aria-hidden="true">◷</span><span>Reservations</span></a></li>                        <li><a class="side-link" href="/admin/waitlist"><span class="side-ico" aria-hidden="true">☷</span><span>Waitlist</span></a></li>                        <li><a class="side-link" href="/admin/menu"><span class="side-ico" aria-hidden="true">♨</span><span>Menu &amp; 86</span></a></li>                    </ul>
+                                        <div class="side-label">Stock</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link" href="/admin/inventory"><span class="side-ico" aria-hidden="true">⚖</span><span>Inventory</span></a></li>                        <li><a class="side-link" href="/admin/purchase-orders"><span class="side-ico" aria-hidden="true">⛟</span><span>Purchase Orders</span></a></li>                    </ul>
+                                        <div class="side-label">Manage</div>
+                    <ul class="side-nav">
+                                                <li><a class="side-link" href="/admin/staff"><span class="side-ico" aria-hidden="true">⚿</span><span>Staff RBAC</span></a></li>                                                <li><a class="side-link" href="/admin/analytics"><span class="side-ico" aria-hidden="true">↗</span><span>Analytics</span></a></li>                        <li><a class="side-link" href="/admin/reviews"><span class="side-ico" aria-hidden="true">✎</span><span>Reviews</span></a></li>                        <li><a class="side-link" href="/admin/users"><span class="side-ico" aria-hidden="true">☰</span><span>Users</span></a></li>                        <li><a class="side-link" href="/restaurants"><span class="side-ico" aria-hidden="true">⌂</span><span>Marketplace</span></a></li>                    </ul>
+                            </ul>
+            <div class="side-bottom">
+                <div class="side-user">
+                    <span class="side-user-name">Fe22 Padilla36</span>
+                    <span class="side-user-role">Admin</span>
+                </div>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                </form>
+            </div>
+        </aside>
+        <div class="erp-main">
+            <header class="topbar">
+                <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <div class="topbar-meta">
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">F</span>Fe22 Padilla36</span>
+                    <span class="topbar-role">Admin</span>
+                </div>
+            </header>
+            <main class="erp-content" id="main-content">
+<div class="erp-page-head">
+    <div>
+        <h1>Settings</h1>
+        <p class="erp-page-sub">Tenant configuration and outbound mail diagnostics</p>
+    </div>
+    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+</div>
+
+<section class="panel">
+    <h3>Email Delivery</h3>
+    <p class="subtitle">Outbound mail is sent via the configured SMTP transport (Gmail App Password). When SMTP credentials are not configured, messages are recorded to the notification log instead of being delivered.</p>
+
+    
+    <form method="POST" action="/admin/settings/test-email">
+        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">        <p class="subtitle">A test message will be sent to your account email: <strong>stress.002350@kokoks.cvsu.edu.ph</strong></p>
+        <button type="submit" class="btn-primary">Send test email</button>
+    </form>
+</section>
+            </main>
+        </div>
+    </div>
+    <footer class="erp-footer">
+        <span class="footer-brand">PanlasangPinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+    </footer>
+    <script defer src="/assets/js/erp-confirm.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="hiraya">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Restaurant Discovery — Panlasang Pinoy" />
+    <meta name="twitter:title" content="Restaurant Discovery — Panlasang Pinoy" />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
+    <meta property="og:title" content="Restaurant Discovery — Panlasang Pinoy" />
+    <title>Restaurant Discovery — Panlasang Pinoy</title>
+
+    <meta name="author" content="Phasmotaxis Team">
+
+    <meta name="description" content="Discover and book Filipino restaurants near you — adobo, sinigang, inihaw, kakanin, and more on Panlasang Pinoy." />
+    <meta property="og:description" content="Discover and book Filipino restaurants near you — adobo, sinigang, inihaw, kakanin, and more on Panlasang Pinoy." />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/restaurants" />
+    <meta property="og:url" content="http://localhost:8080/restaurants" />
+    <link rel="canonical" href="http://localhost:8080/restaurants" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta name="twitter:title" content="Restaurant Discovery — Panlasang Pinoy" />
+    <meta name="twitter:description" content="Discover and book Filipino restaurants near you — adobo, sinigang, inihaw, kakanin, and more on Panlasang Pinoy." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="og:type" content="website" />
+
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="0e413e472767b8de2e6e4fa5190d7d41a9103b43706b8a0bedaae422efc66b7e" />
+    <meta name="app-url-base" content="/" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container site-header-top">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span>PANLASANG PINOY
+                    <span class="brand-tag">The taste of Filipino hospitality.</span>
+                </span>
+            </a>
+            <div class="site-header-controls">
+                <div class="theme-switcher-container">
+                    <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                    <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                        <option value="default">Panlasang Pinoy (Warm Heritage)</option>
+                        <option value="hiraya" selected>Manila Bistro (Light)</option>
+                        <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                        <option value="lyra">Midnight Salo-Salo (Dark)</option>
+                    </select>
+                </div>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+        <div class="container">
+            <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
+                                    <a href="/restaurants" class="nav-item">Discover Restaurants</a>
+                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/user/dashboard" class="nav-item">My Account</a>
+                    <a href="/user/export" class="nav-item">Export Data</a>
+                    <form method="POST" action="/logout" class="nav-logout-form">
+                        <input type="hidden" name="_csrf" value="0e413e472767b8de2e6e4fa5190d7d41a9103b43706b8a0bedaae422efc66b7e">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                    </form>
+                            </nav>
+        </div>
+    </header>
+    <main class="container" id="main-content">
+<div class="reference-page">
+<h1 class="visually-hidden">Discover Filipino Restaurants</h1>
+<section class="ref-discover" id="discover">
+    <div class="ref-section-head">
+        <div>
+            <div class="ref-kicker dark">Lasang Pilipino</div>
+            <h2>Discover Filipino food near you.</h2>
+            <p>Adobo, sinigang, inihaw, kakanin, and more — all bookable online.</p>
+        </div>
+        <div class="ref-filters" role="group" aria-label="Cuisine filters">
+            <a class="ref-filter chip active" href="/restaurants">All</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Cafe">Cafe</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Chicken+Wings">Chicken Wings</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Grilled">Grilled</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Inasal">Inasal</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Lechon">Lechon</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Lutong+Ulam">Lutong Ulam</a>
+                            <a class="ref-filter chip" href="/restaurants?cuisine=Pandesal+%26+Kape">Pandesal &amp; Kape</a>
+                    </div>
+    </div>
+
+    <section class="card">
+        <form method="GET" action="/restaurants" class="search-form">
+            <div class="grid-form">
+                <div class="form-group">
+                    <label for="search-query" class="form-label">Search Venue</label>
+                    <input type="text" id="search-query" name="q" value="" placeholder="Search by name or keyword..." class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="dietary-filter" class="form-label">Dietary Preference</label>
+                    <select id="dietary-filter" name="dietary" class="form-control">
+                        <option value="">Any Dietary</option>
+                        <option value="vegan" >Vegan</option>
+                        <option value="vegetarian" >Vegetarian</option>
+                        <option value="gluten-free" >Gluten-Free</option>
+                        <option value="halal" >Halal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date-filter" class="form-label">Date</label>
+                    <input type="date" id="date-filter" name="date" value="2026-12-11" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="party-size-filter" class="form-label">Party Size</label>
+                    <input type="number" id="party-size-filter" name="party_size" min="1" max="20" value="2" class="form-control">
+                </div>
+            </div>
+            <div class="action-group">
+                <button type="submit" class="btn-primary">Search Availability</button>
+                <a href="/restaurants" class="btn-secondary">Reset Filters</a>
+            </div>
+        </form>
+    </section>
+
+    <div class="restaurants-list ref-restaurants" id="restaurant-grid">
+                                                    <article class="restaurant" data-restaurant-id="tenant-dostres-004" data-availability-url="/discover/tenant-dostres-004/availability">
+                    <a class="foodcover" href="/restaurants/dos-tres" aria-label="View Dos Tres">
+                        <img src="/assets/images/adobo.jpg" alt="Dos Tres cover" loading="lazy">
+                        <span class="pill">Lutong Ulam</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/dos-tres">Dos Tres</a></h3>
+                            <b>&#9733; 4.8</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Pork</span>
+                                                                    <span class="pill gray">Beef</span>
+                                                                    <span class="pill gray">Chicken</span>
+                                                                    <span class="pill gray">Shrimp</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-dostres-004">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-dostres-004/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-hiraya-001" data-availability-url="/discover/tenant-hiraya-001/availability">
+                    <a class="foodcover" href="/restaurants/hiraya-bistro" aria-label="View Hiraya Bistro &amp; Farm-to-Table">
+                        <img src="/assets/images/filipino-dining.jpg" alt="Hiraya Bistro &amp; Farm-to-Table cover" loading="lazy">
+                        <span class="pill">Cafe</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/hiraya-bistro">Hiraya Bistro &amp; Farm-to-Table</a></h3>
+                            <b>&#9733; 5.0</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Pork</span>
+                                                                    <span class="pill gray">Gluten-Free</span>
+                                                                    <span class="pill gray">Beef</span>
+                                                                    <span class="pill gray">Chicken</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-hiraya-001">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-hiraya-001/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-kape-006" data-availability-url="/discover/tenant-kape-006/availability">
+                    <a class="foodcover" href="/restaurants/kape-pandesal" aria-label="View Kape &amp; Pandesal">
+                        <img src="/assets/images/pandesal.jpg" alt="Kape &amp; Pandesal cover" loading="lazy">
+                        <span class="pill">Pandesal &amp; Kape</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/kape-pandesal">Kape &amp; Pandesal</a></h3>
+                            <b>&#9733; 4.8</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Vegetarian</span>
+                                                                    <span class="pill gray">Vegan</span>
+                                                                    <span class="pill gray">Gluten-Free</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-kape-006">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-kape-006/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-katipunan-002" data-availability-url="/discover/tenant-katipunan-002/availability">
+                    <a class="foodcover" href="/restaurants/katipunan-grill" aria-label="View Katipunan Grill &amp; Smokehouse">
+                        <img src="/assets/images/inasal.jpg" alt="Katipunan Grill &amp; Smokehouse cover" loading="lazy">
+                        <span class="pill">Grilled</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/katipunan-grill">Katipunan Grill &amp; Smokehouse</a></h3>
+                            <b>&#9733; 0.0</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Beef</span>
+                                                                    <span class="pill gray">Chicken</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-katipunan-002">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-katipunan-002/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-kokoks-003" data-availability-url="/discover/tenant-kokoks-003/availability">
+                    <a class="foodcover" href="/restaurants/kokoks" aria-label="View KOKOKS">
+                        <img src="/assets/images/kokok.webp" alt="KOKOKS cover" loading="lazy">
+                        <span class="pill">Inasal</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/kokoks">KOKOKS</a></h3>
+                            <b>&#9733; 4.6</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Chicken</span>
+                                                                    <span class="pill gray">Pork</span>
+                                                                    <span class="pill gray">Vegetarian</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-kokoks-003">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-kokoks-003/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-kripy-005" data-availability-url="/discover/tenant-kripy-005/availability">
+                    <a class="foodcover" href="/restaurants/kripy-papi" aria-label="View KripyPapi">
+                        <img src="/assets/images/lechon.jpg" alt="KripyPapi cover" loading="lazy">
+                        <span class="pill">Lechon</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/kripy-papi">KripyPapi</a></h3>
+                            <b>&#9733; 4.8</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Pork</span>
+                                                                    <span class="pill gray">Egg</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-kripy-005">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-kripy-005/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-ondwings-007" data-availability-url="/discover/tenant-ondwings-007/availability">
+                    <a class="foodcover" href="/restaurants/on-d-wings" aria-label="View On D Wings">
+                        <img src="/assets/images/wings.jpg" alt="On D Wings cover" loading="lazy">
+                        <span class="pill">Chicken Wings</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/on-d-wings">On D Wings</a></h3>
+                            <b>&#9733; 4.6</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Chicken</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-ondwings-007">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-ondwings-007/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="tenant-samgyup-008" data-availability-url="/discover/tenant-samgyup-008/availability">
+                    <a class="foodcover" href="/restaurants/samgyup-farm" aria-label="View Samgyup sa Farm Fresca Indang">
+                        <img src="/assets/images/samgyup.jpg" alt="Samgyup sa Farm Fresca Indang cover" loading="lazy">
+                        <span class="pill">Grilled</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a class="link-plain" href="/restaurants/samgyup-farm">Samgyup sa Farm Fresca Indang</a></h3>
+                            <b>&#9733; 4.8</b>
+                        </div>
+                        <div class="muted small">
+                            Main Dining District, Cavite                            &middot; 11:00 AM – 10:00 PM PHT                        </div>
+                                                    <div class="meta tags-group">
+                                                                    <span class="pill gray">Pork</span>
+                                                                    <span class="pill gray">Beef</span>
+                                                                    <span class="pill gray">Vegetarian</span>
+                                                                    <span class="pill gray">Egg</span>
+                                                            </div>
+                                                <div class="row">
+                            <span class="small muted avail-count">Checking live tables&hellip;</span>
+                            <span class="restaurant-actions">
+                                <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-samgyup-008">View &amp; book</a>
+                                <a class="btn smallbtn secondary" href="/waitlist/tenant-samgyup-008/join">Waitlist</a>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                        </div>
+
+    </section>
+</div>
+
+    </main>
+        <footer class="site-footer">
+        <div class="container ref-footer">
+            <div class="ref-footer-top">
+                <div>
+                    <a class="ref-mark footer-brand" href="/">
+                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span>PANLASANG PINOY</span>
+                    </a>
+                    <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; Panlasang Pinoy</p>
+                </div>
+                <div class="ref-footer-links">
+                    <a href="/restaurants">Explore restaurants</a>
+                    <a href="/#about">About Panlasang Pinoy</a>
+                    <a href="/bookings/new">Book a table</a>
+                                            <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
+                        <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                        <a href="/login">Staff &amp; admin sign in</a>
+                </div>
+            </div>
+            <div class="ref-footer-bottom">
+                <span>&copy; 2026 Panlasang Pinoy &middot; Cavite State University &middot; DCIT24 Information Management</span>
+                <span>Thoughtfully made for diners and restaurants.</span>
+            </div>
+        </div>
+    </footer>
+
+        <!-- Guest booking lookup modal (progressive enhancement, CSP-safe) -->
+    <div class="modalback hidden" id="booking-lookup-modal" data-modal>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-lookup-title">
+            <div class="modalhead">
+                <div>
+                    <div class="eyebrow">Guest access</div>
+                    <h2 id="booking-lookup-title">Find your reservation</h2>
+                    <p class="small muted">No password needed. Use your booking reference and the email used at booking.</p>
+                </div>
+                <button type="button" class="close" data-modal-close aria-label="Close">&times;</button>
+            </div>
+            <form id="booking-lookup-form">
+                <div class="formgroup">
+                    <label for="lookup-ref">Booking reference</label>
+                    <input id="lookup-ref" name="ref" required placeholder="e.g. your booking ID" autocomplete="off">
+                </div>
+                <div class="formgroup">
+                    <label for="lookup-email">Email address used for booking</label>
+                    <input id="lookup-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div id="booking-lookup-result" class="notice hidden" role="status"></div>
+                <div class="guest-booking-actions">
+                    <button type="submit" class="btn">Find reservation</button>
+                    <button type="button" class="btn secondary" data-modal-close>Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guest concierge drawer -->
+    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
+    <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
+        <div class="guest-chat-head">
+            <strong>Panlasang Pinoy Dining Assistant</strong>
+            <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
+        </div>
+        <div class="guest-chat-messages" id="guest-chat-messages">
+            <p class="bot-message">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
+        </div>
+        <form class="guest-chat-form" id="guest-chat-form">
+            <input id="guest-chat-input" name="message" placeholder="Type your question..." aria-label="Your question" autocomplete="off" required>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    </body>
+</html>

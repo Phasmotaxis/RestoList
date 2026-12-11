@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Global Audit Logs - SuperAdmin" />
+    <meta name="twitter:title" content="Global Audit Logs - SuperAdmin" />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
+    <meta property="og:title" content="Global Audit Logs - SuperAdmin" />
+    <title>Global Audit Logs - SuperAdmin</title>
+
+    <meta name="author" content="Phasmotaxis Team">
+
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/superadmin/audit-logs" />
+    <meta property="og:url" content="http://localhost:8080/superadmin/audit-logs" />
+    <link rel="canonical" href="http://localhost:8080/superadmin/audit-logs" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta name="twitter:title" content="Global Audit Logs - SuperAdmin" />
+    <meta name="twitter:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="og:type" content="website" />
+
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="989812167018804ffd969d0ab88a3c00982b1ebaa6c32c87ed0bd5720026bd29" />
+    <meta name="app-url-base" content="/" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="erp-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar erp-sidebar">
+            <a class="erp-brand" href="/restaurants">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
+            <nav aria-label="ERP Main Menu">
+                                    <div class="side-label">Main Menu</div>
+                    <ul class="side-nav">
+                        <li><a class="side-link" href="/superadmin/dashboard"><span class="side-ico" aria-hidden="true">◈</span><span>Control Plane</span></a></li>                        <li><a class="side-link" href="/superadmin/organizations"><span class="side-ico" aria-hidden="true">▦</span><span>Organizations</span></a></li>                        <li><a class="side-link" href="/superadmin/users"><span class="side-ico" aria-hidden="true">☰</span><span>User Directory</span></a></li>                        <li><a class="side-link active" href="/superadmin/audit-logs"><span class="side-ico" aria-hidden="true">≣</span><span>Audit Logs</span></a></li>                        <li><a class="side-link" href="/restaurants"><span class="side-ico" aria-hidden="true">⌂</span><span>Marketplace</span></a></li>                    </ul>
+                            </ul>
+            <div class="side-bottom">
+                <div class="side-user">
+                    <span class="side-user-name">System SuperAdmin</span>
+                    <span class="side-user-role">Super Admin</span>
+                </div>
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="_csrf" value="989812167018804ffd969d0ab88a3c00982b1ebaa6c32c87ed0bd5720026bd29">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                </form>
+            </div>
+        </aside>
+        <div class="erp-main">
+            <header class="topbar">
+                <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
+                <div class="topbar-meta">
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>System SuperAdmin</span>
+                    <span class="topbar-role">Super Admin</span>
+                </div>
+            </header>
+            <main class="erp-content" id="main-content">
+<div class="erp-page-head">
+    <div><h1>Global Security Audit Stream</h1>
+    <p class="erp-page-sub">System-wide immutable security and administrative event ledger</p></div>
+    <div class="erp-page-actions">
+        <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="tablewrap">
+        <table class="erp-table">
+            <thead>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Action</th>
+                    <th>Tenant</th>
+                    <th>Entity</th>
+                    <th>Details</th>
+                    <th>IP Address</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                                    <tr>
+                        <td><code>log-ed03d4a4ec3f5223</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>users:usr-19c66d23cb24</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:06:15</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-24235a87e4afbf08</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:06:15</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-18050684f0647ef5</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>users:usr-customer-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:06:15</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0a6cfdcbdebc70c4</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:06:15</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-5024cdbb5ac4c083</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:04:35</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-1df3a5cc9c6c6c61</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">Hiraya Bistro &amp; Farm-to-Table</span></td>
+                        <td>users:usr-customer-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:04:35</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-f982076221c4650d</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:04:34</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-689e54db29662581</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-11 00:04:34</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-ecb945829838aac6</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:34</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-bd44b98b31b0ff01</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:30</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-e4b6fbe3fec327c3</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:29</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-db02488b6f35725e</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:29</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-88b95ac946768144</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:29</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c027c521ea6940d4</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:26</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-46c82614211d6c4d</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:26</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-f4102316e4e5d536</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:5269f5a82a68d5ac39d22c45a7da026c07e1</td>
+                        <td>Reservation 5269f5a82a68d5ac39d22c45a7da026c07e1 cancelled and slots released</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:23</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-debd5c357c0f8b68</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:23</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-655a21a12753e6ea</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:0a1db171013b5af20bf2ac7a5a85a388fb68</td>
+                        <td>Guest left waitlist queue 0a1db171013b5af20bf2ac7a5a85a388fb68</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:22</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-87191ff72653b536</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:0a1db171013b5af20bf2ac7a5a85a388fb68</td>
+                        <td>Guest e2e-human-1796946813-wait@example.com joined waitlist at position 2 for party of 2</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-3663043f2f0964ef</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>users:usr-19c66d23cb24</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:21</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-eefbafb7cbbb6907</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>users:usr-19c66d23cb24</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:14</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-a05f642910f6f19e</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>review:cdd76e5b64ddab31dc74a0df489ddf11cf75</td>
+                        <td>Review cdd76e5b64ddab31dc74a0df489ddf11cf75 submitted with rating 5/5 (approved: 0)</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:13</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-a278589ad09d7d8c</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:5269f5a82a68d5ac39d22c45a7da026c07e1</td>
+                        <td>Reservation 5269f5a82a68d5ac39d22c45a7da026c07e1 allocated for party of 2 at 2026-12-12 12:45:00</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:54:12</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-67fda75f10041d4c</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:53:58</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-360fe6d36bfb0dc6</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:53:55</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0f91907e32d4e2a9</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:49</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-e40c9b44d5ccf603</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:44</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-a71f81f62c03333d</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:44</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-9306d3395bdad52c</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:44</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-5ced5da76c6abe8e</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:44</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-a70dfeb87efbd58e</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:41</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-99908cf4bff1d95d</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:41</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-5f691277b66484cb</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:38</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0f404fa0120523d3</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:2c645f64283cd9d7494333ff9c5ee25212e9</td>
+                        <td>Guest left waitlist queue 2c645f64283cd9d7494333ff9c5ee25212e9</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:37</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-099e7b136ef05d5c</code></td>
+                        <td><code class="code-action">CANCEL</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:84ea11291ea25f1814343d400105f920e436</td>
+                        <td>Reservation 84ea11291ea25f1814343d400105f920e436 cancelled and slots released</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:37</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-0bca8cecf667c616</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>waitlist_entry:2c645f64283cd9d7494333ff9c5ee25212e9</td>
+                        <td>Guest e2e-human-1796946287-wait@example.com joined waitlist at position 2 for party of 2</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:36</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-98a1aab5a02788c6</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>users:usr-19c66d23cb24</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:35</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c373bd167df65eff</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>users:usr-19c66d23cb24</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:29</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-e0a620a0e8011a35</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>review:7309e790117e47c4c7d101ae913ce00d1143</td>
+                        <td>Review 7309e790117e47c4c7d101ae913ce00d1143 submitted with rating 5/5 (approved: 0)</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:28</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-3bf94d23d23bc899</code></td>
+                        <td><code class="code-action">CREATE</code></td>
+                        <td><span class="pill-badge status-pill--info">KOKOKS</span></td>
+                        <td>reservation:84ea11291ea25f1814343d400105f920e436</td>
+                        <td>Reservation 84ea11291ea25f1814343d400105f920e436 allocated for party of 2 at 2026-12-12 12:45:00</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:26</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-f1fc08e28b1e5f38</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:12</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-38f57186eeb5a25e</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:45:10</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-c19963b280cc6bd4</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:44:17</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-d2fc07b42b513a4a</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:44:12</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-6379a36a27d5b7dc</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:44:12</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-06c22f4693ee2827</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:44:12</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-e1fb3b6f95b697ba</code></td>
+                        <td><code class="code-action">AUTH_LOGOUT</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged out</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:44:04</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-d693d0e6b80aadfe</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-user-003</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:43:59</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-872bc57ec0ec2e59</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-admin-002</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:43:59</td>
+                    </tr>
+                                    <tr>
+                        <td><code>log-658c3a3887e62a6c</code></td>
+                        <td><code class="code-action">AUTH_LOGIN</code></td>
+                        <td><span class="pill-badge status-pill--info">CvSU Main Institutional Commissary</span></td>
+                        <td>users:usr-superadmin-001</td>
+                        <td>User logged in successfully</td>
+                        <td><code>172.18.0.1</code></td>
+                        <td>2026-12-10 23:43:59</td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+    <nav class="erp-pager" aria-label="Pagination">
+    <p class="erp-pager-summary">Showing 1&ndash;50 of 26233 entries</p>
+    <div class="erp-pager-links">
+                            <a class="erp-pager-num is-current" href="?page=0" aria-current="page">1</a>
+                    <a class="erp-pager-num" href="?page=1">2</a>
+                    <a class="erp-pager-num" href="?page=2">3</a>
+                            <a class="btn-secondary erp-pager-btn" href="?page=1">Next &rarr;</a>
+            </div>
+</nav>
+</section>
+            </main>
+        </div>
+    </div>
+    <footer class="erp-footer">
+        <span class="footer-brand">PanlasangPinoy.</span>
+        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
+    </footer>
+    <script defer src="/assets/js/erp-confirm.js"></script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+    <meta name="apple-mobile-web-app-title" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite | Panlasang Pinoy" />
+    <meta name="twitter:title" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite | Panlasang Pinoy" />
+    <meta property="og:site_name" content="Panlasang Pinoy" />
+    <meta property="og:title" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite | Panlasang Pinoy" />
+    <title>Dos Tres — Contemporary Dining in Main Campus Square, Cavite | Panlasang Pinoy</title>
+
+    <meta name="author" content="Phasmotaxis Team">
+
+    <meta name="description" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite. Rated 4.8/5 from 5 reviews. Book a table on Panlasang Pinoy." />
+    <meta property="og:description" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite. Rated 4.8/5 from 5 reviews. Book a table on Panlasang Pinoy." />
+
+    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
+    <meta name="twitter:url" content="http://localhost:8080/restaurants/dos-tres" />
+    <meta property="og:url" content="http://localhost:8080/restaurants/dos-tres" />
+    <link rel="canonical" href="http://localhost:8080/restaurants/dos-tres" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/adobo.jpg" />
+    <meta name="twitter:title" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite | Panlasang Pinoy" />
+    <meta name="twitter:description" content="Dos Tres — Contemporary Dining in Main Campus Square, Cavite. Rated 4.8/5 from 5 reviews. Book a table on Panlasang Pinoy." />
+    <meta property="og:image" content="http://localhost:8080/assets/images/adobo.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
+
+    <meta property="og:type" content="restaurant" />
+
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Dos Tres","servesCuisine":"Contemporary Dining","url":"http://localhost:8080/restaurants/dos-tres","image":"http://localhost:8080/assets/images/adobo.jpg","address":{"@type":"PostalAddress","addressLocality":"Main Campus Square, Cavite","addressCountry":"PH"},"telephone":"+63 46 415 0010","priceRange":"₱150–₱260","hasMenu":{"@type":"Menu","hasMenuSection":[{"@type":"MenuSection","name":"Menu","hasMenuItem":[{"@type":"MenuItem","name":"Beef Kare-Kare","offers":{"@type":"Offer","price":"260.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Chicken Adobo","offers":{"@type":"Offer","price":"190.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Pancit Canton","offers":{"@type":"Offer","price":"150.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Pork Menudo","offers":{"@type":"Offer","price":"180.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Pork Sinigang","offers":{"@type":"Offer","price":"220.00","priceCurrency":"PHP"}}]}]},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":5,"bestRating":5,"worstRating":1}}</script>
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="csrf-token" content="3a6e40e19397852ff5a4c846e1ac7c9aa2df328a44a9987fbd7509101b516f1f" />
+    <meta name="app-url-base" content="/" />
+
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
+    <link rel="stylesheet" href="/assets/css/themes/default.css" />
+    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
+    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
+    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
+    <script src="/assets/css/theme-engine.js"></script>
+    <script defer src="/assets/js/app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container site-header-top">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span>PANLASANG PINOY
+                    <span class="brand-tag">The taste of Filipino hospitality.</span>
+                </span>
+            </a>
+            <div class="site-header-controls">
+                <div class="theme-switcher-container">
+                    <label for="theme-select" class="theme-switcher-label">Theme:</label>
+                    <select id="theme-select" class="theme-select" aria-label="Select Color Theme">
+                        <option value="default" selected>Panlasang Pinoy (Warm Heritage)</option>
+                        <option value="hiraya">Manila Bistro (Light)</option>
+                        <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+                        <option value="lyra">Midnight Salo-Salo (Dark)</option>
+                    </select>
+                </div>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+        <div class="container">
+            <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
+                                    <a href="/" class="nav-item">Home</a>
+                    <a href="/restaurants" class="nav-item">Discover Restaurants</a>
+                    <button type="button" class="nav-item" data-booking-lookup-open>Find My Booking</button>
+                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/login" class="nav-item">Sign In &rarr;</a>
+                            </nav>
+        </div>
+    </header>
+    <main class="container" id="main-content">
+<div class="reference-page">
+<section class="ref-discover">
+    <div class="ref-section-head">
+        <div>
+            <div class="ref-kicker dark">Contemporary Dining &middot; Main Campus Square, Cavite</div>
+            <h1>Dos Tres</h1>
+            <p>
+                &#9733; 4.8                (5 verified reviews)
+                &middot; 11:00 AM – 10:00 PM PHT            </p>
+        </div>
+        <div class="ref-filters">
+            <a class="ref-filter" href="#reserve">Reserve a table &#8599;</a>
+            <a class="ref-filter" href="/waitlist/tenant-dostres-004/join">Join waitlist</a>
+            <a class="ref-filter" href="/restaurants">&larr; All restaurants</a>
+        </div>
+    </div>
+
+    <div class="restaurant restaurant-hero-card">
+        <div class="foodcover restaurant-hero-cover">
+            <img src="/assets/images/adobo.jpg" alt="Dos Tres cover">
+        </div>
+        <div class="restaurant-body">
+            <div class="meta">
+                <span>&#128222; +63 46 415 0010</span>
+                <span>&#128663; Dedicated customer parking lot and bicycle racks available</span>
+                <span>&#127860; 11:00 AM – 10:00 PM PHT</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="card u-mt-15" id="menu">
+        <div class="card-header">
+            <h3>Digital Menu</h3>
+            <span class="pill-badge status-pill--success">Live 86-list sync</span>
+        </div>
+        <p class="subtitle">Real-time menu synchronized with kitchen inventory. Items marked 86 are sold out right now.</p>
+
+        <div class="digital-menu-list" id="digital-menu-list" data-menu-url="/discover/tenant-dostres-004/menu">
+                                                <article class="digital-menu-item">
+                        <div class="digital-menu-number">01</div>
+                        <div class="digital-menu-copy">
+                            <h4>Beef Kare-Kare</h4>
+                                                            <p>Oxtail and peanut stew with banana blossom, eggplant, and toasted rice</p>
+                                                                                                                    <span class="menu-availability">Beef · contains Peanuts</span>
+                                                        <span class="menu-availability">&#9679; Available</span>
+                        </div>
+                        <strong class="digital-menu-price">₱260.00</strong>
+                    </article>
+                                    <article class="digital-menu-item">
+                        <div class="digital-menu-number">02</div>
+                        <div class="digital-menu-copy">
+                            <h4>Chicken Adobo</h4>
+                                                            <p>Classic vinegar-braised chicken with garlic, bay leaf, and peppercorns</p>
+                                                                                                                    <span class="menu-availability">Chicken · contains Soy</span>
+                                                        <span class="menu-availability">&#9679; Available</span>
+                        </div>
+                        <strong class="digital-menu-price">₱190.00</strong>
+                    </article>
+                                    <article class="digital-menu-item">
+                        <div class="digital-menu-number">03</div>
+                        <div class="digital-menu-copy">
+                            <h4>Pancit Canton</h4>
+                                                            <p>Stir-fried egg noodles with chicken, shrimp, cabbage, and carrots in soy gravy</p>
+                                                                                                                    <span class="menu-availability">Chicken, Shrimp · contains Gluten, Shellfish, Soy</span>
+                                                        <span class="menu-availability">&#9679; Available</span>
+                        </div>
+                        <strong class="digital-menu-price">₱150.00</strong>
+                    </article>
+                                    <article class="digital-menu-item">
+                        <div class="digital-menu-number">04</div>
+                        <div class="digital-menu-copy">
+                            <h4>Pork Menudo</h4>
+                                                            <p>Tomato-based pork stew with potatoes, carrots, raisins, and bell peppers</p>
+                                                                                                                    <span class="menu-availability">Pork · contains Soy</span>
+                                                        <span class="menu-availability">&#9679; Available</span>
+                        </div>
+                        <strong class="digital-menu-price">₱180.00</strong>
+                    </article>
+                                    <article class="digital-menu-item">
+                        <div class="digital-menu-number">05</div>
+                        <div class="digital-menu-copy">
+                            <h4>Pork Sinigang</h4>
+                                                            <p>Sour tamarind broth with pork ribs, kangkong, radish, and string beans</p>
+                                                                                                                    <span class="menu-availability">Pork · contains Fish Sauce</span>
+                                                        <span class="menu-availability">&#9679; Available</span>
+                        </div>
+                        <strong class="digital-menu-price">₱220.00</strong>
+                    </article>
+                                    </div>
+        <p class="availability-note" id="menu-sync-note" hidden></p>
+    </section>
+
+    <section class="card u-mt-15" id="reserve">
+        <div class="card-header">
+            <h3>Reserve your table</h3>
+            <span class="pill-badge status-pill--accent">Instant confirmation</span>
+        </div>
+        <p class="subtitle">Pick a date and party size — live 15-minute slot availability is checked against the floor plan before you confirm.</p>
+        <form method="POST" action="/bookings" class="booking-form" data-booking-form
+      data-restaurant-id="tenant-dostres-004"
+      data-availability-base="/discover/tenant-dostres-004/availability">
+    <input type="hidden" name="_csrf" value="3a6e40e19397852ff5a4c846e1ac7c9aa2df328a44a9987fbd7509101b516f1f">    <input type="hidden" name="restaurant_id" value="tenant-dostres-004">
+    <input type="hidden" name="start_at_utc" data-start-at value="2026-12-11T19:00">
+
+    <fieldset class="booking-fieldset">
+        <legend>Schedule &amp; Party</legend>
+        <div class="formgrid booking-schedule-grid">
+            <div class="formgroup">
+                <label for="book-date">Date (PHT)</label>
+                <input type="date" id="book-date" name="date" class="form-control" min="2026-12-11" value="2026-12-11" data-book-date required>
+            </div>
+            <div class="formgroup">
+                <label for="book-party">Party size</label>
+                <select id="book-party" name="party_size" class="form-control" data-party-size required>
+                                            <option value="1">1 guest</option>
+                                            <option value="2" selected>2 guests</option>
+                                            <option value="3">3 guests</option>
+                                            <option value="4">4 guests</option>
+                                            <option value="5">5 guests</option>
+                                            <option value="6">6 guests</option>
+                                            <option value="7">7 guests</option>
+                                            <option value="8">8 guests</option>
+                                            <option value="9">9 guests</option>
+                                            <option value="10">10 guests</option>
+                                            <option value="11">11 guests</option>
+                                            <option value="12">12 guests</option>
+                                            <option value="13">13 guests</option>
+                                            <option value="14">14 guests</option>
+                                            <option value="15">15 guests</option>
+                                            <option value="16">16 guests</option>
+                                            <option value="17">17 guests</option>
+                                            <option value="18">18 guests</option>
+                                            <option value="19">19 guests</option>
+                                            <option value="20">20 guests</option>
+                                    </select>
+            </div>
+            <div class="formgroup booking-time-group">
+                <label for="bookingHour">Reservation time (PHT)</label>
+                <div class="time-split-group">
+                    <select id="bookingHour" name="hour" class="form-control" data-book-hour required>
+                                                    <option value="09">9:00 AM</option>
+                                                    <option value="10">10:00 AM</option>
+                                                    <option value="11">11:00 AM</option>
+                                                    <option value="12">12:00 PM</option>
+                                                    <option value="13">1:00 PM</option>
+                                                    <option value="14">2:00 PM</option>
+                                                    <option value="15">3:00 PM</option>
+                                                    <option value="16">4:00 PM</option>
+                                                    <option value="17">5:00 PM</option>
+                                                    <option value="18">6:00 PM</option>
+                                                    <option value="19" selected>7:00 PM</option>
+                                                    <option value="20">8:00 PM</option>
+                                                    <option value="21">9:00 PM</option>
+                                                    <option value="22">10:00 PM</option>
+                                            </select>
+                    <select id="bookingMinute" name="minute" class="form-control" data-book-minute required>
+                        <option value="00" selected>:00 (00&ndash;14 min)</option>
+                        <option value="15">:15 (15&ndash;29 min)</option>
+                        <option value="30">:30 (30&ndash;44 min)</option>
+                        <option value="45">:45 (45&ndash;59 min)</option>
+                    </select>
+                    <button type="button" class="btn-secondary btn-sm time-picker-trigger" id="time-picker-open" data-time-picker-open>Pick Time &#9662;</button>
+                </div>
+                <p class="availability-pill" id="slot-availability-pill" data-availability-pill hidden></p>
+            </div>
+        </div>
+        <p class="availability-note" id="availability-note" data-availability-note hidden></p>
+    </fieldset>
+
+    <fieldset class="booking-fieldset">
+        <legend>Your Details</legend>
+        <div class="formgrid booking-details-grid">
+            <div class="formgroup">
+                <label for="book-name">Full name</label>
+                <input type="text" id="book-name" name="customer_name" class="form-control" placeholder="Jane Doe" autocomplete="name">
+            </div>
+            <div class="formgroup">
+                <label for="book-email">Email address</label>
+                <input type="email" id="book-email" name="customer_email" required class="form-control" placeholder="diner@example.com" autocomplete="email">
+            </div>
+            <div class="formgroup">
+                <label for="book-phone">Contact phone</label>
+                <input type="tel" id="book-phone" name="customer_phone" class="form-control" placeholder="+63 912 345 6789" autocomplete="tel">
+            </div>
+                        <div class="formgroup">
+                <label for="book-zone">Preferred dining zone</label>
+                <select id="book-zone" name="preferred_zone" class="form-control">
+                    <option value="">Any available zone</option>
+                                            <option value="zone-dt-main">Kusina Main Hall</option>
+                                            <option value="zone-dt-terrace">Sampaguita Terrace</option>
+                                    </select>
+            </div>
+                        <div class="formgroup booking-notes-group">
+                <label for="book-notes">Special requests / dietary needs</label>
+                <textarea id="book-notes" name="notes" rows="2" class="form-control" placeholder="e.g. Birthday celebration, booth preference, peanut allergy..."></textarea>
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="action-group booking-action-group">
+        <button type="submit" class="btn-primary booking-submit">Confirm Reservation</button>
+        <a href="/restaurants" class="btn-secondary">Cancel</a>
+    </div>
+</form>
+
+<div class="time-picker-modal hidden" data-modal data-time-picker-modal role="dialog" aria-modal="true" aria-labelledby="time-picker-title">
+    <div class="time-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="time-picker-title">Pick a time (PHT)</h3>
+            <button type="button" class="btn-secondary btn-sm" data-modal-close aria-label="Close time picker">&times;</button>
+        </div>
+        <div class="time-picker-columns">
+            <div class="time-picker-col">
+                <p class="time-picker-col-label">Hour</p>
+                <ul class="time-picker-list" data-picker-hours role="listbox" aria-label="Hour">
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="09">9:00 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="10">10:00 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="11">11:00 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="12">12:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="13">1:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="14">2:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="15">3:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="16">4:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="17">5:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="18">6:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="19">7:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="20">8:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="21">9:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="22">10:00 PM</button></li>
+                                    </ul>
+            </div>
+            <div class="time-picker-col">
+                <p class="time-picker-col-label">15-minute window</p>
+                <ul class="time-picker-list" data-picker-minutes role="listbox" aria-label="Minute window">
+                    <li><button type="button" class="time-picker-item" data-picker-minute="00">:00 <span class="time-picker-sub">(00&ndash;14 min)</span></button></li>
+                    <li><button type="button" class="time-picker-item" data-picker-minute="15">:15 <span class="time-picker-sub">(15&ndash;29 min)</span></button></li>
+                    <li><button type="button" class="time-picker-item" data-picker-minute="30">:30 <span class="time-picker-sub">(30&ndash;44 min)</span></button></li>
+                    <li><button type="button" class="time-picker-item" data-picker-minute="45">:45 <span class="time-picker-sub">(45&ndash;59 min)</span></button></li>
+                </ul>
+            </div>
+        </div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-time-picker-done>Done</button>
+        </div>
+    </div>
+</div>
+    </section>
+
+    <section class="card u-mt-15" id="reviews">
+        <div class="card-header">
+            <h3>Guest Reviews</h3>
+            <span class="rating-bar">4.8 &#9733; average</span>
+        </div>
+                    <div class="ref-review-grid">
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="ref-review-comment">&ldquo;Pork Sinigang here is the real deal. Very sour in the best way, super satisfying.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>2026-12-09 06:52:29</span>
+                        </div>
+                                                    <div class="restaurant-response">
+                                <strong>Response from Management:</strong>
+                                <p>Mabuhay! Dos Tres always welcomes you back to the table.</p>
+                            </div>
+                                            </article>
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="ref-review-comment">&ldquo;Chicken Adobo and Pork Menudo combo is unbeatable home-style cooking.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>2026-12-09 06:52:29</span>
+                        </div>
+                                            </article>
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="ref-review-comment">&ldquo;Beef Kare-Kare rich and flavorful. A must-try Filipino comfort meal.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>2026-12-09 06:52:29</span>
+                        </div>
+                                            </article>
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="ref-review-comment">&ldquo;Authentic lutong ulam at carinderia prices. Pancit Canton is a crowd favorite.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>2026-12-09 06:52:29</span>
+                        </div>
+                                            </article>
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+                        <p class="ref-review-comment">&ldquo;Tasty all around. Slight wait during lunch rush but worth it.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>2026-12-09 06:52:29</span>
+                        </div>
+                                            </article>
+                            </div>
+        
+        <hr>
+
+        <div class="review-form-card">
+            <h4>Write a review</h4>
+            <form method="POST" action="/reviews" class="review-form">
+                <input type="hidden" name="_csrf" value="3a6e40e19397852ff5a4c846e1ac7c9aa2df328a44a9987fbd7509101b516f1f">                <input type="hidden" name="org_id" value="tenant-dostres-004">
+                <div class="formgrid">
+                    <div class="formgroup">
+                        <label for="rev-email">Your email (required)</label>
+                        <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
+                    </div>
+                    <div class="formgroup">
+                        <label for="rev-rating">Rating</label>
+                        <select id="rev-rating" name="rating" required class="form-control">
+                            <option value="5">5 - Exceptional</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Satisfactory</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="formgroup formgroup--full">
+                    <label for="rev-comment">Review comments (minimum 10 characters)</label>
+                    <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Review</button>
+            </form>
+        </div>
+    </section>
+</section>
+</div>
+    </main>
+        <footer class="site-footer">
+        <div class="container ref-footer">
+            <div class="ref-footer-top">
+                <div>
+                    <a class="ref-mark footer-brand" href="/">
+                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span>PANLASANG PINOY</span>
+                    </a>
+                    <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; Panlasang Pinoy</p>
+                </div>
+                <div class="ref-footer-links">
+                    <a href="/restaurants">Explore restaurants</a>
+                    <a href="/#about">About Panlasang Pinoy</a>
+                    <a href="/bookings/new">Book a table</a>
+                                            <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
+                        <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                        <a href="/login">Staff &amp; admin sign in</a>
+                </div>
+            </div>
+            <div class="ref-footer-bottom">
+                <span>&copy; 2026 Panlasang Pinoy &middot; Cavite State University &middot; DCIT24 Information Management</span>
+                <span>Thoughtfully made for diners and restaurants.</span>
+            </div>
+        </div>
+    </footer>
+
+        <!-- Guest booking lookup modal (progressive enhancement, CSP-safe) -->
+    <div class="modalback hidden" id="booking-lookup-modal" data-modal>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-lookup-title">
+            <div class="modalhead">
+                <div>
+                    <div class="eyebrow">Guest access</div>
+                    <h2 id="booking-lookup-title">Find your reservation</h2>
+                    <p class="small muted">No password needed. Use your booking reference and the email used at booking.</p>
+                </div>
+                <button type="button" class="close" data-modal-close aria-label="Close">&times;</button>
+            </div>
+            <form id="booking-lookup-form">
+                <div class="formgroup">
+                    <label for="lookup-ref">Booking reference</label>
+                    <input id="lookup-ref" name="ref" required placeholder="e.g. your booking ID" autocomplete="off">
+                </div>
+                <div class="formgroup">
+                    <label for="lookup-email">Email address used for booking</label>
+                    <input id="lookup-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div id="booking-lookup-result" class="notice hidden" role="status"></div>
+                <div class="guest-booking-actions">
+                    <button type="submit" class="btn">Find reservation</button>
+                    <button type="button" class="btn secondary" data-modal-close>Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guest concierge drawer -->
+    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
+    <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
+        <div class="guest-chat-head">
+            <strong>Panlasang Pinoy Dining Assistant</strong>
+            <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
+        </div>
+        <div class="guest-chat-messages" id="guest-chat-messages">
+            <p class="bot-message">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
+        </div>
+        <form class="guest-chat-form" id="guest-chat-form">
+            <input id="guest-chat-input" name="message" placeholder="Type your question..." aria-label="Your question" autocomplete="off" required>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    </body>
+</html>
