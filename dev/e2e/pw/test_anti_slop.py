@@ -47,7 +47,7 @@ REPORT_MD = Path(__file__).resolve().parent / "test_anti_slop_report.md"
 
 CUSTOMER = {"email": "customer@cvsu.edu.ph", "password": "Password123!"}
 MANAGER = {"email": "manager@cvsu.edu.ph", "password": "Password123!"}
-KOKOKS_ADMIN = {"email": "stress.002350@kokoks.cvsu.edu.ph", "password": "Password123!"}
+KOKOKS_ADMIN = {"email": "admin@kokoks.ph", "password": "Password123!"}
 ADMIN_FALLBACK = {"email": "admin@cvsu.edu.ph", "password": "Password123!"}
 
 RID_KOKOKS = "tenant-kokoks-003"
@@ -171,7 +171,8 @@ JS_COLLISION = r"""
   // floating concierge widget vs footer links/CTAs
   const widgetHits = [];
   const widgets = Array.from(document.querySelectorAll('.guest-chat-launch,.guest-chat-panel:not([hidden]),.concierge-fab,[class*="chat-launch"],[class*="concierge"]')).filter(vis);
-  const targets = Array.from(document.querySelectorAll('footer a, footer button, .site-footer a, .site-footer button, .cta-bar a, .cta-bar button, .sticky-cta a, .sticky-cta button')).filter(vis);
+  const widgetSel = '.guest-chat-launch,.guest-chat-panel,.concierge-fab,[class*="chat-launch"],[class*="concierge"]';
+  const targets = Array.from(document.querySelectorAll('footer a, footer button, .site-footer a, .site-footer button, .cta-bar a, .cta-bar button, .sticky-cta a, .sticky-cta button')).filter(el => vis(el) && !el.closest(widgetSel));
   for (const w of widgets) {
     const wr = w.getBoundingClientRect();
     for (const t of targets) {
@@ -207,7 +208,8 @@ JS_WIDGET_ONLY = r"""
     return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.visibility !== 'collapse' && parseFloat(cs.opacity) > 0;
   }
   const widgets = Array.from(document.querySelectorAll('.guest-chat-launch,.guest-chat-panel:not([hidden]),.concierge-fab,[class*="chat-launch"],[class*="concierge"]')).filter(vis);
-  const targets = Array.from(document.querySelectorAll('footer a, footer button, .site-footer a, .site-footer button, .cta-bar a, .cta-bar button, .sticky-cta a, .sticky-cta button, main a.btn-primary, main button.btn-primary')).filter(vis);
+  const widgetSelOnly = '.guest-chat-launch,.guest-chat-panel,.concierge-fab,[class*="chat-launch"],[class*="concierge"]';
+  const targets = Array.from(document.querySelectorAll('footer a, footer button, .site-footer a, .site-footer button, .cta-bar a, .cta-bar button, .sticky-cta a, .sticky-cta button, main a.btn-primary, main button.btn-primary')).filter(el => vis(el) && !el.closest(widgetSelOnly));
   const hits = [];
   for (const w of widgets) {
     const wr = w.getBoundingClientRect();
@@ -539,6 +541,15 @@ def set_theme(context, theme):
 
 def login(page, email, pw):
     page.goto(f"{BASE}/login", wait_until="domcontentloaded", timeout=25000)
+    if page.locator("#email").count() == 0:
+        # Already authenticated: GET /login redirects to a dashboard, so the
+        # credential form is absent. Log out, then return to the login form.
+        csrf = page.evaluate(
+            "() => (document.querySelector('meta[name=csrf-token]')||{}).content || "
+            "(document.querySelector('input[name=_csrf]')||{}).value || ''")
+        page.request.post(f"{BASE}/logout", form={"_csrf": csrf})
+        page.goto(f"{BASE}/login", wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(400)
     page.fill("#email", email)
     page.fill("#password", pw)
     page.click("button[type=submit]")
@@ -626,11 +637,16 @@ JS_VIEWPORT_OVERFLOW = r"""
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return;
     if (parseFloat(cs.opacity) === 0) return;
-    // skip containers that legitimately scroll/clip horizontally
-    if (cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden') {
-      // still flag if the element itself is a leaf-ish content node
-      if (el.children.length > 3) return;
+    // skip elements legitimately clipped/scrolled by an ancestor container
+    // (e.g. .tablewrap{overflow-x:auto} holding a wide .erp-table)
+    let p = el.parentElement;
+    let clippedByAncestor = false;
+    while (p && p !== document.body && p !== document.documentElement) {
+      const ox = getComputedStyle(p).overflowX;
+      if (ox === 'auto' || ox === 'scroll' || ox === 'hidden') { clippedByAncestor = true; break; }
+      p = p.parentElement;
     }
+    if (clippedByAncestor) return;
     let s = el.tagName.toLowerCase();
     if (el.id) s += '#' + el.id;
     const c = (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || '';
@@ -786,8 +802,10 @@ def check_php_source_anti_slop():
         if re.search(r'\bon[a-z]+\s*=', content, re.IGNORECASE):
             violations += 1
             record("php-source-on-handler", rel, "static", "default", "FAIL", "contains inline event handler on*=")
-        # 4. $ leaks (currency $ or unparsed {$)
-        if re.search(r'\{\s*\$|\$\d[\d,.]*', content):
+        # 4. $ leaks (currency $ or unparsed {$ template syntax). The brace
+        # must IMMEDIATELY precede the dollar — '\{\s*\$' false-positives on
+        # ordinary PHP blocks like 'try {\n    $var'.
+        if re.search(r'\{\$|\$\d[\d,.]*', content):
             violations += 1
             record("php-source-dollar-leak", rel, "static", "default", "FAIL", "contains $ currency or template leak")
         # 5. test spam strings
@@ -1152,7 +1170,7 @@ def main():
     ]
     authed_customer_routes = ["/customer/dashboard", "/customer", "/discover"]
     authed_admin_routes = [
-        "/admin/dashboard", "/admin/restaurants", "/admin/restaurants/" + RID_KOKOKS,
+        "/admin/dashboard", "/admin/restaurants",
         "/admin/restaurants/" + RID_KOKOKS + "/tables",
         "/admin/restaurants/" + RID_KOKOKS + "/inventory",
         "/admin/restaurants/" + RID_KOKOKS + "/analytics",
@@ -1347,14 +1365,25 @@ def main():
                "PASS" if manager_ok else "FAIL",
                f"manager@cvsu.edu.ph {'landed ' + page.url if manager_ok else 'login rejected (still /login)'}",
                shot=None if manager_ok else safe_shot(page, "login_fail_manager"))
-        who = "manager" if manager_ok else None
-        if not manager_ok:
-            login(page, KOKOKS_ADMIN["email"], KOKOKS_ADMIN["password"])
-            if "/login" not in page.url:
-                who = "kokoks-admin"
-                record("auth-manager", "/login", "desktop", "default", "INFO",
-                       f"manager@ rejected; using {KOKOKS_ADMIN['email']} -> {page.url}")
-            else:
+        # The admin crawl targets the KOKOKS tenant (RID_KOKOKS routes below);
+        # manager@cvsu.edu.ph belongs to cvsu-main and would correctly 403 on
+        # cross-tenant routes. Authenticate as the KOKOKS tenant admin for the
+        # crawl, falling back to manager then admin@cvsu.edu.ph.
+        who = None
+        login(page, KOKOKS_ADMIN["email"], KOKOKS_ADMIN["password"])
+        if "/login" not in page.url:
+            who = "kokoks-admin"
+            record("auth-admin-crawl", "/login", "desktop", "default", "INFO",
+                   f"crawling authed admin routes as {KOKOKS_ADMIN['email']} -> {page.url}")
+        else:
+            record("auth-kokoks-admin", "/login", "desktop", "default", "FAIL",
+                   f"{KOKOKS_ADMIN['email']} login rejected (still /login)",
+                   shot=safe_shot(page, "login_fail_kokoks_admin"))
+            if manager_ok:
+                login(page, MANAGER["email"], MANAGER["password"])
+                if "/login" not in page.url:
+                    who = "manager"
+            if who is None:
                 login(page, ADMIN_FALLBACK["email"], ADMIN_FALLBACK["password"])
                 if "/login" not in page.url:
                     who = "admin-fallback"

@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="c1e45f9190bee40ee93bb8ffab6d2545b85d6e0d302a3264cdc422ea570b7b34" />
+    <meta name="csrf-token" content="2230dbbea60a6a1954e9e4ae26b420df38b3b8f6f6ad066556c461931d002ac4" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -98,7 +98,7 @@
         </div>
 
                     <form method="POST" action="/waitlist/tenant-kokoks-003/join" class="waitlist-form">
-                <input type="hidden" name="_csrf" value="c1e45f9190bee40ee93bb8ffab6d2545b85d6e0d302a3264cdc422ea570b7b34">                <div class="formgrid">
+                <input type="hidden" name="_csrf" value="2230dbbea60a6a1954e9e4ae26b420df38b3b8f6f6ad066556c461931d002ac4">                <div class="formgrid">
                     <div class="formgroup">
                         <label for="wl-email">Email address</label>
                         <input type="email" id="wl-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
@@ -162,6 +162,9 @@
                     <a href="/bookings/new">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                                                <!-- Mobile/tablet: rendered as a static footer link (see app.css
+                             @media max-width:900px). Desktop: fixed floating pill. -->
+                        <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
                                         <a href="/login">Staff &amp; admin sign in</a>
                 </div>
             </div>
@@ -202,7 +205,6 @@
     </div>
 
     <!-- Guest concierge drawer -->
-    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
             <strong>Panlasang Pinoy Dining Assistant</strong>

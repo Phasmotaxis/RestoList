@@ -30,6 +30,11 @@
                         <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
                     <?php endif; ?>
+                    <?php if ($showConcierge): ?>
+                        <!-- Mobile/tablet: rendered as a static footer link (see app.css
+                             @media max-width:900px). Desktop: fixed floating pill. -->
+                        <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
+                    <?php endif; ?>
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>">Staff &amp; admin sign in</a>
                 </div>
             </div>
@@ -71,7 +76,6 @@
     </div>
 
     <!-- Guest concierge drawer -->
-    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
             <strong>Panlasang Pinoy Dining Assistant</strong>

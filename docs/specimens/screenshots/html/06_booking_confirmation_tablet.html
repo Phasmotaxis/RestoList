@@ -13,9 +13,9 @@
     <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
 
     <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
-    <meta name="twitter:url" content="http://localhost:8080/bookings/0ed43b6ab5dd6581feb4d87dc10099ab75f6" />
-    <meta property="og:url" content="http://localhost:8080/bookings/0ed43b6ab5dd6581feb4d87dc10099ab75f6" />
-    <link rel="canonical" href="http://localhost:8080/bookings/0ed43b6ab5dd6581feb4d87dc10099ab75f6" />
+    <meta name="twitter:url" content="http://localhost:8080/bookings/res-demo-001" />
+    <meta property="og:url" content="http://localhost:8080/bookings/res-demo-001" />
+    <link rel="canonical" href="http://localhost:8080/bookings/res-demo-001" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="f51953574ca66d9430e0867c6403ffc98ab9ba168ebd797d3ee2418931e656d8" />
+    <meta name="csrf-token" content="45b74dd8bc6f5f5e7ff5b197fbc630ede058054a4ed43beb60b97031c64fba2e" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -93,34 +93,44 @@
 
     <section class="card">
         <div class="card-header">
-            <h2>KOKOKS</h2>
-            <span class="pill-badge status-pill--success">COMPLETED</span>
+            <h2>Hiraya Bistro &amp; Farm-to-Table</h2>
+            <span class="pill-badge status-pill--success">CONFIRMED</span>
         </div>
 
         <div class="grid-stats">
             <div class="stat-card">
                 <span class="stat-label">Party Size</span>
-                <span class="stat-number">2 Guests</span>
+                <span class="stat-number">4 Guests</span>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Date &amp; Time (PHT)</span>
-                <span class="stat-number">Sep 17, 2027 · 4:00 AM PHT</span>
+                <span class="stat-number">Nov 26, 2026 · 2:00 AM PHT</span>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Booking Reference</span>
-                <code class="stat-number">0ed43b6ab5dd6581feb4d87dc10099ab75f6</code>
+                <code class="stat-number booking-ref">res-demo-001</code>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Email</span>
-                <span class="stat-number">w3-rt5-1796940773-r615@example.com</span>
+                <span class="stat-number">customer@cvsu.edu.ph</span>
             </div>
         </div>
 
-                    <p><strong>Notes / Requests:</strong> Guest: RT5 Guest | Phone: </p>
+                    <p><strong>Notes / Requests:</strong> Window seating requested; birthday dinner</p>
         
+                    <form method="POST" action="/bookings/res-demo-001/confirm" class="inline-form">
+                <input type="hidden" name="_csrf" value="45b74dd8bc6f5f5e7ff5b197fbc630ede058054a4ed43beb60b97031c64fba2e">                <button type="submit" class="btn secondary">Confirm via email link</button>
+            </form>
         
         <div class="action-group">
-            <a href="/restaurants" class="btn-primary">Return to Discovery</a>
+            <a href="/restaurants" class="btn-primary">Browse Restaurants</a>
+                        <form method="POST" action="/bookings/res-demo-001/cancel" class="cancel-form" data-confirm="Are you sure you want to cancel this reservation?">
+                <input type="hidden" name="_csrf" value="45b74dd8bc6f5f5e7ff5b197fbc630ede058054a4ed43beb60b97031c64fba2e">                <div class="formgroup">
+                    <label for="cancel-email">Email used for this booking</label>
+                    <input type="email" id="cancel-email" name="email" required class="form-control" autocomplete="email" placeholder="guest@example.com" value="customer@cvsu.edu.ph">
+                </div>
+                <button type="submit" class="btn-danger-outline">Cancel Reservation</button>
+            </form>
                     </div>
     </section>
 </section>
@@ -142,6 +152,9 @@
                     <a href="/bookings/new">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                                                <!-- Mobile/tablet: rendered as a static footer link (see app.css
+                             @media max-width:900px). Desktop: fixed floating pill. -->
+                        <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
                                         <a href="/login">Staff &amp; admin sign in</a>
                 </div>
             </div>
@@ -182,7 +195,6 @@
     </div>
 
     <!-- Guest concierge drawer -->
-    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
             <strong>Panlasang Pinoy Dining Assistant</strong>

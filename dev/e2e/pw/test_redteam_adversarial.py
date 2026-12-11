@@ -33,7 +33,7 @@ ORG_C = "tenant-cvsu-main-001"   # admin/superadmin accounts, NO flag rows (all 
 TABLE8 = "tbl-kok-06"            # capacity 8
 
 RESULTS = []
-CREATED_RES = []   # reservation ids to cancel
+CREATED_RES = {}    # reservation id -> guest email (cancel now requires email capability)
 CREATED_REV = []   # (org, review_id)
 CREATED_EMAILS = []  # review/guest emails that auto-create users rows
 RUN_TS = int(time.time())
@@ -170,8 +170,11 @@ def book(anon, email, start_utc, party=2, org=ORG, extra=None, table_ids=None):
     return anon.jpost("/bookings", data)
 
 
-def cancel_res(sess, rid):
-    st, body, _ = sess.post(f"/bookings/{rid}/cancel", {})
+def cancel_res(sess, rid, email=""):
+    # POST /bookings/:token/cancel requires the guest email bound to the
+    # booking: missing -> 422, mismatch -> 403, match -> 200.
+    data = {"email": email} if email else {}
+    st, body, _ = sess.post(f"/bookings/{rid}/cancel", data)
     return st, body[:160]
 
 
@@ -241,8 +244,9 @@ def main():
     for i, o in enumerate(out):
         if o and o[0] == 201 and isinstance(o[1], dict) and o[1].get("id"):
             rid = o[1]["id"]
-            CREATED_RES.append(rid)
-            stc, _ = cancel_res(sessions[i], rid)
+            race_email = f"{PFX}-race{i}@example.com"
+            CREATED_RES[rid] = race_email
+            stc, _ = cancel_res(sessions[i], rid, race_email)
             print("  cleanup cancel", rid, "->", stc)
 
     # ============================================================ 2. IDOR
@@ -255,7 +259,8 @@ def main():
     rec("idor.setup-booking", "201 + reservation id", f"HTTP {st} id={rid}",
         "PASS" if rid else "MAJOR")
     if rid:
-        CREATED_RES.append(rid)
+        idor_email = f"{PFX}-idor@example.com"
+        CREATED_RES[rid] = idor_email
         cust_id = mysql(f"SELECT customer_id FROM reservations WHERE id='{rid}'")
         rec("idor.anon-customer-id-null", "customer_id NULL for guest booking",
             f"customer_id={cust_id!r}", "PASS" if cust_id in ("", "NULL") else "FAIL",
@@ -266,13 +271,19 @@ def main():
         rec("idor.cross-session-view", "token-gated view only",
             f"HTTP {stv} exposes_notes={leak} keys={list(bv.keys())[:8] if isinstance(bv,dict) else bv}",
             "INFO", "reservation id IS the bearer token (144-bit random); any holder can view")
-        stc, bc = cancel_res(anon2, rid)
-        rec("idor.cross-session-cancel", "cancel requires possessing token",
-            f"HTTP {stc} {str(bc)[:100]}",
-            "INFO" if stc == 200 else "FAIL",
-            "by-design capability cancel; token unguessable")
-        # re-book for cleanup-free state is unnecessary; rid already cancelled
-        CREATED_RES.remove(rid)
+        # Hardened contract: the booking UUID alone is NOT sufficient to
+        # cancel. Missing email -> 422, wrong email -> 403, correct guest
+        # email -> 200 (probe order matters: success must come last).
+        stc0, bc0 = cancel_res(anon2, rid)
+        stc1, bc1 = cancel_res(anon2, rid, "attacker@evil.example")
+        stc, bc = cancel_res(anon2, rid, idor_email)
+        ok_cancel = (stc0 == 422 and stc1 == 403 and stc == 200)
+        rec("idor.cross-session-cancel", "422 no email / 403 wrong email / 200 correct email",
+            f"no_email->{stc0} wrong->{stc1} correct->{stc} {str(bc)[:80]}",
+            "PASS" if ok_cancel else "MAJOR",
+            "token + guest-email capability required for cancel")
+        # rid already cancelled; drop from cleanup list
+        CREATED_RES.pop(rid, None)
         # token guessing / malformed
         for name, path, want in [
             ("idor.token-truncated", f"/bookings/{rid[:20]}", (400, 404)),
@@ -382,7 +393,7 @@ def main():
         f"HTTP {stx} id={xss_rid}", "PASS" if stx == 201 and xss_rid else "MAJOR",
         f"resp={str(bx)[:140]}")
     if xss_rid:
-        CREATED_RES.append(xss_rid)
+        CREATED_RES[xss_rid] = f"{PFX}-xss@example.com"
         raw_notes = mysql(f"SELECT notes FROM reservations WHERE id='{xss_rid}'")
         stored_raw = "<script>" in raw_notes or "onerror" in raw_notes or "DROP TABLE" in raw_notes
         rec("xss.stored-raw-utf8", "payload stored raw in DB",
@@ -403,8 +414,8 @@ def main():
             page.goto(f"{BASE}/bookings/{xss_rid}")
             shot(page, "xss_booking_confirm")
             page.close()
-        stc2, _ = cancel_res(anon, xss_rid)
-        CREATED_RES.remove(xss_rid)
+        stc2, _ = cancel_res(anon, xss_rid, f"{PFX}-xss@example.com")
+        CREATED_RES.pop(xss_rid, None)
         print("  cleanup xss booking ->", stc2)
 
     # SQLi in guest name (stored literally, parameterized)
@@ -418,7 +429,7 @@ def main():
         row = mysql(f"SELECT customer_id FROM reservations WHERE id='{sqli_rid}'")
         rec("sqli.guest-name-effect", "no auth bypass via name payload",
             f"reservation created normally id={sqli_rid}", "INFO")
-        cancel_res(anon, sqli_rid)
+        cancel_res(anon, sqli_rid, f"{PFX}-sqli@example.com")
 
     # 4c. Review submission XSS/SQLi
     rev_comment = '<script>alert("rt2rev")</script> wonderful meal ' + "x" * 12
@@ -575,9 +586,9 @@ def main():
 
     # ============================================================ CLEANUP
     print("\n=== cleanup ===")
-    for rid in list(CREATED_RES):
+    for rid, guest_email in list(CREATED_RES.items()):
         try:
-            cancel_res(anon, rid)
+            cancel_res(anon, rid, guest_email)
         except Exception:
             pass
     for org, rvid in CREATED_REV:
@@ -626,7 +637,7 @@ def main():
     else:
         lines.append("No hard FAILs.")
     lines += ["", "## Notes / residue", "",
-              "- Reservation ids are 144-bit bearer tokens: any session holding the id can view/cancel (by design; unguessable).",
+              "- Reservation ids are 144-bit bearer tokens for VIEW only; cancel/checkout additionally require the guest email bound to the booking (missing->422, mismatch->403).",
               "- Test bookings were cancelled via API; XSS/SQLi bookings removed.",
               "- Review rows created pending (approved=0) were deleted; auto-created guest users rows deleted.",
               "- login_attempts rows for the throttle-hammer fake email were deleted.",

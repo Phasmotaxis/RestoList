@@ -34,7 +34,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="bae595b4b011bc42dd92aa30bf041b2c9d1bf6ca4f927e921e8a6129c3c0bf9b" />
+    <meta name="csrf-token" content="2a1ea750133a31a0b8fd2d78ffb16da98fa733627909ebe66fe220303edb6090" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -182,15 +182,15 @@
         <form method="POST" action="/bookings" class="booking-form" data-booking-form
       data-restaurant-id="tenant-dostres-004"
       data-availability-base="/discover/tenant-dostres-004/availability">
-    <input type="hidden" name="_csrf" value="bae595b4b011bc42dd92aa30bf041b2c9d1bf6ca4f927e921e8a6129c3c0bf9b">    <input type="hidden" name="restaurant_id" value="tenant-dostres-004">
-    <input type="hidden" name="start_at_utc" data-start-at value="2026-12-11T19:00">
+    <input type="hidden" name="_csrf" value="2a1ea750133a31a0b8fd2d78ffb16da98fa733627909ebe66fe220303edb6090">        <input type="hidden" name="restaurant_id" value="tenant-dostres-004">
+        <input type="hidden" name="start_at_utc" data-start-at value="2026-12-12T19:00">
 
     <fieldset class="booking-fieldset">
         <legend>Schedule &amp; Party</legend>
         <div class="formgrid booking-schedule-grid">
             <div class="formgroup">
                 <label for="book-date">Date (PHT)</label>
-                <input type="date" id="book-date" name="date" class="form-control" min="2026-12-11" value="2026-12-11" data-book-date required>
+                <input type="date" id="book-date" name="date" class="form-control" min="2026-12-12" value="2026-12-12" data-book-date required>
             </div>
             <div class="formgroup">
                 <label for="book-party">Party size</label>
@@ -340,7 +340,7 @@
                         <p class="ref-review-comment">&ldquo;Pork Sinigang here is the real deal. Very sour in the best way, super satisfying.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>2026-12-09 06:52:29</span>
+                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
                         </div>
                                                     <div class="restaurant-response">
                                 <strong>Response from Management:</strong>
@@ -352,7 +352,7 @@
                         <p class="ref-review-comment">&ldquo;Chicken Adobo and Pork Menudo combo is unbeatable home-style cooking.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>2026-12-09 06:52:29</span>
+                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
                         </div>
                                             </article>
                                     <article class="ref-review-card">
@@ -360,7 +360,7 @@
                         <p class="ref-review-comment">&ldquo;Beef Kare-Kare rich and flavorful. A must-try Filipino comfort meal.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>2026-12-09 06:52:29</span>
+                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
                         </div>
                                             </article>
                                     <article class="ref-review-card">
@@ -368,7 +368,7 @@
                         <p class="ref-review-comment">&ldquo;Authentic lutong ulam at carinderia prices. Pancit Canton is a crowd favorite.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>2026-12-09 06:52:29</span>
+                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
                         </div>
                                             </article>
                                     <article class="ref-review-card">
@@ -376,7 +376,7 @@
                         <p class="ref-review-comment">&ldquo;Tasty all around. Slight wait during lunch rush but worth it.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>2026-12-09 06:52:29</span>
+                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
                         </div>
                                             </article>
                             </div>
@@ -386,7 +386,7 @@
         <div class="review-form-card">
             <h4>Write a review</h4>
             <form method="POST" action="/reviews" class="review-form">
-                <input type="hidden" name="_csrf" value="bae595b4b011bc42dd92aa30bf041b2c9d1bf6ca4f927e921e8a6129c3c0bf9b">                <input type="hidden" name="org_id" value="tenant-dostres-004">
+                <input type="hidden" name="_csrf" value="2a1ea750133a31a0b8fd2d78ffb16da98fa733627909ebe66fe220303edb6090">                <input type="hidden" name="org_id" value="tenant-dostres-004">
                 <div class="formgrid">
                     <div class="formgroup">
                         <label for="rev-email">Your email (required)</label>
@@ -430,6 +430,9 @@
                     <a href="/bookings/new">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                                                <!-- Mobile/tablet: rendered as a static footer link (see app.css
+                             @media max-width:900px). Desktop: fixed floating pill. -->
+                        <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
                                         <a href="/login">Staff &amp; admin sign in</a>
                 </div>
             </div>
@@ -470,7 +473,6 @@
     </div>
 
     <!-- Guest concierge drawer -->
-    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
             <strong>Panlasang Pinoy Dining Assistant</strong>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="default">
+<html lang="en" data-theme="hiraya">
 <head>
     <meta name="apple-mobile-web-app-title" content="86-List" />
     <meta name="twitter:title" content="86-List" />
@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c" />
+    <meta name="csrf-token" content="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -64,11 +64,11 @@
                             </ul>
             <div class="side-bottom">
                 <div class="side-user">
-                    <span class="side-user-name">Fe22 Padilla36</span>
+                    <span class="side-user-name">Shiella Hiraya Manager</span>
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -76,7 +76,7 @@
             <header class="topbar">
                 <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
-                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">F</span>Fe22 Padilla36</span>
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>Shiella Hiraya Manager</span>
                     <span class="topbar-role">Admin</span>
                 </div>
             </header>
@@ -91,14 +91,14 @@
 
 <section class="panel">
     <h3>Add New Menu Item</h3>
-    <form method="POST" action="/admin/restaurants/tenant-kokoks-003/menu" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">        <div>
+    <form method="POST" action="/admin/restaurants/tenant-hiraya-001/menu" class="form-grid-admin" novalidate>
+        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">        <div>
             <label for="item_name" class="form-label">Item Name</label>
             <input type="text" id="item_name" name="name" class="form-input" required placeholder="e.g. Truffle Risotto">
         </div>
         <div>
             <label for="price_centavos" class="form-label">Price (in centavos / cents)</label>
-            <input type="number" id="price_centavos" name="price_centavos" class="form-input" required min="0" placeholder="e.g. 1850 for $18.50">
+            <input type="number" id="price_centavos" name="price_centavos" class="form-input" required min="0" placeholder="e.g. 1850 for ₱18.50">
         </div>
         <div>
             <label for="dietary_tags" class="form-label">Dietary Tags</label>

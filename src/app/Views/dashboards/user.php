@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Core\Session;
 
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
+
 $title = 'User Workspace - EIMS';
 require_once __DIR__ . '/../layouts/header.php';
 ?>
@@ -54,7 +56,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             <td><code><?= htmlspecialchars($act['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
                             <td><?= htmlspecialchars($act['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                             <td><code><?= htmlspecialchars($act['ip_address'] ?? '127.0.0.1', ENT_QUOTES, 'UTF-8') ?></code></td>
-                            <td><?= htmlspecialchars($act['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars(eims_format_pht_utc((string) $act['created_at']), ENT_QUOTES, 'UTF-8') ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="default">
+<html lang="en" data-theme="hiraya">
 <head>
     <meta name="apple-mobile-web-app-title" content="Staff &amp; Role-Based Access Control" />
     <meta name="twitter:title" content="Staff &amp; Role-Based Access Control" />
@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c" />
+    <meta name="csrf-token" content="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -64,11 +64,11 @@
                             </ul>
             <div class="side-bottom">
                 <div class="side-user">
-                    <span class="side-user-name">Fe22 Padilla36</span>
+                    <span class="side-user-name">Shiella Hiraya Manager</span>
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -76,7 +76,7 @@
             <header class="topbar">
                 <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
-                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">F</span>Fe22 Padilla36</span>
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>Shiella Hiraya Manager</span>
                     <span class="topbar-role">Admin</span>
                 </div>
             </header>
@@ -91,8 +91,8 @@
 
 <section class="panel">
     <h3>Invite New Staff Member</h3>
-            <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/invite" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">        <div>
+            <form method="POST" action="/admin/restaurants/tenant-hiraya-001/staff/invite" class="form-grid-admin" novalidate>
+        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">        <div>
             <label for="email" class="form-label">Staff Email Address</label>
             <input type="email" id="email" name="email" class="form-input" required placeholder="colleague@restaurant.com">
                     </div>
@@ -125,518 +125,49 @@
             </thead>
             <tbody>
                                                             <tr>
-                            <td><strong>Hope16 Aguilar1</strong></td>
-                            <td>stress.007388@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-0fb3d66dfe36/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Andres0 Aguilar10</strong></td>
-                            <td>stress.006596@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-4742d6df3e51/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Elena90 Aguilar12</strong></td>
-                            <td>stress.014252@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-c3bac38795ae/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Rosa27 Aguilar13</strong></td>
-                            <td>stress.006332@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-f00dd36d6bf3/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Juan20 Aguilar15</strong></td>
-                            <td>stress.013988@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-51f035001aba/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Jose54 Aguilar16</strong></td>
-                            <td>stress.006068@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-e802594f6b62/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Paolo47 Aguilar18</strong></td>
-                            <td>stress.013724@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-211e4fd4ba2f/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Mark81 Aguilar19</strong></td>
-                            <td>stress.005804@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-384f2062b735/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Joy74 Aguilar21</strong></td>
-                            <td>stress.013460@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-3fd3ac4da735/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Faith11 Aguilar22</strong></td>
-                            <td>stress.005540@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-d178ac185588/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Francisco4 Aguilar24</strong></td>
-                            <td>stress.013196@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-9ba9c6ac0b40/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Antonio38 Aguilar25</strong></td>
-                            <td>stress.005276@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-311d4559641a/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Fe31 Aguilar27</strong></td>
-                            <td>stress.012932@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-f5895b2b9e79/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Perla65 Aguilar28</strong></td>
-                            <td>stress.005012@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-23791e9bca01/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Ramon58 Aguilar30</strong></td>
-                            <td>stress.012668@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-2cc482e0f938/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Fernando92 Aguilar31</strong></td>
-                            <td>stress.004748@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-d44ffe3b75ff/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Carmen85 Aguilar33</strong></td>
-                            <td>stress.012404@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-1990a05257a9/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Elena22 Aguilar34</strong></td>
-                            <td>stress.004484@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-e493f695b32f/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Pedro15 Aguilar36</strong></td>
-                            <td>stress.012140@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-fcc3ad873a9c/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Juan49 Aguilar37</strong></td>
-                            <td>stress.004220@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-15195181f60f/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Victor42 Aguilar39</strong></td>
-                            <td>stress.011876@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-0dcdfb8f9741/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Manuel43 Aguilar4</strong></td>
-                            <td>stress.007124@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-226f731c3108/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Paolo76 Aguilar40</strong></td>
-                            <td>stress.003956@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-a084d9234fe7/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Angel69 Aguilar42</strong></td>
-                            <td>stress.011612@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-1fe540b38bcd/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Joy6 Aguilar43</strong></td>
-                            <td>stress.003692@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-a8e0ec4f436b/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Gabriel96 Aguilar45</strong></td>
-                            <td>stress.011348@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-0c6c944c457c/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Francisco33 Aguilar46</strong></td>
-                            <td>stress.003428@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-253ba97de250/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Divine26 Aguilar48</strong></td>
-                            <td>stress.011084@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-1edfb05794a9/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Fe60 Aguilar49</strong></td>
-                            <td>stress.003164@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-ec1fab292e46/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Eduardo53 Aguilar51</strong></td>
-                            <td>stress.010820@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-957840f81f35/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Ramon87 Aguilar52</strong></td>
-                            <td>stress.002900@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Manager / Admin</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-2fe368fa354c/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Luz80 Aguilar54</strong></td>
-                            <td>stress.010556@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-bbcbdc11a512/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Carmen17 Aguilar55</strong></td>
-                            <td>stress.002636@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-8ed2c7aef6a6/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Miguel10 Aguilar57</strong></td>
-                            <td>stress.010292@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-87824766a864/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Pedro44 Aguilar58</strong></td>
-                            <td>stress.002372@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-7e5cb7fcc69e/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Perla36 Aguilar6</strong></td>
-                            <td>stress.014780@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-1450525b4704/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Maria37 Aguilar60</strong></td>
-                            <td>stress.010028@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-130f317ee587/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Victor71 Aguilar61</strong></td>
-                            <td>stress.002108@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-fc71e7412352/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Jenny64 Aguilar63</strong></td>
-                            <td>stress.009764@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-d83e2235b512/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Angel1 Aguilar64</strong></td>
-                            <td>stress.001844@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-eeda6f687874/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Rafael91 Aguilar66</strong></td>
-                            <td>stress.009500@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Manager / Admin</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-d3961d78f112/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Gabriel28 Aguilar67</strong></td>
-                            <td>stress.001580@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">User</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-e548b03201fd/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Grace21 Aguilar69</strong></td>
-                            <td>stress.009236@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-07549cb39bef/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Corazon70 Aguilar7</strong></td>
-                            <td>stress.006860@kokoks.cvsu.edu.ph</td>
+                            <td><strong>arezione Front of House</strong></td>
+                            <td>foh@cvsu.edu.ph</td>
                             <td><span class="pill-badge status-pill--accent">Front of House</span></td>
                             <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-4444ccbf1e13/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
+                                <form method="POST" action="/admin/restaurants/tenant-hiraya-001/staff/usr-hiraya-foh/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
+                                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
                                 </form>
                             </td>
                         </tr>
                                             <tr>
-                            <td><strong>Divine55 Aguilar70</strong></td>
-                            <td>stress.001316@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
+                            <td><strong>eyaa_b Head Chef</strong></td>
+                            <td>kitchen@cvsu.edu.ph</td>
+                            <td><span class="pill-badge status-pill--accent">Kitchen</span></td>
                             <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-82f3bac49bc9/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
+                                <form method="POST" action="/admin/restaurants/tenant-hiraya-001/staff/usr-hiraya-kitchen/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
+                                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
                                 </form>
                             </td>
                         </tr>
                                             <tr>
-                            <td><strong>Roberto48 Aguilar72</strong></td>
-                            <td>stress.008972@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
+                            <td><strong>Shiella Hiraya Manager</strong></td>
+                            <td>manager@hirayabistro.ph</td>
+                            <td><span class="pill-badge status-pill--accent">Manager / Admin</span></td>
                             <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-614c39d7c6a1/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
+                                <form method="POST" action="/admin/restaurants/tenant-hiraya-001/staff/usr-hiraya-admin/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
+                                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
                                 </form>
                             </td>
                         </tr>
                                             <tr>
-                            <td><strong>Eduardo82 Aguilar73</strong></td>
-                            <td>stress.001052@kokoks.cvsu.edu.ph</td>
+                            <td><strong>zylin Verified Diner</strong></td>
+                            <td>customer@cvsu.edu.ph</td>
                             <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
                             <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-a1e8cbbda3c9/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Teresa75 Aguilar75</strong></td>
-                            <td>stress.008708@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-179cccb7aab5/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Luz12 Aguilar76</strong></td>
-                            <td>stress.000788@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-fdef5275bcb0/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                                            <tr>
-                            <td><strong>Ricardo5 Aguilar78</strong></td>
-                            <td>stress.008444@kokoks.cvsu.edu.ph</td>
-                            <td><span class="pill-badge status-pill--accent">Custom Role</span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/tenant-kokoks-003/staff/usr-0e3d3dbcade5/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
-                                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
+                                <form method="POST" action="/admin/restaurants/tenant-hiraya-001/staff/usr-customer-001/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
+                                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
                                 </form>
                             </td>
                         </tr>
                                                 </tbody>
         </table>
     </div>
-    <nav class="erp-pager" aria-label="Pagination">
-    <p class="erp-pager-summary">Showing 1&ndash;50 of 1446 entries</p>
-    <div class="erp-pager-links">
-                            <a class="erp-pager-num is-current" href="?page=0" aria-current="page">1</a>
-                    <a class="erp-pager-num" href="?page=1">2</a>
-                    <a class="erp-pager-num" href="?page=2">3</a>
-                            <a class="btn-secondary erp-pager-btn" href="?page=1">Next &rarr;</a>
-            </div>
-</nav>
-</section>
+    </section>
 
 <section class="panel">
     <h3>Pending Staff Invites</h3>

@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="61da24b5f917f376230d32d584e7aea6604932071671816f3fac132ca0aa5000" />
+    <meta name="csrf-token" content="6857796aec2b46b5a674bd4fcfec626f794b3ec111607d15b4d5988b1652e2b6" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -75,7 +75,7 @@
                     <a href="/user/export" class="nav-item">Data Export</a>
                     <a href="/restaurants" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="61da24b5f917f376230d32d584e7aea6604932071671816f3fac132ca0aa5000">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="6857796aec2b46b5a674bd4fcfec626f794b3ec111607d15b4d5988b1652e2b6">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
@@ -90,7 +90,7 @@
         <p class="subtitle">You will be returned to the sign-in page. Any unsaved changes on this device will be discarded.</p>
         <div class="action-group">
             <form method="POST" action="/logout">
-                <input type="hidden" name="_csrf" value="61da24b5f917f376230d32d584e7aea6604932071671816f3fac132ca0aa5000">                <button type="submit" class="btn-primary">Sign Out</button>
+                <input type="hidden" name="_csrf" value="6857796aec2b46b5a674bd4fcfec626f794b3ec111607d15b4d5988b1652e2b6">                <button type="submit" class="btn-primary">Sign Out</button>
             </form>
             <a class="btn-secondary" href="/">Back to home</a>
             <a class="btn-secondary" href="/login">Back to sign in</a>
@@ -115,6 +115,9 @@
                     <a href="/bookings/new">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
+                                                                <!-- Mobile/tablet: rendered as a static footer link (see app.css
+                             @media max-width:900px). Desktop: fixed floating pill. -->
+                        <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
                                         <a href="/login">Staff &amp; admin sign in</a>
                 </div>
             </div>
@@ -155,7 +158,6 @@
     </div>
 
     <!-- Guest concierge drawer -->
-    <button type="button" class="guest-chat-launch" data-concierge-open aria-label="Open dining assistant">&#10022; Ask us</button>
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
             <strong>Panlasang Pinoy Dining Assistant</strong>

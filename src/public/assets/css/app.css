@@ -2023,6 +2023,7 @@ button.nav-item {
     position: fixed;
     right: 20px;
     bottom: 20px;
+    pointer-events: none;
     background: var(--forest-deep);
     color: #fff;
     padding: 13px 18px;
@@ -2244,12 +2245,33 @@ button.nav-item {
     }
 }
 
-/* The fixed concierge launch button overlays the viewport's bottom-right
-   corner. On tablet/mobile widths it can cover footer links and CTAs, so
-   extend the footer's bottom padding to keep interactive content clear. */
+/* The concierge launch button is position:fixed on desktop. On tablet/mobile
+   widths a fixed widget inevitably covers whatever scrolls beneath the
+   bottom-right corner (form fields, footer links), so it is re-anchored into
+   the footer link flow as a static, link-styled button instead. It can then
+   never overlap another interactive element. */
 @media (max-width: 900px) {
-    .site-footer {
-        padding-bottom: 6rem;
+    .guest-chat-launch {
+        position: static;
+        right: auto;
+        bottom: auto;
+        display: block;
+        width: 100%;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        color: #c5d0c0;
+        font-size: 0.65rem;
+        font-weight: 400;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .guest-chat-launch:hover,
+    .guest-chat-launch:focus-visible {
+        color: var(--gold-cta-alias);
     }
 }
 

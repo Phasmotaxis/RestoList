@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="default">
+<html lang="en" data-theme="hiraya">
 <head>
     <meta name="apple-mobile-web-app-title" content="Purchase Orders" />
     <meta name="twitter:title" content="Purchase Orders" />
@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c" />
+    <meta name="csrf-token" content="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -64,11 +64,11 @@
                             </ul>
             <div class="side-bottom">
                 <div class="side-user">
-                    <span class="side-user-name">Fe22 Padilla36</span>
+                    <span class="side-user-name">Shiella Hiraya Manager</span>
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -76,7 +76,7 @@
             <header class="topbar">
                 <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
-                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">F</span>Fe22 Padilla36</span>
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>Shiella Hiraya Manager</span>
                     <span class="topbar-role">Admin</span>
                 </div>
             </header>
@@ -91,13 +91,23 @@
 
 <section class="panel">
     <h3>Create Purchase Order</h3>
-    <form method="POST" action="/admin/restaurants/tenant-kokoks-003/purchase-orders" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">        <div>
+    <form method="POST" action="/admin/restaurants/tenant-hiraya-001/purchase-orders" class="form-grid-admin" novalidate>
+        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">        <div>
             <label for="ingredient_id" class="form-label">Ingredient</label>
             <select id="ingredient_id" name="ingredient_id" class="form-input" required>
                 <option value="">Select ingredient</option>
-                                    <option value="9f577ef0c7a8fba391835b2add1c5fc9b732">
-                        w3-rt4-6940977-ing (kg)                    </option>
+                                    <option value="ing-h-002">
+                        Beef Shank (Kamto) (kg)                    </option>
+                                    <option value="ing-h-005">
+                        Egg Noodles (kg)                    </option>
+                                    <option value="ing-h-004">
+                        Fresh Tamarind Fruit (kg)                    </option>
+                                    <option value="ing-h-001">
+                        Pork Belly (Liempo) (kg)                    </option>
+                                    <option value="ing-h-003">
+                        Roasted Peanut Butter Paste (kg)                    </option>
+                                    <option value="ing-h-006">
+                        Ube Ice Cream Tub (liter)                    </option>
                             </select>
         </div>
         <div>
@@ -112,7 +122,7 @@
 
 <section class="panel">
     <h3>Filter Orders</h3>
-    <form method="GET" action="/admin/restaurants/tenant-kokoks-003/purchase-orders" class="form-grid-admin">
+    <form method="GET" action="/admin/restaurants/tenant-hiraya-001/purchase-orders" class="form-grid-admin">
         <div>
             <label for="q" class="form-label">Search</label>
             <input type="text" id="q" name="q" class="form-input" maxlength="100" value="" placeholder="Ingredient name">
@@ -138,17 +148,42 @@
         <table class="erp-table">
             <thead>
                 <tr>
-                    <th><a href="/admin/restaurants/tenant-kokoks-003/purchase-orders?sort=created_at&amp;dir=ASC&amp;q=&amp;status=">Created</a></th>
-                    <th><a href="/admin/restaurants/tenant-kokoks-003/purchase-orders?sort=ingredient&amp;dir=ASC&amp;q=&amp;status=">Ingredient</a></th>
-                    <th><a href="/admin/restaurants/tenant-kokoks-003/purchase-orders?sort=quantity&amp;dir=ASC&amp;q=&amp;status=">Quantity</a></th>
-                    <th><a href="/admin/restaurants/tenant-kokoks-003/purchase-orders?sort=status&amp;dir=ASC&amp;q=&amp;status=">Status</a></th>
+                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=created_at&amp;dir=ASC&amp;q=&amp;status=">Created</a></th>
+                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=ingredient&amp;dir=ASC&amp;q=&amp;status=">Ingredient</a></th>
+                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=quantity&amp;dir=ASC&amp;q=&amp;status=">Quantity</a></th>
+                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=status&amp;dir=ASC&amp;q=&amp;status=">Status</a></th>
                     <th>Received At</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-                                    <tr><td colspan="6" class="text-center text-muted">No purchase orders yet.</td></tr>
-                            </tbody>
+                                                            <tr>
+                            <td>2026-11-22 09:00</td>
+                            <td><strong>Beef Shank (Kamto)</strong></td>
+                            <td>30.00 kg</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--warning">Pending</span>
+                            </td>
+                            <td>—</td>
+                            <td>
+                                                                    <form method="POST" action="/admin/restaurants/tenant-hiraya-001/purchase-orders/po-h-002/receive" data-confirm="Receive this order and add stock?" class="inline-form">
+                                        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                        <button type="submit" class="btn-sm" >Receive</button>
+                                    </form>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td>2026-11-18 08:00</td>
+                            <td><strong>Pork Belly (Liempo)</strong></td>
+                            <td>50.00 kg</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--success">Received</span>
+                            </td>
+                            <td>2026-11-19 14:00:00</td>
+                            <td>
+                                                                    <span class="text-muted">—</span>
+                                                            </td>
+                        </tr>
+                                                </tbody>
         </table>
     </div>
 </section>

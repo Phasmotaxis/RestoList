@@ -466,6 +466,7 @@ function setupTableAllocatorTestDb(): \PDO {
         org_id VARCHAR(36) NOT NULL,
         customer_id VARCHAR(36),
         customer_email VARCHAR(255),
+        guest_email VARCHAR(255) NULL,
         party_size INTEGER NOT NULL,
         start_at DATETIME NOT NULL,
         end_at DATETIME NOT NULL,
@@ -474,6 +475,16 @@ function setupTableAllocatorTestDb(): \PDO {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );');
+
+    // Mirror migration 011_user_email_verification: the master SQLite schema
+    // (dcit24_resto_erp.sql) predates guest_email, so CREATE IF NOT EXISTS is a
+    // no-op on the bootstrapped table. ALTER adds the column BookingFlowController
+    // probes via Database::columnExists(); ignore failure if already present.
+    try {
+        $pdo->exec('ALTER TABLE reservations ADD COLUMN guest_email VARCHAR(255) NULL');
+    } catch (\Throwable $e) {
+        // Column already exists.
+    }
 
     $pdo->exec('CREATE TABLE IF NOT EXISTS reservation_tables (
         reservation_id VARCHAR(36) NOT NULL,
@@ -983,6 +994,7 @@ function setupCustomerPortalTestDb(): \PDO {
         org_id VARCHAR(36) NOT NULL,
         customer_id VARCHAR(36),
         customer_email VARCHAR(255),
+        guest_email VARCHAR(255) NULL,
         party_size INTEGER NOT NULL,
         start_at DATETIME NOT NULL,
         end_at DATETIME NOT NULL,
@@ -991,6 +1003,16 @@ function setupCustomerPortalTestDb(): \PDO {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );');
+
+    // Mirror migration 011_user_email_verification: the master SQLite schema
+    // (dcit24_resto_erp.sql) predates guest_email, so CREATE IF NOT EXISTS is a
+    // no-op on the bootstrapped table. ALTER adds the column BookingFlowController
+    // probes via Database::columnExists(); ignore failure if already present.
+    try {
+        $pdo->exec('ALTER TABLE reservations ADD COLUMN guest_email VARCHAR(255) NULL');
+    } catch (\Throwable $e) {
+        // Column already exists.
+    }
 
     $pdo->exec('CREATE TABLE IF NOT EXISTS reservation_tables (
         reservation_id VARCHAR(36) NOT NULL,
@@ -1239,9 +1261,9 @@ registerTest(
         $confirmData = json_decode($confirmOut, true);
         assert_equal($confirmData['status'] === 'confirmed', 'Reservation should be confirmed after email link verification');
 
-        // 3. Self-service cancellation
+        // 3. Self-service cancellation (requires guest email capability proof)
         $cancelReq = new \App\Core\Request();
-        $cancelReq->setParams(['token' => $token]);
+        $cancelReq->setParams(['token' => $token, 'email' => 'diner@example.com']);
         $cancelRes = new \App\Core\Response();
 
         ob_start();
@@ -1294,11 +1316,11 @@ registerTest(
 
         assert_equal($availableItem !== null, 'Margherita Pizza must exist in menu');
         assert_equal($availableItem['is_available'] === true, 'Margherita Pizza should be available');
-        assert_equal($availableItem['price_formatted'] === '$14.50', "Formatted centavo price mismatch: {$availableItem['price_formatted']}");
+        assert_equal($availableItem['price_formatted'] === '₱14.50', "Formatted centavo price mismatch: {$availableItem['price_formatted']}");
 
         assert_equal($soldOutItem !== null, 'Catch of the Day must exist in menu');
         assert_equal($soldOutItem['is_available'] === false, 'Catch of the Day should be 86-listed (unavailable)');
-        assert_equal($soldOutItem['price_formatted'] === '$26.00', 'Formatted centavo price mismatch');
+        assert_equal($soldOutItem['price_formatted'] === '₱26.00', 'Formatted centavo price mismatch');
 
         return true;
     },
@@ -1468,7 +1490,7 @@ registerTest(
 
         assert_equal($holdData['action'] === 'hold', 'Action must be hold');
         assert_equal($holdData['amount_centavos'] === 5000, 'Centavos mismatch');
-        assert_equal($holdData['new_balance_formatted'] === '$50.00', 'Balance formatted mismatch');
+        assert_equal($holdData['new_balance_formatted'] === '₱50.00', 'Balance formatted mismatch');
 
         // 4. Query balance
         $balReq = new \App\Core\Request();
@@ -1528,13 +1550,43 @@ registerTest(
             ->execute(['cust-loy-1', 'rest-1', 'diner@example.com', 'x', 'Loyal', 'Diner', 4]);
         \App\Core\Session::set('user_id', 'cust-loy-1');
 
-        // 3. Earn points
+        // 2d. Self-service earn now requires a booking_token bound to the
+        // customer email AND a reservation in completed/seated status.
+        // Session membership alone is no longer sufficient.
+        $earnResId = \App\Services\TableAllocator::allocateReservation(
+            'rest-1',
+            ['t-101'],
+            gmdate('Y-m-d H:i:s', strtotime('+3 days 19:00 UTC')),
+            gmdate('Y-m-d H:i:s', strtotime('+3 days 20:30 UTC')),
+            2,
+            'cust-loy-1',
+            'Loyalty earn probe reservation',
+            'diner@example.com'
+        );
+        $pdo->prepare("UPDATE reservations SET status = 'completed' WHERE id = ?")->execute([$earnResId]);
+
+        // Earn without booking token must be rejected even for members
+        $noTokReq = new \App\Core\Request();
+        $noTokReq->setParams([
+            'org_id' => 'rest-1',
+            'customer_email' => 'diner@example.com',
+            'points' => 250,
+        ]);
+        $noTokRes = new \App\Core\Response();
+        ob_start();
+        $controller->earn($noTokReq, $noTokRes);
+        $noTokOut = ob_get_clean();
+        $noTokData = json_decode($noTokOut, true);
+        assert_equal($noTokData['error'] === 'Authentication required', 'Member session without booking token must not earn points');
+
+        // 3. Earn points against the completed reservation token
         $earnReq = new \App\Core\Request();
         $earnReq->setParams([
             'org_id' => 'rest-1',
             'customer_email' => 'diner@example.com',
             'points' => 250,
             'reason' => 'Completed reservation bonus',
+            'booking_token' => $earnResId,
         ]);
         $earnRes = new \App\Core\Response();
 
@@ -1543,6 +1595,7 @@ registerTest(
         $earnOut = ob_get_clean();
         $earnData = json_decode($earnOut, true);
 
+        assert_equal($earnRes->getStatusCode() === 201, 'Earn against completed reservation must return HTTP 201');
         assert_equal($earnData['points_awarded'] === 250, 'Points awarded mismatch');
         assert_equal($earnData['new_balance'] === 250, 'New point balance mismatch');
 
@@ -1980,7 +2033,8 @@ registerTest(
         $bookingCtrl = new \App\Controllers\BookingFlowController();
         $cReq = new \App\Core\Request();
         $cReq->setParams(['token' => $resId2]);
-        $cReq->setBody(['bill_centavos' => 2500]);
+        // Checkout requires the guest email bound to the booking (capability check).
+        $cReq->setBody(['bill_centavos' => 2500, 'email' => 'diner.checkout@example.com']);
         $cRes = new \App\Core\Response();
 
         ob_start();

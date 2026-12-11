@@ -41,7 +41,7 @@ ROUTES = [
     {"path": "/restaurants/kokoks", "name": "03_restaurant_kokoks", "auth": None, "expected_status": 200},
     {"path": "/restaurants/dos-tres", "name": "04_restaurant_dostres", "auth": None, "expected_status": 200},
     {"path": "/bookings/new", "name": "05_booking_new", "auth": None, "expected_status": 200},
-    {"path": "/bookings/0ed43b6ab5dd6581feb4d87dc10099ab75f6", "name": "06_booking_confirmation", "auth": None, "expected_status": 200},
+    {"path": "/bookings/res-demo-001", "name": "06_booking_confirmation", "auth": None, "expected_status": 200},
     {"path": "/waitlist/tenant-kokoks-003/join", "name": "07_waitlist_join", "auth": None, "expected_status": 200},
     {"path": "/customer/dashboard", "name": "08_customer_dashboard", "auth": "customer", "expected_status": 200},
     {"path": "/login", "name": "09_auth_login", "auth": None, "expected_status": 200},
@@ -80,9 +80,9 @@ ROUTES = [
 
 CREDENTIALS = {
     "superadmin": ("superadmin@cvsu.edu.ph", "Password123!"),
-    # KOKOKS tenant admin: all ERP feature flags (floor plan, inventory,
+    # Hiraya tenant admin: all ERP feature flags (floor plan, inventory,
     # deposits, loyalty) enabled, so every /admin/* view renders fully.
-    "admin": ("stress.002350@kokoks.cvsu.edu.ph", "Password123!"),
+    "admin": ("manager@hirayabistro.ph", "Password123!"),
     "user": ("user@cvsu.edu.ph", "Password123!"),
     "customer": ("customer@cvsu.edu.ph", "Password123!"),
 }

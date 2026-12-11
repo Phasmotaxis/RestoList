@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="default">
+<html lang="en" data-theme="hiraya">
 <head>
     <meta name="apple-mobile-web-app-title" content="Restaurant Analytics &amp; KPI" />
     <meta name="twitter:title" content="Restaurant Analytics &amp; KPI" />
@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c" />
+    <meta name="csrf-token" content="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -64,11 +64,11 @@
                             </ul>
             <div class="side-bottom">
                 <div class="side-user">
-                    <span class="side-user-name">Fe22 Padilla36</span>
+                    <span class="side-user-name">Shiella Hiraya Manager</span>
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -76,7 +76,7 @@
             <header class="topbar">
                 <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
                 <div class="topbar-meta">
-                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">F</span>Fe22 Padilla36</span>
+                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>Shiella Hiraya Manager</span>
                     <span class="topbar-role">Admin</span>
                 </div>
             </header>
@@ -92,29 +92,29 @@
 <div class="stats">
     <div class="stat">
         <span class="stat-label">Seat Turnover</span>
-        <span class="stat-number">0x</span>
-        <p class="metric-desc">0 seated / 28 seats</p>
+        <span class="stat-number">0.1x</span>
+        <p class="metric-desc">4 seated / 42 seats</p>
     </div>
     <div class="stat">
         <span class="stat-label">No-Show / Cancel Rate</span>
-        <span class="stat-number">63.01%</span>
-        <p class="metric-desc">46 of 0 bookings</p>
+        <span class="stat-number">0%</span>
+        <p class="metric-desc">0 of 1 bookings</p>
     </div>
     <div class="stat">
         <span class="stat-label">Total Revenue</span>
-        <span class="stat-number">$52020.99</span>
-        <p class="metric-desc">5202099 centavos aggregated</p>
+        <span class="stat-number">₱950.00</span>
+        <p class="metric-desc">95000 centavos aggregated</p>
     </div>
     <div class="stat">
         <span class="stat-label">Repeat-Customer Retention</span>
-        <span class="stat-number">6.12%</span>
-        <p class="metric-desc">3 repeat / 49 unique customers</p>
+        <span class="stat-number">100%</span>
+        <p class="metric-desc">1 repeat / 1 unique customers</p>
     </div>
 </div>
 
 <section class="panel">
     <h3>Filter &amp; Date Range</h3>
-    <form method="GET" action="/admin/restaurants/tenant-kokoks-003/analytics" class="form-grid-admin">
+    <form method="GET" action="/admin/restaurants/tenant-hiraya-001/analytics" class="form-grid-admin">
         <div>
             <label for="filter_date_from" class="form-label">Date From (YYYY-MM-DD)</label>
             <input type="date" id="filter_date_from" name="date_from" value="" class="form-input">
@@ -144,7 +144,7 @@
         </div>
         <div class="form-full">
             <button type="submit" class="btn-primary">Apply Filters</button>
-            <a href="/admin/restaurants/tenant-kokoks-003/analytics" class="btn-secondary">Reset</a>
+            <a href="/admin/restaurants/tenant-hiraya-001/analytics" class="btn-secondary">Reset</a>
         </div>
     </form>
 </section>
@@ -154,51 +154,21 @@
     <div class="tablewrap"><table class="erp-table">
         <thead>
             <tr>
-                <th>Hour (UTC)</th>
+                <th>Hour (PHT)</th>
                 <th>Reservations</th>
                 <th>Total Guests</th>
             </tr>
         </thead>
         <tbody>
                                                 <tr>
-                        <td>18:00</td>
-                        <td>31</td>
-                        <td>85</td>
-                    </tr>
-                                    <tr>
-                        <td>19:00</td>
-                        <td>13</td>
-                        <td>26</td>
-                    </tr>
-                                    <tr>
-                        <td>12:00</td>
-                        <td>11</td>
-                        <td>22</td>
-                    </tr>
-                                    <tr>
-                        <td>03:00</td>
-                        <td>7</td>
-                        <td>14</td>
-                    </tr>
-                                    <tr>
-                        <td>11:00</td>
+                        <td>2:00 AM PHT</td>
+                        <td>1</td>
                         <td>4</td>
-                        <td>8</td>
                     </tr>
                                     <tr>
-                        <td>20:00</td>
+                        <td>4:00 AM PHT</td>
+                        <td>1</td>
                         <td>2</td>
-                        <td>4</td>
-                    </tr>
-                                    <tr>
-                        <td>21:00</td>
-                        <td>2</td>
-                        <td>4</td>
-                    </tr>
-                                    <tr>
-                        <td>06:00</td>
-                        <td>2</td>
-                        <td>4</td>
                     </tr>
                                     </tbody>
     </table></div>
@@ -216,36 +186,36 @@
         </thead>
         <tbody>
                                                 <tr>
-                        <td>Inasal Liempo</td>
-                        <td>$280.00</td>
+                        <td>Kare-Kareng Baka</td>
+                        <td>₱520.00</td>
                         <td>
                                                             <span class="pill-badge status-pill--success">Available</span>
                                                     </td>
                     </tr>
                                     <tr>
-                        <td>Chicken Inasal Pecho</td>
-                        <td>$250.00</td>
+                        <td>Sinigang na Baboy sa Sampalok</td>
+                        <td>₱380.00</td>
                         <td>
                                                             <span class="pill-badge status-pill--success">Available</span>
                                                     </td>
                     </tr>
                                     <tr>
-                        <td>Chicken Inasal Paa</td>
-                        <td>$220.00</td>
+                        <td>Pancit Canton Special</td>
+                        <td>₱280.00</td>
                         <td>
                                                             <span class="pill-badge status-pill--success">Available</span>
                                                     </td>
                     </tr>
                                     <tr>
-                        <td>Chicken Isaw</td>
-                        <td>$90.00</td>
+                        <td>Halo-Halo Supreme</td>
+                        <td>₱160.00</td>
                         <td>
                                                             <span class="pill-badge status-pill--success">Available</span>
                                                     </td>
                     </tr>
                                     <tr>
-                        <td>Java Rice</td>
-                        <td>$55.00</td>
+                        <td>Fresh Calamansi Cooler</td>
+                        <td>₱85.00</td>
                         <td>
                                                             <span class="pill-badge status-pill--success">Available</span>
                                                     </td>
