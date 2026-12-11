@@ -62,7 +62,7 @@ markup), so listings can never drift from the repository. The index below
 enumerates every included file together with its repository path, detected
 architectural role, and line count.
 
-A total of 303 source files are reproduced across 11 top-level trees.
+A total of 291 source files are reproduced across 11 top-level trees.
 
 \begin{longtable}{p{7.2cm}p{4.6cm}r}
 \toprule
@@ -258,18 +258,6 @@ A total of 303 source files are reproduced across 11 top-level trees.
 \srcpath{docs/dev/ai/rubrics/dcit24-project-2.txt} & Evaluation Rubric / Reference Text & 197 \\
 \srcpath{docs/dev/ai/rubrics/php-project-access-and-status.txt} & Evaluation Rubric / Reference Text & 777 \\
 \srcpath{docs/dev/ai/rubrics/restaurant-reservation-system.txt} & Evaluation Rubric / Reference Text & 243 \\
-\srcpath{docs/specimens/screenshots/01\_public\_landing.html} & Visual Specimen Snapshot (HTML) & 98 \\
-\srcpath{docs/specimens/screenshots/02\_auth\_login.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\srcpath{docs/specimens/screenshots/04\_superadmin\_dashboard.html} & Visual Specimen Snapshot (HTML) & 102 \\
-\srcpath{docs/specimens/screenshots/05\_superadmin\_organizations.html} & Visual Specimen Snapshot (HTML) & 559 \\
-\srcpath{docs/specimens/screenshots/06\_superadmin\_users.html} & Visual Specimen Snapshot (HTML) & 84 \\
-\srcpath{docs/specimens/screenshots/07\_superadmin\_audit\_logs.html} & Visual Specimen Snapshot (HTML) & 544 \\
-\srcpath{docs/specimens/screenshots/08\_admin\_dashboard.html} & Visual Specimen Snapshot (HTML) & 156 \\
-\srcpath{docs/specimens/screenshots/09\_admin\_users.html} & Visual Specimen Snapshot (HTML) & 184 \\
-\srcpath{docs/specimens/screenshots/10\_user\_dashboard.html} & Visual Specimen Snapshot (HTML) & 79 \\
-\srcpath{docs/specimens/screenshots/11\_user\_export.html} & Visual Specimen Snapshot (HTML) & 24 \\
-\srcpath{docs/specimens/screenshots/12\_health\_probe.html} & Visual Specimen Snapshot (HTML) & 8 \\
-\srcpath{docs/specimens/screenshots/13\_diagnostics\_sabotage.html} & Visual Specimen Snapshot (HTML) & 145 \\
 \srcpath{docs/specimens/screenshots/html/01\_public\_landing\_desktop.html} & Visual Specimen Snapshot (HTML) & 467 \\
 \srcpath{docs/specimens/screenshots/html/01\_public\_landing\_mobile.html} & Visual Specimen Snapshot (HTML) & 467 \\
 \srcpath{docs/specimens/screenshots/html/01\_public\_landing\_tablet.html} & Visual Specimen Snapshot (HTML) & 467 \\
@@ -309,9 +297,9 @@ A total of 303 source files are reproduced across 11 top-level trees.
 \srcpath{docs/specimens/screenshots/html/13\_admin\_restaurants\_desktop.html} & Visual Specimen Snapshot (HTML) & 140 \\
 \srcpath{docs/specimens/screenshots/html/13\_admin\_restaurants\_mobile.html} & Visual Specimen Snapshot (HTML) & 140 \\
 \srcpath{docs/specimens/screenshots/html/13\_admin\_restaurants\_tablet.html} & Visual Specimen Snapshot (HTML) & 140 \\
-\srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_desktop.html} & Visual Specimen Snapshot (HTML) & 467 \\
-\srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_mobile.html} & Visual Specimen Snapshot (HTML) & 467 \\
-\srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_tablet.html} & Visual Specimen Snapshot (HTML) & 467 \\
+\srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_desktop.html} & Visual Specimen Snapshot (HTML) & 459 \\
+\srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_mobile.html} & Visual Specimen Snapshot (HTML) & 459 \\
+\srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_tablet.html} & Visual Specimen Snapshot (HTML) & 459 \\
 \srcpath{docs/specimens/screenshots/html/15\_admin\_tables\_desktop.html} & Visual Specimen Snapshot (HTML) & 359 \\
 \srcpath{docs/specimens/screenshots/html/15\_admin\_tables\_mobile.html} & Visual Specimen Snapshot (HTML) & 359 \\
 \srcpath{docs/specimens/screenshots/html/15\_admin\_tables\_tablet.html} & Visual Specimen Snapshot (HTML) & 359 \\
@@ -1517,7 +1505,7 @@ This chapter reproduces every repository file under \texttt{docker} (4 files), o
 \chapter{Documentation}
 \label{appx:group-docs}
 
-This chapter reproduces every repository file under \texttt{docs} (126 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
+This chapter reproduces every repository file under \texttt{docs} (114 files), one section per file. Each section opens with an architectural walkthrough and then includes the file live at compile time, so the listing can never drift from the repository.
 
 \section{Annotated Source: \texorpdfstring{\cid{app.json}}{app.json}}
 \label{appx:docs__.obsidian__app.json}
@@ -1581,90 +1569,6 @@ This chapter reproduces every repository file under \texttt{docs} (126 files), o
 \textbf{Role.} Evaluation Rubric / Reference Text. This chapter typesets \srcpath{docs/dev/ai/rubrics/restaurant-reservation-system.txt} (243 lines, 16,290 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \VerbatimInput[formatcom=\ttfamily]{../docs/dev/ai/rubrics/restaurant-reservation-system.txt}
-
-\section{Annotated Source: \texorpdfstring{\cid{01\_public\_landing.html}}{01\_public\_landing.html}}
-\label{appx:docs__specimens__screenshots__01_public_landing.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/01\_public\_landing.html} (98 lines, 4,692 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/01\_public\_landing.html}}, label={appx:docs__specimens__screenshots__01_public_landing.html-src}]{../docs/specimens/screenshots/01_public_landing.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{02\_auth\_login.html}}{02\_auth\_login.html}}
-\label{appx:docs__specimens__screenshots__02_auth_login.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/02\_auth\_login.html} (79 lines, 3,717 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/02\_auth\_login.html}}, label={appx:docs__specimens__screenshots__02_auth_login.html-src}]{../docs/specimens/screenshots/02_auth_login.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{04\_superadmin\_dashboard.html}}{04\_superadmin\_dashboard.html}}
-\label{appx:docs__specimens__screenshots__04_superadmin_dashboard.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/04\_superadmin\_dashboard.html} (102 lines, 4,748 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/04\_superadmin\_dashboard.html}}, label={appx:docs__specimens__screenshots__04_superadmin_dashboard.html-src}]{../docs/specimens/screenshots/04_superadmin_dashboard.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{05\_superadmin\_organizations.html}}{05\_superadmin\_organizations.html}}
-\label{appx:docs__specimens__screenshots__05_superadmin_organizations.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/05\_superadmin\_organizations.html} (559 lines, 34,335 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/05\_superadmin\_organizations.html}}, label={appx:docs__specimens__screenshots__05_superadmin_organizations.html-src}]{../docs/specimens/screenshots/05_superadmin_organizations.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{06\_superadmin\_users.html}}{06\_superadmin\_users.html}}
-\label{appx:docs__specimens__screenshots__06_superadmin_users.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/06\_superadmin\_users.html} (84 lines, 3,906 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/06\_superadmin\_users.html}}, label={appx:docs__specimens__screenshots__06_superadmin_users.html-src}]{../docs/specimens/screenshots/06_superadmin_users.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{07\_superadmin\_audit\_logs.html}}{07\_superadmin\_audit\_logs.html}}
-\label{appx:docs__specimens__screenshots__07_superadmin_audit_logs.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/07\_superadmin\_audit\_logs.html} (544 lines, 28,808 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/07\_superadmin\_audit\_logs.html}}, label={appx:docs__specimens__screenshots__07_superadmin_audit_logs.html-src}]{../docs/specimens/screenshots/07_superadmin_audit_logs.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{08\_admin\_dashboard.html}}{08\_admin\_dashboard.html}}
-\label{appx:docs__specimens__screenshots__08_admin_dashboard.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/08\_admin\_dashboard.html} (156 lines, 8,066 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/08\_admin\_dashboard.html}}, label={appx:docs__specimens__screenshots__08_admin_dashboard.html-src}]{../docs/specimens/screenshots/08_admin_dashboard.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{09\_admin\_users.html}}{09\_admin\_users.html}}
-\label{appx:docs__specimens__screenshots__09_admin_users.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/09\_admin\_users.html} (184 lines, 8,805 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/09\_admin\_users.html}}, label={appx:docs__specimens__screenshots__09_admin_users.html-src}]{../docs/specimens/screenshots/09_admin_users.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{10\_user\_dashboard.html}}{10\_user\_dashboard.html}}
-\label{appx:docs__specimens__screenshots__10_user_dashboard.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/10\_user\_dashboard.html} (79 lines, 3,717 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/10\_user\_dashboard.html}}, label={appx:docs__specimens__screenshots__10_user_dashboard.html-src}]{../docs/specimens/screenshots/10_user_dashboard.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{11\_user\_export.html}}{11\_user\_export.html}}
-\label{appx:docs__specimens__screenshots__11_user_export.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/11\_user\_export.html} (24 lines, 1,709 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/11\_user\_export.html}}, label={appx:docs__specimens__screenshots__11_user_export.html-src}]{../docs/specimens/screenshots/11_user_export.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{12\_health\_probe.html}}{12\_health\_probe.html}}
-\label{appx:docs__specimens__screenshots__12_health_probe.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/12\_health\_probe.html} (8 lines, 161 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/12\_health\_probe.html}}, label={appx:docs__specimens__screenshots__12_health_probe.html-src}]{../docs/specimens/screenshots/12_health_probe.html}
-
-\section{Annotated Source: \texorpdfstring{\cid{13\_diagnostics\_sabotage.html}}{13\_diagnostics\_sabotage.html}}
-\label{appx:docs__specimens__screenshots__13_diagnostics_sabotage.html}
-
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/13\_diagnostics\_sabotage.html} (145 lines, 5,824 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
-
-\lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/13\_diagnostics\_sabotage.html}}, label={appx:docs__specimens__screenshots__13_diagnostics_sabotage.html-src}]{../docs/specimens/screenshots/13_diagnostics_sabotage.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{01\_public\_landing\_desktop.html}}{01\_public\_landing\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__01_public_landing_desktop.html}
@@ -1942,21 +1846,21 @@ This chapter reproduces every repository file under \texttt{docs} (126 files), o
 \section{Annotated Source: \texorpdfstring{\cid{14\_admin\_reservations\_desktop.html}}{14\_admin\_reservations\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__14_admin_reservations_desktop.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_desktop.html} (467 lines, 31,473 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_desktop.html} (459 lines, 30,116 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/14\_admin\_reservations\_desktop.html}}, label={appx:docs__specimens__screenshots__html__14_admin_reservations_desktop.html-src}]{../docs/specimens/screenshots/html/14_admin_reservations_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{14\_admin\_reservations\_mobile.html}}{14\_admin\_reservations\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__14_admin_reservations_mobile.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_mobile.html} (467 lines, 31,473 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_mobile.html} (459 lines, 30,116 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/14\_admin\_reservations\_mobile.html}}, label={appx:docs__specimens__screenshots__html__14_admin_reservations_mobile.html-src}]{../docs/specimens/screenshots/html/14_admin_reservations_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{14\_admin\_reservations\_tablet.html}}{14\_admin\_reservations\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__14_admin_reservations_tablet.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_tablet.html} (467 lines, 31,473 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/14\_admin\_reservations\_tablet.html} (459 lines, 30,116 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/14\_admin\_reservations\_tablet.html}}, label={appx:docs__specimens__screenshots__html__14_admin_reservations_tablet.html-src}]{../docs/specimens/screenshots/html/14_admin_reservations_tablet.html}
 
@@ -2131,21 +2035,21 @@ This chapter reproduces every repository file under \texttt{docs} (126 files), o
 \section{Annotated Source: \texorpdfstring{\cid{23\_admin\_analytics\_desktop.html}}{23\_admin\_analytics\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__23_admin_analytics_desktop.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/23\_admin\_analytics\_desktop.html} (265 lines, 14,194 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/23\_admin\_analytics\_desktop.html} (265 lines, 14,195 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/23\_admin\_analytics\_desktop.html}}, label={appx:docs__specimens__screenshots__html__23_admin_analytics_desktop.html-src}]{../docs/specimens/screenshots/html/23_admin_analytics_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{23\_admin\_analytics\_mobile.html}}{23\_admin\_analytics\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__23_admin_analytics_mobile.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/23\_admin\_analytics\_mobile.html} (265 lines, 14,194 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/23\_admin\_analytics\_mobile.html} (265 lines, 14,195 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/23\_admin\_analytics\_mobile.html}}, label={appx:docs__specimens__screenshots__html__23_admin_analytics_mobile.html-src}]{../docs/specimens/screenshots/html/23_admin_analytics_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{23\_admin\_analytics\_tablet.html}}{23\_admin\_analytics\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__23_admin_analytics_tablet.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/23\_admin\_analytics\_tablet.html} (265 lines, 14,194 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/23\_admin\_analytics\_tablet.html} (265 lines, 14,195 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/23\_admin\_analytics\_tablet.html}}, label={appx:docs__specimens__screenshots__html__23_admin_analytics_tablet.html-src}]{../docs/specimens/screenshots/html/23_admin_analytics_tablet.html}
 
@@ -2278,21 +2182,21 @@ This chapter reproduces every repository file under \texttt{docs} (126 files), o
 \section{Annotated Source: \texorpdfstring{\cid{30\_superadmin\_audit\_logs\_desktop.html}}{30\_superadmin\_audit\_logs\_desktop.html}}
 \label{appx:docs__specimens__screenshots__html__30_superadmin_audit_logs_desktop.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_desktop.html} (573 lines, 35,008 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_desktop.html} (573 lines, 35,205 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_desktop.html}}, label={appx:docs__specimens__screenshots__html__30_superadmin_audit_logs_desktop.html-src}]{../docs/specimens/screenshots/html/30_superadmin_audit_logs_desktop.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{30\_superadmin\_audit\_logs\_mobile.html}}{30\_superadmin\_audit\_logs\_mobile.html}}
 \label{appx:docs__specimens__screenshots__html__30_superadmin_audit_logs_mobile.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_mobile.html} (573 lines, 35,008 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_mobile.html} (573 lines, 35,205 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_mobile.html}}, label={appx:docs__specimens__screenshots__html__30_superadmin_audit_logs_mobile.html-src}]{../docs/specimens/screenshots/html/30_superadmin_audit_logs_mobile.html}
 
 \section{Annotated Source: \texorpdfstring{\cid{30\_superadmin\_audit\_logs\_tablet.html}}{30\_superadmin\_audit\_logs\_tablet.html}}
 \label{appx:docs__specimens__screenshots__html__30_superadmin_audit_logs_tablet.html}
 
-\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_tablet.html} (573 lines, 35,008 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
+\textbf{Role.} Visual Specimen Snapshot (HTML). This chapter typesets \srcpath{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_tablet.html} (573 lines, 35,205 bytes) via live file inclusion at XeLaTeX compile time (\textbackslash lstinputlisting or \textbackslash VerbatimInput reading the working-tree file directly), so the printed listing is always byte-identical to the repository source and can never drift from a stale paste. Reviewers may correlate this listing with the architectural discussion in Chapters~7--9; because inclusion is live, every line shown is byte-identical to the repository source at whatever commit is checked out at compile time.
 
 \lstinputlisting[style=dcitcode, language=EIMXML, caption={\nolinkurl{docs/specimens/screenshots/html/30\_superadmin\_audit\_logs\_tablet.html}}, label={appx:docs__specimens__screenshots__html__30_superadmin_audit_logs_tablet.html-src}]{../docs/specimens/screenshots/html/30_superadmin_audit_logs_tablet.html}
 
