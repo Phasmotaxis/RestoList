@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 $title = $title ?? 'Waitlist Portal - Customer Portal';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/header.php';
 
 use App\Core\Request;
@@ -38,7 +39,7 @@ use App\Core\Request;
                 <div class="stat-card">
                     <span class="stat-label">Est. Wait Time</span>
                     <span class="stat-number stat-value-success"><?= max(5, ((int) ($livePos ?? $entry['position'])) * 15) ?> mins</span>
-                    <span class="subtitle">Joined: <?= htmlspecialchars((string) ($entry['join_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="subtitle">Joined: <?= htmlspecialchars(eims_format_pht_utc((string) ($entry['join_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             </div>
 

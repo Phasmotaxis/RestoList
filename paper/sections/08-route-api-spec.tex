@@ -4,7 +4,7 @@
 \section{Dispatch Architecture}
 \label{sec:route_dispatch}
 
-Every HTTP request enters the system through a single front controller, \cid{src/public/index.php}, which registers security headers, invokes the universal \cid{CsrfMiddleware::handle()} gate, and then delegates path resolution to \cid{App\\Core\\Router}. The router supports exact paths and \cid{:param} placeholders; each registration binds an HTTP verb, a path pattern, and a handler of the form \cid{[Controller::class, 'method']} or an inline closure. HEAD requests are routed identically to GET (response body suppressed) so crawler and probe semantics stay correct. There are \textbf{159 registered routes} in the shipping registry (81 GET, 78 POST).
+Every HTTP request enters the system through a single front controller, \cid{src/public/index.php}, which registers security headers, invokes the universal \cid{CsrfMiddleware::handle()} gate, and then delegates path resolution to \cid{App\\Core\\Router}. The router supports exact paths and \cid{:param} placeholders; each registration binds an HTTP verb, a path pattern, and a handler of the form \cid{[Controller::class, 'method']} or an inline closure. HEAD requests are routed identically to GET (response body suppressed) so crawler and probe semantics stay correct. There are \textbf{160 registered routes} in the shipping registry (81 GET, 79 POST).
 
 Request handling is layered rather than delegated to a framework:
 
@@ -28,7 +28,7 @@ Feature-flagged surfaces are evaluated per request through \cid{FeatureFlagServi
 \section{Complete Route Matrix}
 \label{sec:route_matrix}
 
-Table~\ref{tab:route_matrix} enumerates all 159 routes grouped by functional domain. Path parameters use the router's \cid{:name} syntax. The \emph{Notes} sub-rows record controller-level behaviors detected statically: tenant-scoped organization resolution, \cid{TableAllocator} slot-engine usage, append-only ledger writes, and login throttling.
+Table~\ref{tab:route_matrix} enumerates all 160 routes grouped by functional domain. Path parameters use the router's \cid{:name} syntax. The \emph{Notes} sub-rows record controller-level behaviors detected statically: tenant-scoped organization resolution, \cid{TableAllocator} slot-engine usage, append-only ledger writes, and login throttling.
 
 \input{specs/route-matrix}
 
@@ -110,7 +110,7 @@ HTTP/1.1 403 Forbidden
 When enabled, the same request returns HTTP~201 with the append-only ledger row: \cid{id}, \cid{org\_id}, \cid{customer\_id}, \cid{action: "hold"}, \cid{amount\_centavos}, dual formatted balances, and the audit \cid{reason} --- all integer centavos, never floats (DepositPortalController lines~204--214).
 
 \subsection*{Exchange 5 --- Booking Cancellation (\texttt{POST /bookings/:token/cancel})}
-Diners cancel with the reservation token (no staff session). Missing tokens return HTTP~400, unknown reservations HTTP~404, and success atomically releases every slot through \cid{TableAllocator::cancelReservation()} before returning HTTP~200:
+Diners cancel with the reservation token (no staff session). The opaque booking UUID alone is not a capability: the caller must additionally prove knowledge of the guest contact email bound to the reservation (\cid{guest\_email} first, account email as fallback), verified inside \cid{verifyBookingEmail()} before any mutation. Missing tokens return HTTP~400, unknown reservations HTTP~404, email mismatches a uniform 403, and success atomically releases every slot through \cid{TableAllocator::cancelReservation()} before returning HTTP~200. The same re-verification gates \cid{POST /bookings/:token/checkout}, while \cid{GET /bookings/:token/confirm} is deliberately read-only --- it renders the confirmation view and only \cid{POST /bookings/:token/confirm} performs the pending~$\to$~confirmed transition, so mail scanners and link prefetchers can never mutate state:
 
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true]
 POST /bookings/deadbeefdeadbeefdeadbeefdeadbeef/cancel HTTP/1.1

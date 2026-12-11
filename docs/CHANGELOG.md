@@ -36,6 +36,22 @@ This project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0
 - Form-control contrast guarantee: `.booking-form`, `.review-form(-card)`, `.panel`, `.modal`, and `.time-picker-modal` inputs/selects/textareas now hard-resolve to the theme `--input-bg`/`--input-ink`/`--input-border` tokens with a legible `::placeholder` and styled `option` elements, so dark-on-dark control rendering is impossible in any theme.
 - Login portal tabs (`Admin` | `Super Admin` | `Customer`) are now a 3-column CSS grid with vertically/horizontally centered, `min-height: 42px`, `white-space: nowrap` tabs — verified identical heights and single-line layout on desktop and mobile by the Playwright audit.
 - Mobile overlap fix: the `.ref-rating` hero badge moves to the left edge under 760px so the fixed `.guest-chat-launch` button can no longer cover the `4.7 ★★★★★` rating.
+- `mail/templates/transactional.html` stripped of inline `style=` attributes — the shared transactional email layout is now semantic HTML only, keeping the zero-inline-style invariant repo-wide.
+- Error responses sanitized: exception details no longer leak to clients outside `APP_DEBUG`; purchase-order quantity and inventory deltas are bounded; `/health` output trimmed to liveness fields only.
+- `dev/` test suite consolidated: one-off fixtures, stale value templates, and redundant E2E scripts removed; `dev/e2e/pw/` retains the three canonical specs (`test_human_ui_ux`, `test_redteam_adversarial`, `test_anti_slop`).
+
+### Removed
+
+- `src/app/Controllers/RestaurantDiscoveryController.php` — unrouted dead code superseded by `DiscoveryController`'s sort allowlist.
+- `CustomerController` slimmed to `index()` + `dashboard()` — 13 unrouted delegate methods and unused collaborators deleted; also fixes a missing-import bug in `dashboard()`.
+- Dead presentation code: `.table-wrap`, `.card-auth`, `.card-stat`, `.table-data`, and `.table-container` CSS rules removed from `base.css`/`erp-panlasang.css` after confirming zero view references.
+- Paper tooling scripts `dev/scripts/py/extract_paper_specs.py` and `generate_paper_appendices.py` removed with the test-suite consolidation; `paper/appendix/00_index.tex` is now maintained directly.
+
+### Security
+
+- `POST /loyalty/earn` now requires a verified completed booking and is idempotent per reservation — arbitrary point minting is closed.
+- `POST /bookings/:token/cancel` and `POST /bookings/:token/checkout` require guest-email re-verification before mutating reservation state.
+- `GET /bookings/:token/confirm` no longer mutates state — it renders a confirm interstitial; only `POST /bookings/:token/confirm` performs the confirmation, closing the link-prefetch/crawler state-change vector.
 
 ---
 

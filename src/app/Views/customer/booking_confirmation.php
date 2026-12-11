@@ -35,7 +35,7 @@ use App\Core\Request;
             </div>
             <div class="stat-card">
                 <span class="stat-label">Booking Reference</span>
-                <code class="stat-number"><?= htmlspecialchars($responseData['id'] ?? '', ENT_QUOTES, 'UTF-8') ?></code>
+                <code class="stat-number booking-ref"><?= htmlspecialchars($responseData['id'] ?? '', ENT_QUOTES, 'UTF-8') ?></code>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Email</span>
@@ -48,14 +48,21 @@ use App\Core\Request;
         <?php endif; ?>
 
         <?php if (in_array(strtolower((string) ($responseData['status'] ?? '')), ['pending', 'confirmed'], true)): ?>
-            <p><a href="<?= htmlspecialchars(Request::url('/bookings/' . urlencode((string) $responseData['id']) . '/confirm'), ENT_QUOTES, 'UTF-8') ?>" class="btn secondary">Confirm via email link</a></p>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . urlencode((string) $responseData['id']) . '/confirm'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                <?= \App\Core\Session::csrfField() ?>
+                <button type="submit" class="btn secondary">Confirm via email link</button>
+            </form>
         <?php endif; ?>
 
         <div class="action-group">
             <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Restaurants</a>
             <?php if (in_array(strtolower((string) ($responseData['status'] ?? '')), ['pending', 'confirmed'], true)): ?>
-            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . urlencode($responseData['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form" data-confirm="Are you sure you want to cancel this reservation?">
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . urlencode($responseData['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="cancel-form" data-confirm="Are you sure you want to cancel this reservation?">
                 <?= \App\Core\Session::csrfField() ?>
+                <div class="formgroup">
+                    <label for="cancel-email">Email used for this booking</label>
+                    <input type="email" id="cancel-email" name="email" required class="form-control" autocomplete="email" placeholder="guest@example.com" value="<?= htmlspecialchars((string) ($responseData['customer_email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                </div>
                 <button type="submit" class="btn-danger-outline">Cancel Reservation</button>
             </form>
             <?php endif; ?>

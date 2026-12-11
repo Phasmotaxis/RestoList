@@ -296,7 +296,7 @@ require_once __DIR__ . '/layouts/header.php';
                             <strong><?= htmlspecialchars((string) ($review['first_name'] ?? 'Verified Diner'), ENT_QUOTES, 'UTF-8') ?></strong>
                             <span><?= htmlspecialchars((string) ($review['restaurant_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
-                        <small><?= htmlspecialchars((string) $review['created_at'], ENT_QUOTES, 'UTF-8') ?></small>
+                        <small><?= htmlspecialchars(eims_format_pht_utc((string) ($review['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></small>
                     </article>
                 <?php endforeach; ?>
             <?php endif; ?>

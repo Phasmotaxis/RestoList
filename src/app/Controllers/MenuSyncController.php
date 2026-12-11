@@ -73,7 +73,7 @@ class MenuSyncController
         $items = [];
         foreach ($rawItems as $row) {
             $priceCentavos = (int) $row['price_centavos'];
-            $priceFormatted = sprintf('$%.2f', $priceCentavos / 100.0);
+            $priceFormatted = sprintf('₱%.2f', $priceCentavos / 100.0);
             $isAvailable = (int) $row['is_available'] === 1;
 
             $items[] = [

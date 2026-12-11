@@ -33,10 +33,10 @@ require_once __DIR__ . '/../layouts/erp-header.php';
                         <td><code><?= htmlspecialchars($log['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
                         <td><code class="code-action"><?= htmlspecialchars($log['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
                         <td><span class="pill-badge status-pill--info"><?= htmlspecialchars($log['tenant_name'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></span></td>
-                        <td><?= htmlspecialchars($log['entity'] . ':' . ($log['entity_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($log['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="u-break"><?= htmlspecialchars($log['entity'] . ':' . ($log['entity_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="u-break"><?= htmlspecialchars($log['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                         <td><code><?= htmlspecialchars($log['ip_address'] ?? '127.0.0.1', ENT_QUOTES, 'UTF-8') ?></code></td>
-                        <td><?= htmlspecialchars($log['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="u-break"><?= htmlspecialchars($log['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

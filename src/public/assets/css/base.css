@@ -277,31 +277,6 @@ code {
 /* ------------------------------------------------------------------
  * Data Tables — generous padding, muted uppercase headers, hairlines
  * ------------------------------------------------------------------ */
-.table-wrapper {
-    overflow-x: auto;
-    margin-top: 0.75rem;
-    border: 1px solid var(--border-subtle, #eee9e3);
-    border-radius: var(--radius-md, 12px);
-    background-color: var(--card-bg, var(--bg-secondary, #ffffff));
-    box-shadow: var(--shadow-sm, 0 1px 2px rgba(41, 35, 31, 0.06));
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 0.75rem;
-    border: 1px solid var(--border-subtle, #eee9e3);
-    border-radius: var(--radius-md, 12px);
-    background-color: var(--card-bg, var(--bg-secondary, #ffffff));
-    box-shadow: var(--shadow-sm, 0 1px 2px rgba(41, 35, 31, 0.06));
-}
-
-.table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 0.75rem;
-}
-
 .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -368,52 +343,9 @@ code {
     background-color: var(--bg-surface, #f1ece6);
 }
 
-/* Legacy admin table class used across admin views */
-.table-data {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-.table-data th {
-    padding: 0.85rem 1rem;
-    background-color: var(--bg-surface, #f1ece6);
-    color: var(--text-muted, #6e675e);
-    font-weight: 600;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--border-subtle, #eee9e3);
-    white-space: nowrap;
-}
-
-.table-data td {
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--border-subtle, #eee9e3);
-    color: var(--text-primary, #29231e);
-    vertical-align: middle;
-}
-
-.table-data tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.table-data tbody tr:hover td {
-    background-color: var(--bg-surface, #f1ece6);
-}
-
 /* ------------------------------------------------------------------
  * Card Specializations
  * ------------------------------------------------------------------ */
-.card-auth {
-    max-width: 480px;
-    margin: 2rem auto;
-}
-
-.card-stat {
-    margin-bottom: 0;
-}
-
 .card-error {
     border-left: 4px solid var(--status-error, #b34d40);
 }
@@ -1408,8 +1340,6 @@ textarea.form-control {
     .data-table td,
     .table th,
     .table td,
-    .table-data th,
-    .table-data td,
     .specimen-cell {
         padding: 0.65rem 0.75rem;
         font-size: 0.875rem;

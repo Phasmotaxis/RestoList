@@ -120,7 +120,7 @@ $pricePhp = static function (int $centavos): string {
                         <p class="ref-review-comment">&ldquo;<?= htmlspecialchars((string) ($rev['comment'] ?? ''), ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong><?= htmlspecialchars((string) ($rev['first_name'] ?? 'Verified Diner'), ENT_QUOTES, 'UTF-8') ?></strong>
-                            <span><?= htmlspecialchars((string) ($rev['created_at'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                            <span><?= htmlspecialchars(eims_format_pht_utc((string) ($rev['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
                         <?php if (!empty($rev['restaurant_response'])): ?>
                             <div class="restaurant-response">

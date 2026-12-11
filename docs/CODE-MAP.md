@@ -125,18 +125,17 @@ Convention: every public method signature is `(Request $request, Response $respo
 | `AnalyticsController.php` | `/admin/analytics*`, turnover/peak-hours/no-show/top-items/revenue | `admin/analytics.php` | Reporting endpoints; JSON when `?format=json`. |
 | `ReviewModerationController.php` | `/admin/reviews*`, approve/reject/reply | `admin/reviews.php` | Moderate customer reviews. |
 | `DiscoveryController.php` | `/discover`, `/discover/search`, `/discover/:id` | `customer/discover.php`, `customer/restaurant.php` | Public restaurant browsing/search (cuisine, dietary tags, city). |
-| `RestaurantDiscoveryController.php` | (extends DiscoveryController) | — | Thin subclass exposing a sort allowlist; no routes registered directly. |
 | `SlotAvailabilityController.php` | `/discover/:id/availability` | (JSON; also renders `customer/booking.php` in one path) | Privacy-safe slot counts ("2 tables for 4") — never exposes table IDs/coords. |
-| `BookingFlowController.php` | `/bookings/new`, `POST /bookings`, `/bookings/:token*` | `customer/booking.php`, `customer/booking_confirmation.php` | Customer reservation lifecycle: tokenized booking, email-confirm link, cancel, self-checkout (deposit + loyalty). |
+| `BookingFlowController.php` | `/bookings/new`, `POST /bookings`, `/bookings/:token*` | `customer/booking.php`, `customer/booking_confirmation.php` | Customer reservation lifecycle: tokenized booking, email-confirm link (GET renders a confirm interstitial; only POST mutates state), cancel + self-checkout — both require guest-email re-verification (deposit + loyalty). |
 | `MenuSyncController.php` | `/menu/:restaurant_id`, `/discover/:id/menu` | (JSON menu data) | Live menu feed honoring the 86-list; formats centavos → currency. |
 | `WaitlistPortalController.php` | `/waitlist/:restaurant_id/join`, `/waitlist/:token/*` | `customer/waitlist.php` | Customer self-service waitlist join + live position tracking. |
 | `ReviewSubmissionController.php` | `/reviews`, `/discover/:id/reviews` | (JSON/forms) | Diner review submit; anti-spam heuristic auto-flags reviews containing links. |
 | `DepositPortalController.php` | `/deposits/balance`, `/deposits/hold` | (JSON) | Feature-gated (`enable_deposits`) customer deposit ledger ops. |
-| `LoyaltyPortalController.php` | `/loyalty/points`, `/loyalty/redeem`, `/loyalty/earn` | (JSON) | Feature-gated (`enable_loyalty`) points balance/redeem/earn. |
+| `LoyaltyPortalController.php` | `/loyalty/points`, `/loyalty/redeem`, `/loyalty/earn` | (JSON) | Feature-gated (`enable_loyalty`) points balance/redeem/earn. `/loyalty/earn` requires a verified completed booking, idempotent per reservation. |
 | `ConciergeController.php` | `/concierge/recommendations` | (JSON) | Deterministic rule-based dining recommendations (scoring: dietary +40, off-peak +30, availability +20, rating +10). |
-| `CustomerController.php` | `/customer`, `/customer/dashboard` | delegates to other controllers' views | Facade that composes the 9 customer-portal controllers for a unified customer dashboard. |
+| `CustomerController.php` | `/customer`, `/customer/dashboard` | `customer/discover.php`, `customer/dashboard.php` | Slim customer-portal entry points: `index()` (discovery landing) and `dashboard()` (session-aware diner dashboard composing portal views). Former dead delegate methods removed. |
 
-### 3.5 `src/app/Services/` — Business Logic (7 files)
+### 3.5 `src/app/Services/` — Business Logic (8 files)
 
 | File | Class | What it does | Edit when… |
 |---|---|---|---|
@@ -147,8 +146,9 @@ Convention: every public method signature is `(Request $request, Response $respo
 | `StockLedgerService.php` | `App\Services\StockLedgerService` | Append-only `stock_movements` + updates `ingredients.on_hand`: `recordMovement($orgId,$ingredientId,$delta,$reason)` — reasons: `receipt`, `adjustment`, `waste`, `sample`, `menu_use`; `getOnHand`, `getMovementHistory`, `getLowStockIngredients`. | Inventory/stock logic. |
 | `NotificationService.php` | `App\Services\NotificationService` | `record()` writes notification intent into `notification_logs` — booking-side intent logging; failures are swallowed so notifications never break bookings. | When a real gateway is added. |
 | `MailerService.php` | `App\Services\MailerService` | Dependency-free SMTP client (fsockopen, STARTTLS/SSL, AUTH LOGIN) with `MAIL_DRIVER=log` fallback; renders `mail/templates/transactional.html` (outside `src/` so served pages keep zero inline `style=` under CSP); every send persists to `notification_logs`. | SMTP/transport or email-template changes. |
+| `CustomerAccessService.php` | `App\Services\CustomerAccessService` | Authorization guard for diner-private ledgers: `sessionCustomerId()` (session user ∈ org) and `hasValidBookingToken()` (booking manage token bound to guest email). Gates deposit/loyalty self-service endpoints. | Customer portal authz / ledger access rules. |
 
-`mail/templates/transactional.html` — shared HTML email layout with `{{HEADING}}`/`{{BODY}}`/`{{CTA}}` tokens (inline CSS is required by email clients, hence its location outside `src/`).
+`mail/templates/transactional.html` — shared HTML email layout with `{{HEADING}}`/`{{BODY}}`/`{{CTA}}` tokens; stripped to semantic HTML with no inline `style=` attributes (email-client inline CSS was removed in the hardening wave).
 
 ### 3.6 `src/app/Views/` — HTML Templates (plain PHP + `require`)
 
@@ -193,7 +193,7 @@ Views are **not** auto-escaped by a framework — every dynamic value MUST be wr
 | Path | What it is | Edit when… |
 |---|---|---|
 | `dcit24_resto_erp.sql` | **The master schema**: all ~22 tables across 5 domains + seed data (DML split from DDL by a marker comment `-- ==== REALISTIC SEED DATASET`). SQLite fallback executes only the DDL half. MySQL gets the whole file via `just seed`. | **Any schema change.** Keep MySQL+SQLite compatible (ANSI SQL). See migrations below for incremental changes. |
-| `migrations/001…009*.sql` | Numbered incremental migrations (tenants → roles → users → audit → flags → zones → reservations → menu ledger → notifications). `dev/scripts/py/migrate.py` applies them in order. | Adding a new table/column — create `010_*.sql`, don't edit shipped migrations. |
+| `migrations/001…011*.sql` | Numbered incremental migrations (tenants → roles → users → audit → flags → zones → reservations → menu ledger → notifications → `is_listed` curation → guest email + email verification). `dev/scripts/py/migrate.py` applies them in order. | Adding a new table/column — create the next numbered `NNN_*.sql`, don't edit shipped migrations. |
 | `seeds/init_seed.sql` | Baseline seed data. | Baseline data changes. |
 | `seeds/002_eval_users.sql` | The 6 demo/eval accounts (all `Password123!`) + Hiraya Bistro/Katipunan Grill tenants. Applied in sorted order by `migrate.py --seed`. | Adding demo users/tenants. |
 | `seeds/003_featured_partners.sql` | Six featured Filipino partner restaurants (KOKOKS, Dos Tres, KripyPapi, Kape & Pandesal, On D Wings, Samgyup sa Farm Fresca Indang) as tenants with zones, tables, menus, reviews. | Changing the showcase seed set. |
@@ -222,15 +222,12 @@ Views are **not** auto-escaped by a framework — every dynamic value MUST be wr
 | `dev/scripts/py/test_e2e.py` | `just test-e2e` — full user-journey test against running stack. | E2E scenarios. |
 | `dev/scripts/py/screenshot_routes.py` | `just screenshot` — captures all routes to `docs/specimens/screenshots/` + a11y assertions (needs Chromium/Playwright). | Screenshot/a11y suite. |
 | `dev/scripts/py/seed_stress.py` | `just seed-stress` — 100k+ record stress seeder. | Load testing. |
-| `dev/scripts/py/seed_users_stress.py` | Mass-account stress seeder (default 15k users / 25k audit logs across tenants, `Password123!`, excluded from `/discover`). | User/audit volume testing. |
-| `dev/e2e/pw/` | Playwright green/red-team E2E campaign specs, reports, and screenshots (`g*`, `rt*`, `w3_*` waves; see `docs/ADVERSARIAL-TESTING.md`). | E2E coverage and QA artifacts. |
+| `dev/e2e/pw/` | Consolidated Playwright E2E specs (`test_human_ui_ux.py`, `test_redteam_adversarial.py`, `test_anti_slop.py`) plus reports; the earlier `w3_*` wave artifacts were culled. See `docs/ADVERSARIAL-TESTING.md`. | E2E coverage and QA artifacts. |
 | `dev/scripts/py/benchmark_queries.py` | `just benchmark-db` — query latency benchmark (requires MySQL container). | DB benchmarking. |
 | `dev/scripts/py/check_links.py` | `just check-links` — verifies markdown links aren't broken. | Link checker. |
-| `dev/scripts/py/extract_paper_specs.py`, `generate_paper_appendices.py` | Paper tooling: extract specs, generate LaTeX appendices. | Thesis automation. |
 | `dev/scripts/php/test-hardening.php` | `just test-hardening` — security suite (injection, XSS, CSP, auth edge cases). | Security tests. |
-| `dev/scripts/ps1/*.ps1` | Windows helpers (`ensure-docker.ps1`, `package-xampp.ps1`). | Windows-only flows. |
-| `dev/tests/runner.php` | `just test-integration` — 41 consolidated integration tests (RBAC, CSRF, ledgers, checkout, failover). | Integration tests. Boots `src/app/autoload.php` once — no per-test `require` lists. |
-| `dev/tests/integration/RestaurantERP_Test.php`, `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php` | Test suites (`just test-unit`, `just test-concurrency`). | Test assets. **`dev/tests/` is the ONLY test tree** — the old root `tests/` mirror was removed. |
+| `dev/tests/runner.php` | `just test-integration` — consolidated integration suite (RBAC, CSRF, ledgers, checkout, failover). Boots `src/app/autoload.php` once — no per-test `require` lists. |
+| `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php` | Test suites (`just test-unit`, `just test-concurrency`). | Test assets. **`dev/tests/` is the ONLY test tree** — the old root `tests/` mirror was removed. |
 | `dev/values/constants/main.yaml` | **Runtime config source** read by `Config.php` (site name, domain, theme metadata). | Branding/config changes that must reach the app. |
 | `dev/values/config/*.yaml`, `dev/values/{dependencies,dependents}/`, `dev/templates/` | Helm-chart-style values/templates kept for documentation parity (jsonnet/mustache/mako). Not loaded at runtime. | Rarely; treat as reference artifacts. |
 
@@ -248,7 +245,7 @@ Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/un
 
 | Path | What it is |
 |---|---|
-| `paper/main.tex` + `sections/`, `appendix/`, `figures/`, `fonts/`, `specs/` | The ~1,100-page defense monograph (main body + live-inclusion annotated-source appendix). Build with `just paper` (XeLaTeX via latexmk; never pdfLaTeX); regenerate appendix via `python3 dev/scripts/py/generate_paper_appendices.py`. |
+| `paper/main.tex` + `sections/`, `appendix/`, `figures/`, `fonts/`, `specs/` | The multi-hundred-page defense monograph (main body + live-inclusion annotated-source appendix; `appendix/00_index.tex` is the sole appendix file). Build with `just paper` (XeLaTeX via latexmk; never pdfLaTeX). |
 
 ## 8. `docs/` — Documentation Hub
 
@@ -278,7 +275,7 @@ Example: **"Customer books a table"**
 2. `GET /discover/:id/availability` → `SlotAvailabilityController::getSlots` → JSON slot counts (uses `TableAllocator::getAvailableSlots` → `reservation_slots` table).
 3. `GET /bookings/new` → `BookingFlowController::showForm` → `Views/customer/booking.php`.
 4. `POST /bookings` → `CsrfMiddleware` OK → `BookingFlowController::create` → `Validator` checks → `TableAllocator::allocateReservation` (atomic, 15-min slots) → `NotificationService::record` (mocked email) → `Views/customer/booking_confirmation.php`.
-5. `GET /bookings/:token/confirm` → `BookingFlowController::confirmEmail` → status flip + audit.
+5. `GET /bookings/:token/confirm` → `BookingFlowController::confirmEmail` → renders a confirm interstitial; only `POST /bookings/:token/confirm` flips status + audits (GET never mutates). `POST /bookings/:token/cancel` and `POST /bookings/:token/checkout` additionally require guest-email re-verification.
 
 Example: **"Admin marks table dirty"**
 

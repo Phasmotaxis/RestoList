@@ -5,17 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panlasang Pinoy</title>
 </head>
-<body style="margin:0;padding:0;background:#f4f1ea;font-family:Arial,Helvetica,sans-serif;">
-<div style="max-width:560px;margin:24px auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e3ddd0;">
-<div style="background:#1f5c3d;padding:20px 28px;color:#ffffff;font-size:18px;font-weight:700;">Panlasang Pinoy</div>
-<div style="padding:28px;">
-<h1 style="font-size:20px;margin:0 0 16px;color:#222;">{{HEADING}}</h1>
+<body>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td bgcolor="#1f5c3d" align="left">
+<strong>Panlasang Pinoy</strong>
+</td>
+</tr>
+<tr>
+<td>
+<h1>{{HEADING}}</h1>
 {{BODY}}
-<!--CTA--><p style="margin:24px 0;"><a href="{{CTA_URL}}" style="background:#1f5c3d;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">{{CTA_LABEL}}</a></p>
-<p style="font-size:12px;color:#666;word-break:break-all;">Or paste this link into your browser:<br>{{CTA_URL}}</p><!--/CTA-->
-<hr style="border:none;border-top:1px solid #eee;margin:24px 0 12px;">
-<p style="font-size:12px;color:#888;margin:0;">You received this email because an action was requested on the Panlasang Pinoy platform. If you did not request this, you can safely ignore it.</p>
-</div>
-</div>
+<!--CTA--><p><a href="{{CTA_URL}}">{{CTA_LABEL}}</a></p>
+<p><small>Or paste this link into your browser:<br>{{CTA_URL}}</small></p><!--/CTA-->
+<hr>
+<p><small>You received this email because an action was requested on the Panlasang Pinoy platform. If you did not request this, you can safely ignore it.</small></p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
 </body>
 </html>

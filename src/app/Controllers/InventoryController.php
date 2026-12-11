@@ -342,6 +342,13 @@ class InventoryController
             $response->json(['error' => 'Validation failed', 'fields' => ['quantity_delta' => 'Quantity delta must be non-zero']], 422);
             return;
         }
+        // Bound movement magnitude to the DECIMAL(10,2) stock envelope and
+        // reject deltas that would drive on_hand negative (no movement type
+        // explicitly permits negative stock).
+        if (abs($quantityDelta) > 1000000.0) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['quantity_delta' => 'Quantity delta must not exceed 1000000 in absolute value']], 422);
+            return;
+        }
         if (strlen($reason) > 255) {
             $response->json(['error' => 'Validation failed', 'fields' => ['reason' => 'Reason must be 255 characters or fewer']], 422);
             return;
@@ -353,6 +360,12 @@ class InventoryController
         );
         if (!$stmt->fetch()) {
             $response->json(['error' => 'Ingredient not found'], 404);
+            return;
+        }
+
+        $onHandBefore = StockLedgerService::getOnHand($orgId, $ingredientId);
+        if ($onHandBefore + $quantityDelta < 0) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['quantity_delta' => 'Movement would result in negative stock']], 422);
             return;
         }
 

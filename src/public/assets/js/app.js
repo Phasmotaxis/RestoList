@@ -165,7 +165,9 @@
                 window.eimsFetch(url('/bookings/' + encodeURIComponent(booking.id) + '/cancel'), {
                     method: 'POST',
                     headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                    body: JSON.stringify({})
+                    // Backend requires the booking contact email to authorize
+                    // guest cancellations; prefer the looked-up address.
+                    body: JSON.stringify({ email: booking.customer_email || emailUsed || '' })
                 }).then(function (res) {
                     if (!res.ok) { throw new Error('Cancel failed'); }
                     toast('Reservation cancelled.');

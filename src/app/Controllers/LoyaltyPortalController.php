@@ -323,27 +323,43 @@ class LoyaltyPortalController
         $email = trim((string) ($body['customer_email'] ?? $body['email'] ?? ''));
         $customerId = trim((string) ($body['customer_id'] ?? ''));
         $reason = trim((string) ($body['reason'] ?? 'Dining rewards earned'));
+        $bookingToken = trim((string) ($body['booking_token'] ?? $body['token'] ?? $body['reservation_token'] ?? $request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
 
-        if ($points <= 0 || $points > 10000) {
-            $response->json(['error' => 'Points to award must be a positive integer no greater than 10000'], 422);
+        if ($points <= 0 || $points > 5000) {
+            $response->json(['error' => 'Points to award must be a positive integer no greater than 5000'], 422);
             return;
         }
 
         $pdo = Database::getConnection();
 
         // Authorization guard: point awards credit customer value, so callers
-        // must be an org member session or hold a booking token bound to this
-        // email.
-        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
-        $bookingToken = trim((string) ($request->getParam('booking_token') ?? $request->getParam('token') ?? $request->getParam('reservation_token') ?? ''));
-        if ($sessionCustomerId === null && !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
+        // must present a booking manage token bound to this email. Session
+        // membership alone is NOT sufficient — self-service earn is only
+        // legitimate against a real, completed reservation.
+        if ($bookingToken === '' || !CustomerAccessService::hasValidBookingToken($pdo, $orgId, $email, $bookingToken)) {
             $response->json([
                 'error' => 'Authentication required',
-                'message' => 'Sign in or provide a valid booking token to award loyalty points.',
+                'message' => 'A valid booking token bound to this email is required to award loyalty points.',
             ], 401);
             return;
         }
+
+        // The backing reservation must exist in a completed/visited state.
+        // Pending, confirmed-but-not-seated, cancelled, and no_show bookings
+        // never accrue self-service points.
+        $resStmt = $pdo->prepare('SELECT id, status FROM reservations WHERE id = :id AND org_id = :org_id');
+        $resStmt->execute([':id' => $bookingToken, ':org_id' => $orgId]);
+        $earnReservation = $resStmt->fetch();
+        if (!$earnReservation || !in_array((string) $earnReservation['status'], ['completed', 'seated'], true)) {
+            $response->json([
+                'error' => 'Reservation not eligible',
+                'message' => 'Loyalty points can only be earned for a completed or visited reservation.',
+            ], 422);
+            return;
+        }
+
         // Authenticated members can only ever act on their own ledger.
+        $sessionCustomerId = CustomerAccessService::sessionCustomerId($pdo, $orgId);
         if ($sessionCustomerId !== null) {
             $customerId = $sessionCustomerId;
         }
@@ -366,7 +382,74 @@ class LoyaltyPortalController
             }
         }
 
-        $ledgerId = LoyaltyLedgerService::earnPoints($orgId, $customerId, $points, $reason);
+        // Idempotent per reservation: the reservation token is embedded in the
+        // ledger reason so at most one positive earn entry can exist per
+        // reservation (checkout accrual already writes "Reservation {token}
+        // checkout loyalty reward", which this pattern also matches).
+        $ledgerReason = $reason . ' [reservation ' . $bookingToken . ']';
+        if (strlen($ledgerReason) > 255) {
+            $ledgerReason = substr($ledgerReason, 0, 255);
+        }
+
+        $isDriverSqlite = (Database::getDriverName() === 'sqlite');
+        $ownsTransaction = !$pdo->inTransaction();
+        $beganViaExec = false;
+        if ($ownsTransaction) {
+            if ($isDriverSqlite) {
+                $pdo->exec('BEGIN IMMEDIATE');
+                $beganViaExec = true;
+            } else {
+                $pdo->beginTransaction();
+            }
+        }
+
+        try {
+            // Re-check under the transaction to close the check-then-insert race.
+            $dupStmt = $pdo->prepare(
+                'SELECT id FROM loyalty_ledger
+                 WHERE org_id = :org_id AND customer_id = :customer_id
+                   AND points_delta > 0 AND reason LIKE :reason
+                 LIMIT 1'
+            );
+            $dupStmt->execute([
+                ':org_id' => $orgId,
+                ':customer_id' => $customerId,
+                ':reason' => '%' . $bookingToken . '%',
+            ]);
+            if ($dupStmt->fetch()) {
+                if ($ownsTransaction) {
+                    if ($beganViaExec) {
+                        $pdo->exec('ROLLBACK');
+                    } elseif ($pdo->inTransaction()) {
+                        $pdo->rollBack();
+                    }
+                }
+                $response->json([
+                    'error' => 'Already awarded',
+                    'message' => 'Loyalty points were already awarded for this reservation.',
+                ], 409);
+                return;
+            }
+
+            $ledgerId = LoyaltyLedgerService::earnPoints($orgId, $customerId, $points, $ledgerReason);
+
+            if ($ownsTransaction) {
+                if ($beganViaExec) {
+                    $pdo->exec('COMMIT');
+                } else {
+                    $pdo->commit();
+                }
+            }
+        } catch (\Throwable $e) {
+            if ($ownsTransaction && ($beganViaExec || $pdo->inTransaction())) {
+                if ($beganViaExec) {
+                    $pdo->exec('ROLLBACK');
+                } else {
+                    $pdo->rollBack();
+                }
+            }
+            throw $e;
+        }
 
         Audit::log(
             $orgId,
@@ -374,7 +457,7 @@ class LoyaltyPortalController
             'EARN',
             'loyalty_ledger',
             $ledgerId,
-            "Awarded {$points} points to customer {$customerId}"
+            "Awarded {$points} points to customer {$customerId} for reservation {$bookingToken}"
         );
 
         $newBalance = LoyaltyLedgerService::getBalance($orgId, $customerId);

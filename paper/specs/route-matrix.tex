@@ -249,11 +249,13 @@ GET & \cid{/bookings/new} & \cid{BookingFlowController::showForm} & \seqsplit{Pu
 POST & \cid{/bookings} & \cid{BookingFlowController::create} & \seqsplit{Public / session-checked} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine} \\
 GET & \cid{/bookings/:token} & \cid{BookingFlowController::showConfirmation} & \seqsplit{Public / session-checked} & — & No \\
-GET & \cid{/bookings/:token/confirm} & \cid{BookingFlowController::confirmEmail} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/bookings/:token/confirm} & \cid{BookingFlowController::showConfirmation} & \seqsplit{Public / session-checked} & — & No \\
+ & \multicolumn{5}{p{12.8cm}}{\footnotesize read-only interstitial; GET never mutates state} \\
+POST & \cid{/bookings/:token/confirm} & \cid{BookingFlowController::confirmEmail} & \seqsplit{Public / session-checked} & — & — \\
 POST & \cid{/bookings/:token/cancel} & \cid{BookingFlowController::cancel} & \seqsplit{Public / session-checked} & — & — \\
- & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine} \\
+ & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine; guest-email re-verification required} \\
 POST & \cid{/bookings/:token/checkout} & \cid{BookingFlowController::checkout} & \seqsplit{Public / session-checked} & \cid{deposits}, \cid{loyalty} & — \\
- & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine; append-only ledger service} \\
+ & \multicolumn{5}{p{12.8cm}}{\footnotesize uses TableAllocator slot engine; append-only ledger service; guest-email re-verification required} \\
 GET & \cid{/waitlist/:restaurant\_id/join} & \cid{WaitlistPortalController::showForm} & \seqsplit{Public / session-checked} & — & No \\
 POST & \cid{/waitlist/:restaurant\_id/join} & \cid{WaitlistPortalController::join} & \seqsplit{Public / session-checked} & — & Yes \\
 GET & \cid{/waitlist/:token/position} & \cid{WaitlistPortalController::trackPosition} & \seqsplit{Public / session-checked} & — & No \\
@@ -269,7 +271,7 @@ GET & \cid{/loyalty/points} & \cid{LoyaltyPortalController::getPoints} & \seqspl
 POST & \cid{/loyalty/redeem} & \cid{LoyaltyPortalController::redeem} & \seqsplit{Public / session-checked} & \cid{enable\_loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
 POST & \cid{/loyalty/earn} & \cid{LoyaltyPortalController::earn} & \seqsplit{Public / session-checked} & \cid{enable\_loyalty} & — \\
- & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
+ & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service; requires booking token bound to guest email + completed/seated reservation; idempotent per reservation} \\
 GET & \cid{/concierge/recommendations} & \cid{ConciergeController::getRecommendations} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/sitemap.xml} & \cid{SeoController::sitemap} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/robots.txt} & \cid{SeoController::robots} & \seqsplit{Public / session-checked} & — & No \\

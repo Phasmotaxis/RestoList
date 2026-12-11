@@ -8,9 +8,16 @@ Real-measurement checks (no HTTP-200-only assertions):
      .table-actions/.action-group): tops within 2px when horizontal,
      min-height >= 40px, no clipped text
   4. Full-DOM WCAG contrast (text nodes + form controls) across themes
-     default / lyra / hiraya / katipunan
+     default / lyra / hiraya / katipunan on desktop AND mobile
   5. Image integrity (<img> + CSS background-image load; rendered aspect
      ratio within 0.4-2.5 of natural ratio)
+  6. Element-vs-viewport horizontal overflow (partially visible elements
+     clipped by the viewport edge)
+  7. Sortable <th> header anchors styled (no default blue underline)
+  8. Concierge "Ask us" widget clears ALL interactive elements on
+     mobile/tablet viewports
+  9. Restaurant-facing residue strings (w3-, Fe22, stress.*, lorem ipsum)
+     and UTC labels (PHT expected) — strict mode on public routes
 
 Plus targeted suspected-defect probes:
   - booking confirmation summary-card overflow (long booking_code/email)
@@ -543,7 +550,7 @@ def login(page, email, pw):
 
 
 JS_DOM_HYGIENE = r"""
-() => {
+({extraPatterns = []} = {}) => {
   const inlineStyles = document.querySelectorAll('[style]').length;
   const styleTags = document.querySelectorAll('style').length;
   const onHandlers = [];
@@ -566,6 +573,17 @@ JS_DOM_HYGIENE = r"""
     const m = combined.match(pat);
     if (m) spamMatches.push(m[0]);
   }
+  // strict restaurant-facing residue patterns (passed from Python)
+  const residueMatches = [];
+  for (const src of extraPatterns) {
+    try {
+      const re = new RegExp(src, 'i');
+      const m = combined.match(re);
+      if (m) residueMatches.push(m[0]);
+    } catch (e) { /* ignore bad pattern */ }
+  }
+  // UTC labels where Philippine Time (PHT) is expected on diner-facing pages
+  const utcLabels = (combined.match(/\bUTC\b/g) || []).length;
   return {
     inlineStyles,
     styleTags,
@@ -575,7 +593,149 @@ JS_DOM_HYGIENE = r"""
     dollarLeakCount: dollarCurrencyLeaks.length + templateDollarLeaks.length,
     spamMatches: spamMatches.slice(0, 10),
     spamCount: spamMatches.length,
+    residueMatches: residueMatches.slice(0, 10),
+    residueCount: residueMatches.length,
+    utcLabels,
   };
+}
+"""
+
+# Extra residue patterns enforced only on restaurant-facing (public) routes.
+RESIDUE_PATTERNS = [
+    r"\bw3-",                 # W3.CSS framework residue
+    r"\bFe22\b",              # stale template/asset codename residue
+    r"\bstress\.\d+",         # seeded stress-account identifiers
+    r"\blorem ipsum\b",       # placeholder copy (also in generic spam)
+]
+
+JS_VIEWPORT_OVERFLOW = r"""
+() => {
+  const vw = document.documentElement.clientWidth;
+  const offenders = [];
+  const skipSel = 'aside,nav,[class*="sidebar"],[class*="drawer"],[class*="offcanvas"],' +
+                  '[class*="off-canvas"],[class*="mobile-menu"],[class*="hamburger"],script,style,template';
+  document.querySelectorAll('body *').forEach(el => {
+    if (offenders.length >= 25) return;
+    if (el.closest(skipSel)) return;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    // only partially visible elements clipped by the viewport edge
+    const clippedRight = r.right > vw + 1 && r.left < vw - 1;
+    const clippedLeft = r.left < -1 && r.right > 1;
+    if (!clippedRight && !clippedLeft) return;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return;
+    if (parseFloat(cs.opacity) === 0) return;
+    // skip containers that legitimately scroll/clip horizontally
+    if (cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden') {
+      // still flag if the element itself is a leaf-ish content node
+      if (el.children.length > 3) return;
+    }
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#' + el.id;
+    const c = (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || '';
+    const cls = String(c).trim().split(/\s+/).filter(x => x && !x.startsWith('is-')).slice(0, 3).join('.');
+    if (cls) s += '.' + cls;
+    offenders.push({
+      sel: s,
+      left: Math.round(r.left), right: Math.round(r.right), vw,
+      text: (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+    });
+  });
+  return {offenders, vw, count: offenders.length};
+}
+"""
+
+JS_TH_SORTABLE = r"""
+() => {
+  function describe(el){
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#'+el.id;
+    const c = (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || '';
+    const cls = String(c).trim().split(/\s+/).filter(x=>x && !x.startsWith('is-')).slice(0,3).join('.');
+    if (cls) s += '.'+cls;
+    return s;
+  }
+  function parseRGB(str){
+    const m = (str||'').match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const p = m[1].split(',').map(s=>parseFloat(s));
+    return {r:p[0], g:p[1], b:p[2], a: p.length>3 ? p[3] : 1};
+  }
+  // sortable headers: <th> containing an anchor (sort link) or marked sortable
+  const ths = Array.from(document.querySelectorAll('th')).filter(th => {
+    if (th.querySelector('a[href]')) return true;
+    const cl = String(th.className||'');
+    return /sort/i.test(cl) || th.hasAttribute('data-sort');
+  });
+  const offenders = []; let checked = 0;
+  for (const th of ths) {
+    const r = th.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    const cs = getComputedStyle(th);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const link = th.querySelector('a[href]');
+    const target = link || th;
+    const tcs = getComputedStyle(target);
+    const deco = tcs.textDecorationLine || '';
+    const col = parseRGB(tcs.color);
+    checked++;
+    const underlined = /underline/.test(deco);
+    // browser-default link blue is roughly rgb(0,0,238)
+    const blueish = col && col.b > col.r + 30 && col.b > 120 && col.a > 0.5;
+    if (underlined && blueish) {
+      offenders.push({
+        sel: describe(th), link: link ? (link.getAttribute('href')||'').slice(0,60) : null,
+        text: (th.innerText||'').replace(/\s+/g,' ').trim().slice(0,40),
+        deco, color: tcs.color,
+      });
+    }
+  }
+  return {offenders: offenders.slice(0,20), offenderCount: offenders.length, checked};
+}
+"""
+
+JS_WIDGET_INTERACTIVE = r"""
+() => {
+  function describe(el){
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#'+el.id;
+    const c = (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || '';
+    const cls = String(c).trim().split(/\s+/).filter(x=>x && !x.startsWith('is-')).slice(0,3).join('.');
+    if (cls) s += '.'+cls;
+    return s;
+  }
+  function vis(el){
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.visibility !== 'collapse' && parseFloat(cs.opacity) > 0;
+  }
+  const widgets = Array.from(document.querySelectorAll('.guest-chat-launch,.guest-chat-panel:not([hidden]),.concierge-fab,[class*="chat-launch"],[class*="concierge"]')).filter(vis);
+  if (!widgets.length) return {hits: [], hitCount: 0, widgetCount: 0};
+  const widgetSel = '.guest-chat-launch,.guest-chat-panel,.concierge-fab,[class*="chat-launch"],[class*="concierge"]';
+  const targets = Array.from(document.querySelectorAll(
+    'a[href],button,input,select,textarea,summary,[role="button"],[role="link"],label'
+  )).filter(el => vis(el) && !el.closest(widgetSel));
+  const hits = [];
+  for (const w of widgets) {
+    const wr = w.getBoundingClientRect();
+    for (const t of targets) {
+      const tr = t.getBoundingClientRect();
+      const ox = Math.min(wr.right, tr.right) - Math.max(wr.left, tr.left);
+      const oy = Math.min(wr.bottom, tr.bottom) - Math.max(wr.top, tr.top);
+      if (ox <= 2 || oy <= 2) continue;
+      const area = ox * oy;
+      const minArea = Math.min(wr.width * wr.height, tr.width * tr.height);
+      // only count substantial covering (>=25% of the smaller element)
+      if (minArea > 0 && area >= 0.25 * minArea) {
+        hits.push({widget: describe(w), target: describe(t),
+          tText: (t.innerText||t.value||t.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,60),
+          ox: Math.round(ox), oy: Math.round(oy)});
+      }
+    }
+  }
+  return {hits: hits.slice(0,20), hitCount: hits.length, widgetCount: widgets.length};
 }
 """
 
@@ -622,8 +782,8 @@ def check_php_source_anti_slop():
         if re.search(r'<style\b', content, re.IGNORECASE):
             violations += 1
             record("php-source-style-tag", rel, "static", "default", "FAIL", "contains <style> tag")
-        # 3. on*= event handlers
-        if re.search(r'\bon(click|mouseover|mouseout|load|submit|change|input|focus|blur|keydown|keyup|mousedown|mouseup)\s*=', content, re.IGNORECASE):
+        # 3. on*= event handlers (any inline handler attribute)
+        if re.search(r'\bon[a-z]+\s*=', content, re.IGNORECASE):
             violations += 1
             record("php-source-on-handler", rel, "static", "default", "FAIL", "contains inline event handler on*=")
         # 4. $ leaks (currency $ or unparsed {$)
@@ -639,14 +799,19 @@ def check_php_source_anti_slop():
         record("php-source-anti-slop", "src/app/Views + src/public", "static", "default", "PASS", f"All {len(files)} PHP/HTML files passed zero-style, zero-on*, zero-$ leaks, zero test spam checks")
 
 
-def run_checks(page, route, viewport, theme):
-    """Run all measurement probes on the current page."""
+def run_checks(page, route, viewport, theme, strict_residue=False):
+    """Run all measurement probes on the current page.
+
+    strict_residue=True enforces restaurant-facing invariants: zero residue
+    strings (w3-, Fe22, stress.*, lorem ipsum) and zero UTC labels (PHT).
+    """
     global page_load_count
     page_load_count += 1
 
     # 0. DOM hygiene (zero style=, <style>, on*=, $ leaks, test spam strings)
     try:
-        dh = page.evaluate(JS_DOM_HYGIENE)
+        hygiene_arg = {"extraPatterns": RESIDUE_PATTERNS} if strict_residue else {}
+        dh = page.evaluate(JS_DOM_HYGIENE, hygiene_arg)
         if dh["inlineStyles"] > 0 or dh["styleTags"] > 0 or dh["onHandlerCount"] > 0:
             record("dom-hygiene-styles-handlers", route, viewport, theme, "FAIL",
                    f"style={dh['inlineStyles']}, <style>={dh['styleTags']}, on*={dh['onHandlerCount']} {dh['onHandlers']}")
@@ -663,6 +828,18 @@ def run_checks(page, route, viewport, theme):
                    f"{dh['spamCount']} test spam string(s): {dh['spamMatches']}")
         else:
             record("dom-test-spam", route, viewport, theme, "PASS", "0 test spam strings")
+        if strict_residue:
+            if dh.get("residueCount", 0) > 0:
+                record("dom-residue-strings", route, viewport, theme, "FAIL",
+                       f"{dh['residueCount']} residue string(s): {dh['residueMatches']}")
+            else:
+                record("dom-residue-strings", route, viewport, theme, "PASS",
+                       "0 w3-/Fe22/stress./lorem residue strings")
+            if dh.get("utcLabels", 0) > 0:
+                record("dom-utc-labels", route, viewport, theme, "FAIL",
+                       f"{dh['utcLabels']} 'UTC' label(s) rendered where PHT is expected")
+            else:
+                record("dom-utc-labels", route, viewport, theme, "PASS", "0 UTC labels (PHT expected)")
     except Exception as e:
         record("dom-hygiene", route, viewport, theme, "FAIL", f"probe error: {e}")
 
@@ -689,6 +866,21 @@ def run_checks(page, route, viewport, theme):
                    f"scroll container overflows: {o['sel']} sw={o['sw']} cw={o['cw']} '{o['text'][:40]}'")
     except Exception as e:
         record("overflow", route, viewport, theme, "FAIL", f"probe error: {e}")
+
+    # 1b. element-vs-viewport horizontal clipping (partially visible elements
+    # extending past the viewport edge)
+    try:
+        vo = page.evaluate(JS_VIEWPORT_OVERFLOW)
+        if vo["count"]:
+            detail = "; ".join(f"{o['sel']} [{o['left']}..{o['right']}] vw={o['vw']} '{o['text'][:35]}'" for o in vo["offenders"][:6])
+            record("viewport-overflow", route, viewport, theme, "FAIL",
+                   f"{vo['count']} element(s) clipped by viewport edge: {detail}",
+                   shot=safe_shot(page, f"vpover_{route.strip('/').replace('/','_') or 'home'}_{viewport}_{theme}"))
+        else:
+            record("viewport-overflow", route, viewport, theme, "PASS",
+                   f"no elements clipped by viewport (vw={vo['vw']})")
+    except Exception as e:
+        record("viewport-overflow", route, viewport, theme, "FAIL", f"probe error: {e}")
 
     # 2. collision
     try:
@@ -731,6 +923,23 @@ def run_checks(page, route, viewport, theme):
     except Exception as e:
         record("collision-widget-bottom", route, viewport, theme, "FAIL", f"probe error: {e}")
 
+    # 2c. concierge widget vs ALL interactive elements (mobile/tablet only)
+    if viewport in ("mobile", "tablet"):
+        try:
+            wi = page.evaluate(JS_WIDGET_INTERACTIVE)
+            if wi["hitCount"]:
+                detail = "; ".join(f"{w['widget']} covers {w['target']} '{w['tText'][:30]}' ({w['ox']}x{w['oy']}px)" for w in wi["hits"][:4])
+                record("collision-widget-interactive", route, viewport, theme, "FAIL",
+                       f"{wi['hitCount']} interactive element(s) covered by concierge widget: {detail}",
+                       shot=safe_shot(page, f"widgetint_{route.strip('/').replace('/','_') or 'home'}_{viewport}_{theme}"))
+            elif wi["widgetCount"]:
+                record("collision-widget-interactive", route, viewport, theme, "PASS",
+                       f"'Ask us' widget clears all interactive elements ({wi['widgetCount']} widget node(s))")
+            else:
+                record("collision-widget-interactive", route, viewport, theme, "PASS", "no concierge widget on page")
+        except Exception as e:
+            record("collision-widget-interactive", route, viewport, theme, "FAIL", f"probe error: {e}")
+
     # 3. alignment
     try:
         al = page.evaluate(JS_ALIGN)
@@ -744,6 +953,21 @@ def run_checks(page, route, viewport, theme):
             record("alignment", route, viewport, theme, "PASS", "all action groups aligned/min-height/clip-clean")
     except Exception as e:
         record("alignment", route, viewport, theme, "FAIL", f"probe error: {e}")
+
+    # 3b. sortable <th> header anchors must not render as default blue underline links
+    try:
+        th = page.evaluate(JS_TH_SORTABLE)
+        if th["offenderCount"]:
+            detail = "; ".join(f"{o['sel']} '{o['text'][:25]}' deco={o['deco']} color={o['color']}" for o in th["offenders"][:5])
+            record("th-sortable-style", route, viewport, theme, "FAIL",
+                   f"{th['offenderCount']} sortable <th> link(s) with default blue underline of {th['checked']} checked: {detail}",
+                   shot=safe_shot(page, f"thsort_{route.strip('/').replace('/','_') or 'home'}_{viewport}_{theme}"))
+        else:
+            record("th-sortable-style", route, viewport, theme, "PASS",
+                   f"{th['checked']} sortable <th> header(s) styled (no default blue underline)" if th["checked"]
+                   else "no sortable <th> headers on page")
+    except Exception as e:
+        record("th-sortable-style", route, viewport, theme, "FAIL", f"probe error: {e}")
 
     # 4. contrast
     try:
@@ -786,7 +1010,7 @@ def run_checks(page, route, viewport, theme):
         record("images", route, viewport, theme, "FAIL", f"probe error: {e}")
 
 
-def crawl(page, route, viewport, theme, expect_status=200):
+def crawl(page, route, viewport, theme, expect_status=200, strict_residue=False):
     global page_load_count
     url = route if route.startswith("http") else BASE + route
     try:
@@ -805,7 +1029,7 @@ def crawl(page, route, viewport, theme, expect_status=200):
     except Exception:
         pass
     page.wait_for_timeout(400)
-    run_checks(page, route, viewport, theme)
+    run_checks(page, route, viewport, theme, strict_residue=strict_residue)
     return status
 
 
@@ -939,13 +1163,13 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
 
-        # ---- Phase A: full matrix, default theme ----
+        # ---- Phase A: full matrix, default theme (public routes = strict residue) ----
         for vp_name, vp in VIEWPORTS.items():
             ctx = browser.new_context(viewport=vp, ignore_https_errors=True)
             set_theme(ctx, "default")
             page = ctx.new_page()
             for route in public_routes:
-                st = crawl(page, route, vp_name, "default")
+                st = crawl(page, route, vp_name, "default", strict_residue=True)
                 if st == 200:
                     specific_probes(page, route, vp_name, "default")
             ctx.close()
@@ -956,9 +1180,20 @@ def main():
             set_theme(ctx, theme)
             page = ctx.new_page()
             for route in public_routes:
-                st = crawl(page, route, "desktop", theme)
+                st = crawl(page, route, "desktop", theme, strict_residue=True)
                 if st == 200:
                     specific_probes(page, route, "desktop", theme)
+            ctx.close()
+
+        # ---- Phase B2: theme sweep on mobile for key public routes ----
+        # Enforces full-DOM contrast + hygiene across all 4 themes x mobile.
+        theme_mobile_routes = ["/", "/discover", "/restaurants/kokoks", "/login"]
+        for theme in ["default", "lyra", "hiraya", "katipunan"]:
+            ctx = browser.new_context(viewport=VIEWPORTS["mobile"], ignore_https_errors=True)
+            set_theme(ctx, theme)
+            page = ctx.new_page()
+            for route in theme_mobile_routes:
+                crawl(page, route, "mobile", theme, strict_residue=True)
             ctx.close()
 
         # ---- Phase C: create a real booking -> confirmation page ----
@@ -1010,7 +1245,7 @@ def main():
                 ctx = browser.new_context(viewport=vp, ignore_https_errors=True)
                 set_theme(ctx, "default")
                 page = ctx.new_page()
-                st = crawl(page, confirm_route, vp_name, "default")
+                st = crawl(page, confirm_route, vp_name, "default", strict_residue=True)
                 if st == 200:
                     specific_probes(page, confirm_route, vp_name, "default")
                 ctx.close()
@@ -1018,7 +1253,7 @@ def main():
                 ctx = browser.new_context(viewport=VIEWPORTS["desktop"], ignore_https_errors=True)
                 set_theme(ctx, theme)
                 page = ctx.new_page()
-                st = crawl(page, confirm_route, "desktop", theme)
+                st = crawl(page, confirm_route, "desktop", theme, strict_residue=True)
                 if st == 200:
                     specific_probes(page, confirm_route, "desktop", theme)
                 ctx.close()

@@ -297,7 +297,6 @@ class BookingFlowController
             $response->json([
                 'error' => 'Reservation conflict',
                 'message' => 'Table already booked for the selected time window. Please choose another slot.',
-                'details' => $e->getMessage(),
             ], 409);
             return;
         }
@@ -320,12 +319,13 @@ class BookingFlowController
             "Reservation {$reservationId} allocated for party of {$partySize} at {$startAt}"
         );
 
+        $phtDisplay = (clone $startTime)->setTimezone(new \DateTimeZone('Asia/Manila'))->format('F j, Y \a\t g:i A PHT');
         NotificationService::record(
             $orgId,
             'email',
             $email,
             'Reservation received',
-            "Reservation {$reservationId} for party of {$partySize} at {$startAt} UTC is pending email confirmation."
+            "Reservation {$reservationId} for party of {$partySize} on {$phtDisplay} is pending email confirmation."
         );
         if ($customerPhone !== '') {
             NotificationService::record(
@@ -333,7 +333,7 @@ class BookingFlowController
                 'sms',
                 $customerPhone,
                 'Reservation received',
-                "Reservation {$reservationId} for party of {$partySize} at {$startAt} UTC is pending confirmation."
+                "Reservation {$reservationId} for party of {$partySize} on {$phtDisplay} is pending confirmation."
             );
         }
 
@@ -521,6 +521,11 @@ class BookingFlowController
             "Reservation {$token} confirmed via email link verification"
         );
 
+        if (!$this->isJsonRequest()) {
+            $response->redirect("/bookings/{$token}");
+            return;
+        }
+
         $response->json([
             'message' => 'Reservation confirmed successfully',
             'id' => $token,
@@ -561,10 +566,17 @@ class BookingFlowController
             return;
         }
 
+        // Capability check: the booking UUID alone is not sufficient to mutate
+        // a reservation. The caller must also prove knowledge of the guest
+        // contact email bound to this booking.
+        if (!$this->verifyBookingEmail($request, $response, $pdo, $booking)) {
+            return;
+        }
+
         try {
             TableAllocator::cancelReservation($token);
         } catch (\Throwable $e) {
-            $response->json(['error' => 'Failed to cancel reservation', 'details' => $e->getMessage()], 500);
+            $response->json(['error' => 'Failed to cancel reservation'], 500);
             return;
         }
 
@@ -643,6 +655,13 @@ class BookingFlowController
             return;
         }
 
+        // Capability check: checkout settles deposits and accrues loyalty
+        // points, so the booking UUID alone is not sufficient. The caller must
+        // also prove knowledge of the guest contact email bound to this booking.
+        if (!$this->verifyBookingEmail($request, $response, $pdo, $booking)) {
+            return;
+        }
+
         $orgId = (string) $booking['org_id'];
         $customerId = $booking['customer_id'] ? (string) $booking['customer_id'] : null;
         $partySize = (int) ($booking['party_size'] ?? 1);
@@ -706,7 +725,7 @@ class BookingFlowController
             if ($ownsTransaction && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
-            $response->json(['error' => 'Checkout failed', 'details' => $e->getMessage()], 500);
+            $response->json(['error' => 'Checkout failed'], 500);
             return;
         }
 
@@ -726,6 +745,41 @@ class BookingFlowController
             'deposit_applied_centavos' => $depositApplied,
             'loyalty_points_awarded' => $pointsAwarded,
         ], 200);
+    }
+
+    /**
+     * Verify the caller knows the guest contact email bound to a reservation.
+     *
+     * Emits a 422 (missing field) or 403 (mismatch) response and returns false
+     * on failure; returns true when the supplied email matches the booking's
+     * resolved contact email via constant-time comparison.
+     *
+     * @param Request $request HTTP request.
+     * @param Response $response HTTP response.
+     * @param \PDO $pdo Database connection.
+     * @param array $booking Reservation row (id/org_id/customer_id).
+     *
+     * @return bool True when email capability verified.
+     */
+    private function verifyBookingEmail(Request $request, Response $response, \PDO $pdo, array $booking): bool
+    {
+        $body = $request->getBody();
+        $email = strtolower(trim((string) ($body['email'] ?? $body['customer_email'] ?? '')));
+        if ($email === '') {
+            $response->json([
+                'error' => 'Validation failed',
+                'fields' => ['email' => 'The guest email used for this booking is required'],
+            ], 422);
+            return false;
+        }
+
+        $bookingEmail = strtolower(trim($this->resolveBookingEmail($pdo, $booking)));
+        if ($bookingEmail === '' || !hash_equals($bookingEmail, $email)) {
+            $response->json(['error' => 'Forbidden', 'message' => 'Email does not match this booking.'], 403);
+            return false;
+        }
+
+        return true;
     }
 
     /**

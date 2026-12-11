@@ -403,15 +403,13 @@
 /* --------------------------------------------------------------------------
  * Tables
  * -------------------------------------------------------------------------- */
-.tablewrap,
-.table-container {
+.tablewrap {
     overflow-x: auto;
     border: 1px solid var(--line, #e8ede8);
     border-radius: 12px;
 }
 
 .erp-table,
-.table-data,
 .data-table,
 .erp-content table.table {
     width: 100%;
@@ -421,7 +419,6 @@
 }
 
 .erp-table th,
-.table-data th,
 .data-table th,
 .erp-content table.table th {
     text-align: left;
@@ -437,7 +434,6 @@
 }
 
 .erp-table td,
-.table-data td,
 .data-table td,
 .erp-content table.table td {
     padding: 13px;
@@ -447,15 +443,41 @@
 }
 
 .erp-table tbody tr:last-child td,
-.table-data tbody tr:last-child td,
 .data-table tbody tr:last-child td {
     border-bottom: 0;
 }
 
 .erp-table tbody tr:hover td,
-.table-data tbody tr:hover td,
 .data-table tbody tr:hover td {
     background: #fafcf9;
+}
+
+/* Sortable column headers: links inherit the muted uppercase header chrome
+   instead of rendering as default blue underlined anchors. */
+.erp-table th a,
+.data-table th a,
+.erp-content table.table th a {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.erp-table th a:hover,
+.data-table th a:hover,
+.erp-content table.table th a:hover {
+    color: var(--ink, #18251f);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Utility: allow long tokens (booking refs, timestamps, hashes) to wrap
+   inside table cells instead of overflowing the column. */
+.u-break {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /* --------------------------------------------------------------------------

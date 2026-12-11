@@ -167,7 +167,10 @@ GET    /discover
 GET    /discover/:id                           (restaurant details)
 GET    /discover/:id/availability
 POST   /bookings                               (create booking)
-GET    /bookings/:token/confirm                (confirm via email link)
+GET    /bookings/:token/confirm                (confirm interstitial via email link — never mutates)
+POST   /bookings/:token/confirm                (perform the confirmation)
+POST   /bookings/:token/cancel                 (guest-email re-verification required)
+POST   /bookings/:token/checkout               (guest-email re-verification required)
 GET    /menu/:restaurant_id
 GET    /reviews/:reservation_id/new            (review form)
 POST   /reviews                                (submit review)
@@ -505,6 +508,8 @@ try {
 ```
 
 ### 7.2 Reservation Cancellation
+
+The public `POST /bookings/:token/cancel` and `POST /bookings/:token/checkout` endpoints require guest-email re-verification (the caller must supply the booking's guest email; mismatches return a uniform error), and `GET /bookings/:token/confirm` is non-mutating — only `POST /bookings/:token/confirm` performs the confirmation. Loyalty accrual via `POST /loyalty/earn` additionally requires a verified completed booking and is idempotent per reservation.
 
 When guest cancels:
 ```php

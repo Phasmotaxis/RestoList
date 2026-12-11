@@ -168,14 +168,17 @@ class PurchaseOrderController
         $body = $request->getBody();
 
         $ingredientId = trim((string) ($body['ingredient_id'] ?? ''));
-        $quantity = (float) ($body['quantity'] ?? 0);
+        $rawQuantity = $body['quantity'] ?? null;
+        $quantity = is_numeric($rawQuantity) ? (float) $rawQuantity : 0.0;
 
         $fields = [];
         if ($ingredientId === '') {
             $fields['ingredient_id'] = 'Ingredient is required';
         }
-        if ($quantity <= 0) {
-            $fields['quantity'] = 'Quantity must be a positive number';
+        // Bound to the purchase_orders.quantity DECIMAL(10,2) envelope with a
+        // sane business cap so oversized values cannot overflow the column.
+        if (!is_numeric($rawQuantity) || $quantity <= 0 || $quantity > 100000) {
+            $fields['quantity'] = 'Quantity must be a number greater than 0 and at most 100000';
         }
 
         if (!empty($fields)) {

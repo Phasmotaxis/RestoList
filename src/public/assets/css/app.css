@@ -1759,26 +1759,6 @@ button.nav-item {
     cursor: pointer;
 }
 
-/* Dining table status pills & live cards (reference parity) */
-.table-status-pill {
-    padding: 5px 9px;
-    border-radius: 30px;
-    background: #f0f1ed;
-    color: #50584f;
-    font-size: 0.7rem;
-    font-weight: 700;
-}
-
-.table-status-pill.available { background: var(--status-available-bg); color: var(--status-available-fg); }
-.table-status-pill.reserved { background: var(--status-reserved-bg); color: var(--status-reserved-fg); }
-.table-status-pill.occupied { background: var(--status-occupied-bg); color: var(--status-occupied-fg); }
-.table-status-pill.cleaning { background: var(--status-cleaning-bg); color: var(--status-cleaning-fg); }
-
-.live-table-card.available { border-top: 4px solid var(--status-available); }
-.live-table-card.reserved { border-top: 4px solid var(--status-reserved); }
-.live-table-card.occupied { border-top: 4px solid var(--status-occupied); }
-.live-table-card.cleaning { border-top: 4px solid var(--status-cleaning); }
-
 /* Pin spec status colors onto the shared floor-plan status classes */
 .status-available {
     background-color: var(--status-available-bg);
@@ -2264,6 +2244,15 @@ button.nav-item {
     }
 }
 
+/* The fixed concierge launch button overlays the viewport's bottom-right
+   corner. On tablet/mobile widths it can cover footer links and CTAs, so
+   extend the footer's bottom padding to keep interactive content clear. */
+@media (max-width: 900px) {
+    .site-footer {
+        padding-bottom: 6rem;
+    }
+}
+
 @media (max-width: 620px) {
     .time-split-group {
         grid-template-columns: 1fr;
@@ -2382,6 +2371,22 @@ button.nav-item {
     .ref-footer-bottom {
         flex-direction: column;
     }
+}
+
+/* Booking reference codes (BK-YYYY-XXXX) must wrap inside stat cards. */
+.booking-ref {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Guest cancel form on the booking confirmation card: stacks the required
+   email verification field above the danger action. */
+.cancel-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    min-width: min(320px, 100%);
 }
 
 /* Small utility helpers (no inline styles policy) */

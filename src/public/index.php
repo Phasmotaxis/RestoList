@@ -270,7 +270,10 @@ $router->get('/menu/:restaurant_id', [MenuSyncController::class, 'getMenu']);
 $router->get('/bookings/new', [BookingFlowController::class, 'showForm']);
 $router->post('/bookings', [BookingFlowController::class, 'create']);
 $router->get('/bookings/:token', [BookingFlowController::class, 'showConfirmation']);
-$router->get('/bookings/:token/confirm', [BookingFlowController::class, 'confirmEmail']);
+// GET confirm is read-only (mail-scanner safe): renders the booking view.
+// Only POST mutates pending -> confirmed and is covered by the CSRF gate.
+$router->get('/bookings/:token/confirm', [BookingFlowController::class, 'showConfirmation']);
+$router->post('/bookings/:token/confirm', [BookingFlowController::class, 'confirmEmail']);
 $router->post('/bookings/:token/cancel', [BookingFlowController::class, 'cancel']);
 $router->post('/bookings/:token/checkout', [BookingFlowController::class, 'checkout']);
 
@@ -301,20 +304,22 @@ $router->get('/health', function (Request $req, Response $res): void {
     try {
         Database::getConnection();
     } catch (\Throwable $e) {
-        $dbStatus = 'degraded: ' . $e->getMessage();
+        $dbStatus = 'degraded';
     }
 
     $isFallback = Database::isFallbackActive();
     $status = $isFallback ? 'degraded' : 'healthy';
     $driver = Database::getDriverName();
 
+    // Minimal telemetry: status/driver/resilient are asserted by
+    // dev/scripts/sh/test-failover-chaos.sh; internal error detail is omitted.
     $res->json([
         'status' => $status,
         'driver' => $driver,
         'resilient' => true,
         'timestamp' => time(),
         'system' => Config::get('system.short_name', 'EIMS'),
-        'database' => $isFallback ? 'fallback (sqlite)' : $dbStatus,
+        'database' => $dbStatus,
         'fallback_active' => $isFallback,
         'version' => '1.0.0',
     ]);

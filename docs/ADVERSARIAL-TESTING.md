@@ -59,12 +59,14 @@ touch non-test fixtures.
 - `Request::getBody()` entity-encodes input while the JSON path does
   not — causes double-encoded mojibake in places; view-layer escaping
   keeps it non-exploitable. Root fix = decode-on-read audit.
-- Unauthenticated `/deposits/hold` + `/loyalty/earn` remain
-  self-mintable by PRD design; now bounded (₱50k holds, 10k points,
-  org-scoped customer IDs). Real fix = auth or payment verification —
-  product decision pending.
+- Unauthenticated `/deposits/hold` remains self-mintable by PRD design
+  (bounded: ₱50k holds, org-scoped customer IDs). `/loyalty/earn` is now
+  closed: it requires a booking manage token bound to the guest email
+  plus a `completed`/`seated` reservation and is idempotent per
+  reservation (hardening wave). Real fix for holds = auth or payment
+  verification — product decision pending.
 - `party_size='2abc'` coerces via `(int)`; `?format=json` negotiation
-  inconsistent on admin pages; `/health` verbose; muted-text contrast
+  inconsistent on admin pages; muted-text contrast
   ~3.6:1; cuisine chips derive from the filtered result set.
 
 ## 3. Hardening Invariants Locked In

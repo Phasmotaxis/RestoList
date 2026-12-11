@@ -164,7 +164,7 @@ class AnalyticsController
         foreach ($topItems as &$item) {
             $item['price_centavos'] = (int) $item['price_centavos'];
             $item['is_available'] = (int) $item['is_available'];
-            $item['price_formatted'] = sprintf('$%.2f', $item['price_centavos'] / 100.0);
+            $item['price_formatted'] = sprintf('₱%.2f', $item['price_centavos'] / 100.0);
         }
         unset($item);
 
@@ -199,7 +199,7 @@ class AnalyticsController
             'no_shows' => $noShows,
             'no_show_rate_percent' => $noShowRate,
             'revenue_centavos' => $revenueCentavos,
-            'revenue_formatted' => sprintf('$%.2f', $revenueCentavos / 100.0),
+            'revenue_formatted' => sprintf('₱%.2f', $revenueCentavos / 100.0),
             'peak_hours' => $peakHours,
             'top_items' => $topItems,
             'unique_customers' => $uniqueCustomers,
@@ -355,7 +355,7 @@ class AnalyticsController
         $response->json([
             'org_id' => $orgId,
             'revenue_centavos' => $centavos,
-            'revenue_formatted' => sprintf('$%.2f', $centavos / 100.0)
+            'revenue_formatted' => sprintf('₱%.2f', $centavos / 100.0)
         ], 200);
     }
 }

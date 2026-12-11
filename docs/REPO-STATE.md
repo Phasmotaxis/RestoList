@@ -34,7 +34,7 @@ _Filled at report time — see `git log`._
 | audit_logs | ~25,649 | seed + stress volume |
 | reservations | seed demos + live test residue | cleaned of e2e-* pollution 2026-12-11 |
 
-Stress seeder: `dev/scripts/py/seed_users_stress.py` (`--users`, `--audit-logs`, `--batch-size`).
+Stress seeder: `dev/scripts/py/seed_stress.py` (`--driver mysql|sqlite`). The earlier `seed_users_stress.py` mass-account seeder was removed in the test-suite consolidation.
 
 ## 5. Wave-3 E2E Campaign (complete)
 
@@ -56,12 +56,12 @@ Stress seeder: `dev/scripts/py/seed_users_stress.py` (`--users`, `--audit-logs`,
 
 ## 6. Known Open Items
 
-- Unauthenticated `/deposits/hold` + `/loyalty/earn` — **partially remediated in wave-3**: `customer_id` must belong to the requesting org, holds capped at ₱50,000, earns capped at 10,000 points/call, and guest bookings no longer bind `customer_id` by unverified email. Remaining gap: holds are still self-mintable by PRD design pending a product decision; session/token-gated deposit & loyalty portal access is in flight on a parallel worker branch (fixed-pending-merge). Related: ledger GETs disclose any customer's balance by email (RT4 F2).
+- Unauthenticated `/deposits/hold` + `/loyalty/earn` — **remediated in the hardening wave**: `/loyalty/earn` now requires a verified completed booking and is idempotent per reservation, `/bookings/:token/cancel` and `/bookings/:token/checkout` require guest-email re-verification, and `GET /bookings/:token/confirm` no longer mutates state (POST required). Remaining gap: holds are still self-mintable by PRD design pending a product decision; ledger GETs disclose any customer's balance by email (RT4 F2).
 - `Request::getBody()` entity-encodes input → double-encoded mojibake in places; JSON path skips it. Root fix = decode-on-read audit.
 - Reviews auto-publish: public review list shows `approved = 1 OR approved IS NULL` (GC1 residue: a few `w3-gc1*` reviews remain visible pending moderation).
 - Stray non-restaurant tenants (`conc-org-001`, `tenant-cvsu-educ-002`) appear in `/discover` — test-data artifacts; `is_listed` directory-curation flag (in flight) is the intended fix, candidates for `is_active=0`/`is_listed=0`.
 - Dark themes: cream-token surfaces (`--card-cream`, `--field-ivory`) can lose contrast under dark theme variants — partially remediated, worth a dedicated pass.
-- NITs: `?format=json` content-negotiation inconsistency, cuisine chips derive from filtered set, `/health` verbosity, theme option still labeled "Lyra (Platform Neon)", `dining_zones` registry empty for some tenants, no guest booking-modify UI, no discover sort control.
+- NITs: `?format=json` content-negotiation inconsistency, cuisine chips derive from filtered set, theme option still labeled "Lyra (Platform Neon)", `dining_zones` registry empty for some tenants, no guest booking-modify UI, no discover sort control.
 
 ## 7. L3 Overhaul Wave — UI/UX, SMTP/SEO, Human E2E Suite & Docs (in flight / landing)
 
@@ -76,7 +76,7 @@ Parallel worker branches are completing the final quality wave; items below are 
 
 - `src/app/` — Controllers, Core (Router/Database/Request/Response/Session/Config/ErrorHandler), Middleware, Services (TableAllocator…), Views
 - `src/public/assets/` — css (`base.css`, `app.css`, `erp-panlasang.css`, `themes/*`), js (`app.js`, `theme-engine.js`), images
-- `dev/scripts/` — py (migrate, seed_stress, seed_users_stress, screenshot_routes, check_links, generate_paper_appendices), sh (test suites, package-xampp, optimize-assets)
+- `dev/scripts/` — py (migrate, seed_stress, screenshot_routes, check_links, benchmark_queries, test_e2e), sh (test suites, package-xampp, optimize-assets), php (test-hardening)
 - `dev/e2e/pw/` — Playwright campaign specs, reports, screenshots
 - `database/` — `dcit24_resto_erp.sql`, `migrations/`, `seeds/`
 - `paper/` — LaTeX monograph (`main.tex` + `sections/` + generated `appendix/`)

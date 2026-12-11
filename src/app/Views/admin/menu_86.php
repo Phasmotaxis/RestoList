@@ -31,7 +31,7 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
         </div>
         <div>
             <label for="price_centavos" class="form-label">Price (in centavos / cents)</label>
-            <input type="number" id="price_centavos" name="price_centavos" class="form-input" required min="0" placeholder="e.g. 1850 for $18.50">
+            <input type="number" id="price_centavos" name="price_centavos" class="form-input" required min="0" placeholder="e.g. 1850 for ₱18.50">
         </div>
         <div>
             <label for="dietary_tags" class="form-label">Dietary Tags</label>
@@ -100,7 +100,7 @@ $currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF
                         </span>
                     </div>
                     <div class="menu-entry-side">
-                        <span class="menu-entry-price">$<?= number_format(((int)$item['price_centavos']) / 100, 2) ?></span>
+                        <span class="menu-entry-price">₱<?= number_format(((int)$item['price_centavos']) / 100, 2) ?></span>
                         <?php if ((int)$item['is_available'] === 1): ?>
                             <span class="badge-86 is-live">Available</span>
                         <?php else: ?>

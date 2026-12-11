@@ -277,9 +277,9 @@ class DepositPortalController
             'customer_id' => $customerId,
             'action' => 'hold',
             'amount_centavos' => $amountCentavos,
-            'amount_formatted' => sprintf('$%.2f', $amountCentavos / 100.0),
+            'amount_formatted' => sprintf('₱%.2f', $amountCentavos / 100.0),
             'new_balance_centavos' => $newBalance,
-            'new_balance_formatted' => sprintf('$%.2f', $newBalance / 100.0),
+            'new_balance_formatted' => sprintf('₱%.2f', $newBalance / 100.0),
             'reason' => $fullReason,
         ], 201);
     }

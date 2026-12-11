@@ -15,6 +15,18 @@ $dir = htmlspecialchars((string)($metrics['dir'] ?? 'DESC'), ENT_QUOTES, 'UTF-8'
 $peakHours = is_array($metrics['peak_hours'] ?? null) ? $metrics['peak_hours'] : [];
 $topItems = is_array($metrics['top_items'] ?? null) ? $metrics['top_items'] : [];
 $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8');
+
+// Revenue is aggregated in centavos; render in Philippine pesos (₱).
+$revenueCentavos = (int) ($metrics['revenue_centavos'] ?? 0);
+$revenueDisplay = '₱' . number_format($revenueCentavos / 100.0, 2);
+
+// peak_hours.hour_of_day is a UTC hour (0-23) grouped by the DB. Reservations
+// are stored in UTC, so shift +8h to display the diner-facing PHT hour.
+$phtHourLabel = static function ($utcHour): string {
+    $pht = ((int) $utcHour + 8) % 24;
+    $h12 = $pht % 12 === 0 ? 12 : $pht % 12;
+    return $h12 . ':00 ' . ($pht < 12 ? 'AM' : 'PM') . ' PHT';
+};
 ?>
 <div class="erp-page-head">
     <div>
@@ -37,7 +49,7 @@ $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8
     </div>
     <div class="stat">
         <span class="stat-label">Total Revenue</span>
-        <span class="stat-number"><?= htmlspecialchars((string)($metrics['revenue_formatted'] ?? '$0.00'), ENT_QUOTES, 'UTF-8') ?></span>
+        <span class="stat-number"><?= htmlspecialchars($revenueDisplay, ENT_QUOTES, 'UTF-8') ?></span>
         <p class="metric-desc"><?= (int)($metrics['revenue_centavos'] ?? 0) ?> centavos aggregated</p>
     </div>
     <div class="stat">
@@ -89,7 +101,7 @@ $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8
     <div class="tablewrap"><table class="erp-table">
         <thead>
             <tr>
-                <th>Hour (UTC)</th>
+                <th>Hour (PHT)</th>
                 <th>Reservations</th>
                 <th>Total Guests</th>
             </tr>
@@ -100,7 +112,7 @@ $orgId = htmlspecialchars((string)($metrics['org_id'] ?? ''), ENT_QUOTES, 'UTF-8
             <?php else: ?>
                 <?php foreach ($peakHours as $row): ?>
                     <tr>
-                        <td><?= htmlspecialchars((string)$row['hour_of_day'], ENT_QUOTES, 'UTF-8') ?>:00</td>
+                        <td><?= htmlspecialchars($phtHourLabel($row['hour_of_day'] ?? 0), ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= (int)$row['reservation_count'] ?></td>
                         <td><?= (int)$row['total_guests'] ?></td>
                     </tr>

@@ -103,6 +103,23 @@ test-human-ui:
         exit 1; \
     fi
 
+# Execute anti-slop geometry/visual/security probe (Playwright; real-measurement checks)
+test-anti-slop:
+    @if [ -x /tmp/eims-pw-venv/bin/python ]; then \
+        echo "[INFO] Running anti-slop probe via host Playwright venv (/tmp/eims-pw-venv)..."; \
+        /tmp/eims-pw-venv/bin/python dev/e2e/pw/test_anti_slop.py; \
+    elif python3 -c "import playwright" >/dev/null 2>&1; then \
+        echo "[NOTICE] /tmp/eims-pw-venv missing; running via system python3 playwright..."; \
+        python3 dev/e2e/pw/test_anti_slop.py; \
+    elif ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q app >/dev/null 2>&1 && docker compose exec -T app python3 -c "import playwright" >/dev/null 2>&1; then \
+        echo "[NOTICE] Running anti-slop probe inside Docker app container..."; \
+        docker compose exec -T app python3 /var/www/dev/e2e/pw/test_anti_slop.py; \
+    else \
+        echo "[ERROR] Cannot run anti-slop probe: no Playwright runtime found."; \
+        echo "Actionable fix: provision /tmp/eims-pw-venv (playwright + chromium) or install playwright in the app container."; \
+        exit 1; \
+    fi
+
 # Execute application security, injection, and hardening verification suite
 test-hardening:
     @if ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q app >/dev/null 2>&1; then \
@@ -213,6 +230,7 @@ test: setup
         just test-integration; \
         just test-sabotage; \
         just test-human-ui; \
+        just test-anti-slop; \
         just screenshot; \
         just optimize-assets; \
         just check-links; \

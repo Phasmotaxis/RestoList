@@ -32,6 +32,7 @@
 2. Slot picker data: `GET /discover/:id/availability` → `SlotAvailabilityController::getSlots` → `TableAllocator::getAvailableSlots`.
 3. Submit logic: `BookingFlowController::create` — validation rules (party size 1–20, no past dates) live here; allocation is `TableAllocator::allocateReservation`.
 4. **Do not** bypass `TableAllocator` — it is the only path that prevents double-booking.
+5. Lifecycle endpoints in `BookingFlowController`: `GET /bookings/:token/confirm` renders a confirm interstitial only — the state flip lives on `POST /bookings/:token/confirm` (GET must never mutate). `POST /bookings/:token/cancel` and `POST /bookings/:token/checkout` require guest-email re-verification; `POST /loyalty/earn` requires a verified completed booking, idempotent per reservation.
 
 ### A6. Change the customer waitlist portal
 1. UI: `src/app/Views/customer/waitlist.php`.
@@ -74,7 +75,7 @@
    $router->post('/admin/my-feature', [MyController::class, 'store']);
    ```
    Route patterns support `:param` segments (e.g. `/discover/:id`) — params arrive in `$params` / `Request::getParam()`.
-2. If it's a new controller: create `src/app/Controllers/MyController.php`, add `require_once` + `use` lines in `index.php` (the file has NO autoloader — classes load only via those `require_once`s; **forgetting this is the #1 cause of "class not found"**).
+2. If it's a new controller: create `src/app/Controllers/MyController.php` — the PSR-4-style `src/app/autoload.php` maps `App\<Subdir>\<Class>` → `app/<Subdir>/<Class>.php` automatically; you still need the `use App\Controllers\MyController;` import line in `index.php` for the route registration.
 3. Method signature convention: `public function index(Request $request, Response $response, array $params = []): void`.
 4. For JSON endpoints, copy the `isJsonRequest()` helper pattern used across portal controllers.
 
@@ -97,7 +98,7 @@
 
 ### B4. Add/change middleware behavior
 - Global pre-dispatch: only `CsrfMiddleware` runs in `index.php`.
-- Per-controller guards: call `AuthMiddleware::handle()` / `RoleMiddleware::*` at the top of each protected method. If you add a new middleware, create it in `src/app/Middleware/`, `require_once` it in `index.php`, and call it where needed.
+- Per-controller guards: call `AuthMiddleware::handle()` / `RoleMiddleware::*` at the top of each protected method. If you add a new middleware, create it in `src/app/Middleware/` (autoloaded automatically) and call it where needed.
 
 ### B5. Change request input handling or URL generation
 - `src/app/Core/Request.php`: `getBody()` sanitization, `getPath()` base-dir stripping, `url()` helper.
@@ -162,6 +163,7 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 | `just test-static` | Hygiene gates (strict_types, inline styles, dangerous fns) | Before every PR |
 | `just test-concurrency` | Parallel `TableAllocator` race | After touching reservation logic |
 | `just test-smoke` / `just test-e2e` | HTTP smoke / full journey (needs running stack) | After route/view changes |
+| `just test-human-ui` / `just test-anti-slop` | Playwright WCAG/geometry UI audit + anti-slop probe (`dev/e2e/pw/`) | After storefront/booking UI changes |
 | `just test-chaos` | MySQL kill → SQLite failover | After `Database.php` changes |
 | `just test-sabotage` | Error-kernel defense | After `ErrorHandler.php` changes |
 | `just test` | Adaptive bundle (container or host fallback) | The default "did I break anything" gate |
@@ -175,7 +177,7 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 ## F. Automation / justfile Recipes
 
 - All dev workflows go through `just` — see `justfile` for the full list (`just --list`).
-- New recipe pattern: add a target + comment at top; delegate real work to a script under `dev/scripts/{sh,py,php,ps1}/`; never inline complex logic in the justfile.
+- New recipe pattern: add a target + comment at top; delegate real work to a script under `dev/scripts/{sh,py,php}/`; never inline complex logic in the justfile.
 - Scratch/AI helper scripts go in `scripts/ai/` (gitignored tmp: `scripts/ai/tmp/`).
 
 ---
@@ -206,7 +208,7 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 
 ## I. Common Mistakes Cheat-Sheet (things that WILL break)
 
-1. **New controller class "not found"** → you forgot the `require_once` + `use` in `src/public/index.php`. There is no autoloader.
+1. **New controller class "not found"** → the autoloader (`src/app/autoload.php`) is required once per entry point — check your script/entry point actually `require`s it before assuming a class-path problem.
 2. **POST returns 403** → missing `Session::csrfField()` in the form, or JS used raw `fetch` instead of `eimsFetch`.
 3. **Page looks unstyled under XAMPP** → hardcoded `/assets/...` or `href="/..."`; use `Request::url()`.
 4. **Data leaks across restaurants** → query missing `org_id`/`tenant_id` filter.
