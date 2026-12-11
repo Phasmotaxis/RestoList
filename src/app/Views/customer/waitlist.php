@@ -43,7 +43,7 @@ use App\Core\Request;
             </div>
 
             <div class="action-group">
-                <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Other Restaurants</a>
+                <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Other Restaurants</a>
                 <?php if (in_array(strtolower((string) ($entry['status'] ?? '')), ['waiting', 'notified'], true)): ?>
                 <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . urlencode((string) $entry['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form" data-confirm="Leave the waitlist queue?">
                     <?= \App\Core\Session::csrfField() ?>
@@ -81,7 +81,7 @@ use App\Core\Request;
                 </div>
                 <div class="action-group">
                     <button type="submit" class="btn-primary">Join Waitlist</button>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Cancel</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Cancel</a>
                 </div>
             </form>
         <?php endif; ?>

@@ -11,7 +11,8 @@ use App\Core\Request;
 $rid = (string) ($restaurantData['id'] ?? '');
 $rName = (string) ($restaurantData['name'] ?? 'Restaurant Details');
 $cover = eims_restaurant_cover($restaurantData);
-$detailUrl = Request::url('/discover/' . urlencode($rid));
+$rSlug = trim((string) ($restaurantData['subdomain'] ?? '')) !== '' ? (string) $restaurantData['subdomain'] : $rid;
+$detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
 $menuUrl = Request::url('/discover/' . urlencode($rid) . '/menu');
 $waitlistUrl = Request::url('/waitlist/' . urlencode($rid) . '/join');
 $menuItems = is_array($restaurantData['menu_preview'] ?? null) ? $restaurantData['menu_preview'] : [];
@@ -40,7 +41,7 @@ $pricePhp = static function (int $centavos): string {
         <div class="ref-filters">
             <a class="ref-filter" href="#reserve">Reserve a table &#8599;</a>
             <a class="ref-filter" href="<?= htmlspecialchars($waitlistUrl, ENT_QUOTES, 'UTF-8') ?>">Join waitlist</a>
-            <a class="ref-filter" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">&larr; All restaurants</a>
+            <a class="ref-filter" href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">&larr; All restaurants</a>
         </div>
     </div>
 

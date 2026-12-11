@@ -58,7 +58,8 @@ $inventoryEnabled = $erpInventoryEnabled ?? true;
                             <a href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode((string) ($r['id'] ?? '')) . '/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>" class="btn-sm">Orders</a>
                             <?php endif; ?>
                             <a href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode((string) ($r['id'] ?? '')) . '/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="btn-sm">Analytics</a>
-                            <a href="<?= htmlspecialchars(Request::url('/discover/' . rawurlencode((string) ($r['id'] ?? ''))), ENT_QUOTES, 'UTF-8') ?>" class="btn-sm" target="_blank" rel="noopener">Storefront &nearr;</a>
+                            <?php $storeSlug = trim((string) ($r['subdomain'] ?? '')) !== '' ? (string) $r['subdomain'] : (string) ($r['id'] ?? ''); ?>
+                            <a href="<?= htmlspecialchars(Request::url('/restaurants/' . rawurlencode($storeSlug)), ENT_QUOTES, 'UTF-8') ?>" class="btn-sm" target="_blank" rel="noopener">Storefront &nearr;</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>

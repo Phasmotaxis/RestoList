@@ -102,7 +102,7 @@ require __DIR__ . '/../partials/header.php';
             <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
                 <?php if (!$isLoggedIn): ?>
                     <a href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Home</a>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <button type="button" class="nav-item" data-booking-lookup-open>Find My Booking</button>
                     <a href="<?= htmlspecialchars(Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="<?= htmlspecialchars(Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Sign In &rarr;</a>
@@ -111,7 +111,7 @@ require __DIR__ . '/../partials/header.php';
                     <a href="<?= htmlspecialchars(Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Organizations</a>
                     <a href="<?= htmlspecialchars(Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">User Directory</a>
                     <a href="<?= htmlspecialchars(Request::url('/superadmin/audit-logs'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Audit Logs</a>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="<?= htmlspecialchars(Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="nav-logout-form">
                         <?= Session::csrfField() ?>
                         <button type="submit" class="nav-logout-btn">Logout</button>
@@ -131,7 +131,7 @@ require __DIR__ . '/../partials/header.php';
                     <a href="<?= htmlspecialchars(Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Analytics</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Reviews</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Users</a>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="<?= htmlspecialchars(Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="nav-logout-form">
                         <?= Session::csrfField() ?>
                         <button type="submit" class="nav-logout-btn">Logout</button>
@@ -144,7 +144,7 @@ require __DIR__ . '/../partials/header.php';
                     <a href="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Reservations</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Waitlist Queue</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Menu Availability</a>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="<?= htmlspecialchars(Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="nav-logout-form">
                         <?= Session::csrfField() ?>
                         <button type="submit" class="nav-logout-btn">Logout</button>
@@ -153,13 +153,13 @@ require __DIR__ . '/../partials/header.php';
                     <a href="<?= htmlspecialchars(Request::url('/admin/menu/86'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Sold-Out Items</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Menu Catalog</a>
                     <a href="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Upcoming Reservations</a>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="<?= htmlspecialchars(Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="nav-logout-form">
                         <?= Session::csrfField() ?>
                         <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                 <?php elseif ($isCustomer): ?>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <a href="<?= htmlspecialchars(Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="<?= htmlspecialchars(Request::url('/user/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">My Account</a>
                     <a href="<?= htmlspecialchars(Request::url('/user/export'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Export Data</a>
@@ -170,7 +170,7 @@ require __DIR__ . '/../partials/header.php';
                 <?php else: ?>
                     <a href="<?= htmlspecialchars(Request::url('/user/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Workspace</a>
                     <a href="<?= htmlspecialchars(Request::url('/user/export'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Data Export</a>
-                    <a href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
+                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="<?= htmlspecialchars(Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="nav-logout-form">
                         <?= Session::csrfField() ?>
                         <button type="submit" class="nav-logout-btn">Logout</button>

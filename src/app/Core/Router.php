@@ -96,6 +96,11 @@ class Router
     {
         $path = $request->getPath();
         $method = $request->getMethod();
+        // HEAD is semantically GET without a body; route it identically so
+        // status/redirect probes (curl -I, uptime monitors) behave correctly.
+        if ($method === 'HEAD') {
+            $method = 'GET';
+        }
         $callback = $this->routes[$method][$path] ?? false;
         $params = [];
 

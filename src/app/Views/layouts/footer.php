@@ -23,7 +23,7 @@
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; <?= htmlspecialchars(\App\Core\Config::get('system.short_name', 'Panlasang Pinoy'), ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
                 <div class="ref-footer-links">
-                    <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">Explore restaurants</a>
+                    <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Explore restaurants</a>
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>#about">About Panlasang Pinoy</a>
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>">Book a table</a>
                     <?php if ($showConcierge): ?>

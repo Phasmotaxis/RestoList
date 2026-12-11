@@ -26,7 +26,7 @@ $seo = [
             'url' => '/',
             'potentialAction' => [
                 '@type' => 'SearchAction',
-                'target' => '/discover?q={search_term_string}',
+                'target' => '/restaurants?q={search_term_string}',
                 'query-input' => 'required name=search_term_string',
             ],
         ],
@@ -88,7 +88,7 @@ try {
 }
 
 $today = date('Y-m-d');
-$discoverUrl = Request::url('/discover');
+$discoverUrl = Request::url('/restaurants');
 $bookingUrl = Request::url('/bookings/new');
 
 require_once __DIR__ . '/layouts/header.php';
@@ -212,7 +212,8 @@ require_once __DIR__ . '/layouts/header.php';
                 $rating = round((float) ($restaurant['avg_rating'] ?? 0.0), 1);
                 $reviewCount = (int) ($restaurant['review_count'] ?? 0);
                 $cover = eims_restaurant_cover($restaurant);
-                $detailUrl = Request::url('/discover/' . urlencode($rid));
+                $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
+                $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
                 $bookUrl = Request::url('/bookings/new?restaurant_id=' . urlencode($rid));
                 ?>
                 <article class="restaurant" data-restaurant-id="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>" data-availability-url="<?= htmlspecialchars(Request::url('/discover/' . urlencode($rid) . '/availability'), ENT_QUOTES, 'UTF-8') ?>">

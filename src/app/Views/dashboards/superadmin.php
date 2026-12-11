@@ -46,7 +46,7 @@ require_once __DIR__ . '/../layouts/erp-header.php';
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Organizations &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">All Users Directory &rarr;</a></li>
         <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/audit-logs'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Global Security Logs &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
+        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
         <li><form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-inline-form"><?= Session::csrfField() ?><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
     </ul>
 </section>

@@ -145,7 +145,7 @@ $prefillZone = (string) ($bookingPrefill['preferred_zone'] ?? $_GET['zone'] ?? '
 
     <div class="action-group booking-action-group">
         <button type="submit" class="btn-primary booking-submit">Confirm Reservation</button>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Cancel</a>
+        <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Cancel</a>
     </div>
 </form>
 

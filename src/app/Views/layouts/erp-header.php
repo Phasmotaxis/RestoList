@@ -106,7 +106,7 @@ require __DIR__ . '/../partials/header.php';
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
         <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
+            <a class="erp-brand" href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
             <nav aria-label="ERP Main Menu">
                 <?php if ($isSuperAdmin): ?>
                     <div class="side-label">Main Menu</div>
@@ -115,7 +115,7 @@ require __DIR__ . '/../partials/header.php';
                         <?= $erpNavLink('/superadmin/organizations', 'Organizations', '▦', $erpIsActive('/superadmin/organizations') ? 'active' : '') ?>
                         <?= $erpNavLink('/superadmin/users', 'User Directory', '☰', $erpIsActive('/superadmin/users') ? 'active' : '') ?>
                         <?= $erpNavLink('/superadmin/audit-logs', 'Audit Logs', '≣', $erpIsActive('/superadmin/audit-logs') ? 'active' : '') ?>
-                        <?= $erpNavLink('/discover', 'Marketplace', '⌂', $erpIsActive('/discover') ? 'active' : '') ?>
+                        <?= $erpNavLink('/restaurants', 'Marketplace', '⌂', $erpIsActive('/restaurants') ? 'active' : '') ?>
                     </ul>
                 <?php elseif ($isAdmin): ?>
                     <div class="side-label">Main Menu</div>
@@ -144,7 +144,7 @@ require __DIR__ . '/../partials/header.php';
                         <?= $erpNavLink('/admin/analytics', 'Analytics', '↗', $erpIsActive('/admin/analytics') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/reviews', 'Reviews', '✎', $erpIsActive('/admin/reviews') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/users', 'Users', '☰', $erpIsActive('/admin/users') ? 'active' : '') ?>
-                        <?= $erpNavLink('/discover', 'Marketplace', '⌂', $erpIsActive('/discover') ? 'active' : '') ?>
+                        <?= $erpNavLink('/restaurants', 'Marketplace', '⌂', $erpIsActive('/restaurants') ? 'active' : '') ?>
                     </ul>
                 <?php elseif ($isFoh): ?>
                     <div class="side-label">Main Menu</div>
@@ -156,7 +156,7 @@ require __DIR__ . '/../partials/header.php';
                         <?= $erpNavLink('/admin/reservations', 'Reservations', '◷', $erpIsActive('/admin/reservations') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/waitlist', 'Waitlist Queue', '☷', $erpIsActive('/admin/waitlist') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/menu', 'Menu Availability', '♨', $erpIsActive('/admin/menu', ['/admin/menu'], '/admin/menu/86') ? 'active' : '') ?>
-                        <?= $erpNavLink('/discover', 'Marketplace', '⌂', $erpIsActive('/discover') ? 'active' : '') ?>
+                        <?= $erpNavLink('/restaurants', 'Marketplace', '⌂', $erpIsActive('/restaurants') ? 'active' : '') ?>
                     </ul>
                 <?php elseif ($isKitchen): ?>
                     <div class="side-label">Main Menu</div>
@@ -164,14 +164,14 @@ require __DIR__ . '/../partials/header.php';
                         <?= $erpNavLink('/admin/menu/86', '86-List Toggle', '♨', $erpIsActive('/admin/menu/86') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/menu', 'Menu Catalog', '☰', $erpIsActive('/admin/menu', [], '/admin/menu/86') ? 'active' : '') ?>
                         <?= $erpNavLink('/admin/reservations', 'Upcoming Covers', '◷', $erpIsActive('/admin/reservations') ? 'active' : '') ?>
-                        <?= $erpNavLink('/discover', 'Marketplace', '⌂', $erpIsActive('/discover') ? 'active' : '') ?>
+                        <?= $erpNavLink('/restaurants', 'Marketplace', '⌂', $erpIsActive('/restaurants') ? 'active' : '') ?>
                     </ul>
                 <?php else: ?>
                     <div class="side-label">Main Menu</div>
                     <ul class="side-nav">
                         <?= $erpNavLink('/user/dashboard', 'Workspace', '⌂', $erpIsActive('/user/dashboard') ? 'active' : '') ?>
                         <?= $erpNavLink('/user/export', 'Data Export', '⇩', $erpIsActive('/user/export') ? 'active' : '') ?>
-                        <?= $erpNavLink('/discover', 'Marketplace', '⌂', $erpIsActive('/discover') ? 'active' : '') ?>
+                        <?= $erpNavLink('/restaurants', 'Marketplace', '⌂', $erpIsActive('/restaurants') ? 'active' : '') ?>
                     </ul>
                 <?php endif; ?>
             </ul>

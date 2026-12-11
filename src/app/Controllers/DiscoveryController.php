@@ -46,7 +46,8 @@ class DiscoveryController
     public function index(Request $request, Response $response): void
     {
         $pdo = Database::getConnection();
-        // /restaurants is the public SEO directory; /discover is the legacy alias.
+        // /restaurants is the canonical public directory; /discover remains a
+        // legacy alias whose canonical tag always points at /restaurants.
         $isDirectory = str_starts_with($request->getPath(), '/restaurants');
         // Request layer returns raw UTF-8 input; values are parameterized below
         // and escaped again at render time, so no decode step is needed here.
@@ -181,7 +182,7 @@ class DiscoveryController
             return;
         }
 
-        $directoryPath = $isDirectory ? '/restaurants' : '/discover';
+        $directoryPath = '/restaurants';
         $directoryLabel = $isDirectory ? 'Restaurant Directory' : 'Restaurant Discovery';
         $title = $directoryLabel . ' - Customer Portal';
         $seo = [
@@ -223,7 +224,7 @@ class DiscoveryController
             require_once __DIR__ . '/../Views/errors/404.php';
             return;
         }
-        $request->setParams(['id' => $slug]);
+        $request->setParams(['id' => $slug, '_slug_route' => true]);
         $this->show($request, $response);
     }
 
@@ -257,6 +258,26 @@ class DiscoveryController
             }
             $response->setStatusCode(404);
             require_once __DIR__ . '/../Views/errors/404.php';
+            return;
+        }
+
+        // Canonical SEO surface: HTML page views always live at
+        // /restaurants/{subdomain}. Legacy /discover/{id|slug} URLs and
+        // non-canonical /restaurants/{tenant-id} URLs get a permanent
+        // redirect; JSON API consumers keep the legacy contract.
+        $publicSlug = trim((string) ($restaurant['subdomain'] ?? ''));
+        $requestedKey = (string) $id;
+        $isCanonicalSlugRoute = (bool) $request->getParam('_slug_route')
+            && ($publicSlug === '' || strcasecmp($requestedKey, $publicSlug) === 0);
+        if (!$this->isJsonRequest() && !$isCanonicalSlugRoute) {
+            $targetSlug = $publicSlug !== '' ? $publicSlug : $requestedKey;
+            $target = '/restaurants/' . rawurlencode($targetSlug);
+            $qs = (string) ($_SERVER['QUERY_STRING'] ?? '');
+            if ($qs !== '') {
+                $target .= '?' . $qs;
+            }
+            $response->setStatusCode(301);
+            $response->redirect($target);
             return;
         }
 
@@ -301,9 +322,7 @@ class DiscoveryController
 
         require_once __DIR__ . '/../Views/partials/restaurant_helpers.php';
         $canonicalSlug = trim((string) ($restaurant['subdomain'] ?? ''));
-        $canonicalPath = $canonicalSlug !== ''
-            ? '/restaurants/' . rawurlencode($canonicalSlug)
-            : '/discover/' . rawurlencode((string) $restaurant['id']);
+        $canonicalPath = '/restaurants/' . rawurlencode($canonicalSlug !== '' ? $canonicalSlug : (string) $restaurant['id']);
         $coverPath = eims_restaurant_cover($restaurantData);
 
         $restaurantName = (string) $restaurant['name'];

@@ -10,7 +10,7 @@ require_once __DIR__ . '/../layouts/header.php';
     <p>The requested endpoint or resource could not be found.</p>
     <div class="action-group">
         <a href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Return Home</a>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Browse Restaurants</a>
+        <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Browse Restaurants</a>
     </div>
 </section>
 <?php

@@ -8,7 +8,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
 use App\Core\Request;
 
-$discoverUrl = Request::url('/discover');
+$discoverUrl = Request::url('/restaurants');
 $currentQ = (string) ($_GET['q'] ?? '');
 $currentCuisine = (string) ($_GET['cuisine'] ?? '');
 $currentDietary = (string) ($_GET['dietary'] ?? '');
@@ -97,7 +97,8 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
                 $rid = (string) $restaurant['id'];
                 $rName = (string) $restaurant['name'];
                 $cover = eims_restaurant_cover($restaurant);
-                $detailUrl = Request::url('/discover/' . urlencode($rid));
+                $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
+                $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
                 $bookUrl = Request::url('/bookings/new?restaurant_id=' . urlencode($rid));
                 $waitlistUrl = Request::url('/waitlist/' . urlencode($rid) . '/join');
                 $availUrl = Request::url('/discover/' . urlencode($rid) . '/availability');

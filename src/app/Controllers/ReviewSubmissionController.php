@@ -232,7 +232,19 @@ class ReviewSubmissionController
         );
 
         if (!$this->isJsonRequest()) {
-            $response->redirect('/discover/' . rawurlencode($orgId) . '#reviews');
+            $slug = $orgId;
+            try {
+                $slugRow = Database::executeQuery(
+                    'SELECT subdomain FROM tenants WHERE id = :id LIMIT 1',
+                    [':id' => $orgId]
+                )->fetch();
+                $slug = trim((string) ($slugRow['subdomain'] ?? '')) !== ''
+                    ? (string) $slugRow['subdomain']
+                    : $orgId;
+            } catch (\Throwable $e) {
+                // Fall back to the tenant id; the detail route will 301 to the slug.
+            }
+            $response->redirect('/restaurants/' . rawurlencode($slug) . '#reviews');
             return;
         }
 

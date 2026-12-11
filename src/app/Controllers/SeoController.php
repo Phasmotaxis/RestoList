@@ -31,7 +31,6 @@ class SeoController
         $static = [
             ['loc' => '/', 'changefreq' => 'weekly', 'priority' => '1.0'],
             ['loc' => '/restaurants', 'changefreq' => 'daily', 'priority' => '0.9'],
-            ['loc' => '/discover', 'changefreq' => 'daily', 'priority' => '0.8'],
             ['loc' => '/bookings/new', 'changefreq' => 'monthly', 'priority' => '0.6'],
         ];
         foreach ($static as $entry) {
