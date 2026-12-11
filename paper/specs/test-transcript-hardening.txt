@@ -66,7 +66,7 @@ PASS User satisfies User permission
 PASS User does NOT satisfy Admin permission
 PASS User does NOT satisfy SuperAdmin permission
 
-Deprecated: Method ReflectionMethod::setAccessible() is deprecated since 8.5, as it has no effect since PHP 8.1 in /home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information Management/61 Finals/dev/scripts/php/test-hardening.php on line 327
+Deprecated: Method ReflectionMethod::setAccessible() is deprecated since 8.5, as it has no effect since PHP 8.1 in dev/scripts/php/test-hardening.php on line 327
 PASS Admin of tenant-a can manage user in tenant-a
 PASS Admin of tenant-a CANNOT manage user in tenant-b (cross-tenant blocked)
 PASS Admin of tenant-a CANNOT manage admin in tenant-b
