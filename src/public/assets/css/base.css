@@ -428,6 +428,16 @@ code {
     font-weight: 500;
 }
 
+.alert-success {
+    background-color: var(--bg-surface, #f1ece6);
+    border: 1px solid var(--status-success, #2e7d52);
+    color: var(--status-success, #2e7d52);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md, 12px);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
 .error-title {
     color: var(--status-error, #b34d40);
 }

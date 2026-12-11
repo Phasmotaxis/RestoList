@@ -21,10 +21,13 @@ require_once __DIR__ . '/../layouts/auth-header.php';
             <nav class="portal-tabs" aria-label="Portal selection">
                 <a class="portal-tab active" href="<?= htmlspecialchars(\App\Core\Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>" aria-current="page">Admin</a>
                 <a class="portal-tab" href="<?= htmlspecialchars(\App\Core\Request::url('/login'), ENT_QUOTES, 'UTF-8') ?>">Super Admin</a>
-                <a class="portal-tab" href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">Customer</a>
+                <a class="portal-tab" href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Customer</a>
             </nav>
             <h2>Welcome back</h2>
             <p class="login-sub">Sign in to the staff and administration portal. Your workspace is detected automatically from your account role.</p>
+            <?php if (!empty($_GET['logged_out'])): ?>
+                <div class="alert-success" role="status">You have been securely signed out.</div>
+            <?php endif; ?>
             <?php if (!empty($error)): ?>
                 <div class="alert-error" role="alert">
                     <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
@@ -48,7 +51,7 @@ require_once __DIR__ . '/../layouts/auth-header.php';
                 Admin: <code>admin@cvsu.edu.ph</code> &middot; FOH: <code>foh@cvsu.edu.ph</code> &middot; Kitchen: <code>kitchen@cvsu.edu.ph</code><br>
                 Customer: <code>customer@cvsu.edu.ph</code>
             </div>
-            <p class="login-foot">Customers can browse and reserve without an account via <a href="<?= htmlspecialchars(\App\Core\Request::url('/discover'), ENT_QUOTES, 'UTF-8') ?>">Restaurant Discovery</a>.</p>
+            <p class="login-foot">Customers can browse and reserve without an account via <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Restaurant Discovery</a>.</p>
         </div>
     </div>
 </div>

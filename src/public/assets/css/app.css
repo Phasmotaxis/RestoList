@@ -1528,6 +1528,55 @@ button.nav-item {
     resize: vertical;
 }
 
+/* WCAG AA+ guarantee: every form control inside booking, review, panel, and
+   modal surfaces resolves to the theme's high-contrast input tokens so dark
+   text can never land on a dark surface (and vice versa). */
+.booking-form input,
+.booking-form select,
+.booking-form textarea,
+.review-form-card input,
+.review-form-card select,
+.review-form-card textarea,
+.review-form input,
+.review-form select,
+.review-form textarea,
+.panel input,
+.panel select,
+.panel textarea,
+.modal input,
+.modal select,
+.modal textarea,
+.time-picker-modal input,
+.time-picker-modal select,
+.time-picker-modal textarea {
+    background: var(--input-bg, #fffdf7);
+    color: var(--input-ink, #18251f);
+    border: 1px solid var(--input-border, #cbd5cb);
+}
+
+.booking-form input::placeholder,
+.booking-form textarea::placeholder,
+.review-form-card input::placeholder,
+.review-form-card textarea::placeholder,
+.review-form input::placeholder,
+.review-form textarea::placeholder,
+.panel input::placeholder,
+.panel textarea::placeholder,
+.modal input::placeholder,
+.modal textarea::placeholder {
+    color: var(--input-placeholder, #5a685f);
+    opacity: 1;
+}
+
+.booking-form select option,
+.review-form-card select option,
+.review-form select option,
+.panel select option,
+.modal select option {
+    color: var(--input-ink, #18251f);
+    background: var(--input-bg, #fffdf7);
+}
+
 /* Guest booking form: stacked fieldset sections (base.css .booking-form grid
    is overridden so fieldsets never sit side-by-side). */
 .booking-form {
@@ -2121,8 +2170,9 @@ button.nav-item {
     }
 
     .ref-rating {
-        right: -12px;
-        top: 13px;
+        right: auto;
+        left: 10px;
+        top: 10px;
     }
 
     .ref-discover {

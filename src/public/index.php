@@ -86,6 +86,7 @@ $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login']);
 
 // 3. Authentication: Logout (Authenticated)
+$router->get('/logout', [AuthController::class, 'logoutConfirm']);
 $router->post('/logout', [AuthController::class, 'logout']);
 
 // 3a. Email Verification & Staff Invite Acceptance (Public)

@@ -63,7 +63,7 @@ class AuthController
                 return;
             }
             if (($mask & RoleMiddleware::ROLE_CUSTOMER) === RoleMiddleware::ROLE_CUSTOMER) {
-                $response->redirect('/discover');
+                $response->redirect('/restaurants');
                 return;
             }
             $response->redirect('/user/dashboard');
@@ -168,7 +168,7 @@ class AuthController
                     return;
                 }
                 if (($mask & RoleMiddleware::ROLE_CUSTOMER) === RoleMiddleware::ROLE_CUSTOMER) {
-                    $response->redirect('/discover');
+                    $response->redirect('/restaurants');
                     return;
                 }
                 $response->redirect('/user/dashboard');
@@ -227,6 +227,24 @@ class AuthController
         }
 
         Session::destroy();
-        $response->redirect('/login');
+        $response->redirect('/login?logged_out=1');
+    }
+
+    /**
+     * GET /logout: render a CSRF-protected sign-out confirmation card.
+     *
+     * GET must never mutate session state (prefetchers/crawlers issue GETs),
+     * so the destructive action stays behind the POST form rendered here.
+     *
+     * @param Request $request HTTP request object.
+     * @param Response $response HTTP response object.
+     *
+     * @return void Renders auth/logout_confirm.php.
+     */
+    public function logoutConfirm(Request $request, Response $response): void
+    {
+        Session::start();
+        $title = 'Sign Out - PanlasangPinoy';
+        require_once __DIR__ . '/../Views/auth/logout_confirm.php';
     }
 }
