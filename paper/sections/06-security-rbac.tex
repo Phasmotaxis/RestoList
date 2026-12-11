@@ -10,7 +10,7 @@ EIMS handles four asset classes that an attacker would value: \emph{credentials}
 \begin{enumerate}
     \item \textbf{SI-1 Authentication uniformity.} Login responses, timing, and status codes are identical for unknown users, wrong passwords, and throttled attempts --- no oracle for account enumeration.
     \item \textbf{SI-2 Authorization completeness.} Every state-changing and tenant-scoped route passes \cid{AuthMiddleware} and \cid{RoleMiddleware}; no route reaches a controller unauthenticated unless explicitly public.
-    \item \textbf{SI-3 CSRF coverage.} Every POST handler verifies a per-session token with \cid{hash\_equals()}.
+    \item \textbf{SI-3 CSRF coverage.} Every state-changing request passes the universal \cid{CsrfMiddleware} gate before dispatch, which verifies a per-session token with \cid{hash\_equals()}; safe methods pass through untouched.
     \item \textbf{SI-4 Injection immunity.} All SQL flows through prepared statements with \cid{EMULATE\_PREPARES = false}; all output is escaped; CSP forbids inline script.
     \item \textbf{SI-5 Auditability.} Authentication events and administrative mutations append to \cid{audit\_logs} with actor, entity, and IP.
     \item \textbf{SI-6 Session hygiene.} Cookies are HttpOnly, SameSite=Strict, Secure-on-HTTPS; session IDs regenerate on login.
@@ -180,7 +180,7 @@ A normalized \cid{user\_roles} join table with per-request joins is the textbook
 \section{CSRF, CSP, and Output Safety}
 \label{sec:sec_csrf}
 
-\cid{Session::csrfToken()} lazily issues a 128-bit random token (\cid{bin2hex(random\_bytes(32))}) stored in \cid{\$\_SESSION['\_csrf']}; \cid{csrfField()} renders it into every POST form; \cid{verifyCsrf()} compares submitted vs.\ expected with \cid{hash\_equals()} --- constant-time, so token-guessing attacks cannot exploit comparison timing. SameSite=Strict cookies provide a second, independent CSRF layer: even a forged cross-site POST would not carry the session cookie. This is the double-submit-plus-cookie-binding pattern recommended by OWASP \parencite{owasp-csrf}.
+\cid{Session::csrfToken()} lazily issues a 128-bit random token (\cid{bin2hex(random\_bytes(32))}) stored in \cid{\$\_SESSION['\_csrf']}; \cid{csrfField()} renders it into every POST form. Enforcement is universal rather than per-handler: \cid{CsrfMiddleware::handle()} executes in the front controller after the security headers and before \cid{Router::resolve()}, inspecting the HTTP verb and, for every state-changing method (POST/PUT/PATCH/DELETE), comparing the submitted \cid{\_csrf} form field or \cid{X-CSRF-Token} header against the session token using \cid{hash\_equals()} --- constant-time, so token-guessing attacks cannot exploit comparison timing. Rejections are journaled to \cid{audit\_logs} as \cid{CSRF\_REJECT} events before the uniform 403 view is rendered. SameSite=Strict cookies provide a second, independent CSRF layer: even a forged cross-site POST would not carry the session cookie. This is the double-submit-plus-cookie-binding pattern recommended by OWASP \parencite{owasp-csrf}.
 
 On the output side, the CSP header set of \cref{lst:arch_headers} permits only same-origin script, style, font, and image sources (with \cid{data:} images for inline SVG icons), forbids framing entirely, and disables plugins. Combined with server-side escaping in views and \cid{htmlspecialchars()} on all interpolated values, the XSS surface is reduced to CSP-compliant self-XSS at worst.
 

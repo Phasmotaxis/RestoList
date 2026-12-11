@@ -21,6 +21,7 @@ This appendix enumerates every relation in the EIMS schema. Column order follows
  & \cid{name} & \cid{VARCHAR(255)} & NOT NULL & — \\
  & \cid{subdomain} & \cid{VARCHAR(64)} & UNIQUE; NOT NULL & — \\
  & \cid{is\_active} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{1} & Boolean flag stored as INTEGER 0/1. \\
+ & \cid{is\_listed} & \cid{INTEGER} & NOT NULL; DEFAULT \cid{1} & Boolean flag stored as INTEGER 0/1. \\
  & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
  & \cid{updated\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
 \midrule
@@ -129,6 +130,7 @@ This appendix enumerates every relation in the EIMS schema. Column order follows
  & \cid{start\_at} & \cid{DATETIME} & NOT NULL & — \\
  & \cid{end\_at} & \cid{DATETIME} & NOT NULL & — \\
  & \cid{status} & \cid{VARCHAR(32)} & NOT NULL; DEFAULT \cid{'pending'} & — \\
+ & \cid{customer\_email} & \cid{VARCHAR(255)} & — & — \\
  & \cid{notes} & \cid{TEXT} & — & — \\
  & \cid{created\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
  & \cid{updated\_at} & \cid{TIMESTAMP} & DEFAULT \cid{CURRENT\_TIMESTAMP} & Temporal marker (UTC). \\
@@ -361,6 +363,8 @@ Representative rows reproduced verbatim from the genesis dataset (parents insert
 
 \begin{lstlisting}[language=SQLANSI]
 INSERT INTO reviews (id, org_id, reservation_id, customer_id, rating, comment, approved, restaurant_response, response_at) VALUES ('rev-001', 'tenant-hiraya-001', 'res-demo-001', 'usr-customer-001', 5, 'Exquisite Sinigang broth and authentic Kare-Kare. Impeccable service by front-of-house team!', 1, 'Thank you Ana! We look forward to welcoming you back to Hiraya Bistro.', '2026-11-26 10:00:00');
+INSERT INTO reviews (id, org_id, reservation_id, customer_id, rating, comment, approved, restaurant_response, response_at) VALUES ('rev-kok-001', 'tenant-kokoks-003', NULL, NULL, 5, 'Best Chicken Inasal paa in Indang! Smoky, juicy, and the java rice is perfect.', 1, 'Salamat! See you again soon at KOKOKS.', '2026-11-28 09:00:00');
+INSERT INTO reviews (id, org_id, reservation_id, customer_id, rating, comment, approved, restaurant_response, response_at) VALUES ('rev-kok-002', 'tenant-kokoks-003', NULL, NULL, 5, 'The Inasal Liempo is huge and worth every peso. Great value for a big group.', 1, NULL, NULL);
 \end{lstlisting}
 
 \subsection{Sample Seed Rows: \texttt{deposit\_ledger}}

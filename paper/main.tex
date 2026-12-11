@@ -23,9 +23,9 @@
     \rule{0.8\textwidth}{1.5pt}
     \vspace{0.8cm}
 
-    {\huge\bfseries\color{primaryNavy} Enterprise Information Management System\par}
+    {\huge\bfseries\color{primaryNavy} Panlasang Pinoy\par}
     \vspace{0.4cm}
-    {\Large\bfseries Multi-Tenant Restaurant ERP and Reservation Platform\par}
+    {\Large\bfseries Filipino Restaurant Reservation Marketplace and Multi-Tenant ERP (EIMS Engine)\par}
     \vspace{0.4cm}
     {\normalsize\itshape Clean-Room Multi-Tenant Architecture, Dual-Driver Relational Resilience, and Formal Concurrency Control Engine\par}
 
@@ -42,7 +42,7 @@
     {\normalsize 1st Semester, Academic Year 2026--2027\par}
 
     \vspace{1cm}
-    {\large\textbf{EIMS --- Phasmotaxis Team}\par}
+    {\large\textbf{Panlasang Pinoy (EIMS) --- Phasmotaxis Team}\par}
     {\normalsize Lyra Phasma \textemdash{} Sole Author, see Author Attribution\par}
     \vfill
     {\small\color{slateGray} Submission Date: December 18, 2026\par}
@@ -55,11 +55,11 @@
 \pagenumbering{roman}
 
 \begin{abstract}
-\noindent This academic monograph and comprehensive project documentation presents the system architecture, theoretical foundations, mathematical formalization, relational database design, and empirical verification of the \textbf{Enterprise Information Management System (EIMS)}. Developed as the capstone deliverable for DCIT 24 (Information Management) at Cavite State University (CvSU) - Main Campus, EIMS provides a multi-tenant restaurant Enterprise Resource Planning (ERP) and high-concurrency table reservation scheduling engine engineered under strict clean-room invariants: native PHP 8.3 standard library with zero external backend frameworks, zero external composer packages, zero runtime JavaScript frameworks, zero remote CDN dependencies, and zero inline CSS styles.
+\noindent This academic monograph and comprehensive project documentation presents the system architecture, theoretical foundations, mathematical formalization, relational database design, and empirical verification of \textbf{Panlasang Pinoy} --- a curated Filipino-restaurant discovery and reservation marketplace paired with a multi-tenant restaurant enterprise resource planning platform, whose clean-room engine is designated the Enterprise Information Management System (EIMS). Developed as the capstone deliverable for DCIT 24 (Information Management) at Cavite State University (CvSU) - Main Campus, EIMS provides the marketplace's public SEO storefronts and diner booking flows alongside a multi-tenant restaurant ERP and high-concurrency table reservation scheduling engine engineered under strict clean-room invariants: native PHP 8.3 standard library with zero external backend frameworks, zero external composer packages, zero runtime JavaScript frameworks, zero remote CDN dependencies, and zero inline CSS styles.
 
-The monograph formalizes an 18-table relational data model spanning five operational domains: Tenant Core and Bitmask Access Control, Dining Operations and Floor Plan Topology, Menu Catalog and Moderated Reviews, Financial Ledgers (Deposit Holds and Loyalty Accruals), and ERP Inventory Lifecycle Management. Central to the system is the \texttt{TableAllocator} concurrency engine, which couples 15-minute discrete time-slot boundary discretization with driver-aware two-layer transactional isolation (\texttt{SELECT ... FOR UPDATE} under primary MySQL 8.0, and serialized transaction states under fallback SQLite3). We provide a formal mathematical proof establishing that this dual-layer construct prevents double-booking race conditions while enabling atomic combinable table allocations. Furthermore, we formalize the active-state mutation guard preventing dangling reservation anomalies (yielding HTTP 422 Unprocessable Content), signed integer centavo ledger arithmetic eliminating floating-point rounding errors, and a live panel sabotage diagnostic defense kernel intercepting runtime disruptions.
+The monograph formalizes a 23-table relational data model spanning five operational domains: Tenant Core and Bitmask Access Control, Dining Operations and Floor Plan Topology, Menu Catalog and Moderated Reviews, Financial Ledgers (Deposit Holds and Loyalty Accruals), and ERP Inventory Lifecycle Management. Central to the system is the \texttt{TableAllocator} concurrency engine, which couples 15-minute discrete time-slot boundary discretization with driver-aware two-layer transactional isolation (\texttt{SELECT ... FOR UPDATE} under primary MySQL 8.0, and serialized transaction states under fallback SQLite3). We provide a formal mathematical proof establishing that this dual-layer construct prevents double-booking race conditions while enabling atomic combinable table allocations. Furthermore, we formalize the active-state mutation guard preventing dangling reservation anomalies (yielding HTTP 422 Unprocessable Content), signed integer centavo ledger arithmetic eliminating floating-point rounding errors, and a live panel sabotage diagnostic defense kernel intercepting runtime disruptions.
 
-Empirical evaluation demonstrates sub-millisecond query resolution across primary routes, 4.2\,ms P99 slot contention acquisition under 10,000 synthetic slots, and 18.4\,ms transparent database failover from disrupted MySQL containers to an air-gapped SQLite3 fallback store while sustaining continuous HTTP 200 availability. The architecture is validated through 41 automated integration test assertions, 82 security hardening test assertions, 15 independent adversarial Red Team attack probe scenarios, and two waves of live Playwright green/red-team end-to-end campaigns totaling roughly 1,400 browser-level checks, achieving a 100\% empirical pass rate on all remediated findings.
+Empirical evaluation demonstrates sub-millisecond query resolution across primary routes, 4.2\,ms P99 slot contention acquisition under 10,000 synthetic slots, and 18.4\,ms transparent database failover from disrupted MySQL containers to an air-gapped SQLite3 fallback store while sustaining continuous HTTP 200 availability. The architecture is validated through 70 automated unit assertions, 41 automated integration test assertions, 83 security hardening test assertions, 15 independent adversarial Red Team attack probe scenarios, and two waves of live Playwright green/red-team end-to-end campaigns totaling roughly 1,400 browser-level checks, achieving a 100\% empirical pass rate on all remediated findings.
 \end{abstract}
 
 \vspace{1cm}

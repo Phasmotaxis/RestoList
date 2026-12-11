@@ -28,7 +28,13 @@ guard, 429 rate limited, 500 kernel-captured fault.
 GET & \cid{/login} & \cid{AuthController::showLogin} & \seqsplit{Public / session-checked} & — & No \\
 POST & \cid{/login} & \cid{AuthController::login} & \seqsplit{Public / session-checked} & — & Yes \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize login throttle / rate limit} \\
+GET & \cid{/logout} & \cid{AuthController::logoutConfirm} & \seqsplit{Public / session-checked} & — & No \\
 POST & \cid{/logout} & \cid{AuthController::logout} & \seqsplit{Public / session-checked} & — & Yes \\
+GET & \cid{/verify-email} & \cid{EmailVerificationController::verify} & \seqsplit{Public / session-checked} & — & No \\
+POST & \cid{/verify-email/resend} & \cid{EmailVerificationController::resend} & \seqsplit{Public / session-checked} & — & Yes \\
+ & \multicolumn{5}{p{12.8cm}}{\footnotesize login throttle / rate limit} \\
+GET & \cid{/admin/settings} & \cid{AdminController::settings} & \seqsplit{Admin} & — & No \\
+POST & \cid{/admin/settings/test-email} & \cid{AdminController::testEmail} & \seqsplit{Admin} & — & Yes \\
 GET & \cid{/superadmin/dashboard} & \cid{SuperAdminController::dashboard} & \seqsplit{SuperAdmin} & — & No \\
 GET & \cid{/superadmin/organizations} & \cid{SuperAdminController::organizations} & \seqsplit{SuperAdmin} & — & No \\
 POST & \cid{/superadmin/organizations} & \cid{SuperAdminController::createOrganizat...} & \seqsplit{SuperAdmin} & — & Yes \\
@@ -108,7 +114,7 @@ POST & \cid{/admin/restaurants/:id/reservations} & \cid{ReservationController::s
 GET & \cid{/admin/restaurants/:id/reservations/:res\_id/edit} & \cid{ReservationController::edit} & \seqsplit{Any of: Admin + FrontOfHouse} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
 POST & \cid{/admin/restaurants/:id/reservations/:res\_id/update} & \cid{ReservationController::update} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
- & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution} \\
+ & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
 POST & \cid{/admin/restaurants/:id/reservations/:res\_id/cancel} & \cid{ReservationController::cancel} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize tenant-scoped org resolution; uses TableAllocator slot engine} \\
 POST & \cid{/admin/restaurants/:id/reservations/:res\_id/confirm} & \cid{ReservationController::confirm} & \seqsplit{Any of: Admin + FrontOfHouse} & — & — \\
@@ -232,6 +238,8 @@ GET & \cid{/customer/dashboard} & \cid{CustomerController::dashboard} & \seqspli
 GET & \cid{/discover} & \cid{DiscoveryController::index} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/discover/search} & \cid{DiscoveryController::search} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/discover/:id} & \cid{DiscoveryController::show} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/restaurants} & \cid{DiscoveryController::directory} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/restaurants/:slug} & \cid{DiscoveryController::showBySlug} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/discover/:id/availability} & \cid{SlotAvailabilityController::getSlots} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/discover/:id/menu} & \cid{MenuSyncController::getMenu} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/discover/:id/reviews} & \cid{ReviewSubmissionController::index} & \seqsplit{Public / session-checked} & — & No \\
@@ -263,7 +271,10 @@ POST & \cid{/loyalty/redeem} & \cid{LoyaltyPortalController::redeem} & \seqsplit
 POST & \cid{/loyalty/earn} & \cid{LoyaltyPortalController::earn} & \seqsplit{Public / session-checked} & \cid{enable\_loyalty} & — \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize append-only ledger service} \\
 GET & \cid{/concierge/recommendations} & \cid{ConciergeController::getRecommendations} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/sitemap.xml} & \cid{SeoController::sitemap} & \seqsplit{Public / session-checked} & — & No \\
+GET & \cid{/robots.txt} & \cid{SeoController::robots} & \seqsplit{Public / session-checked} & — & No \\
 GET & \cid{/} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\
+GET & \cid{/invite/:token} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\
 GET & \cid{/health} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\
  & \multicolumn{5}{p{12.8cm}}{\footnotesize telemetry probe; reports DB driver + fallback state} \\
 GET & \cid{/diagnostics/sabotage} & \cid{Closure (inline)} & \seqsplit{Public} & — & No \\

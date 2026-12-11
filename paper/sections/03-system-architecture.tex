@@ -10,7 +10,7 @@ The system is organized into four cooperating layers, shown in \cref{fig:arch_la
 
 \begin{enumerate}
     \item \textbf{Edge layer} --- \cid{src/public/index.php}: the single HTTP entry point. It registers security headers, instantiates the router, and dispatches requests.
-    \item \textbf{Middleware layer} --- \cid{AuthMiddleware}, \cid{RoleMiddleware}: gate requests by authentication state and bitmask permission before any controller executes.
+    \item \textbf{Middleware layer} --- \cid{AuthMiddleware}, \cid{RoleMiddleware}, \cid{CsrfMiddleware}: gate requests by authentication state, bitmask permission, and CSRF token before any controller executes.
     \item \textbf{Application layer} --- controllers (one per feature vertical) and services (\cid{TableAllocator}, ledger services, feature flags).
     \item \textbf{Persistence layer} --- \cid{App\textbackslash Core\textbackslash Database}: the sole gateway to storage, abstracting MySQL 8.0 and SQLite3 behind one PDO contract.
 \end{enumerate}
@@ -29,11 +29,11 @@ The system is organized into four cooperating layers, shown in \cref{fig:arch_la
 
     \node[layer, fill=cvsuGreen!8, below=0.55cm of edge] (mw) {
     \textbf{Middleware Layer}\\[1pt]
-    \cid{AuthMiddleware} \,$\cdot$\, \cid{RoleMiddleware} \,$\cdot$\, \cid{Session::verifyCsrf()}};
+    \cid{AuthMiddleware} \,$\cdot$\, \cid{RoleMiddleware} \,$\cdot$\, \cid{CsrfMiddleware}};
 
     \node[layer, fill=accentViolet!8, below=0.55cm of mw] (app) {
     \textbf{Application Layer}\\[1pt]
-    Controllers (25+) \,$\cdot$\, Services: \cid{TableAllocator}, \cid{DepositLedgerService}, \cid{LoyaltyLedgerService}, \cid{StockLedgerService}};
+    Controllers (28) \,$\cdot$\, Services: \cid{TableAllocator}, \cid{DepositLedgerService}, \cid{LoyaltyLedgerService}, \cid{StockLedgerService}, \cid{MailerService}, \cid{NotificationService}};
 
     \node[layer, fill=warningAmber!10, below=0.55cm of app] (db) {
     \textbf{Persistence Layer}\\[1pt]
@@ -156,7 +156,7 @@ Reservation correctness cannot be expressed portably in SQL because the two engi
 \section{Component Catalog}
 \label{sec:arch_components}
 
-Table~\ref{tab:arch_components} catalogs the core classes. The catalog is intentionally small: 10 core classes, 25 controllers, 6 services, and a view tree --- the entire framework surface is readable in a weekend.
+Table~\ref{tab:arch_components} catalogs the core classes. The catalog is intentionally small: 12 core classes, 3 middleware gates, 28 controllers, 8 services, and a view tree --- the entire framework surface is readable in a weekend.
 
 \begin{table}[htbp]
 \centering

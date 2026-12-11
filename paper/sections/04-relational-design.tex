@@ -7,7 +7,7 @@
 
 The EIMS schema was designed top-down from the userspace analysis of \cref{chap:problem_context} and bottom-up from the concurrency requirements of \cref{chap:concurrency}. Two commitments governed every table: (1)~the schema must enforce correctness at the storage engine, not in application code --- constraints are the last line of defense and the first line of the proof; (2)~the schema must execute identically on MySQL 8.0 and SQLite3, so we restrict ourselves to the ANSI-SQL intersection plus the documented portability shims of \cref{sec:arch_ansi}.
 
-The resulting model contains 22 production tables organized into five domains (the 18 core tables plus four ERP inventory tables added in the extended schema). Multi-tenancy is expressed relationally: nearly every entity carries an \cid{org\_id} discriminator referencing \cid{tenants.id}, so isolation is a query predicate enforced at the application boundary and a foreign-key boundary at the storage layer.
+The resulting model contains 23 production tables organized into five domains (the 22 base relations plus the \cid{notification\_logs} delivery journal added by migration~009). Multi-tenancy is expressed relationally: nearly every entity carries an \cid{org\_id} discriminator referencing \cid{tenants.id}, so isolation is a query predicate enforced at the application boundary and a foreign-key boundary at the storage layer.
 
 \section{Entity-Relationship Architecture}
 \label{sec:rd_erd}
@@ -18,7 +18,7 @@ The resulting model contains 22 production tables organized into five domains (t
 The five functional domains and their constituent entities are:
 
 \begin{enumerate}
-    \item \textbf{Tenant Core \& Governance:} \cid{tenants}, \cid{roles}, \cid{permissions}, \cid{users}, \cid{login\_attempts}, \cid{audit\_logs}, \cid{org\_feature\_flags}, \cid{org\_invites}.
+    \item \textbf{Tenant Core \& Governance:} \cid{tenants}, \cid{roles}, \cid{permissions}, \cid{users}, \cid{login\_attempts}, \cid{audit\_logs}, \cid{org\_feature\_flags}, \cid{org\_invites}, \cid{notification\_logs}.
     \item \textbf{Dining Operations \& Floor Plan:} \cid{dining\_zones}, \cid{dining\_tables}, \cid{reservations}, \cid{reservation\_tables}, \cid{reservation\_slots}, \cid{waitlist\_entries}.
     \item \textbf{Menu \& Reviews:} \cid{menu\_items}, \cid{menu\_item\_recipes}, \cid{reviews}.
     \item \textbf{Financial Ledgers:} \cid{deposit\_ledger}, \cid{loyalty\_ledger}.
@@ -145,7 +145,7 @@ A natural alternative design stores occupied intervals directly on \cid{reservat
 \section{Core Table Specifications}
 \label{sec:rd_tables}
 
-We present condensed specifications for the tables that carry the system's correctness obligations. The full data dictionary for all 22 tables appears in the appendix volumes; here we focus on structure and constraint rationale.
+We present condensed specifications for the tables that carry the system's correctness obligations. The full data dictionary for all 23 tables appears in \cref{chap:data_dictionary}; here we focus on structure and constraint rationale.
 
 \subsection{Identity and Tenancy}
 \label{sec:rd_identity}
@@ -160,7 +160,7 @@ We present condensed specifications for the tables that carry the system's corre
 \subsection{Reservations and Slots}
 \label{sec:rd_reservations}
 
-\cid{reservations} is the booking header: UUID \cid{id}, \cid{org\_id}, nullable \cid{customer\_id} (walk-ins allowed), \cid{party\_size}, \cid{start\_at}/\cid{end\_at} UTC datetimes, lifecycle \cid{status}, notes, and timestamps. \cid{reservation\_tables} is the $M:N$ junction with composite PK \cid{(reservation\_id, table\_id)}. \cid{reservation\_slots} is the concurrency quantum with composite PK \cid{(org\_id, table\_id, slot\_start\_utc)} --- the constraint that makes double-booking a storage-level impossibility rather than an application hope.
+\cid{reservations} is the booking header: UUID \cid{id}, \cid{org\_id}, nullable \cid{customer\_id} (walk-ins allowed), nullable \cid{customer\_email} plus \cid{guest\_email}/\cid{guest\_email\_verified\_at} capture columns (migration~011) so token-managed guest bookings receive transactional mail without a registered account, \cid{party\_size}, \cid{start\_at}/\cid{end\_at} UTC datetimes, lifecycle \cid{status}, notes, and timestamps. \cid{reservation\_tables} is the $M:N$ junction with composite PK \cid{(reservation\_id, table\_id)}. \cid{reservation\_slots} is the concurrency quantum with composite PK \cid{(org\_id, table\_id, slot\_start\_utc)} --- the constraint that makes double-booking a storage-level impossibility rather than an application hope.
 
 \subsection{Ledgers and Inventory}
 \label{sec:rd_ledgers}

@@ -4,7 +4,7 @@
 \section{Purpose and Conventions}
 \label{sec:dd_purpose}
 
-The relational data dictionary is the contract between the EIMS application layer and its persistence tier. Every controller, service, migration, and seed script in the repository resolves column names, SQL types, nullability, and referential actions against the definitions reproduced in this chapter. The dictionary was generated programmatically by parsing \cid{src/database/dcit24\_resto\_erp.sql} and all numbered migrations under \cid{src/database/migrations/}; no entry was transcribed by hand, so the tables below are guaranteed to match the shipped DDL at the commit recorded in the project changelog.
+The relational data dictionary is the contract between the EIMS application layer and its persistence tier. Every controller, service, migration, and seed script in the repository resolves column names, SQL types, nullability, and referential actions against the definitions reproduced in this chapter. The dictionary was generated programmatically by \cid{dev/scripts/py/extract\_paper\_specs.py} parsing \cid{src/database/dcit24\_resto\_erp.sql} and the numbered migrations under \cid{src/database/migrations/}; no entry was transcribed by hand, so the tables below are guaranteed to match the shipped DDL at the commit recorded in the project changelog.
 
 Five cross-cutting conventions govern the entire schema:
 
@@ -19,18 +19,18 @@ Five cross-cutting conventions govern the entire schema:
 \section{Schema Inventory}
 \label{sec:dd_inventory}
 
-The schema comprises \textbf{22 relations} organized into five operational domains. Table~\ref{tab:dd_domain_map} maps each relation to its domain and records its role in the concurrency and financial invariants.
+The schema comprises \textbf{23 relations} organized into five operational domains. Table~\ref{tab:dd_domain_map} maps each relation to its domain and records its role in the concurrency and financial invariants.
 
 \begin{table}[htbp]
 \centering
-\caption{Relation-to-Domain Map (22 Tables)}
+\caption{Relation-to-Domain Map (23 Tables)}
 \label{tab:dd_domain_map}
 \footnotesize
 \begin{tabularx}{\textwidth}{lp{5.4cm}X}
 \toprule
 \textbf{Domain} & \textbf{Relations} & \textbf{Responsibility} \\
 \midrule
-Tenant Core \& Access & \cid{tenants}, \cid{roles}, \cid{permissions}, \cid{users}, \cid{login\_attempts}, \cid{audit\_logs}, \cid{org\_feature\_flags}, \cid{org\_invites} & Multi-tenant identity, bitmask RBAC, brute-force throttling, compliance audit trail, per-organization feature gating, and staff invitations. \\
+Tenant Core \& Access & \cid{tenants}, \cid{roles}, \cid{permissions}, \cid{users}, \cid{login\_attempts}, \cid{audit\_logs}, \cid{org\_feature\_flags}, \cid{org\_invites}, \cid{notification\_logs} & Multi-tenant identity, bitmask RBAC, brute-force throttling, compliance audit trail, per-organization feature gating, staff invitations, and the transactional notification delivery journal. \\
 Dining Operations & \cid{dining\_zones}, \cid{dining\_tables}, \cid{reservations}, \cid{reservation\_tables}, \cid{reservation\_slots}, \cid{waitlist\_entries} & Floor-plan topology (zones, 12$\times$8 coordinate grid, combinable tables), booking lifecycle, 15-minute slot discretization, and FIFO waitlist. \\
 Menu \& Reviews & \cid{menu\_items}, \cid{menu\_item\_recipes}, \cid{reviews} & Catalog with centavo pricing, dietary/allergen tagging, Bill-of-Materials linkage to inventory, and moderated customer reviews. \\
 Financial Ledgers & \cid{deposit\_ledger}, \cid{loyalty\_ledger} & Append-only integer-centavo deposit holds/refunds and loyalty point accrual/redemption journals. \\
@@ -49,19 +49,21 @@ The following generated tables enumerate every column of every relation with its
 \section{Migration-versus-Base Divergence Notes}
 \label{sec:dd_divergence}
 
-Programmatic comparison of \cid{dcit24\_resto\_erp.sql} against migrations 001--008 surfaced three deliberate divergences that evaluators should note:
+Programmatic comparison of \cid{dcit24\_resto\_erp.sql} against the numbered migration set surfaced four deliberate divergences that evaluators should note:
 
 \begin{enumerate}
     \item \textbf{Richer referential actions in migrations.} The base schema declares \cid{reservation\_tables.table\_id} with \cid{ON DELETE CASCADE} and \cid{deposit\_ledger.customer\_id} with \cid{ON DELETE RESTRICT}; migration~007 tightens the junction to \cid{RESTRICT} (a table with allocation history cannot be hard-deleted) and migration~008 relaxes the ledger customer link to \cid{SET NULL} (financial history survives account anonymization). The dictionary reports the migration definitions as authoritative.
     
     \item \textbf{Additional foreign keys.} Migration~007 introduces \cid{customer\_id} references on \cid{reservations} and \cid{waitlist\_entries}, and links \cid{preferred\_zone} and \cid{promoted\_to\_reservation\_id} to their parents; the base file leaves these columns unconstrained at the DDL level. Application code enforces the same scoping rules regardless of driver.
     
-    \item \textbf{Secondary indexes.} Migrations add covering indexes absent from the base dump, including \cid{idx\_org\_status\_time} on \cid{reservations(org\_id, status, start\_at, end\_at)}, \cid{idx\_org\_status\_position} on \cid{waitlist\_entries}, and per-ledger \cid{(org\_id, customer\_id, created\_at)} composites that accelerate running-balance aggregation.
+    \item \textbf{Secondary indexes.} Migrations add covering indexes absent from the base dump, including \cid{idx\_org\_status\_time} on \cid{reservations(org\_id, status, start\_at, end\_at)}, \cid{idx\_org\_status\_position} on \cid{waitlist\_entries}, \cid{idx\_notification\_logs\_org\_created} on \cid{notification\_logs(org\_id, created\_at)}, and per-ledger \cid{(org\_id, customer\_id, created\_at)} composites that accelerate running-balance aggregation.
+    
+    \item \textbf{Post-dictionary column additions.} Two migration files share the \texttt{011} prefix and apply the newest columns: \texttt{010\_tenants\_is\_listed.sql} adds the directory-curation flag \cid{tenants.is\_listed}; \texttt{011\_reservations\_customer\_email.sql} adds \cid{reservations.customer\_email}; and \texttt{011\_user\_email\_verification.sql} adds the verification pair \cid{users.email\_verified\_at}/\cid{users.email\_verify\_token\_hash} plus the guest-capture pair \cid{reservations.guest\_email}/\cid{reservations.guest\_email\_verified\_at}. The consolidated column dictionary above already reflects \cid{is\_listed} and \cid{customer\_email}; the four email-verification columns are applied identically on both drivers and are exercised by the verification and resend routes of Chapter~8.
 \end{enumerate}
 
 \section{Representative Seed Rows}
 \label{sec:dd_seed}
-The genesis dataset embedded at the foot of \cid{dcit24\_resto\_erp.sql} (lines~280--456) populates two contrasting tenants so that every feature flag, ledger, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
+The genesis dataset embedded at the foot of \cid{dcit24\_resto\_erp.sql} populates two contrasting tenants (Hiraya Bistro and Katipunan Grill), while the numbered seed scripts under \cid{src/database/seeds/} add six role-masked evaluation accounts and a featured-partner directory of six public storefront tenants (KOKOKS, Dos Tres, KripyPapi, Kape \& Pandesal, On D Wings, and Samgyup sa Farm Fresca Indang) so that every feature flag, ledger, SEO surface, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
 
 \begin{table}[htbp]
 \centering

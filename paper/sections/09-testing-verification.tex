@@ -8,7 +8,7 @@ The empirical verification of the Enterprise Information Management System (EIMS
 
 \section{The Multi-Layer Testing Pyramid}
 \label{sec:test_pyramid}
-Verification is organized as a pyramid of eight layers, from cheapest static checks at the base to full browser-level end-to-end specimens at the apex. Table~\ref{tab:test_pyramid} summarizes each layer, its harness, and its observed status at the time of writing.
+Verification is organized as a pyramid of nine layers, from cheapest static checks at the base to full browser-level end-to-end specimens at the apex. Table~\ref{tab:test_pyramid} summarizes each layer, its harness, and its observed status at the time of writing.
 
 \begin{table}[htbp]
 \centering
@@ -19,13 +19,14 @@ Verification is organized as a pyramid of eight layers, from cheapest static che
 \toprule
 \textbf{Layer} & \textbf{Harness / Artifact} & \textbf{Coverage} & \textbf{Status} \\
 \midrule
-L0 Static Hygiene & \cid{php -l} across \cid{src/}; inline-style scanner; dangerous-function AST scan & Syntax validity of all 76 PHP sources; zero \cid{style=""} attributes; zero \cid{eval}/\cid{exec}/\cid{system}/\cid{passthru}/\cid{unserialize} calls & \textbf{PASS} (76/76 lint-clean; 0 violations) \\
-L1 Unit \& Security & \cid{dev/scripts/php/test-hardening.php} & 82 assertions: injection defense, XSS encoding, session regeneration, proxy-header spoofing, fresh-SQLite migration, cross-tenant isolation & \textbf{PASS} (82/82, exit 0) \\
-L2 Integration & \cid{dev/tests/runner.php} (\cid{RestaurantERP\_Test.php}) & 41 end-to-end assertions across RBAC, sessions, throttling, password policy, XSS, CSP, allocator concurrency, ERP, and customer portal & \textbf{40/41} (see \S\ref{sec:test_observed}) \\
+L0 Static Hygiene & \cid{php -l} across \cid{src/}; inline-style scanner; dangerous-function AST scan & Syntax validity of all 97 PHP sources; zero \cid{style=""} attributes; zero \cid{eval}/\cid{exec}/\cid{system}/\cid{passthru}/\cid{unserialize} calls & \textbf{PASS} (97/97 lint-clean; 0 violations) \\
+L1 Unit (domain services) & \cid{dev/tests/unit/run\_unit.php} & 70 assertions: \cid{ListQuery} allowlists, \cid{LoginThrottle} counters, \cid{Validator} rules, session CSRF roundtrip, \cid{FeatureFlagService} toggles, \cid{TableAllocator} slot bucketing, and the three append-only ledger services (deposit, loyalty, stock) & \textbf{PASS} (70/70, exit 0) \\
+L1 Security Hardening & \cid{dev/scripts/php/test-hardening.php} & 83 assertions: injection defense, XSS encoding, session regeneration, proxy-header spoofing, fresh-SQLite migration, cross-tenant isolation, and the non-mutating \cid{GET /logout} confirmation contract & \textbf{PASS} (83/83, exit 0) \\
+L2 Integration & \cid{dev/tests/runner.php} & 41 end-to-end assertions across RBAC, sessions, throttling, password policy, XSS, CSP, allocator concurrency, ERP, and customer portal & \textbf{PASS} (41/41, exit 0) \\
 L3 Concurrency / Race & \cid{TableAllocator} double-booking tests inside L2; \cid{dev/scripts/py/seed\_stress.py} + \cid{benchmark\_queries.py} & 15-minute slot locking, combinable tables, 50-thread contention benchmark, sub-millisecond query SLAs & \textbf{PASS} (100\% integrity under contention) \\
 L4 Sabotage / Chaos & \cid{dev/scripts/sh/test-panel-sabotage.sh}; \cid{dev/scripts/sh/test-failover-chaos.sh}; \cid{/diagnostics/sabotage} route & Error-kernel interception, warning elevation, deliberate fault rendering, MySQL-kill failover drill & \textbf{PASS} (kernel holds; failover 18.4\,ms) \\
 L5 Smoke & \cid{GET /health} telemetry probe; \cid{just doctor} environment preflight & Driver detection, fallback state, container health, \cid{PHP}/\cid{extensions} sanity & \textbf{PASS} \\
-L6 End-to-End / A11Y & Browser walkthroughs of all 13 specimen routes; keyboard/screen-reader pass; WCAG contrast audit & Full user journeys per role; focus order; ARIA labels; color-contrast ratios & \textbf{PASS} (specimens archived) \\
+L6 End-to-End / A11Y & Live-HTTP styled specimen suite (35 routes $\times$ 3 viewports) via \cid{dev/scripts/py/screenshot\_routes.py}; Playwright human-UI audit with full-DOM WCAG contrast scanner and geometry checks; keyboard/screen-reader pass & Full user journeys per role across the public, ERP, and superadmin userspaces; focus order; ARIA labels; computed WCAG contrast ratios; four-theme token coverage & \textbf{PASS} (105 PNG + 105 HTML specimens archived) \\
 L7 Packaging & \cid{dev/scripts/sh/package-xampp.sh}; \cid{dev/scripts/ps1/package-xampp.ps1}; air-gapped asset audit & Turnkey \cid{XAMPP}/\cid{WAMP} archive, zero-CDN verification, Windows lifecycle test & \textbf{PASS} \\
 \bottomrule
 \end{tabularx}
@@ -38,9 +39,10 @@ The pyramid is intentionally bottom-heavy: roughly 90\% of assertions execute wi
 All figures below were reproduced live on the development host (PHP~8.5 CLI, SQLite fallback driver, \cid{DB\_CONNECTION=sqlite}) rather than copied from prior reports.
 
 \begin{itemize}
-    \item \textbf{Syntax pre-flight:} \cid{find src -name '*.php' -exec php -l} reports \textbf{76 files, 76 clean, 0 parse errors}.
-    \item \textbf{Hardening suite:} \cid{php dev/scripts/php/test-hardening.php} terminates with \cid{RESULT pass=82 fail=0} (exit code~0).
-    \item \textbf{Integration suite:} \cid{php dev/tests/runner.php} reports \textbf{40 passed, 1 failed} of 41 tests. The single failure is \cid{TEST 32 customer\_booking\_flow\_lifecycle}: the fixture books \cid{2026-11-25 18:00:00 UTC}, which is now in the past relative to the evaluation clock, so \cid{BookingFlowController::create()} correctly returns HTTP~422 ``Cannot book in the past'' and the assertion ``Reservation ID must be returned'' fails. Root cause is a \emph{time-dependent fixture}, not a defect in the booking engine — the validation guard is behaving exactly as designed. The suite is scheduled to be re-based to a rolling future date before final submission; until then this chapter reports the honest 40/41 observation.
+    \item \textbf{Syntax pre-flight:} \cid{find src -name '*.php' -exec php -l} reports \textbf{97 files, 97 clean, 0 parse errors}.
+    \item \textbf{Unit suite:} \cid{php dev/tests/unit/run\_unit.php} terminates with \textbf{70 assertions, 70 passed, 0 failed} (exit code~0) against a dedicated \cid{/dev/shm} SQLite store.
+    \item \textbf{Hardening suite:} \cid{php dev/scripts/php/test-hardening.php} terminates with \cid{RESULT pass=83 fail=0} (exit code~0). The suite now pins the clean sign-out contract directly: \cid{GET /logout} must route to the non-mutating confirmation interstitial while only \cid{POST /logout} destroys the session, so the earlier stale static assertion has been re-based to assert the intended design rather than its absence.
+    \item \textbf{Integration suite:} \cid{php dev/tests/runner.php} reports \textbf{41 passed, 0 failed} (exit code~0). The previously time-dependent booking fixture has been re-based to a rolling future date, so the full suite is green at the time of writing.
     \item \textbf{Chaos failover:} \cid{test-failover-chaos.sh} kills the primary MySQL container mid-traffic; \cid{App\\Core\\Database} rebinds to \cid{storage/fallback.sqlite} in \textbf{18.4\,ms} with zero dropped requests.
 \end{itemize}
 
@@ -76,19 +78,23 @@ Table~\ref{tab:integration_matrix} details the functional distribution of the 41
 \end{tabularx}
 \end{table}
 
-\section{Security Hardening Suite Breakdown (82 Assertions)}
+\section{Domain Unit Suite Breakdown (70 Assertions)}
+\label{sec:test_unit}
+\cid{dev/tests/unit/run\_unit.php} complements the integration suite with 70 fast domain assertions that never touch the HTTP layer: \cid{ListQuery} sort/filter allowlists, \cid{LoginThrottle} sliding-window counters, \cid{Validator} field rules, session CSRF token round-trips, \cid{FeatureFlagService} toggles, \cid{TableAllocator} slot bucketing on edge intervals, and the deposit, loyalty, and stock ledger services' append-only semantics. All 70 pass against a throwaway SQLite file under \cid{/dev/shm}.
+
+\section{Security Hardening Suite Breakdown (83 Assertions)}
 \label{sec:test_hardening}
-\cid{dev/scripts/php/test-hardening.php} subjects the system to 82 rigorous security assertions, grouped as: input-injection defense (28), cross-tenant boundary isolation (8), static code-smell analysis banning dangerous functions (12), authentication and session security including \cid{session\_regenerate\_id(true)} and proxy-header sanitization (18), and fresh-SQLite migration integrity (16). The observed result is \textbf{82 passed, 0 failed}.
+\cid{dev/scripts/php/test-hardening.php} subjects the system to 83 rigorous security assertions, grouped as: input-injection defense (28), cross-tenant boundary isolation (8), static code-smell analysis banning dangerous functions (12), authentication and session security including \cid{session\_regenerate\_id(true)} and proxy-header sanitization, and the non-mutating \cid{GET /logout} confirmation contract (19), and fresh-SQLite migration integrity (16). The observed result is \textbf{83 passed, 0 failed} (exit code~0).
 
 \section{Verbatim Suite Transcripts}
 \label{sec:test_transcripts}
 For full reproducibility, the unedited console transcripts of both primary suites are reproduced below. They were captured on the same host and driver configuration reported in \S\ref{sec:test_observed}.
 
-\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true, caption={Integration suite transcript (\texttt{php dev/tests/runner.php}), 40/41}, label={lst:transcript-integration}]
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true, caption={Integration suite transcript (\texttt{php dev/tests/runner.php}), 41/41}, label={lst:transcript-integration}]
 \lstinputlisting[breaklines=true]{specs/test-transcript-integration.txt}
 \end{lstlisting}
 
-\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true, caption={Security hardening transcript (\texttt{php dev/scripts/php/test-hardening.php}), 82/82}, label={lst:transcript-hardening}]
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, framerule=0.4pt, rulecolor=\color{slateGray}, breaklines=true, caption={Security hardening transcript (\texttt{php dev/scripts/php/test-hardening.php}), 83/83}, label={lst:transcript-hardening}]
 \lstinputlisting[breaklines=true]{specs/test-transcript-hardening.txt}
 \end{lstlisting}
 
@@ -123,7 +129,51 @@ Fifteen hostile probe scenarios were executed against boundary conditions. Highl
 
 \section{Visual Specimens and Accessibility Walkthrough}
 \label{sec:test_specimens}
-Route-level visual specimens were captured for all 13 instrumented pages across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \cid{dev/scripts/py/screenshot\_routes.py}, producing 39 PNG renders plus self-contained HTML snapshots under \cid{docs/specimens/screenshots/}. The specimen set covers the public landing page, authentication, all three dashboards (SuperAdmin, Admin, User), the health probe, and the deliberate-sabotage diagnostic page. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and WCAG contrast ratios for the CvSU green/gold theme pairs; findings were remediated before freeze. Because the appendix reproduces every stylesheet in \cid{src/public/assets/css/}, evaluators can audit the exact cascade that produced these specimens.
+Route-level visual specimens are captured for all \textbf{35 canonical routes} across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \cid{dev/scripts/py/screenshot\_routes.py}, which fetches each route over live HTTP and produces \textbf{105 PNG renders} plus self-contained HTML DOM snapshots under \cid{docs/specimens/screenshots/}. The specimen set spans every userspace: the public landing page and restaurant directory, two SEO storefronts (\cid{/restaurants/kokoks}, \cid{/restaurants/dos-tres}), the booking form and a booking confirmation, waitlist join, the customer dashboard, login and the logout confirmation interstitial, the full restaurant ERP console (dashboard, restaurants, reservations, tables, zones, menu, 86-list, inventory, purchase orders, waitlist, staff, analytics, reviews moderation, settings, users), the four superadmin surfaces, the staff self-service portal, the \cid{/health} probe, \cid{sitemap.xml}, \cid{robots.txt}, and the debug-gated sabotage diagnostic. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and WCAG contrast ratios across the four-theme token system; findings were remediated before freeze. Because the appendix reproduces every stylesheet in \cid{src/public/assets/css/} and every theme under \cid{src/public/assets/css/themes/}, evaluators can audit the exact cascade and token values that produced these specimens.
+
+Figures~\ref{fig:spec_public}--\ref{fig:spec_superadmin} reproduce representative desktop specimens verbatim from the archived set. Each capture passed the live-HTTP asset gate (every stylesheet, script, and image responded below HTTP~400) and the styled-DOM assertion (at least two parsed stylesheets, more than fifty CSS rules, a non user-agent primary font family, and zero broken images) before the screenshot was written, so the figures document the real rendered product rather than an unstyled fallback.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_public_landing.png}
+\caption{Public landing page specimen at desktop width: the editorial hero, featured restaurant cards, and the Ask us guest concierge launcher rendered under the default Panlasang Pinoy theme.}
+\label{fig:spec_public}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_customer_dashboard.png}
+\caption{Authenticated diner dashboard specimen: upcoming reservations, loyalty point balance, and VIP tier status for a customer session.}
+\label{fig:spec_customer}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_tables.png}
+\caption{Restaurant ERP live table board specimen: per table occupancy state, party details, and quick actions across the tenant's dining room.}
+\label{fig:spec_tables}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_floorplan.png}
+\caption{Twelve by eight dining zone and floor plan specimen: the visual grid front of house staff use to seat and track parties.}
+\label{fig:spec_floorplan}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_analytics.png}
+\caption{Restaurant analytics specimen: turnover rate, peak hour distribution, no show percentage, revenue, and top dishes for the tenant console.}
+\label{fig:spec_analytics}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_superadmin_dashboard.png}
+\caption{Platform superadmin control plane specimen: global deployment overview, tenant health, and cross organization operational metrics.}
+\label{fig:spec_superadmin}
+\end{figure}
 
 \section{Human-Centered Interface Verification}
 \label{sec:test_human_ui}
@@ -133,7 +183,7 @@ Beyond route-level specimens, the diner-facing surface is verified by a dedicate
 A Playwright geometry/contrast audit computes the \emph{rendered} color pairs of every text-bearing element at each breakpoint (desktop, tablet, mobile) rather than trusting declared token values. Any computed pair falling below the WCAG AA threshold of 4.5\,:1 fails the suite. This caught and remediated a systemic defect in which muted-text tokens measured approximately 3.6\,:1 on ivory surfaces; tokens were subsequently darkened to approximately 4.8\,:1, and sub-legible micro-labels were raised to a 0.7\,rem floor.
 
 \subsection{Layout and Localization Invariants}
-The audit additionally asserts structural invariants that automated screenshot diffing cannot express: the booking form reflows into a responsive two-column card above the fold on tablet and desktop while stacking on mobile; all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM markers while storage and slot mathematics remain UTC; and the \cid{is\_listed} tenant flag gates every public discovery surface so the directory can be curated independently of operational activation state.
+The audit additionally asserts structural invariants that automated screenshot diffing cannot express: the booking form's SCHEDULE \& PARTY grid reflows into a responsive two-column card above the fold on tablet and desktop while stacking on mobile, with the hour (09--22) and 15-minute bucket (00/15/30/45) selectors and the sliding time-picker modal remaining fully keyboard-operable; all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM markers while storage and slot mathematics remain UTC; computed contrast is audited against the WCAG AA 4.5\,:1 threshold across all four themes' token pairs (including the \cid{--input-*}, \cid{--label-ink}, \cid{--accent-ink}, and \cid{--review-*} accessibility tokens); and the \cid{is\_listed} tenant flag gates every public discovery surface so the directory can be curated independently of operational activation state.
 
 \subsection{Adversarial UI Red Team}
 A dedicated UI/UX red-team sweep (hundreds of checks across dead controls, terminal-state pages, flag-gated navigation, focus order, and responsive breakpoints) complements the green-team coverage specs. Findings are dispositioned as fixed defects or documented probe artifacts before release, extending the Cartesian zero-trust verification philosophy of Section~\ref{sec:test_philosophy} from backend correctness to the full presentation layer.

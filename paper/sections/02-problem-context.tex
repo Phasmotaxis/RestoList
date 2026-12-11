@@ -47,7 +47,7 @@ U1 Platform Governance & CvSU IT staff, platform operators & No cross-tenant vis
 U2 Tenant Administration & Restaurant owners, general managers & Configuration spread across disconnected tools; no tenant-scoped RBAC & \cid{/admin/*} ERP routes, staff invites, feature flags, zones/tables/menu CRUD \\
 U3 Floor Operations & Hosts, servers, floor managers & Double-bookings at peak; no atomic multi-table seating; stale floor plans & \cid{TableAllocator}, \cid{reservation\_*} tables, waitlist, floor-plan grid \\
 U4 Kitchen \& Inventory & Chefs, kitchen managers, inventory staff & 86-list divorced from stock; recipe math on paper; untracked wastage & \cid{menu\_item\_recipes}, \cid{ingredients}, \cid{stock\_movements}, purchase orders \\
-U5 Customer Portal & Diners, event planners, regulars & Phone-tag booking; no deposit transparency; no loyalty visibility & \cid{/discover}, \cid{/bookings}, \cid{/deposits}, \cid{/loyalty}, review portal \\
+U5 Customer Portal & Diners, event planners, regulars & Phone-tag booking; no deposit transparency; no loyalty visibility & \cid{/restaurants/\{slug\}} storefronts, \cid{/bookings/new}, \cid{/waitlist/\{org\}/join}, \cid{/customer/dashboard}, review portal \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -65,7 +65,9 @@ The host and server live in time-critical truth. Their correctness requirement i
 The kitchen's information need is binary and urgent: is this dish sellable \emph{right now}? EIMS couples \cid{menu\_items.is\_available} to \cid{ingredients.on\_hand} through \cid{menu\_item\_recipes} (the Bill of Materials) and an append-only \cid{stock\_movements} ledger recording usage, wastage, delivery, and spoilage. Purchase orders replenish stock through a governed \cid{pending} $\to$ \cid{received} lifecycle. The design refuses the common SaaS pattern of a manually toggled ``sold out'' flag divorced from actual inventory arithmetic.
 
 \subsection{U5 --- Customer Portal}
-The diner experiences EIMS without an account wall where possible: discovery and restaurant browsing, real-time 15-minute slot availability, multi-step booking with email confirmation tokens, waitlist self-service with position tracking, deposit balance and hold visibility, loyalty points earn/redeem, and moderated review submission. Every portal mutation passes the same CSRF and throttle kernel as staff operations --- the security perimeter does not thin at the customer edge.
+The diner experiences EIMS without an account wall where possible: the \cid{/restaurants} directory and per-restaurant SEO storefronts at \cid{/restaurants/\{slug\}}, real-time 15-minute slot availability rendered in Philippine Time, a guided booking flow (the SCHEDULE \& PARTY grid pairing a date, a party size, an hour selector spanning 09:00--22:00, a 15-minute bucket selector, and a sliding time-picker modal), email-confirmed reservations with manage/cancel tokens, waitlist self-service with position tracking, deposit balance and hold visibility, loyalty points earn/redeem, and moderated review submission. Every portal mutation passes the same universal CSRF gate and throttle kernel as staff operations --- the security perimeter does not thin at the customer edge.
+
+\paragraph{Route-level userspaces.} At the HTTP layer the five actor classes collapse into three route userspaces that partition the 159-route registry of \cref{chap:route_api_spec}: the \emph{public diner surface} (\cid{/}, \cid{/restaurants}, \cid{/bookings}, \cid{/waitlist}, \cid{/customer}, \cid{/reviews}, SEO artifacts), the \emph{restaurant ERP console} (\cid{/admin/*}), and the \emph{platform console} (\cid{/superadmin/*}). Staff roles additionally span both authenticated surfaces: a host's floor board lives under \cid{/admin} while their own portal views live under \cid{/customer} or \cid{/user}.
 
 \section{Cross-Cutting Problem Analysis}
 \label{sec:pc_analysis}
@@ -101,7 +103,7 @@ U2 & Tenant-scoped staff RBAC & Bitmask roles + invites; \cref{sec:sec_rbac} \\
 U3 & Zero double-bookings & \cid{reservation\_slots} UNIQUE + \cid{FOR UPDATE}; \cref{thm:no_double_booking} \\
 U3 & Atomic multi-table seating & Sorted lock order + all-or-nothing transaction; \cref{sec:cc_algorithm} \\
 U4 & Menu truth $=$ inventory truth & BOM join + stock ledger; \cref{sec:rd_domains} \\
-U5 & Booking without staff mediation & Public slot API + token confirmations; \cid{/discover}, \cid{/bookings} routes \\
+U5 & Booking without staff mediation & Public slot API + \cid{/restaurants/\{slug\}} storefronts, \cid{/bookings/new}, token confirmations \\
 All & Survive primary DB loss & SQLite fallback + \cid{DB\_FALLBACK\_ACTIVE}; \cref{sec:arch_failover} \\
 All & Resist account takeover & Throttle + dummy-hash timing defense + session regeneration; \cref{sec:sec_authn} \\
 \bottomrule
@@ -109,5 +111,5 @@ All & Resist account takeover & Throttle + dummy-hash timing defense + session r
 \end{table}
 
 \begin{tradeoffbox}
-We considered a single unified ``restaurant admin'' interface covering all five userspaces behind one role. We rejected it: the floor host needs a 12\,$\times$\,8 live grid refreshed constantly, the customer needs a phone-friendly discovery flow, and the platform operator needs cross-tenant aggregates. Forcing one interface to serve all three produces the worst of each. The cost of our choice is five route families and five view trees to maintain --- a cost we accept because the alternative is an interface that serves no one well.
+We considered a single unified ``restaurant admin'' interface covering all five userspaces behind one role. We rejected it: the floor host needs a 12\,$\times$\,8 live grid refreshed constantly, the customer needs a phone-friendly discovery flow, and the platform operator needs cross-tenant aggregates. Forcing one interface to serve all three produces the worst of each. The cost of our choice is three route families (public diner, restaurant ERP, platform console) and their view trees to maintain --- a cost we accept because the alternative is an interface that serves no one well.
 \end{tradeoffbox}

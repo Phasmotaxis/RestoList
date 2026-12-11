@@ -38,8 +38,9 @@ PASS createUser ignores is_active from POST
 PASS updateUser never reads role_mask from a hidden field alone for SuperAdmin
 PASS updateUser applies Validator::password to a new password
 PASS login regenerates the session before storing user_id
-PASS GET /logout is not routed
+PASS GET /logout routes to non-mutating confirm
 PASS POST /logout is routed
+PASS logoutConfirm never destroys session
 PASS untrusted remote ignores X-Forwarded-For
 PASS trusted proxy uses first X-Forwarded-For entry
 PASS trusted proxy with invalid forwarded value keeps remote
@@ -65,7 +66,7 @@ PASS User satisfies User permission
 PASS User does NOT satisfy Admin permission
 PASS User does NOT satisfy SuperAdmin permission
 
-Deprecated: Method ReflectionMethod::setAccessible() is deprecated since 8.5, as it has no effect since PHP 8.1 in /home/lyra/orca/workspaces/61 Finals/l3-w5-paper-appendices/dev/scripts/php/test-hardening.php on line 319
+Deprecated: Method ReflectionMethod::setAccessible() is deprecated since 8.5, as it has no effect since PHP 8.1 in /home/lyra/systems/P01 Lyra Personal/30-39 Education, Knowledge, and Learning/31 Formal Education/31.11 Cavite State University/41 4th year 1st semester 2026-27/+DICT24 Information Management/61 Finals/dev/scripts/php/test-hardening.php on line 327
 PASS Admin of tenant-a can manage user in tenant-a
 PASS Admin of tenant-a CANNOT manage user in tenant-b (cross-tenant blocked)
 PASS Admin of tenant-a CANNOT manage admin in tenant-b
@@ -83,4 +84,4 @@ PASS fresh migration creates table permissions
 PASS fresh migration creates table users
 PASS fresh migration creates table audit_logs
 
-RESULT pass=82 fail=0
+RESULT pass=83 fail=0

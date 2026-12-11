@@ -30,40 +30,37 @@ Even if a malicious user attempts to forge a primary key belonging to another or
 EIMS implements an efficient, mathematically formalized Role-Based Access Control (RBAC) engine that eliminates the overhead of repetitive database permission lookups on every HTTP request \parencite{sandhu1996role, sandhu2000nist}.
 
 \subsection{Bitwise Permission Formalization}
-System privileges are defined as discrete binary powers of two:
+System roles are defined as discrete binary powers of two, identical to the role lattice formalized in \cref{sec:sec_mask}:
 \begin{align}
-    P_{\text{TENANT\_MANAGE}}      &= 2^0 = 1  \quad (\text{000001}_2) \\
-    P_{\text{USER\_MANAGE}}        &= 2^1 = 2  \quad (\text{000010}_2) \\
-    P_{\text{DATA\_READ}}          &= 2^2 = 4  \quad (\text{000100}_2) \\
-    P_{\text{DATA\_WRITE}}         &= 2^3 = 8  \quad (\text{001000}_2) \\
-    P_{\text{RESERVATION\_MANAGE}} &= 2^4 = 16 \quad (\text{010000}_2) \\
-    P_{\text{RECIPE\_VIEW}}        &= 2^5 = 32 \quad (\text{100000}_2)
+    R_{\text{SUPERADMIN}} &= 2^0 = 1  \quad (\text{000001}_2) \\
+    R_{\text{ADMIN}}       &= 2^1 = 2  \quad (\text{000010}_2) \\
+    R_{\text{USER}}        &= 2^2 = 4  \quad (\text{000100}_2) \\
+    R_{\text{FRONTOFHOUSE}}&= 2^3 = 8  \quad (\text{001000}_2) \\
+    R_{\text{KITCHEN}}     &= 2^4 = 16 \quad (\text{010000}_2) \\
+    R_{\text{CUSTOMER}}    &= 2^5 = 32 \quad (\text{100000}_2)
 \end{align}
 
-User roles represent bitwise unions (logical OR) of these atomic privileges:
+A user's \cid{role\_mask} column is the bitwise union (logical OR) of their assigned roles; composite users hold multiple bits simultaneously:
 \begin{align}
-    M_{\text{Customer}}     &= P_{\text{DATA\_READ}} = 4 \\
-    M_{\text{Admin}}        &= P_{\text{USER\_MANAGE}} \lor P_{\text{DATA\_READ}} \lor P_{\text{DATA\_WRITE}} = 2 \lor 4 \lor 8 = 14 \\
-    M_{\text{FrontOfHouse}} &= P_{\text{DATA\_READ}} \lor P_{\text{DATA\_WRITE}} \lor P_{\text{RESERVATION\_MANAGE}} = 4 \lor 8 \lor 16 = 28 \\
-    M_{\text{Kitchen}}      &= P_{\text{DATA\_READ}} \lor P_{\text{RECIPE\_VIEW}} = 4 \lor 32 = 36 \\
-    M_{\text{SuperAdmin}}   &= P_{\text{TENANT\_MANAGE}} \lor P_{\text{USER\_MANAGE}} \lor P_{\text{DATA\_READ}} \\
-                            &\quad \lor P_{\text{DATA\_WRITE}} \lor P_{\text{RESERVATION\_MANAGE}} \lor P_{\text{RECIPE\_VIEW}} = 63
+    M_{\text{Customer}}     &= R_{\text{CUSTOMER}} = 32 \\
+    M_{\text{Admin}}        &= R_{\text{ADMIN}} = 2 \\
+    M_{\text{FrontOfHouse}} &= R_{\text{FRONTOFHOUSE}} = 8 \\
+    M_{\text{Kitchen}}      &= R_{\text{KITCHEN}} = 16 \\
+    M_{\text{SuperAdmin}}   &= R_{\text{SUPERADMIN}} = 1 \quad\text{(bypasses all checks)}
 \end{align}
 
 \subsection{\texorpdfstring{$\mathcal{O}(1)$}{O(1)} Middleware Authorization Evaluation}
-Upon user authentication, the composite bitmask is stored in the secure PHP session. When an incoming request targets a protected route, \cid{RoleMiddleware} validates access in $\mathcal{O}(1)$ CPU instruction cycles via the bitwise conjunction operator:
+Upon user authentication, the composite bitmask is stored in the secure PHP session. When an incoming request targets a protected route, \cid{RoleMiddleware::checkPermission()} validates access in $\mathcal{O}(1)$ CPU cycles via the bitwise conjunction operator, with the SuperAdmin bit tested first as a deliberate skeleton-key bypass:
 \begin{lstlisting}[language=PHPStrict, caption={Bitwise access evaluation in \texttt{src/app/Middleware/RoleMiddleware.php}}, label={lst:rbac_eval}]
-public function handle(Request $request, int $requiredMask): bool
+public static function checkPermission(int $userMask, int $requiredMask): bool
 {
-    $userMask = (int)($_SESSION['user']['role_mask'] ?? 0);
-    if (($userMask & $requiredMask) === $requiredMask) {
+    if (($userMask & self::ROLE_SUPERADMIN) === self::ROLE_SUPERADMIN) {
         return true;
     }
-    Response::json(['error' => 'Unauthorized action'], 403)->send();
-    return false;
+    return ($userMask & $requiredMask) === $requiredMask;
 }
 \end{lstlisting}
-If the bitwise condition fails, the request terminates immediately with HTTP 403 Forbidden without incurring secondary database I/O.
+If the bitwise condition fails, \cid{RoleMiddleware::handle()} terminates the request immediately with HTTP 403 (JSON for API clients, the styled 403 view for browsers) without incurring secondary database I/O.
 
 \section{Dining Table Floor Plan (12x8 Coordinate Grid)}
 \label{sec:feat_floorplan}
@@ -197,11 +194,20 @@ EIMS manages reservation lifecycles through a deterministic Finite State Machine
 
 The booking workflow operates as follows:
 \begin{enumerate}
-    \item \textbf{Patron Slot Selection:} Diners specify party size, date, and preferred dining time. Availability queries snap continuous time to 15-minute slot buckets, querying for unreserved tables whose capacity satisfies party size.
+    \item \textbf{Patron Slot Selection:} Diners specify party size, date, and preferred dining time through the SCHEDULE \& PARTY booking grid --- a 2\,$\times$\,2 layout pairing the date and party-size fields with an hour selector spanning 09:00--22:00 and a 15-minute bucket selector (00/15/30/45), backed by a sliding time-picker modal for fine-grained choice. All times are entered and displayed in Philippine Time (PHT, UTC+8); the controller accepts either the canonical \cid{start\_at} instant or the split \cid{date}/\cid{hour}/\cid{minute} fields, converts to UTC, snaps to the 15-minute lattice, and queries for unreserved tables whose capacity satisfies party size.
     \item \textbf{Deposit Hold Acquisition:} If booking deposits are enabled, a temporary hold is placed on customer funds in \cid{deposit\_ledger}, and the reservation is persisted with status \cid{'confirmed'}.
     \item \textbf{FOH Reception and Check-In:} When guests arrive, front-of-house staff mark the reservation as \cid{'seated'}, transitioning the table's visual color on the 12x8 floor plan.
     \item \textbf{Checkout and Slot Release:} Upon dining completion, the reservation transitions to \cid{'completed'}, releasing slot locks in \cid{reservation\_slots}, settling the deposit capture, and accruing customer loyalty reward points.
 \end{enumerate}
+
+Figure~\ref{fig:storefront_booking} renders the canonical diner surface end to end: the \cid{/restaurants/kokoks} storefront combines the digital menu, verified reviews, and the SCHEDULE \& PARTY reservation card whose hour and 15-minute bucket selectors drive the sliding time-picker modal. The capture is a live styled specimen produced by the same pipeline described in \S\ref{sec:test_specimens}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_storefront_booking.png}
+\caption{Canonical restaurant storefront at \texttt{/restaurants/kokoks}: hero, digital menu, verified review section, and the SCHEDULE \& PARTY booking card with hour and quarter-hour selectors feeding the sliding time-picker modal.}
+\label{fig:storefront_booking}
+\end{figure}
 
 \section{Waitlist Queue Management and Auto-Promotion}
 \label{sec:feat_waitlist}
@@ -249,19 +255,42 @@ To guarantee uninterrupted service resilience and transparent failure recovery:
 
 \section{Search Engine Optimization and Canonical Public URLs}
 \label{sec:feat_seo}
-The public diner surface is engineered to be discoverable by external search engines without weakening any security or privacy invariant. Four cooperating mechanisms form the SEO pillar.
+The public diner surface is engineered to be discoverable by external search engines without weakening any security or privacy invariant. A small set of cooperating mechanisms forms the SEO pillar.
 
 \subsection{Semantic Slug Routing vs.\ Surrogate Keys}
-Public restaurant pages resolve at human-readable semantic URLs of the form \cid{/restaurants/\{slug\}}, where the slug is derived deterministically from the tenant display name (lowercased, diacritics stripped, non-alphanumerics collapsed to hyphens). Surrogate integer identifiers remain the canonical reference for API payloads, ERP screens, and foreign keys; slug resolution is a presentation-layer alias evaluated at route dispatch, not a schema change. This separation preserves referential integrity while giving crawlers and diners meaningful URLs.
+Public restaurant pages resolve at human-readable semantic URLs of the form \cid{/restaurants/\{slug\}}, where the slug is the tenant's curated \cid{subdomain} handle (lowercased, hyphenated, e.g., \cid{kokoks}, \cid{dos-tres}). Surrogate integer identifiers remain the canonical reference for API payloads, ERP screens, and foreign keys; slug resolution is a presentation-layer alias evaluated at route dispatch, not a schema change. This separation preserves referential integrity while giving crawlers and diners meaningful URLs.
 
-\subsection{Canonical URL Normalization}
-Every indexable public surface emits a self-referencing \texttt{<link rel="canonical">} element. Parameterized or filtered variants of \cid{/discover} and \cid{/restaurants} collapse onto a single canonical address per entity, preventing index dilution and duplicate-content penalties. Canonicalization is computed server-side from the resolved route, so it holds even when query strings, trailing slashes, or sort parameters vary.
+\subsection{Canonical URL Normalization and Legacy Redirects}
+Every indexable public surface emits a self-referencing \texttt{<link rel="canonical">} element. The canonical public address for a restaurant is its semantic slug URL \cid{/restaurants/\{slug\}}; the legacy surrogate-key routes \cid{/discover/\{id\}} and \cid{/discover/\{slug\}} answer with an HTTP~301 permanent redirect to the canonical slug form for HTML clients, while JSON API consumers retain the legacy contract. Parameterized or filtered variants collapse onto a single canonical address per entity, preventing index dilution and duplicate-content penalties. Canonicalization is computed server-side from the resolved route, so it holds even when query strings, trailing slashes, or sort parameters vary. HEAD requests are routed identically to GET inside \cid{Router::resolve()} --- headers and status are emitted without a body --- keeping crawler and uptime-probe semantics correct.
 
 \subsection{Schema.org Structured Data}
 Each restaurant page embeds a JSON-LD \texttt{Restaurant} entity --- name, \texttt{servesCuisine}, postal address, aggregate rating, and menu URL --- inside a \texttt{<script type="application/ld+json">} data block. Because the block carries no executable script, it remains compliant with the strict Content Security Policy of Section~\ref{sec:sec_csrf} while enabling rich-result eligibility in search listings.
 
 \subsection{Dynamic Sitemap and Robots Policy}
-\cid{sitemap.xml} is generated per request from the set of tenants flagged \cid{is\_listed} --- the same directory-curation flag that governs \cid{/discover} visibility --- emitting public routes with lastmod timestamps. \cid{robots.txt} permits crawling of public surfaces and disallows authenticated and ERP paths (\cid{/admin}, \cid{/superadmin}, \cid{/api}, session-scoped routes). Both artifacts are served dynamically so they can never drift from the live route table.
+\cid{sitemap.xml} is generated per request from the set of tenants flagged \cid{is\_listed} --- the directory-curation flag (migration~010) that governs public storefront visibility independently of the operational \cid{is\_active} lifecycle flag --- emitting public routes with lastmod timestamps. \cid{robots.txt} permits crawling of public surfaces and disallows authenticated and ERP paths (\cid{/admin}, \cid{/superadmin}, \cid{/api}, session-scoped routes). Both artifacts are served dynamically so they can never drift from the live route table.
 
 \subsection{Render-Path Discipline}
 All stylesheets, scripts, and fonts ship locally from \cid{src/public/assets/} with deferred or non-blocking loading, preserving the zero-render-blocking and air-gap invariants. SEO gains therefore come exclusively from semantic markup (landmarks, a single \texttt{h1} per page, descriptive alt text) and routing --- never from third-party tags that would violate the self-hosted CSP.
+
+Figure~\ref{fig:directory} shows the canonical \cid{/restaurants} directory that anchors the public surface: every card links to the semantic slug URL, carries descriptive cover imagery, and exposes cuisine and dietary filters evaluated server-side.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_directory.png}
+\caption{Canonical restaurant directory at \texttt{/restaurants}: searchable, filterable cards whose detail links resolve to semantic slug URLs of the form \texttt{/restaurants/\{slug\}}.}
+\label{fig:directory}
+\end{figure}
+
+\section{Transactional Email and the Notification Journal}
+\label{sec:feat_email}
+Customer-facing and staff-facing notifications are dispatched through \cid{App\textbackslash Services\textbackslash MailerService}, a clean-room SMTP client supporting both STARTTLS and implicit-SSL transports; the shipped default targets Gmail's submission relay (\cid{smtp.gmail.com}) with credentials resolved exclusively from environment variables, never from the repository. Message bodies render through a single transactional template (\cid{mail/templates/transactional.html}) so every email --- account verification, staff invitation acceptance, booking confirmation, cancellation, and waitlist notices --- shares one auditable, escapable layout.
+
+Delivery is decoupled from request success by design: controllers call \cid{NotificationService::record()}, which journals every intended message (channel, recipient, subject, body, status) into the append-only \cid{notification\_logs} relation before attempting dispatch. A relay outage therefore degrades to a queryable backlog rather than a broken booking or a silent loss, and \cid{/admin/settings/test-email} gives tenant administrators a one-click deliverability probe.
+
+\section{Review Moderation and Restaurant Responses}
+\label{sec:feat_reviews}
+Diners submit reviews either bound to a reservation or as standalone entries carrying a 1--5 star rating and free-text comment. Every submission enters the moderation queue as pending --- nothing publishes without staff review --- and a deterministic spam heuristic (URL/promotional-pattern matching) flags suspicious content in the audit trail for reviewer attention. The queue at \cid{/admin/reviews} (and the per-restaurant variant) lets staff approve, reject, or attach a public \cid{restaurant\_response} with a \cid{response\_at} timestamp; approved content renders aggregate ratings into the storefront's Schema.org markup, closing the loop between operational truth and search-visible reputation.
+
+\section{Four-Theme Design System and Accessibility Tokens}
+\label{sec:feat_themes}
+The presentation layer ships four switchable themes selected by a \cid{data-theme} attribute on the document root: the warm default storefront theme (the Panlasang Pinoy forest-and-cream palette), \cid{hiraya}, \cid{katipunan}, and the dark \cid{lyra} platform skin. Tenant storefronts may pin a theme while staff consoles honor the user's cookie preference. All themes resolve through the same CSS custom-property token contract --- including the accessibility-critical pairs \cid{--input-bg}/\cid{--input-ink}/\cid{--input-border}, \cid{--label-ink}, \cid{--accent-ink}, and the \cid{--review-*} moderation-state colors --- so a theme swap can never reintroduce an inline style or a sub-contrast pairing. This token discipline is what allows the automated WCAG contrast scanner of \cref{sec:test_human_ui} to audit computed pairs rather than declared values.

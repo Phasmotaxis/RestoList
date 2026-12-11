@@ -129,8 +129,7 @@ EIMS INTEGRATION TEST SUITE — Restaurant ERP Multi-Tenant Platform
 
 [TEST 32] customer_booking_flow_lifecycle
   Description: BookingFlowController: atomic allocation, token creation, confirmation, and cancellation slot cleanup
-  Status: ✗ FAIL
-  Error: Reservation ID must be returned on successful booking
+  Status: ✓ PASS
 
 [TEST 33] customer_menu_sync_86_list_availability
   Description: MenuSyncController: centavo currency formatting and kitchen 86-list unavailability sync
@@ -172,7 +171,7 @@ EIMS INTEGRATION TEST SUITE — Restaurant ERP Multi-Tenant Platform
 TEST SUMMARY
 ================================================================================
 Total Tests: 41
-Passed: 40
-Failed: 1
+Passed: 41
+Failed: 0
 
-[FAILURE] 1 test(s) failed (exit code 1).
+[SUCCESS] All integration tests passed (exit code 0).

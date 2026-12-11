@@ -3,7 +3,8 @@
 
 This chapter synthesizes the repository's operational documentation---the
 root handbook, the getting-started runbook, packaging scripts, and the
-environment contract---into a single account of how EIMS is provisioned,
+environment contract---into a single account of how the Panlasang Pinoy
+platform (the EIMS engine) is provisioned,
 configured, seeded, and kept alive across the two deployment topologies the
 project supports: a containerized development stack and a turnkey
 Apache/XAMPP production package.
@@ -67,7 +68,11 @@ from most to least authoritative:
         (\cid{DB\_CONNECTION}, \cid{DB\_HOST}, \cid{DB\_PORT},
         \cid{DB\_NAME}, \cid{DB\_USER}, \cid{DB\_PASS}), the SQLite fallback
         path (\cid{DB\_SQLITE\_PATH}), the debug gate (\cid{APP\_DEBUG}), and
-        the edge port (\cid{APP\_PORT}) are read through \cid{getenv()} at
+        the edge port (\cid{APP\_PORT}), and the mail relay coordinates
+        (\cid{MAIL\_DRIVER}, \cid{SMTP\_HOST}, \cid{SMTP\_PORT},
+        \cid{SMTP\_ENCRYPTION}, \cid{SMTP\_USERNAME}, \cid{SMTP\_PASSWORD},
+        \cid{SMTP\_FROM\_ADDRESS}, \cid{SMTP\_FROM\_NAME}) are read through
+        \cid{getenv()} at
         connection time in \cid{App\\Core\\Database} and the front
         controller. A committed \cid{.env.example} documents every variable
         with production-safe defaults; \cid{APP\_DEBUG} defaults to
@@ -108,9 +113,11 @@ team member ever hand-runs SQL:
         primary is absent.
   \item \cid{just seed} replays every \cid{*.sql} file under the seeds
         directory in sorted order against whichever driver is active,
-        producing the realistic multi-tenant fixture (Hiraya Bistro and
-        Katipunan Grill organizations, dining zones, tables, menu items,
-        and six role-masked evaluation accounts).
+        producing the realistic multi-tenant fixture: the Hiraya Bistro and
+        Katipunan Grill genesis organizations, six featured-partner
+        storefront tenants (KOKOKS, Dos Tres, KripyPapi, Kape \& Pandesal,
+        On D Wings, Samgyup sa Farm Fresca Indang), dining zones, tables,
+        menu items, and six role-masked evaluation accounts.
 \end{itemize}
 
 If Docker cannot be started---closed laptop lid, restricted socket
