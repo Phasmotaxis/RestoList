@@ -81,7 +81,7 @@ if ($bookingRestaurantId === '') {
       data-availability-base="<?= htmlspecialchars($availabilityBase, ENT_QUOTES, 'UTF-8') ?>">
     <?= \App\Core\Session::csrfField() ?>
     <?php if ($bookingRestaurantId === ''): ?>
-    <div class="formgroup" style="margin-bottom: 1.5rem;">
+    <div class="formgroup">
         <label for="book-restaurant">Select Restaurant</label>
         <select id="book-restaurant" name="restaurant_id" class="form-control" required>
             <option value="">-- Choose a restaurant partner --</option>
