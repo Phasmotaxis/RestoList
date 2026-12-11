@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="688587f1665e664fd6d8d279460c9f3a7417db216177f12d197caaa1b77f9ec2" />
+    <meta name="csrf-token" content="61da24b5f917f376230d32d584e7aea6604932071671816f3fac132ca0aa5000" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -75,7 +75,7 @@
                     <a href="/user/export" class="nav-item">Data Export</a>
                     <a href="/restaurants" class="nav-item">Discover Restaurants</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="688587f1665e664fd6d8d279460c9f3a7417db216177f12d197caaa1b77f9ec2">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="61da24b5f917f376230d32d584e7aea6604932071671816f3fac132ca0aa5000">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
@@ -98,7 +98,7 @@
         <a href="/restaurants" class="specimen-link-button">Browse Restaurants &amp; Table Booking &rarr;</a>
         <a href="/user/export" class="specimen-link-button">Export My Personal Data (CSV) &darr;</a>
         <form method="POST" action="/logout" class="specimen-inline-form">
-            <input type="hidden" name="_csrf" value="688587f1665e664fd6d8d279460c9f3a7417db216177f12d197caaa1b77f9ec2">            <button type="submit" class="specimen-button-outline-danger">Sign Out</button>
+            <input type="hidden" name="_csrf" value="61da24b5f917f376230d32d584e7aea6604932071671816f3fac132ca0aa5000">            <button type="submit" class="specimen-button-outline-danger">Sign Out</button>
         </form>
     </div>
 </section>
@@ -119,6 +119,12 @@
                     </tr>
                 </thead>
                 <tbody>
+                                            <tr>
+                            <td><code>AUTH_LOGIN</code></td>
+                            <td>User logged in successfully</td>
+                            <td><code>172.18.0.1</code></td>
+                            <td>2026-12-11 00:36:27</td>
+                        </tr>
                                             <tr>
                             <td><code>AUTH_LOGIN</code></td>
                             <td>User logged in successfully</td>
@@ -172,12 +178,6 @@
                             <td>User logged out</td>
                             <td><code>172.18.0.1</code></td>
                             <td>2026-12-10 23:44:04</td>
-                        </tr>
-                                            <tr>
-                            <td><code>AUTH_LOGIN</code></td>
-                            <td>User logged in successfully</td>
-                            <td><code>172.18.0.1</code></td>
-                            <td>2026-12-10 23:43:59</td>
                         </tr>
                                     </tbody>
             </table>

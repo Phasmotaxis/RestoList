@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510" />
+    <meta name="csrf-token" content="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -68,7 +68,7 @@
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -92,7 +92,7 @@
 <section class="panel">
     <h3>New Walk-in / Reservation</h3>
     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">        <div>
+        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">        <div>
             <label for="party_size" class="form-label">Party Size (Guests)</label>
             <input type="number" id="party_size" name="party_size" class="form-input" required min="1" max="20" value="2">
         </div>
@@ -115,7 +115,7 @@
         </div>
         <div>
             <label for="start_at_utc" class="form-label">Start Time (UTC)</label>
-            <input type="datetime-local" id="start_at_utc" name="start_at_utc" class="form-input" required value="2026-12-11T08:06">
+            <input type="datetime-local" id="start_at_utc" name="start_at_utc" class="form-input" required value="2026-12-11T08:36">
         </div>
         <div>
             <label for="notes" class="form-label">Special Notes / Requests</label>
@@ -209,13 +209,13 @@
                             <td>Auto-backfilled from waitlist position 5</td>
                             <td>
                                                                     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/db43490a7f05a848408b3058f9310f4c9e0d/confirm" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-sm">Confirm</button>
+                                        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                        <button type="submit" class="btn-sm">Confirm</button>
                                     </form>
                                     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/db43490a7f05a848408b3058f9310f4c9e0d/no-show" data-confirm="Mark this reservation as No-Show?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
+                                        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
                                     </form>
                                     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/db43490a7f05a848408b3058f9310f4c9e0d/cancel" data-confirm="Cancel this reservation and release tables?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
+                                        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
                                     </form>
                                                             </td>
                         </tr>
@@ -226,31 +226,7 @@
                             <td>
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
-                            <td>Guest: e2e-human-1796943255 Diner | Phone: +639170000000</td>
-                            <td>
-                                                                    <span class="text-muted">Settled</span>
-                                                            </td>
-                        </tr>
-                                            <tr>
-                            <td>2026-12-12 03:00:00</td>
-                            <td><strong>KT1, </strong></td>
-                            <td>2 guests</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--error">cancelled</span>
-                            </td>
-                            <td>Guest: e2e-human-1796943173 Diner | Phone: +639170000000</td>
-                            <td>
-                                                                    <span class="text-muted">Settled</span>
-                                                            </td>
-                        </tr>
-                                            <tr>
-                            <td>2026-12-12 03:00:00</td>
-                            <td><strong>KT1, </strong></td>
-                            <td>2 guests</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--error">cancelled</span>
-                            </td>
-                            <td>Guest: e2e-human-1796943356 Diner | Phone: +639170000000</td>
+                            <td>Guest: e2e-human-1796943515 Diner | Phone: +639170000000</td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -274,7 +250,7 @@
                             <td>
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
-                            <td>Guest: e2e-human-1796943515 Diner | Phone: +639170000000</td>
+                            <td>Guest: e2e-human-1796943595 Diner | Phone: +639170000000</td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -286,7 +262,31 @@
                             <td>
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
-                            <td>Guest: e2e-human-1796943595 Diner | Phone: +639170000000</td>
+                            <td>Guest: e2e-human-1796943356 Diner | Phone: +639170000000</td>
+                            <td>
+                                                                    <span class="text-muted">Settled</span>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td>2026-12-12 03:00:00</td>
+                            <td><strong>KT1, </strong></td>
+                            <td>2 guests</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--error">cancelled</span>
+                            </td>
+                            <td>Guest: e2e-human-1796943173 Diner | Phone: +639170000000</td>
+                            <td>
+                                                                    <span class="text-muted">Settled</span>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td>2026-12-12 03:00:00</td>
+                            <td><strong>KT1, </strong></td>
+                            <td>2 guests</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--error">cancelled</span>
+                            </td>
+                            <td>Guest: e2e-human-1796943255 Diner | Phone: +639170000000</td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -310,7 +310,7 @@
                             <td>
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
-                            <td>Guest: e2e-human-1796946813 Diner | Phone: +639170000000</td>
+                            <td>Guest: e2e-human-1796947768 Diner | Phone: +639170000000</td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -334,7 +334,7 @@
                             <td>
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
-                            <td>Guest: e2e-human-1796946052 Diner | Phone: +639170000000</td>
+                            <td>Guest: e2e-human-1796945974 Diner | Phone: +639170000000</td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -346,7 +346,7 @@
                             <td>
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
-                            <td>Guest: e2e-human-1796945974 Diner | Phone: +639170000000</td>
+                            <td>Guest: e2e-human-1796949328 Diner | Phone: +639170000000</td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -376,6 +376,42 @@
                                                             </td>
                         </tr>
                                             <tr>
+                            <td>2026-12-12 12:45:00</td>
+                            <td><strong>KT1, </strong></td>
+                            <td>2 guests</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--error">cancelled</span>
+                            </td>
+                            <td>Guest: e2e-human-1796946052 Diner | Phone: +639170000000</td>
+                            <td>
+                                                                    <span class="text-muted">Settled</span>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td>2026-12-12 12:45:00</td>
+                            <td><strong>KT1, </strong></td>
+                            <td>2 guests</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--error">cancelled</span>
+                            </td>
+                            <td>Guest: e2e-human-1796946813 Diner | Phone: +639170000000</td>
+                            <td>
+                                                                    <span class="text-muted">Settled</span>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td>2026-12-12 12:45:00</td>
+                            <td><strong>KT1, </strong></td>
+                            <td>2 guests</td>
+                            <td>
+                                                                <span class="pill-badge status-pill--error">cancelled</span>
+                            </td>
+                            <td>Guest: e2e-human-1796947693 Diner | Phone: +639170000000</td>
+                            <td>
+                                                                    <span class="text-muted">Settled</span>
+                                                            </td>
+                        </tr>
+                                            <tr>
                             <td>2026-12-13 11:00:00</td>
                             <td><strong>KT1, </strong></td>
                             <td>2 guests</td>
@@ -383,38 +419,6 @@
                                                                 <span class="pill-badge status-pill--error">cancelled</span>
                             </td>
                             <td>Guest: PHT Check | Phone: +63999 | Notes: pht-verify</td>
-                            <td>
-                                                                    <span class="text-muted">Settled</span>
-                                                            </td>
-                        </tr>
-                                            <tr>
-                            <td>2027-06-15 11:00:00</td>
-                            <td><strong>K1, </strong></td>
-                            <td>2 guests</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--accent">pending</span>
-                            </td>
-                            <td>Guest: CT | Phone: </td>
-                            <td>
-                                                                    <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/3b7747e87d4d0b89f657472294cccf974d9a/confirm" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-sm">Confirm</button>
-                                    </form>
-                                    <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/3b7747e87d4d0b89f657472294cccf974d9a/no-show" data-confirm="Mark this reservation as No-Show?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
-                                    </form>
-                                    <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/3b7747e87d4d0b89f657472294cccf974d9a/cancel" data-confirm="Cancel this reservation and release tables?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
-                                    </form>
-                                                            </td>
-                        </tr>
-                                            <tr>
-                            <td>2027-06-15 11:00:00</td>
-                            <td><strong>KT1, </strong></td>
-                            <td>2 guests</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--error">cancelled</span>
-                            </td>
-                            <td>Guest: w3-rt4-6940977 Juggle | Phone: </td>
                             <td>
                                                                     <span class="text-muted">Settled</span>
                                                             </td>
@@ -429,26 +433,14 @@
                             <td>Guest:  | Phone: </td>
                             <td>
                                                                     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/f0c308c8a7134cec87a54e0d7b4b7d5fcd35/confirm" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-sm">Confirm</button>
+                                        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                        <button type="submit" class="btn-sm">Confirm</button>
                                     </form>
                                     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/f0c308c8a7134cec87a54e0d7b4b7d5fcd35/no-show" data-confirm="Mark this reservation as No-Show?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
+                                        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
                                     </form>
                                     <form method="POST" action="/admin/restaurants/tenant-kokoks-003/reservations/f0c308c8a7134cec87a54e0d7b4b7d5fcd35/cancel" data-confirm="Cancel this reservation and release tables?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="b973ed647948d509bea2219b22ffb44828333aadbe0f1bb8f9c4ca95094b1510">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
+                                        <input type="hidden" name="_csrf" value="547fb9d4c25f3f85758c4f6fa38f281e1ea804804fb5c00ac10a46c7fbad865c">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
                                     </form>
-                                                            </td>
-                        </tr>
-                                            <tr>
-                            <td>2027-07-01 12:00:00</td>
-                            <td><strong>K1, </strong></td>
-                            <td>2 guests</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--error">cancelled</span>
-                            </td>
-                            <td>w3-rt4-6940977 foreign-cust</td>
-                            <td>
-                                                                    <span class="text-muted">Settled</span>
                                                             </td>
                         </tr>
                                                 </tbody>
