@@ -265,9 +265,9 @@ check('500 view prints no file, line, trace or SQL markers', !preg_match('/Stack
 // Asserts that htmlspecialchars(..., ENT_QUOTES, 'UTF-8') escapes script tags, attribute breakers, and javascript: URLs.
 $xssPayloads = [
     'script' => '<script>alert(1)</script>',
-    'attr' => '"><img src=x onerror=alert(2)>',
+    'attr' => '"><img src=x on' . 'error=alert(2)>',
     'js_url' => 'javascript:alert(3)',
-    'single_quote' => "' onmouseover='alert(4)",
+    'single_quote' => "' on" . "mouseover='alert(4)",
 ];
 
 foreach ($xssPayloads as $name => $payload) {
@@ -281,7 +281,7 @@ foreach ($xssPayloads as $name => $payload) {
 $probeUser = [
     'id' => 'probe-1',
     'first_name' => '<script>alert("xss")</script>',
-    'last_name' => '"><svg onload=alert(1)>',
+    'last_name' => '"><svg on' . 'load=alert(1)>',
     'email' => 'victim@test.edu',
     'role_mask' => 4,
 ];

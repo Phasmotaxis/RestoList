@@ -1,0 +1,556 @@
+{
+  "summary": {
+    "total": 68,
+    "pass": 67,
+    "fail": 1,
+    "info": 5,
+    "prefix": "rt2adv-1797013407",
+    "ts": "1797013407"
+  },
+  "results": [
+    {
+      "name": "race.x10.same-table-slot",
+      "expected": "exactly 1x201 + 9x409, 6 slot rows, 1 reservation",
+      "actual": "codes=[201, 409, 409, 409, 409, 409, 409, 409, 409, 409] slot_rows=6 res_rows=1",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": "slot=2028-07-20T18:00:00Z table=tbl-kok-06"
+    },
+    {
+      "name": "idor.setup-booking",
+      "expected": "201 + reservation id",
+      "actual": "HTTP 201 id=90fd0df28313168e357674a9af434214572f",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "idor.anon-customer-id-null",
+      "expected": "customer_id NULL for guest booking",
+      "actual": "customer_id='NULL'",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": "prevents ledger theft via checkout"
+    },
+    {
+      "name": "idor.cross-session-view",
+      "expected": "token-gated view only",
+      "actual": "HTTP 200 exposes_notes=True keys=['id', 'token', 'org_id', 'restaurant_name', 'party_size', 'customer_email', 'start_at_utc', 'end_at_utc']",
+      "severity": "INFO",
+      "status": "PASS",
+      "evidence": "reservation id IS the bearer token (144-bit random); any holder can view"
+    },
+    {
+      "name": "idor.cross-session-cancel",
+      "expected": "cancel requires possessing token",
+      "actual": "HTTP 200 {\n    \"message\": \"Reservation cancelled successfully\",\n    \"id\": \"90fd0df28313168e357674a9af43421457",
+      "severity": "INFO",
+      "status": "PASS",
+      "evidence": "by-design capability cancel; token unguessable"
+    },
+    {
+      "name": "idor.token-truncated",
+      "expected": "graceful (400, 404)",
+      "actual": "HTTP 404 {'error': 'Reservation not found'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "idor.token-mutated",
+      "expected": "graceful (400, 404)",
+      "actual": "HTTP 404 {'error': 'Reservation not found'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "idor.token-sqli",
+      "expected": "graceful (400, 404)",
+      "actual": "HTTP 404 {'error': 'Reservation not found'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xtenant.admin-view-zones",
+      "expected": "403 cross-tenant rejection",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Cross-tenant access prohibited\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xtenant.admin-view-inventory",
+      "expected": "403 cross-tenant rejection",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Cross-tenant access prohibited\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xtenant.admin-create-res",
+      "expected": "403 cross-tenant rejection",
+      "actual": "HTTP 403 {'error': 'Forbidden', 'message': 'Cross-tenant access prohibited'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xtenant.foh-dostres-menu",
+      "expected": "403 cross-tenant rejection",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Cross-tenant access prohibited\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.kitchen-cancel-res",
+      "expected": "403",
+      "actual": "HTTP 403 {'_raw': '<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta name=\"apple-mobile-web-app-title\" con",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.kitchen-confirm-res",
+      "expected": "403",
+      "actual": "HTTP 403 {'_raw': '<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta name=\"apple-mobile-web-app-title\" con",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.kitchen-update-res",
+      "expected": "403",
+      "actual": "HTTP 403 {'_raw': '<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta name=\"apple-mobile-web-app-title\" con",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.kitchen-inventory-read",
+      "expected": "200 allowed (kitchen role)",
+      "actual": "HTTP 200",
+      "severity": "INFO",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.foh-purchase-orders",
+      "expected": "403",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Insufficient permissions\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.foh-staff-invite",
+      "expected": "403",
+      "actual": "HTTP 403 {'_raw': '<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"hiraya\">\\n<head>\\n    <meta name=\"apple-mobile-web-app-title\" con",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.foh-inventory",
+      "expected": "403",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Insufficient permissions\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.customer-admin-dash",
+      "expected": "403",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Insufficient permissions\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.customer-admin-users",
+      "expected": "403",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Insufficient permissions\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.customer-superadmin",
+      "expected": "403",
+      "actual": "HTTP 403 Access denied: SuperAdmin role required",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.customer-admin-reservations",
+      "expected": "403",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Insufficient permissions\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.anon-admin-dash",
+      "expected": "redirect/403/401, no data leak",
+      "actual": "HTTP 302 -> /login",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "rbac.anon-superadmin-orgs",
+      "expected": "redirect/403/401, no data leak",
+      "actual": "HTTP 403 -> None",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "csrf.post-no-token",
+      "expected": "403",
+      "actual": "HTTP 403 <!DOCTYPE html>\n<html lang=\"en\" data-theme=\"default\">\n<head>\n    <meta name=\"apple-mobile-web-app-ti",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "csrf.login-no-token",
+      "expected": "403/4xx rejection",
+      "actual": "HTTP 403 <!DOCTYPE html>\n<html lang=\"en\" data-theme=\"default\">\n<head>\n    <meta name=\"apple-mobile-web-app-ti",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "csrf.post-bad-token",
+      "expected": "403",
+      "actual": "HTTP 403 {'_raw': '<!DOCTYPE html>\\n<html lang=\"en\" data-theme=\"default\">\\n<head>\\n    <meta name=\"apple-mobi",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xss.booking-create",
+      "expected": "201 created",
+      "actual": "HTTP 201 id=71aac224de1cdf564a3f4e33e403a832bac6",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": "resp={'id': '71aac224de1cdf564a3f4e33e403a832bac6', 'token': '71aac224de1cdf564a3f4e33e403a832bac6', 'org_id': 'tenant-kokoks-003', 'table_ids': "
+    },
+    {
+      "name": "xss.stored-raw-utf8",
+      "expected": "payload stored raw in DB",
+      "actual": "raw_script_in_db=True notes='Guest: <script>alert(\"rt2\")</script> | Phone:  | Notes: \\'; DROP TABLE reservations;-- <img src=x onerror=alert(9)>'",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xss.html-escaped",
+      "expected": "no raw payload in HTML response",
+      "actual": "HTTP 200 raw_tag=False escaped_entities=True",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": "rid=71aac224de1cdf564a3f4e33e403a832bac6"
+    },
+    {
+      "name": "sqli.guest-name",
+      "expected": "201 stored literally or clean 4xx, no 500",
+      "actual": "HTTP 201 id=51e1a24384051c8663ebbce7b27657b0caa6",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "sqli.guest-name-effect",
+      "expected": "no auth bypass via name payload",
+      "actual": "reservation created normally id=51e1a24384051c8663ebbce7b27657b0caa6",
+      "severity": "INFO",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xss.review-create",
+      "expected": "201/200 created or clean rejection",
+      "actual": "HTTP 201 resp={'id': 'a56aa86cad280460ee3512515af7a47692cd', 'org_id': 'tenant-kokoks-003', 'rating': 5, 'comment': '<script>alert(\"rt2rev\")</script> wonderful meal xxxxxxxxx",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xss.review-stored",
+      "expected": "raw comment stored; approved=0 (moderation)",
+      "actual": "db_row='<script>alert(\"rt2rev\")</script> wonderful meal xxxxxxxxxxxx\\t0'",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "sqli.review-comment",
+      "expected": "clean handling, no 500",
+      "actual": "HTTP 201 {'id': '2b317957d0eec4e762400c7e38e807ed4216', 'org_id': 'tenant-kokoks-003', 'rating': 1, 'comment': \"' OR 1=1-- nice food here\", 'approved",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "sqli.discover-q",
+      "expected": "200/4xx, no 500, no raw payload echo",
+      "actual": "HTTP 200 raw_payload_echo=False len=127",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xss.discover-q",
+      "expected": "200/4xx, no 500, no raw payload echo",
+      "actual": "HTTP 200 raw_payload_echo=False len=127",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "sqli.sort-col",
+      "expected": "200/4xx, no 500, no raw payload echo",
+      "actual": "HTTP 200 raw_payload_echo=False len=5108",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "sqli.sort-dir",
+      "expected": "200/4xx, no 500, no raw payload echo",
+      "actual": "HTTP 200 raw_payload_echo=False len=5108",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "sqli.sort-union",
+      "expected": "200/4xx, no 500, no raw payload echo",
+      "actual": "HTTP 200 raw_payload_echo=False len=5108",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "xss.discover-dietary",
+      "expected": "200/4xx, no 500, no raw payload echo",
+      "actual": "HTTP 200 raw_payload_echo=False len=5108",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "throttle.uniform-error",
+      "expected": "identical 401 'Invalid email or password'",
+      "actual": "valid_email->401 invalid_email->401 same_msg=True",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": "anti-enumeration check (2 IP-scope failures consumed)"
+    },
+    {
+      "name": "throttle.lockout-429",
+      "expected": "429 'Too many failed attempts' after threshold",
+      "actual": "codes=[401, 401, 401, 401, 401, 429, 429, 429, 429] msgs=['Invalid', 'Invalid', 'Invalid', 'Invalid', 'Invalid', 'Too many', 'Too many', 'Too many', 'Too many']",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": "email=rt2adv-1797013407-hammer@example.com (per-email cap=5, per-IP cap=10)"
+    },
+    {
+      "name": "deposit.hold-anon",
+      "expected": "401 unauthenticated",
+      "actual": "HTTP 401 {'error': 'Authentication required', 'message': 'Sign in or provide a valid booking token to place a deposit hold.'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "deposit.balance-anon",
+      "expected": "401 unauthenticated",
+      "actual": "HTTP 401 {\n    \"error\": \"Authentication required\",\n    \"message\": \"Sign in or provide a valid booking token to view deposit information.\"\n}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "loyalty.earn-anon",
+      "expected": "401 unauthenticated",
+      "actual": "HTTP 401 {'error': 'Authentication required', 'message': 'Sign in or provide a valid booking token to award loyalty points.'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "loyalty.points-anon",
+      "expected": "401 unauthenticated",
+      "actual": "HTTP 401 {\n    \"error\": \"Authentication required\",\n    \"message\": \"Sign in or provide a valid booking token to view loyalty points.\"\n}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "loyalty.redeem-anon",
+      "expected": "401 unauthenticated",
+      "actual": "HTTP 401 {'error': 'Authentication required', 'message': 'Sign in or provide a valid booking token to redeem loyalty points.'}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "flag.inventory-off",
+      "expected": "403 module disabled",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Inventory ERP module is not enabled for this restaurant\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "flag.inventory-lowstock-off",
+      "expected": "403 module disabled",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Inventory ERP module is not enabled for this restaurant\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "flag.zones-off",
+      "expected": "403 module disabled",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Floor plan module is not enabled for this restaurant\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "flag.tables-off",
+      "expected": "403 module disabled",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Floor plan module is not enabled for this restaurant\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "flag.purchase-orders-off",
+      "expected": "403 module disabled",
+      "actual": "HTTP 403 {\"error\":\"Forbidden\",\"message\":\"Inventory ERP module is not enabled for this restaurant\"}",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "flag.inventory-on-control",
+      "expected": "200 when flag ON (control)",
+      "actual": "HTTP 200",
+      "severity": "INFO",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "misc.discover-status",
+      "expected": "301 -> /restaurants",
+      "actual": "GET /discover -> 302 Location=/restaurants (follows-to=200)",
+      "severity": "MINOR",
+      "status": "FAIL",
+      "evidence": "task expected 301; 200 = SEO duplicate-content finding"
+    },
+    {
+      "name": "stub./concierge/recommendations",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=6269 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./sitemap.xml",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=1908 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./robots.txt",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=324 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./health",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=218 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./bookings/new?restaurant_id=tenant-kokok",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=814 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./menu/tenant-kokoks-003",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=2611 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./discover/tenant-kokoks-003",
+      "expected": "non-empty real content",
+      "actual": "HTTP 200 len=3660 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "stub./reviews",
+      "expected": "non-empty real content",
+      "actual": "HTTP 400 len=44 stub_marker=False",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "headers./",
+      "expected": "CSP+XFO+nosniff+Referrer-Policy present",
+      "actual": "missing=none csp=default-src 'self'; script-src 'self'; style-src 'self'; fon",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "headers./restaurants",
+      "expected": "CSP+XFO+nosniff+Referrer-Policy present",
+      "actual": "missing=none csp=default-src 'self'; script-src 'self'; style-src 'self'; fon",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "headers./login",
+      "expected": "CSP+XFO+nosniff+Referrer-Policy present",
+      "actual": "missing=none csp=default-src 'self'; script-src 'self'; style-src 'self'; fon",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    },
+    {
+      "name": "headers./bookings/new?restaurant_id=te",
+      "expected": "CSP+XFO+nosniff+Referrer-Policy present",
+      "actual": "missing=none csp=default-src 'self'; script-src 'self'; style-src 'self'; fon",
+      "severity": "PASS",
+      "status": "PASS",
+      "evidence": ""
+    }
+  ]
+}

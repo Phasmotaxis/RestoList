@@ -1,0 +1,4781 @@
+[
+  {
+    "check": "overflow",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2929)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "123 elements pass WCAG (skippedUnknownBg=18, hidden=45)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "11 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1267)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2769)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "113 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2769)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "117 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1267)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=645)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "45 elements pass WCAG (skippedUnknownBg=10, hidden=120)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 restaurant select(s) present",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=636)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "47 elements pass WCAG (skippedUnknownBg=10, hidden=114)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "no <select name=org_id/restaurant_id>; hidden restaurant_id='tenant-kokoks-003' (empty => guest cannot pick a restaurant)",
+    "shot": "shots/anti_slop/booking_noselect_desktop_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=71)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "32 elements pass WCAG (skippedUnknownBg=10, hidden=49)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-waitlist-buttons",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "2 buttons in 1 row(s): row0 tops=[564, 564] hs=[46, 46] texts=['Join Waitlist', 'Cancel']",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_desktop_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=0)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "26 elements pass WCAG (skippedUnknownBg=9, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=3127)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "123 elements pass WCAG (skippedUnknownBg=18, hidden=45)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "11 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1964)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2784)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "113 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/kokoks",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2787)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "117 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/dos-tres",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1964)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=479)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "45 elements pass WCAG (skippedUnknownBg=10, hidden=120)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 restaurant select(s) present",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=470)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "47 elements pass WCAG (skippedUnknownBg=10, hidden=114)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "no <select name=org_id/restaurant_id>; hidden restaurant_id='tenant-kokoks-003' (empty => guest cannot pick a restaurant)",
+    "shot": "shots/anti_slop/booking_noselect_tablet_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "1 concierge-widget overlap(s): widget button.guest-chat-launch over a 'Staff & admin sign in'",
+    "shot": "shots/anti_slop/widget_waitlist_tenant-kokoks-003_join_tablet_default.png"
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=43)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "32 elements pass WCAG (skippedUnknownBg=10, hidden=49)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-waitlist-buttons",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "2 buttons in 2 row(s): row0 tops=[618] hs=[44] texts=['Join Waitlist']; row1 tops=[678] hs=[46] texts=['Cancel']",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_tablet_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=0)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "1 action group(s) defective: nav.portal-tabs(3 kids): a.portal-tab clipped text sw=77>cw=73",
+    "shot": "shots/anti_slop/align_login_tablet_default.png"
+  },
+  {
+    "check": "contrast",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "26 elements pass WCAG (skippedUnknownBg=9, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/login",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=5277)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "122 elements pass WCAG (skippedUnknownBg=13, hidden=51)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "10 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=3832)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "118 elements pass WCAG (skippedUnknownBg=5, hidden=37)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=4196)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "112 elements pass WCAG (skippedUnknownBg=5, hidden=125)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/kokoks",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=4400)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "116 elements pass WCAG (skippedUnknownBg=5, hidden=125)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/dos-tres",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=3832)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "118 elements pass WCAG (skippedUnknownBg=5, hidden=37)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=996)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "44 elements pass WCAG (skippedUnknownBg=5, hidden=126)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "1 restaurant select(s) present",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1085)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "46 elements pass WCAG (skippedUnknownBg=5, hidden=120)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "no <select name=org_id/restaurant_id>; hidden restaurant_id='tenant-kokoks-003' (empty => guest cannot pick a restaurant)",
+    "shot": "shots/anti_slop/booking_noselect_mobile_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=382)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "31 elements pass WCAG (skippedUnknownBg=5, hidden=55)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-waitlist-buttons",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "2 buttons in 2 row(s): row0 tops=[671] hs=[44] texts=['Join Waitlist']; row1 tops=[731] hs=[46] texts=['Cancel']",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_mobile_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=0)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "26 elements pass WCAG (skippedUnknownBg=0, hidden=9)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/login",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2903)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "123 elements pass WCAG (skippedUnknownBg=18, hidden=45)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "11 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1145)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2747)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "113 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2768)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "117 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1145)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=643)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "45 elements pass WCAG (skippedUnknownBg=10, hidden=120)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "1 restaurant select(s) present",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=635)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "47 elements pass WCAG (skippedUnknownBg=10, hidden=114)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "INFO",
+    "detail": "no <select name=org_id/restaurant_id>; hidden restaurant_id='tenant-kokoks-003' (empty => guest cannot pick a restaurant)",
+    "shot": "shots/anti_slop/booking_noselect_desktop_lyra.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=70)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "32 elements pass WCAG (skippedUnknownBg=10, hidden=49)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-waitlist-buttons",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "2 buttons in 1 row(s): row0 tops=[563, 563] hs=[46, 46] texts=['Join Waitlist', 'Cancel']",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_desktop_lyra.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=0)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "26 elements pass WCAG (skippedUnknownBg=9, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2903)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "123 elements pass WCAG (skippedUnknownBg=18, hidden=45)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "11 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1147)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2749)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "113 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2770)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "117 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1147)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=647)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "45 elements pass WCAG (skippedUnknownBg=10, hidden=120)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "1 restaurant select(s) present",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=637)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "47 elements pass WCAG (skippedUnknownBg=10, hidden=114)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "INFO",
+    "detail": "no <select name=org_id/restaurant_id>; hidden restaurant_id='tenant-kokoks-003' (empty => guest cannot pick a restaurant)",
+    "shot": "shots/anti_slop/booking_noselect_desktop_hiraya.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=72)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "32 elements pass WCAG (skippedUnknownBg=10, hidden=49)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-waitlist-buttons",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "2 buttons in 1 row(s): row0 tops=[565, 565] hs=[46, 46] texts=['Join Waitlist', 'Cancel']",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_desktop_hiraya.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=0)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "26 elements pass WCAG (skippedUnknownBg=9, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2903)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "123 elements pass WCAG (skippedUnknownBg=18, hidden=45)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "11 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1145)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2747)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "113 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=2768)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "117 elements pass WCAG (skippedUnknownBg=10, hidden=119)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "1 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1145)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=643)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "45 elements pass WCAG (skippedUnknownBg=10, hidden=120)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "1 restaurant select(s) present",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=635)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "47 elements pass WCAG (skippedUnknownBg=10, hidden=114)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-booking-no-restaurant-select",
+    "route": "/bookings/new?restaurant_id=tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "INFO",
+    "detail": "no <select name=org_id/restaurant_id>; hidden restaurant_id='tenant-kokoks-003' (empty => guest cannot pick a restaurant)",
+    "shot": "shots/anti_slop/booking_noselect_desktop_katipunan.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=70)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "32 elements pass WCAG (skippedUnknownBg=10, hidden=49)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-waitlist-buttons",
+    "route": "/waitlist/tenant-kokoks-003/join",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "2 buttons in 1 row(s): row0 tops=[563, 563] hs=[46, 46] texts=['Join Waitlist', 'Cancel']",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_desktop_katipunan.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=0)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "26 elements pass WCAG (skippedUnknownBg=9, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "booking-create",
+    "route": "POST /bookings",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "landed on http://localhost:8080/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "3 non-scroll container(s) overflow: section.card sw=1220>cw=1130 'KOKOKS PENDING PARTY SIZE 2 Guests DATE '; div.grid-stats sw=1196>cw=1082 'PARTY SIZE 2 Guests DATE & TIME (PHT) De'; div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc4'",
+    "shot": "shots/anti_slop/overflow_bookings_17f9da05f1a574fbfa0bc418700ee034aa13_desktop_default.png"
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=200)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "36 elements pass WCAG (skippedUnknownBg=10, hidden=26)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-confirmation-overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "summary cards overflow: div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc418700ee034'",
+    "shot": "shots/anti_slop/confirm_overflow_desktop_default.png"
+  },
+  {
+    "check": "defect-confirmation-cta",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "CTA='Browse Restaurants'",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "1 non-scroll container(s) overflow: div.stat-card sw=523>cw=321 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc4'",
+    "shot": "shots/anti_slop/overflow_bookings_17f9da05f1a574fbfa0bc418700ee034aa13_tablet_default.png"
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=158)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "36 elements pass WCAG (skippedUnknownBg=10, hidden=26)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-confirmation-overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "summary cards overflow: div.stat-card sw=523>cw=321 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc418700ee034'",
+    "shot": "shots/anti_slop/confirm_overflow_tablet_default.png"
+  },
+  {
+    "check": "defect-confirmation-cta",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "CTA='Browse Restaurants'",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "3 non-scroll container(s) overflow: section.card sw=542>cw=352 'KOKOKS PENDING PARTY SIZE 2 Guests DATE '; div.grid-stats sw=524>cw=317 'PARTY SIZE 2 Guests DATE & TIME (PHT) De'; div.stat-card sw=523>cw=315 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc4'",
+    "shot": "shots/anti_slop/overflow_bookings_17f9da05f1a574fbfa0bc418700ee034aa13_mobile_default.png"
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=685)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "35 elements pass WCAG (skippedUnknownBg=5, hidden=32)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-confirmation-overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "summary cards overflow: div.stat-card sw=523>cw=315 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc418700ee034'",
+    "shot": "shots/anti_slop/confirm_overflow_mobile_default.png"
+  },
+  {
+    "check": "defect-confirmation-cta",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "CTA='Browse Restaurants'",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "FAIL",
+    "detail": "3 non-scroll container(s) overflow: section.card sw=1220>cw=1130 'KOKOKS PENDING PARTY SIZE 2 Guests DATE '; div.grid-stats sw=1196>cw=1082 'PARTY SIZE 2 Guests DATE & TIME (PHT) De'; div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc4'",
+    "shot": "shots/anti_slop/overflow_bookings_17f9da05f1a574fbfa0bc418700ee034aa13_desktop_lyra.png"
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=165)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "36 elements pass WCAG (skippedUnknownBg=10, hidden=26)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-confirmation-overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "FAIL",
+    "detail": "summary cards overflow: div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc418700ee034'",
+    "shot": "shots/anti_slop/confirm_overflow_desktop_lyra.png"
+  },
+  {
+    "check": "defect-confirmation-cta",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "lyra",
+    "status": "PASS",
+    "detail": "CTA='Browse Restaurants'",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "FAIL",
+    "detail": "3 non-scroll container(s) overflow: section.card sw=1220>cw=1130 'KOKOKS PENDING PARTY SIZE 2 Guests DATE '; div.grid-stats sw=1196>cw=1082 'PARTY SIZE 2 Guests DATE & TIME (PHT) De'; div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc4'",
+    "shot": "shots/anti_slop/overflow_bookings_17f9da05f1a574fbfa0bc418700ee034aa13_desktop_hiraya.png"
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=168)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "36 elements pass WCAG (skippedUnknownBg=10, hidden=26)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-confirmation-overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "FAIL",
+    "detail": "summary cards overflow: div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc418700ee034'",
+    "shot": "shots/anti_slop/confirm_overflow_desktop_hiraya.png"
+  },
+  {
+    "check": "defect-confirmation-cta",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "hiraya",
+    "status": "PASS",
+    "detail": "CTA='Browse Restaurants'",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "FAIL",
+    "detail": "3 non-scroll container(s) overflow: section.card sw=1220>cw=1130 'KOKOKS PENDING PARTY SIZE 2 Guests DATE '; div.grid-stats sw=1196>cw=1082 'PARTY SIZE 2 Guests DATE & TIME (PHT) De'; div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc4'",
+    "shot": "shots/anti_slop/overflow_bookings_17f9da05f1a574fbfa0bc418700ee034aa13_desktop_katipunan.png"
+  },
+  {
+    "check": "collision",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=165)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "36 elements pass WCAG (skippedUnknownBg=10, hidden=26)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-confirmation-overflow",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "FAIL",
+    "detail": "summary cards overflow: div.stat-card sw=646>cw=257 'BOOKING REFERENCE 17f9da05f1a574fbfa0bc418700ee034'",
+    "shot": "shots/anti_slop/confirm_overflow_desktop_katipunan.png"
+  },
+  {
+    "check": "defect-confirmation-cta",
+    "route": "/bookings/17f9da05f1a574fbfa0bc418700ee034aa13",
+    "viewport": "desktop",
+    "theme": "katipunan",
+    "status": "PASS",
+    "detail": "CTA='Browse Restaurants'",
+    "shot": null
+  },
+  {
+    "check": "hero-image",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "[{\"sel\": \"img\", \"src\": \"http://localhost:8080/assets/images/kokok.webp\", \"natural\": \"474x474\", \"rendered\": \"898x898\", \"objectFit\": \"cover\", \"objectPosition\": \"50% 50%\"}]",
+    "shot": null
+  },
+  {
+    "check": "hero-image",
+    "route": "/restaurants/dos-tres",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "[{\"sel\": \"img\", \"src\": \"http://localhost:8080/assets/images/adobo.jpg\", \"natural\": \"736x736\", \"rendered\": \"898x898\", \"objectFit\": \"cover\", \"objectPosition\": \"50% 50%\"}]",
+    "shot": null
+  },
+  {
+    "check": "defect-hero-kokoks-image",
+    "route": "/restaurants/kokoks",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "distinct hero srcs; kokoks=['http://localhost:8080/assets/images/kokok.webp'] dos-tres=['http://localhost:8080/assets/images/adobo.jpg']",
+    "shot": null
+  },
+  {
+    "check": "auth-customer",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "landed http://localhost:8080/restaurants",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_desktop_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1267)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "defect-customer-dashboard-is-discovery",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "/customer index delegates to discovery by design (8 cards)",
+    "shot": null
+  },
+  {
+    "check": "sidebar-logout-visible",
+    "route": "/customer",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "logout element visible at (581.9375, 73.015625)",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1267)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "119 elements pass WCAG (skippedUnknownBg=10, hidden=31)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "8 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "sidebar-logout-visible",
+    "route": "/discover",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "logout element visible at (581.9375, 73.015625)",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/customer/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 500 (expected 200)",
+    "shot": "shots/anti_slop/load_customer_dashboard_mobile_default.png"
+  },
+  {
+    "check": "auth-manager",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "manager@cvsu.edu.ph login rejected (still /login)",
+    "shot": "shots/anti_slop/login_fail_manager.png"
+  },
+  {
+    "check": "auth-manager",
+    "route": "/login",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "using admin@cvsu.edu.ph -> http://localhost:8080/admin/dashboard",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=425)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "79 elements pass WCAG (skippedUnknownBg=23, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "sidebar-logout-visible",
+    "route": "/admin/dashboard",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "logout element visible at (15, 610)",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=59)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "27 elements pass WCAG (skippedUnknownBg=25, hidden=0)",
+    "shot": null
+  },
+  {
+    "check": "contrast-coverage",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "high unknown-bg skip rate: 25 skipped vs 27 checked",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "sidebar-logout-visible",
+    "route": "/admin/restaurants",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "logout element visible at (15, 610)",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_desktop_default.png"
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/tables",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_tables_desktop_default.png"
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/inventory",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_inventory_desktop_default.png"
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/analytics",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_analytics_desktop_default.png"
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/reservations",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_reservations_desktop_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=1440)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=59)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "42 elements pass WCAG (skippedUnknownBg=23, hidden=9)",
+    "shot": null
+  },
+  {
+    "check": "contrast-coverage",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "INFO",
+    "detail": "high unknown-bg skip rate: 23 skipped vs 42 checked",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "sidebar-logout-visible",
+    "route": "/admin/waitlist",
+    "viewport": "desktop",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "logout element visible at (15, 610)",
+    "shot": null
+  },
+  {
+    "check": "overflow",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=768)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=602)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "79 elements pass WCAG (skippedUnknownBg=21, hidden=2)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/admin/dashboard",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/tables",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_tables_tablet_default.png"
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/analytics",
+    "viewport": "tablet",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_analytics_tablet_default.png"
+  },
+  {
+    "check": "overflow",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no hard overflow (0 scrollable, pageSW=390)",
+    "shot": null
+  },
+  {
+    "check": "collision",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "no sibling rect collisions",
+    "shot": null
+  },
+  {
+    "check": "collision-widget",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs",
+    "shot": null
+  },
+  {
+    "check": "collision-widget-bottom",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "widget clears footer/CTAs at bottom (scrollY=1244)",
+    "shot": null
+  },
+  {
+    "check": "alignment",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "all action groups aligned/min-height/clip-clean",
+    "shot": null
+  },
+  {
+    "check": "contrast",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "78 elements pass WCAG (skippedUnknownBg=21, hidden=3)",
+    "shot": null
+  },
+  {
+    "check": "images",
+    "route": "/admin/dashboard",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "PASS",
+    "detail": "0 imgs ok, 0/0 css bg ok",
+    "shot": null
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/tables",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_tables_mobile_default.png"
+  },
+  {
+    "check": "page-load",
+    "route": "/admin/restaurants/tenant-kokoks-003/analytics",
+    "viewport": "mobile",
+    "theme": "default",
+    "status": "FAIL",
+    "detail": "HTTP 403 (expected 200)",
+    "shot": "shots/anti_slop/load_admin_restaurants_tenant-kokoks-003_analytics_mobile_default.png"
+  }
+]
