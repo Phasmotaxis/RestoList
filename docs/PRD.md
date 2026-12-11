@@ -232,7 +232,8 @@ Three platform-level quality pillars govern the public diner surface and its ope
 | ID | Requirement | Acceptance Criteria |
 |----|-------------|---------------------|
 | FR-SEO-01 | Semantic slug routing | Public restaurant pages resolve at `/restaurants/{slug}` using human-readable slugs derived from tenant names, while surrogate integer IDs remain valid for API/ERP references. |
-| FR-SEO-02 | Canonical URL normalization | `/discover` and `/restaurants` surfaces emit self-referencing canonical URLs; duplicate/parameterized variants collapse to a single canonical to prevent index dilution. |
+| FR-SEO-02 | Canonical URL normalization | `/restaurants` and `/restaurants/{slug}` are the sole canonical public addresses; every internal link targets them. Legacy `/discover/{id|slug}` and non-canonical `/restaurants/{tenant-id}` HTML requests receive `301 Moved Permanently` to the slug URL (query string preserved); JSON API consumers keep the legacy contract. `HEAD` routes as `GET`. |
 | FR-SEO-03 | Schema.org structured data | Restaurant pages embed JSON-LD `Restaurant` entities (name, cuisine, address, aggregate rating, menu URL) for rich-result eligibility. |
 | FR-SEO-04 | Dynamic `sitemap.xml` / `robots.txt` | `sitemap.xml` enumerates all `is_listed` public routes with lastmod; `robots.txt` permits crawling of public surfaces and disallows authenticated/ERP paths. |
 | FR-SEO-05 | Zero render-blocking assets | All CSS/JS/fonts ship locally from `src/public/assets/` with deferred/non-blocking loading — consistent with the air-gap CSP invariant. |
+| FR-SEO-06 | Clean sign-out | `GET /logout` renders a CSRF-protected confirmation card (never a bare 404, never mutates state on GET); `POST /logout` destroys the session and redirects to `/login?logged_out=1` with a signed-out notice. |

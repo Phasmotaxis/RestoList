@@ -9,7 +9,7 @@
 ---
 
 ## 1. Executive Summary
-This accessibility audit evaluates all 13 canonical system routes across desktop, tablet, and mobile DOM specimens against WCAG 2.1 AA/AAA standards.
+This accessibility audit evaluates all 35 canonical system routes across desktop, tablet, and mobile DOM specimens against WCAG 2.1 AA/AAA standards.
 
 ### Key Principles Enforced
 1. **Contrast Ratios**: Body text meets or exceeds 4.5:1; UI boundaries and headers meet >= 3:1 in both Default and Lyra themes.
@@ -24,18 +24,40 @@ This accessibility audit evaluates all 13 canonical system routes across desktop
 | Route / Specimen Slug | Compliance Level | Audit Score | Status | Findings / Remediation |
 |---|---|---|---|---|
 | `01_public_landing` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
-| `02_auth_login` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `03_auth_logout` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `04_superadmin_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `05_superadmin_organizations` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `06_superadmin_users` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `07_superadmin_audit_logs` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `08_admin_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `09_admin_users` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `10_user_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `11_user_export` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
-| `12_health_probe` | **WCAG Non-Compliant** | `70/100` | REVIEW | Missing <title> tag; Missing responsive viewport meta tag |
-| `13_diagnostics_sabotage` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `02_restaurants_directory` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `03_restaurant_kokoks` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `04_restaurant_dostres` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `05_booking_new` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `06_booking_confirmation` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `07_waitlist_join` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `08_customer_dashboard` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `09_auth_login` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `10_auth_logout_confirm` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `11_discover_legacy` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `12_admin_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `13_admin_restaurants` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `14_admin_reservations` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `15_admin_tables` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `16_admin_zones` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `17_admin_menu` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `18_admin_menu_86` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `19_admin_inventory` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `20_admin_purchase_orders` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `21_admin_waitlist` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `22_admin_staff` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `23_admin_analytics` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `24_admin_reviews` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `25_admin_settings` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `26_admin_users` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `27_superadmin_dashboard` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `28_superadmin_organizations` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `29_superadmin_users` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `30_superadmin_audit_logs` | **WCAG AAA** | `100/100` | PASSED | All standard accessibility assertions passed cleanly. |
+| `31_user_dashboard` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `32_health_probe` | **WCAG Non-Compliant** | `70/100` | REVIEW | Missing <title> tag; Missing responsive viewport meta tag |
+| `33_sitemap_xml` | **WCAG Non-Compliant** | `70/100` | REVIEW | Missing <title> tag; Missing responsive viewport meta tag |
+| `34_robots_txt` | **WCAG Non-Compliant** | `70/100` | REVIEW | Missing <title> tag; Missing responsive viewport meta tag |
+| `35_diagnostics_sabotage` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
 
 ---
 
@@ -47,6 +69,6 @@ Specimens are archived in strict accordance with Task Contract 006:
 Viewports Tested:
 1. `desktop`: 1440 x 900
 2. `tablet`: 768 x 1024
-3. `mobile`: 375 x 812
+3. `mobile`: 390 x 844
 
-Total Generated Specimens: `39 HTML files` + `39 PNG renders` across 13 routes.
+Total Generated Specimens: `35 HTML files` + `105 PNG renders` across 35 routes.
