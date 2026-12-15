@@ -109,15 +109,13 @@ if ($bookingRestaurantId === '') {
         <legend>Party &amp; Schedule</legend>
         <div class="formgrid booking-schedule-grid">
             <div class="formgroup">
-                <label for="book-party">Party size</label>
-                <div class="party-size-control">
-                    <input type="range" id="book-party" name="party_size" class="party-size-slider" min="1" max="20" step="1" value="<?= $prefillParty ?>" data-party-size>
-                    <output class="party-size-display" data-party-display for="book-party"><?= $prefillParty ?> <?= $prefillParty === 1 ? 'guest' : 'guests' ?></output>
-                </div>
+                <label for="bookingPartyDisplay">Party size</label>
+                <button type="button" id="bookingPartyDisplay" class="booking-time-display booking-field-trigger" data-party-display data-party-picker-open title="Click to pick party size"><?= $prefillParty ?> <?= $prefillParty === 1 ? 'guest' : 'guests' ?></button>
+                <input type="hidden" id="book-party" name="party_size" value="<?= $prefillParty ?>" data-party-size>
             </div>
             <div class="formgroup">
                 <label for="bookingDateDisplay">Date</label>
-                <button type="button" id="bookingDateDisplay" class="booking-time-display booking-date-trigger" data-date-display data-date-picker-open title="Click to pick a date"><?= htmlspecialchars($prefillDateDisplay, ENT_QUOTES, 'UTF-8') ?></button>
+                <button type="button" id="bookingDateDisplay" class="booking-time-display booking-field-trigger" data-date-display data-date-picker-open title="Click to pick a date"><?= htmlspecialchars($prefillDateDisplay, ENT_QUOTES, 'UTF-8') ?></button>
                 <input type="hidden" id="book-date" name="date" value="<?= htmlspecialchars($prefillDate, ENT_QUOTES, 'UTF-8') ?>" data-book-date data-min-date="<?= htmlspecialchars($phtNow->format('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="formgroup booking-time-group">
@@ -224,6 +222,23 @@ if ($bookingRestaurantId === '') {
         <div class="date-picker-grid" data-date-grid role="grid" aria-label="Choose a date"></div>
         <div class="time-picker-foot">
             <button type="button" class="btn-primary btn-sm" data-date-done>Done</button>
+        </div>
+    </div>
+</div>
+
+<div class="party-picker-modal hidden" data-modal data-party-picker-modal role="dialog" aria-modal="true" aria-labelledby="party-picker-title">
+    <div class="time-picker-panel party-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="party-picker-title">Party size</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close party size picker">&times;</button>
+        </div>
+        <ul class="party-picker-list" data-party-list role="listbox" aria-label="Party size">
+            <?php for ($n = 1; $n <= 20; $n++): ?>
+                <li><button type="button" class="party-picker-item<?= $n === $prefillParty ? ' is-active' : '' ?>" data-party-option="<?= $n ?>" role="option" aria-selected="<?= $n === $prefillParty ? 'true' : 'false' ?>"><?= $n ?> <?= $n === 1 ? 'guest' : 'guests' ?></button></li>
+            <?php endfor; ?>
+        </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-party-done>Done</button>
         </div>
     </div>
 </div>

@@ -2063,69 +2063,58 @@ button.nav-item {
     cursor: default;
 }
 
-button.booking-date-trigger {
+button.booking-field-trigger {
     cursor: pointer;
 }
 
-button.booking-date-trigger:hover,
-button.booking-date-trigger:focus-visible {
+button.booking-field-trigger:hover,
+button.booking-field-trigger:focus-visible {
     border-color: var(--accent-ink, #176b4b);
 }
 
-/* Party-size range slider */
-.party-size-control {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 4px 2px 0;
+/* Party-size picker modal: sliding-window option list */
+.party-picker-panel {
+    width: min(340px, 100%);
 }
 
-.party-size-slider {
-    width: 100%;
-    height: 28px;
+.party-picker-list {
+    list-style: none;
     margin: 0;
-    accent-color: var(--accent-ink, #176b4b);
+    padding: 4px;
+    max-height: 264px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y proximity;
+    border: 1px solid var(--line, #e8ede8);
+    border-radius: 12px;
+    background: var(--input-bg, #fbfcfa);
+}
+
+.party-picker-item {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink, #18251f);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-align: left;
     cursor: pointer;
+    scroll-snap-align: start;
 }
 
-.party-size-slider::-webkit-slider-runnable-track {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--line, #e8ede8);
-}
-
-.party-size-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 22px;
-    height: 22px;
-    margin-top: -8px;
-    border-radius: 50%;
-    background: var(--accent-ink, #176b4b);
-    border: 3px solid var(--card-cream, #fffdf7);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-}
-
-.party-size-slider::-moz-range-track {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--line, #e8ede8);
-}
-
-.party-size-slider::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--accent-ink, #176b4b);
-    border: 3px solid var(--card-cream, #fffdf7);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-}
-
-.party-size-display {
-    font-size: 0.85rem;
-    font-weight: 700;
+.party-picker-item:hover,
+.party-picker-item:focus-visible {
+    background: var(--green-soft, #e8f2eb);
     color: var(--accent-ink, #176b4b);
-    text-align: center;
+}
+
+.party-picker-item.is-active {
+    background: var(--accent-ink, #176b4b);
+    color: #fff;
 }
 
 .booking-availability-grid {

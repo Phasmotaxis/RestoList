@@ -336,8 +336,39 @@
             [dateInput, partySelect, hourSelect, minuteSelect].forEach(function (el) {
                 if (el) { el.addEventListener('change', onScheduleChange); }
             });
-            if (partySelect) {
-                partySelect.addEventListener('input', updatePartyDisplay);
+            // Interactive party-size picker modal (sliding list).
+            var partyModal = document.querySelector('[data-party-picker-modal]');
+            var partyOpenBtn = form.querySelector('[data-party-picker-open]');
+            if (partyModal && partyOpenBtn) {
+                function markPartyActive() {
+                    partyModal.querySelectorAll('[data-party-option]').forEach(function (b) {
+                        var on = b.getAttribute('data-party-option') === String(partySelect ? partySelect.value : '');
+                        b.classList.toggle('is-active', on);
+                        b.setAttribute('aria-selected', on ? 'true' : 'false');
+                    });
+                }
+                partyOpenBtn.addEventListener('click', function () {
+                    markPartyActive();
+                    partyModal.classList.remove('hidden');
+                    var active = partyModal.querySelector('.party-picker-item.is-active');
+                    if (active) {
+                        active.focus();
+                        active.scrollIntoView({ block: 'center' });
+                    }
+                });
+                partyModal.addEventListener('click', function (event) {
+                    var opt = event.target.closest('[data-party-option]');
+                    if (opt) {
+                        if (partySelect) {
+                            partySelect.value = opt.getAttribute('data-party-option');
+                            partySelect.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                        updatePartyDisplay();
+                        markPartyActive();
+                    } else if (event.target.closest('[data-party-done]') || event.target.closest('[data-modal-close]')) {
+                        partyModal.classList.add('hidden');
+                    }
+                });
             }
 
             // Interactive sliding time-picker modal (progressive enhancement).
