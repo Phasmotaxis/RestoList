@@ -168,6 +168,16 @@ seed-stress:
         python3 dev/scripts/py/seed_stress.py --driver sqlite; \
     fi
 
+# Seed ~110 realistic restaurant tenants with zones, tables, menus, reviews,
+# reservations/slots, and waitlist entries for marketplace stress testing.
+seed-restaurants count="110":
+    @if ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q db >/dev/null 2>&1; then \
+        python3 dev/scripts/py/seed_restaurant_catalog.py --driver mysql --count {{count}}; \
+    else \
+        echo "[NOTICE] MySQL container offline. Seeding restaurant catalog into SQLite fallback..."; \
+        python3 dev/scripts/py/seed_restaurant_catalog.py --driver sqlite --count {{count}}; \
+    fi
+
 # Benchmark database query latency and SLA conformance
 benchmark-db:
     @if ! ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 || ! docker compose ps --status running -q db >/dev/null 2>&1; then \
@@ -309,6 +319,16 @@ test-all:
 pre-cache:
     @./dev/scripts/sh/ensure-docker.sh
     ./dev/scripts/sh/pre-cache.sh
+
+# Generate FreeFileSync exclude/exception filter lists at repo root from .gitignore
+ffs-ignore:
+    ./dev/scripts/sh/gen-ffs-ignore.sh
+
+# One-shot FreeFileSync push of the repo (reads FFS_BATCH_PATH from .env).
+# Agents MUST run this after finishing file modifications — fire-and-forget:
+# kills any stale instance of the same batch, launches push-only sync detached.
+ffs-sync:
+    ./dev/scripts/sh/ffs-sync.sh
 
 # Verify markdown hyperlinks integrity
 check-links:
