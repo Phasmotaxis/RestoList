@@ -205,7 +205,7 @@ if ($bookingRestaurantId === '') {
     </div>
 </div>
 
-<div class="date-picker-modal hidden" data-modal data-date-picker-modal role="dialog" aria-modal="true" aria-labelledby="date-picker-title">
+<div class="time-picker-modal date-picker-modal hidden" data-modal data-date-picker-modal role="dialog" aria-modal="true" aria-labelledby="date-picker-title">
     <div class="time-picker-panel date-picker-panel">
         <div class="time-picker-head">
             <h3 id="date-picker-title">Pick a date</h3>
@@ -226,7 +226,7 @@ if ($bookingRestaurantId === '') {
     </div>
 </div>
 
-<div class="party-picker-modal hidden" data-modal data-party-picker-modal role="dialog" aria-modal="true" aria-labelledby="party-picker-title">
+<div class="time-picker-modal party-picker-modal hidden" data-modal data-party-picker-modal role="dialog" aria-modal="true" aria-labelledby="party-picker-title">
     <div class="time-picker-panel party-picker-panel">
         <div class="time-picker-head">
             <h3 id="party-picker-title">Party size</h3>

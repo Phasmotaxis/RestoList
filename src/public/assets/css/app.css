@@ -2115,6 +2115,12 @@ button.booking-field-trigger:focus-visible {
 .party-picker-item.is-active {
     background: var(--accent-ink, #176b4b);
     color: #fff;
+    font-weight: 700;
+}
+
+.party-picker-item.is-active::before {
+    content: '\2713\00a0\00a0';
+    color: #fff;
 }
 
 .booking-availability-grid {
