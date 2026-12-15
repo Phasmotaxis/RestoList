@@ -87,8 +87,20 @@ class BookingFlowController
             return;
         }
 
-        $title = 'Make a Reservation - Customer Portal';
-        require_once __DIR__ . '/../Views/customer/booking.php';
+        // Canonical booking surface is the restaurant storefront
+        // (/restaurants/{slug}); the standalone form page permanently
+        // redirects there, preserving prefill query params.
+        if (!$restaurant) {
+            $target = '/restaurants';
+        } else {
+            $slug = trim((string) ($restaurant['subdomain'] ?? ''));
+            $target = '/restaurants/' . rawurlencode($slug !== '' ? $slug : (string) $restaurant['id']);
+        }
+        parse_str((string) ($_SERVER['QUERY_STRING'] ?? ''), $queryParams);
+        unset($queryParams['restaurant_id'], $queryParams['org_id'], $queryParams['format']);
+        $query = http_build_query($queryParams);
+        $response->setStatusCode(301);
+        $response->redirect($target . ($query !== '' ? '?' . $query : ''));
     }
 
     /**

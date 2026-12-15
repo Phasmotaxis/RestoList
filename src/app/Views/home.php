@@ -89,7 +89,7 @@ try {
 
 $today = date('Y-m-d');
 $discoverUrl = Request::url('/restaurants');
-$bookingUrl = Request::url('/bookings/new');
+$bookingUrl = Request::url('/restaurants');
 
 require_once __DIR__ . '/layouts/header.php';
 ?>
@@ -111,7 +111,7 @@ require_once __DIR__ . '/layouts/header.php';
             <div class="ref-photo"><img src="/assets/images/adobo.jpg" alt="Filipino chicken adobo" loading="lazy"></div>
             <div class="ref-photo"><img src="/assets/images/lechon.jpg" alt="Crispy lechon kawali" loading="lazy"></div>
             <div class="ref-photo"><img src="/assets/images/sisig.jpg" alt="Sizzling pork sisig" loading="lazy"></div>
-            <div class="ref-photo photo-d"><img src="/assets/images/halo-halo.svg" alt="Halo-halo Filipino dessert" loading="lazy"></div>
+            <div class="ref-photo photo-d"><img src="/assets/images/halo-halo.jpg" alt="Halo-halo Filipino dessert" loading="lazy"></div>
         </div>
 
         <form class="ref-booking" id="reservation-widget" method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>">
@@ -214,7 +214,7 @@ require_once __DIR__ . '/layouts/header.php';
                 $cover = eims_restaurant_cover($restaurant);
                 $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
                 $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
-                $bookUrl = Request::url('/bookings/new?restaurant_id=' . urlencode($rid));
+                $bookUrl = $detailUrl . '#reserve';
                 ?>
                 <article class="restaurant" data-restaurant-id="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>" data-availability-url="<?= htmlspecialchars(Request::url('/discover/' . urlencode($rid) . '/availability'), ENT_QUOTES, 'UTF-8') ?>">
                     <a class="foodcover" href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>" aria-label="View <?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?>">
@@ -250,19 +250,19 @@ require_once __DIR__ . '/layouts/header.php';
         <div class="ref-steps">
             <article>
                 <span>01</span>
-                <div>&#8981;</div>
+                <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
                 <h3>Discover</h3>
                 <p>Explore restaurants and menus that suit your mood.</p>
             </article>
             <article>
                 <span>02</span>
-                <div>&#9646;</div>
+                <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15.5 2 2 3.5-3.5"/></svg></div>
                 <h3>Reserve</h3>
                 <p>Choose your date, time, party size, and preferences.</p>
             </article>
             <article>
                 <span>03</span>
-                <div>&#10022;</div>
+                <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></div>
                 <h3>Enjoy</h3>
                 <p>Arrive, settle in, and make the moment yours.</p>
             </article>
@@ -303,13 +303,6 @@ require_once __DIR__ . '/layouts/header.php';
         </div>
     </section>
 
-    <section class="card examiner-note">
-        <p class="subtitle u-mb-0">
-            For panel examiners testing system defense resilience:
-            <a href="<?= htmlspecialchars(Request::url('/diagnostics/sabotage'), ENT_QUOTES, 'UTF-8') ?>">Trigger Panel Sabotage Test &rarr;</a>
-            <span class="subtitle">(Interception by ErrorHandler visual shield)</span>
-        </p>
-    </section>
 </div>
 <?php
 require_once __DIR__ . '/layouts/footer.php';

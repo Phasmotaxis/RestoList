@@ -139,7 +139,7 @@ class ConciergeController
                     'party_size' => $partySize,
                     'score' => $score,
                     'reasons' => $reasons,
-                    'booking_url' => "/bookings/new?restaurant_id={$rId}&party_size={$partySize}&date={$date}",
+                    'booking_url' => "/restaurants/" . rawurlencode((string) ($rest['subdomain'] ?? $rId)) . "?party_size={$partySize}&date={$date}&time=" . urlencode($time) . "#reserve",
                 ];
             }
         }

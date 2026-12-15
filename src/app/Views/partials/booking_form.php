@@ -46,12 +46,15 @@ if (!in_array($prefillMinute, $minuteBuckets, true)) {
 }
 $prefillStartAt = sprintf('%sT%02d:%02d', $prefillDate, $prefillHour, $prefillMinute);
 
-// Readonly time field label, e.g. "7 PM · :00–:14" (15-minute window end).
+// Readonly time field label, e.g. "7:00 - 7:14 PM" (15-minute window end).
 $minuteWindowEnd = ['00' => '14', '15' => '29', '30' => '44', '45' => '59'];
 $prefillH12 = $prefillHour % 12 === 0 ? 12 : $prefillHour % 12;
 $prefillSuffix = $prefillHour < 12 ? 'AM' : 'PM';
 $prefillMinuteKey = sprintf('%02d', $prefillMinute);
-$prefillTimeDisplay = $prefillH12 . ' ' . $prefillSuffix . ' · :' . $prefillMinuteKey . '–:' . $minuteWindowEnd[$prefillMinuteKey];
+$prefillTimeDisplay = $prefillH12 . ':' . $prefillMinuteKey . ' - ' . $prefillH12 . ':' . $minuteWindowEnd[$prefillMinuteKey] . ' ' . $prefillSuffix;
+
+// Readonly date field label, e.g. "Sun, Dec 15, 2026" (PHT wall date).
+$prefillDateDisplay = (new \DateTimeImmutable($prefillDate . ' 00:00:00', new \DateTimeZone('Asia/Manila')))->format('D, M j, Y');
 
 $availabilityBase = '';
 if ($bookingRestaurantId !== '') {
@@ -107,15 +110,15 @@ if ($bookingRestaurantId === '') {
         <div class="formgrid booking-schedule-grid">
             <div class="formgroup">
                 <label for="book-party">Party size</label>
-                <select id="book-party" name="party_size" class="form-control" data-party-size required>
-                    <?php for ($n = 1; $n <= 20; $n++): ?>
-                        <option value="<?= $n ?>"<?= $n === $prefillParty ? ' selected' : '' ?>><?= $n ?> <?= $n === 1 ? 'guest' : 'guests' ?></option>
-                    <?php endfor; ?>
-                </select>
+                <div class="party-size-control">
+                    <input type="range" id="book-party" name="party_size" class="party-size-slider" min="1" max="20" step="1" value="<?= $prefillParty ?>" data-party-size>
+                    <output class="party-size-display" data-party-display for="book-party"><?= $prefillParty ?> <?= $prefillParty === 1 ? 'guest' : 'guests' ?></output>
+                </div>
             </div>
             <div class="formgroup">
-                <label for="book-date">Date</label>
-                <input type="date" id="book-date" name="date" class="form-control" min="<?= htmlspecialchars($phtNow->format('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($prefillDate, ENT_QUOTES, 'UTF-8') ?>" data-book-date required>
+                <label for="bookingDateDisplay">Date</label>
+                <button type="button" id="bookingDateDisplay" class="booking-time-display booking-date-trigger" data-date-display data-date-picker-open title="Click to pick a date"><?= htmlspecialchars($prefillDateDisplay, ENT_QUOTES, 'UTF-8') ?></button>
+                <input type="hidden" id="book-date" name="date" value="<?= htmlspecialchars($prefillDate, ENT_QUOTES, 'UTF-8') ?>" data-book-date data-min-date="<?= htmlspecialchars($phtNow->format('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="formgroup booking-time-group">
                 <label for="bookingTimeDisplay">Time</label>
@@ -169,7 +172,7 @@ if ($bookingRestaurantId === '') {
 
     <div class="action-group booking-action-group">
         <button type="submit" class="btn-primary booking-submit">Confirm Reservation</button>
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Cancel</a>
+        <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary booking-cancel">Cancel</a>
     </div>
 </form>
 
@@ -200,6 +203,27 @@ if ($bookingRestaurantId === '') {
         </div>
         <div class="time-picker-foot">
             <button type="button" class="btn-primary btn-sm" data-time-picker-done>Done</button>
+        </div>
+    </div>
+</div>
+
+<div class="date-picker-modal hidden" data-modal data-date-picker-modal role="dialog" aria-modal="true" aria-labelledby="date-picker-title">
+    <div class="time-picker-panel date-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="date-picker-title">Pick a date</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close date picker">&times;</button>
+        </div>
+        <div class="date-picker-nav">
+            <button type="button" class="date-picker-nav-btn" data-date-prev aria-label="Previous month">&#8249;</button>
+            <span class="date-picker-month" data-date-month-label></span>
+            <button type="button" class="date-picker-nav-btn" data-date-next aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="date-picker-weekdays" aria-hidden="true">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="date-picker-grid" data-date-grid role="grid" aria-label="Choose a date"></div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-date-done>Done</button>
         </div>
     </div>
 </div>

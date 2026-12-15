@@ -226,6 +226,8 @@
             var pill = form.querySelector('[data-availability-pill]');
             var note = form.querySelector('[data-availability-note]');
             var timeDisplay = form.querySelector('[data-time-display]');
+            var partyDisplay = form.querySelector('[data-party-display]');
+            var dateDisplay = form.querySelector('[data-date-display]');
             if (!dateInput || !hourSelect || !minuteSelect || !startInput) { return; }
 
             var loadSeq = 0;
@@ -308,7 +310,21 @@
                 if (isNaN(h)) { return; }
                 var h12 = h % 12 === 0 ? 12 : h % 12;
                 var suffix = h < 12 ? 'AM' : 'PM';
-                timeDisplay.textContent = h12 + ' ' + suffix + ' · :' + m + '–:' + (minuteWindowEnd[m] || '59');
+                var endMin = minuteWindowEnd[m] || '59';
+                timeDisplay.textContent = h12 + ':' + m + ' - ' + h12 + ':' + endMin + ' ' + suffix;
+            }
+
+            function updateDateDisplay() {
+                if (!dateDisplay || !dateInput.value) { return; }
+                var d = new Date(dateInput.value + 'T00:00:00');
+                if (isNaN(d.getTime())) { return; }
+                dateDisplay.textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+            }
+
+            function updatePartyDisplay() {
+                if (!partyDisplay || !partySelect) { return; }
+                var n = parseInt(partySelect.value, 10) || 1;
+                partyDisplay.textContent = n + ' ' + (n === 1 ? 'guest' : 'guests');
             }
 
             function onScheduleChange() {
@@ -320,6 +336,9 @@
             [dateInput, partySelect, hourSelect, minuteSelect].forEach(function (el) {
                 if (el) { el.addEventListener('change', onScheduleChange); }
             });
+            if (partySelect) {
+                partySelect.addEventListener('input', updatePartyDisplay);
+            }
 
             // Interactive sliding time-picker modal (progressive enhancement).
             var modal = document.querySelector('[data-time-picker-modal]');
@@ -356,9 +375,85 @@
                 });
             }
 
+            // Interactive calendar date-picker modal (progressive enhancement).
+            var dateModal = document.querySelector('[data-date-picker-modal]');
+            var dateOpenBtn = form.querySelector('[data-date-picker-open]');
+            if (dateModal && dateOpenBtn) {
+                var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+                var toYmd = function (dt) {
+                    return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+                };
+                var minDateStr = dateInput.getAttribute('data-min-date') || '';
+                var viewDate = new Date();
+                var selectedDate = dateInput.value || toYmd(viewDate);
+                if (selectedDate) {
+                    var sp = selectedDate.split('-');
+                    if (sp.length === 3) { viewDate = new Date(+sp[0], +sp[1] - 1, +sp[2]); }
+                }
+                var todayStr = toYmd(new Date());
+
+                function renderDateGrid() {
+                    var grid = dateModal.querySelector('[data-date-grid]');
+                    var label = dateModal.querySelector('[data-date-month-label]');
+                    if (!grid || !label) { return; }
+                    label.textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                    grid.innerHTML = '';
+                    var daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+                    var leadBlanks = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay();
+                    for (var b = 0; b < leadBlanks; b++) {
+                        var pad = document.createElement('span');
+                        pad.className = 'date-picker-cell date-picker-cell--empty';
+                        grid.appendChild(pad);
+                    }
+                    for (var d = 1; d <= daysInMonth; d++) {
+                        var cell = document.createElement('button');
+                        cell.type = 'button';
+                        cell.className = 'date-picker-cell';
+                        var ymd = viewDate.getFullYear() + '-' + pad2(viewDate.getMonth() + 1) + '-' + pad2(d);
+                        cell.setAttribute('data-date-day', ymd);
+                        cell.textContent = String(d);
+                        if (minDateStr !== '' && ymd < minDateStr) { cell.disabled = true; }
+                        if (ymd === selectedDate) { cell.classList.add('is-active'); }
+                        if (ymd === todayStr) { cell.classList.add('is-today'); }
+                        grid.appendChild(cell);
+                    }
+                }
+
+                dateOpenBtn.addEventListener('click', function () {
+                    var sp = (dateInput.value || '').split('-');
+                    if (sp.length === 3) { viewDate = new Date(+sp[0], +sp[1] - 1, +sp[2]); }
+                    renderDateGrid();
+                    dateModal.classList.remove('hidden');
+                    var active = dateModal.querySelector('.date-picker-cell.is-active:not([disabled])');
+                    if (active) { active.focus(); }
+                });
+                dateModal.addEventListener('click', function (event) {
+                    if (event.target.closest('[data-date-prev]')) {
+                        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+                        renderDateGrid();
+                    } else if (event.target.closest('[data-date-next]')) {
+                        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+                        renderDateGrid();
+                    } else {
+                        var dayBtn = event.target.closest('[data-date-day]');
+                        if (dayBtn && !dayBtn.disabled) {
+                            selectedDate = dayBtn.getAttribute('data-date-day');
+                            dateInput.value = selectedDate;
+                            dateInput.dispatchEvent(new Event('change', { bubbles: true }));
+                            updateDateDisplay();
+                            renderDateGrid();
+                        } else if (event.target.closest('[data-date-done]') || event.target.closest('[data-modal-close]')) {
+                            dateModal.classList.add('hidden');
+                        }
+                    }
+                });
+            }
+
             // Initial sync + availability fetch.
             syncStartAt();
             updateTimeDisplay();
+            updateDateDisplay();
+            updatePartyDisplay();
             if (dateInput.value) { loadAvailability(); }
         });
     }
@@ -571,7 +666,7 @@
                     recs.slice(0, 3).forEach(function (rec, i) {
                         if (i > 0) { frag.appendChild(document.createTextNode(' · ')); }
                         var a = document.createElement('a');
-                        a.href = url(rec.booking_url || ('/bookings/new?restaurant_id=' + encodeURIComponent(rec.restaurant_id || '')));
+                        a.href = url(rec.booking_url || '/restaurants');
                         a.textContent = rec.restaurant_name + ' ' + (rec.time || '') + ' (' + rec.score + ')';
                         frag.appendChild(a);
                     });

@@ -99,7 +99,7 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
                 $cover = eims_restaurant_cover($restaurant);
                 $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
                 $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
-                $bookUrl = Request::url('/bookings/new?restaurant_id=' . urlencode($rid));
+                $bookUrl = $detailUrl . '#reserve';
                 $waitlistUrl = Request::url('/waitlist/' . urlencode($rid) . '/join');
                 $availUrl = Request::url('/discover/' . urlencode($rid) . '/availability');
                 $tags = is_array($restaurant['dietary_tags'] ?? null) ? $restaurant['dietary_tags'] : [];

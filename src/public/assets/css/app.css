@@ -2049,6 +2049,7 @@ button.nav-item {
 .booking-time-display {
     display: flex;
     align-items: center;
+    width: 100%;
     min-height: 44px;
     padding: 10px 14px;
     border: 1px solid var(--line, #e8ede8);
@@ -2057,14 +2058,81 @@ button.nav-item {
     color: var(--ink, #18251f);
     font-size: 0.9rem;
     font-weight: 600;
+    font-family: inherit;
+    text-align: left;
     cursor: default;
+}
+
+button.booking-date-trigger {
+    cursor: pointer;
+}
+
+button.booking-date-trigger:hover,
+button.booking-date-trigger:focus-visible {
+    border-color: var(--accent-ink, #176b4b);
+}
+
+/* Party-size range slider */
+.party-size-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 2px 0;
+}
+
+.party-size-slider {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--accent-ink, #176b4b);
+    cursor: pointer;
+}
+
+.party-size-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line, #e8ede8);
+}
+
+.party-size-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--accent-ink, #176b4b);
+    border: 3px solid var(--card-cream, #fffdf7);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.party-size-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line, #e8ede8);
+}
+
+.party-size-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-ink, #176b4b);
+    border: 3px solid var(--card-cream, #fffdf7);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.party-size-display {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-ink, #176b4b);
+    text-align: center;
 }
 
 .booking-availability-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    margin-top: 16px;
+    margin-top: 8px;
 }
 
 .booking-availability-grid .availability-note {
@@ -2109,13 +2177,115 @@ button.nav-item {
 .booking-action-group {
     display: flex;
     gap: 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .booking-action-group .booking-submit {
-    flex: 1 1 100%;
+    flex: 4 1 0;
     min-height: 48px;
-    width: 100%;
+    width: auto;
+}
+
+.booking-action-group .booking-cancel {
+    flex: 1 1 0;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Calendar date-picker modal */
+.date-picker-panel {
+    width: min(420px, 100%);
+}
+
+.date-picker-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.date-picker-month {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--accent-ink, #176b4b);
+}
+
+.date-picker-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line, #e8ede8);
+    background: var(--input-bg, #fbfcfa);
+    color: var(--ink, #18251f);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.date-picker-nav-btn:hover,
+.date-picker-nav-btn:focus-visible {
+    border-color: var(--accent-ink, #176b4b);
+    color: var(--accent-ink, #176b4b);
+}
+
+.date-picker-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted, #5f6a63);
+    text-transform: uppercase;
+}
+
+.date-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.date-picker-cell {
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink, #18251f);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.date-picker-cell--empty {
+    cursor: default;
+}
+
+.date-picker-cell:not(.date-picker-cell--empty):hover:not(:disabled),
+.date-picker-cell:focus-visible {
+    border-color: var(--accent-ink, #176b4b);
+    background: var(--green-soft, #e8f2eb);
+}
+
+.date-picker-cell.is-today {
+    border-color: var(--accent-ink, #176b4b);
+}
+
+.date-picker-cell.is-active {
+    background: var(--accent-ink, #176b4b);
+    border-color: var(--accent-ink, #176b4b);
+    color: #fff;
+}
+
+.date-picker-cell:disabled {
+    color: var(--muted, #5f6a63);
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 /* Review form card */
@@ -2448,8 +2618,13 @@ button.nav-item {
         grid-template-columns: 1fr;
     }
 
-    .booking-action-group .booking-submit {
-        flex: 1 1 auto;
+    .booking-action-group {
+        flex-wrap: wrap;
+    }
+
+    .booking-action-group .booking-submit,
+    .booking-action-group .booking-cancel {
+        flex: 1 1 100%;
     }
 }
 
@@ -2593,9 +2768,10 @@ button.nav-item {
     position: absolute;
 }
 
-/* Restaurant detail hero card */
+/* Restaurant detail hero card: full-width banner */
 .restaurant-hero-card {
-    max-width: 900px;
+    max-width: 100%;
+    margin-inline: auto;
 }
 
 .restaurant-hero-cover {

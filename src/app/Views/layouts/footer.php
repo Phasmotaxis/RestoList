@@ -25,7 +25,7 @@
                 <div class="ref-footer-links">
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Explore restaurants</a>
                     <a href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>#about">About Panlasang Pinoy</a>
-                    <a href="<?= htmlspecialchars(\App\Core\Request::url('/bookings/new'), ENT_QUOTES, 'UTF-8') ?>">Book a table</a>
+                    <a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Book a table</a>
                     <?php if ($showConcierge): ?>
                         <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
