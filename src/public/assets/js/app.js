@@ -608,6 +608,36 @@
         if (event.target.closest('[data-concierge-close]')) { chatClose(); }
     });
 
+    var CHAT_STORAGE_KEY = 'eims_guest_chat';
+
+    function persistChat() {
+        if (!chatMessages || !window.sessionStorage) { return; }
+        try {
+            var items = Array.prototype.slice.call(chatMessages.children).map(function (el) {
+                return { c: el.className, h: el.innerHTML };
+            });
+            // Cap at the most recent 60 messages to bound storage.
+            sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(items.slice(-60)));
+        } catch (e) { /* storage may be unavailable; chat still works in-page */ }
+    }
+
+    function restoreChat() {
+        if (!chatMessages || !window.sessionStorage) { return; }
+        try {
+            var raw = sessionStorage.getItem(CHAT_STORAGE_KEY);
+            if (!raw) { return; }
+            var items = JSON.parse(raw);
+            if (!Array.isArray(items)) { return; }
+            items.forEach(function (item) {
+                var p = document.createElement('p');
+                p.className = item.c === 'user-message' ? 'user-message' : 'bot-message';
+                p.innerHTML = item.h;
+                chatMessages.appendChild(p);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        } catch (e) { /* corrupted state: start fresh */ }
+    }
+
     function appendChat(role, text) {
         if (!chatMessages) { return; }
         var p = document.createElement('p');
@@ -615,6 +645,7 @@
         p.textContent = text;
         chatMessages.appendChild(p);
         chatMessages.scrollTop = chatMessages.scrollHeight;
+        persistChat();
     }
 
     function appendChatHtml(role, node) {
@@ -624,6 +655,46 @@
         p.appendChild(node);
         chatMessages.appendChild(p);
         chatMessages.scrollTop = chatMessages.scrollHeight;
+        persistChat();
+    }
+
+    /**
+     * Append a bot message whose restaurant names are rendered as links.
+     * `links` is [{name, booking_url}] — names are matched case-insensitively,
+     * longest first so overlapping names resolve correctly.
+     */
+    function appendChatRich(role, text, links) {
+        if (!chatMessages) { return; }
+        var p = document.createElement('p');
+        p.className = role === 'user' ? 'user-message' : 'bot-message';
+        var sorted = (Array.isArray(links) ? links : []).slice().sort(function (a, b) {
+            return String(b.name || '').length - String(a.name || '').length;
+        }).filter(function (l) { return l && l.name && l.booking_url; });
+        if (!sorted.length) {
+            p.textContent = text;
+        } else {
+            var names = sorted.map(function (l) {
+                return String(l.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            });
+            var re = new RegExp('(' + names.join('|') + ')', 'gi');
+            text.split(re).forEach(function (part) {
+                if (!part) { return; }
+                var link = sorted.filter(function (l) {
+                    return String(l.name).toLowerCase() === part.toLowerCase();
+                })[0];
+                if (link) {
+                    var a = document.createElement('a');
+                    a.href = url(link.booking_url);
+                    a.textContent = part;
+                    p.appendChild(a);
+                } else {
+                    p.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+        chatMessages.appendChild(p);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        persistChat();
     }
 
     var DIETARY_MAP = {
@@ -668,6 +739,7 @@
     function fetchRecommendations(question) {
         var q = question.toLowerCase();
         var params = new URLSearchParams();
+        params.set('query', question);
         var partyMatch = q.match(/([1-9]|10)\s*(?:people|guests?|persons?|pax)\b/) ||
                          q.match(/(?:for|party of|table for)\s*([1-9]|10)\b/);
         params.set('party_size', partyMatch ? partyMatch[1] : '2');
@@ -722,7 +794,7 @@
             if (!payload || typeof payload.reply !== 'string' || !payload.reply.trim()) {
                 throw new Error('empty reply');
             }
-            appendChat('bot', payload.reply.trim());
+            appendChatRich('bot', payload.reply.trim(), payload.restaurants);
         });
     }
 
@@ -749,6 +821,7 @@
      * Boot
      * ------------------------------------------------------------------ */
     document.addEventListener('DOMContentLoaded', function () {
+        restoreChat();
         initBookingForms();
         initMenuSync();
         initAvailabilityHints();
