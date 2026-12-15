@@ -61,7 +61,7 @@ class BookingFlowController
 
         $restaurant = null;
         if ($orgId) {
-            $stmt = $pdo->prepare('SELECT id, name FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
+            $stmt = $pdo->prepare('SELECT id, name, subdomain, bio FROM tenants WHERE (id = :id OR subdomain = :id) AND is_active = 1 AND (is_listed = 1 OR is_listed IS NULL)');
             $stmt->execute([':id' => $orgId]);
             $restaurant = $stmt->fetch() ?: null;
         }

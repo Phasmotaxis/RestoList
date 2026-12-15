@@ -178,7 +178,7 @@
 }
 
 .table-meta {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 500;
     opacity: 0.85;
     margin-top: 2px;
@@ -259,7 +259,7 @@
     gap: 0.3rem;
     padding: 0.2rem 0.7rem;
     border-radius: var(--pill-radius, 999px);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
     line-height: 1.3;
     background-color: var(--bg-surface, #f1ece6);
@@ -432,6 +432,25 @@ button.nav-item {
     --review-response-ink: #18251f;
     --review-response-border: #176b4b;
 
+    /* B2C hero, band & decorative accents — light-theme defaults; every theme
+       file overrides these so dark/heritage themes stay coherent */
+    --b2c-hero-ink: #f7f4e9;
+    --b2c-hero-muted: #bdcbb7;
+    --b2c-hero-line: #8ea981;
+    --b2c-hero-dots: rgba(223, 242, 123, 0.16);
+    --b2c-photo-well: #3b5543;
+    --b2c-cover-well: #e5eee5;
+    --b2c-trust-ink: #aebfa7;
+    --b2c-cta-ink: #32462d;
+    --b2c-cta-hover: #f9d98c;
+    --b2c-rating-ink: #29432f;
+    --b2c-rating-star: #6d4a12;
+    --b2c-band-ink: #f6f1e3;
+    --b2c-band-muted: #bac9b8;
+    --b2c-band-line: #6c846b;
+    --b2c-band-num: #d7bd78;
+    --b2c-review-arrow: #f5d078;
+
     /* Typography */
     --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-serif: Georgia, 'Times New Roman', serif;
@@ -500,7 +519,7 @@ button.nav-item {
 
 .site-header .brand .brand-tag {
     display: block;
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 1.4px;
     text-transform: uppercase;
@@ -516,7 +535,7 @@ button.nav-item {
 
 .site-header .theme-switcher-label {
     color: #9db39b;
-    font-size: 0.68rem;
+    font-size: 0.8rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -527,7 +546,7 @@ button.nav-item {
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     padding: 0.3rem 0.6rem;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
 }
 
 .site-header .site-nav {
@@ -544,7 +563,7 @@ button.nav-item {
 
 .site-header .nav-item {
     color: #cbd5c0;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     padding: 0.35rem 0.7rem;
@@ -579,7 +598,7 @@ button.nav-item {
 .site-header .nav-logout-btn {
     border-color: rgba(255, 255, 255, 0.25);
     color: #e8b7b0;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
 }
 
 .site-header .nav-logout-btn:hover,
@@ -619,7 +638,7 @@ button.nav-item {
 
 .site-footer .footer-note {
     color: #8fa18e;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     letter-spacing: 0.04em;
 }
 
@@ -639,7 +658,7 @@ button.nav-item {
     background:
         radial-gradient(ellipse at 82% 0%, rgba(215, 231, 182, 0.14), transparent 42%),
         linear-gradient(160deg, var(--forest-hero), var(--forest-deep));
-    color: #f7f4e9;
+    color: var(--b2c-hero-ink);
     text-align: center;
     padding: 3.4rem 1.5rem 2.4rem;
     position: relative;
@@ -651,7 +670,7 @@ button.nav-item {
     inset: 0;
     opacity: 0.35;
     pointer-events: none;
-    background-image: radial-gradient(rgba(223, 242, 123, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(var(--b2c-hero-dots) 1px, transparent 1px);
     background-size: 26px 26px;
 }
 
@@ -664,7 +683,7 @@ button.nav-item {
 }
 
 .ref-kicker {
-    font-size: 0.62rem;
+    font-size: 0.8rem;
     letter-spacing: 0.22em;
     font-weight: 700;
     color: var(--sage-display);
@@ -678,7 +697,7 @@ button.nav-item {
 .ref-kicker span {
     width: 23px;
     height: 1px;
-    background: #8ea981;
+    background: var(--b2c-hero-line);
 }
 
 .ref-kicker.dark {
@@ -707,7 +726,7 @@ button.nav-item {
 .ref-intro p {
     font-size: 0.85rem;
     line-height: 1.8;
-    color: #bdcbb7;
+    color: var(--b2c-hero-muted);
     margin: 0 auto 2rem;
     max-width: 570px;
 }
@@ -725,7 +744,7 @@ button.nav-item {
 .ref-photo {
     border-radius: 8px;
     overflow: hidden;
-    background: #3b5543;
+    background: var(--b2c-photo-well);
 }
 
 .ref-photo img {
@@ -773,7 +792,7 @@ button.nav-item {
 
 .ref-field label {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 1px;
     color: var(--muted, #5f6a63);
     font-weight: 800;
@@ -788,14 +807,14 @@ button.nav-item {
     width: 100%;
     outline: 0;
     color: var(--input-ink, #304735);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 600;
     min-width: 0;
     padding: 2px 0;
 }
 
 .ref-field .ref-field-hint {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     color: var(--muted);
     font-weight: 500;
 }
@@ -804,11 +823,11 @@ button.nav-item {
     width: 100%;
     margin-top: 10px;
     background: var(--gold-cta);
-    color: #32462d;
+    color: var(--b2c-cta-ink);
     border: 0;
     border-radius: 30px;
     padding: 11px 15px;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     cursor: pointer;
@@ -816,7 +835,7 @@ button.nav-item {
 }
 
 .ref-submit:hover {
-    background: #f9d98c;
+    background: var(--b2c-cta-hover);
     transform: translateY(-1px);
 }
 
@@ -829,8 +848,8 @@ button.nav-item {
     justify-content: center;
     gap: 30px;
     padding-top: 20px;
-    color: #aebfa7;
-    font-size: 0.7rem;
+    color: var(--b2c-trust-ink);
+    font-size: 0.8rem;
     letter-spacing: 1.2px;
     text-transform: uppercase;
     flex-wrap: wrap;
@@ -853,7 +872,7 @@ button.nav-item {
     position: relative;
     border-radius: 4px;
     overflow: hidden;
-    background: #3b5543 center/cover no-repeat;
+    background: var(--b2c-photo-well) center/cover no-repeat;
 }
 
 .ref-about-image img {
@@ -870,7 +889,7 @@ button.nav-item {
     background: var(--gold-cta-alias);
     padding: 15px 19px;
     border-radius: 5px;
-    color: #29432f;
+    color: var(--b2c-rating-ink);
     box-shadow: 0 10px 25px rgba(37, 60, 43, 0.12);
 }
 
@@ -881,13 +900,13 @@ button.nav-item {
 }
 
 .ref-rating strong span {
-    font-size: 0.65rem;
-    color: #6d4a12;
+    font-size: 0.8rem;
+    color: var(--b2c-rating-star);
     letter-spacing: 1px;
 }
 
 .ref-rating small {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 1px;
 }
 
@@ -924,7 +943,7 @@ button.nav-item {
     border-bottom: 1px solid var(--line, #b6c1aa);
     padding-bottom: 8px;
     color: var(--accent-ink, #176b4b);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 800;
     text-decoration: none;
 }
@@ -956,10 +975,11 @@ button.nav-item {
 }
 
 .ref-filters {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 7px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    flex: 1 1 320px;
+    min-width: 0;
 }
 
 .ref-filter {
@@ -968,11 +988,12 @@ button.nav-item {
     color: var(--label-ink, #4f5d4a);
     padding: 8px 13px;
     border-radius: 30px;
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
+    text-align: center;
 }
 
 .ref-filter.active,
@@ -1010,7 +1031,7 @@ button.nav-item {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: #e5eee5;
+    background-color: var(--b2c-cover-well);
 }
 
 .ref-restaurants .foodcover .pill,
@@ -1043,7 +1064,7 @@ button.nav-item {
     gap: 12px;
     flex-wrap: wrap;
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     margin: 4px 0;
 }
 
@@ -1052,6 +1073,18 @@ button.nav-item {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+}
+
+.restaurant .restaurant-actions {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.restaurant .restaurant-actions .btn {
+    width: 100%;
 }
 
 .restaurant .foodcover-emoji {
@@ -1099,7 +1132,7 @@ button.nav-item {
     border: 1px solid #e5eae5;
     background: #fff;
     border-radius: 99px;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: #5d6961;
     cursor: pointer;
@@ -1121,7 +1154,7 @@ button.nav-item {
 /* Experience band */
 .ref-experience {
     background: var(--forest-hero);
-    color: #f6f1e3;
+    color: var(--b2c-band-ink);
     text-align: center;
     padding: 76px 28px;
 }
@@ -1141,13 +1174,13 @@ button.nav-item {
 }
 
 .ref-steps article {
-    border-top: 1px solid #6c846b;
+    border-top: 1px solid var(--b2c-band-line);
     padding: 19px 7px;
 }
 
 .ref-steps article > span {
-    color: #d7bd78;
-    font-size: 0.65rem;
+    color: var(--b2c-band-num);
+    font-size: 0.8rem;
     letter-spacing: 1px;
     font-family: var(--font-serif);
 }
@@ -1159,17 +1192,21 @@ button.nav-item {
     margin: 18px 0;
 }
 
+.ref-steps article > div svg {
+    display: block;
+}
+
 .ref-steps h3 {
     font-family: var(--font-serif);
     font-weight: 500;
     font-size: 1.3rem;
     margin: 0 0 8px;
-    color: #f6f1e3;
+    color: var(--b2c-band-ink);
 }
 
 .ref-steps p {
-    font-size: 0.7rem;
-    color: #bac9b8;
+    font-size: 0.8rem;
+    color: var(--b2c-band-muted);
     line-height: 1.8;
     max-width: 230px;
 }
@@ -1194,7 +1231,7 @@ button.nav-item {
     border-radius: 30px;
     background: var(--forest-active);
     color: #fffdf7;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -1204,7 +1241,7 @@ button.nav-item {
 
 .ref-review-button span {
     margin-left: 10px;
-    color: #f5d078;
+    color: var(--b2c-review-arrow);
 }
 
 .ref-review-grid {
@@ -1241,7 +1278,7 @@ button.nav-item {
     flex-direction: column;
     gap: 3px;
     color: var(--review-meta-strong, #173328);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
 }
 
 .ref-review-meta strong {
@@ -1251,7 +1288,7 @@ button.nav-item {
 .ref-review-meta span,
 .ref-review-card small {
     color: var(--review-meta-muted, #55635a);
-    font-size: 0.65rem;
+    font-size: 0.8rem;
 }
 
 .ref-review-empty h3 {
@@ -1263,7 +1300,7 @@ button.nav-item {
 .ref-review-empty p {
     max-width: 460px;
     color: var(--muted, #5f6a63);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     line-height: 1.8;
 }
 
@@ -1291,7 +1328,7 @@ button.nav-item {
 }
 
 .digital-menu-number {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 0.12em;
     color: var(--menu-number, #879188);
     padding-top: 4px;
@@ -1311,7 +1348,7 @@ button.nav-item {
 
 .digital-menu-copy p {
     margin: 0 0 8px;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     line-height: 1.55;
     color: var(--menu-muted, #737d75);
 }
@@ -1325,7 +1362,7 @@ button.nav-item {
 }
 
 .menu-availability {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     color: var(--menu-accent, #477b54);
     letter-spacing: 0.03em;
     font-weight: 700;
@@ -1377,13 +1414,12 @@ button.nav-item {
 
 .btn.smallbtn {
     padding: 7px 10px;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     border-radius: 9px;
 }
 
 .btn.green-dark {
     background: var(--forest-active);
-    border-radius: 3px;
 }
 
 /* Pills */
@@ -1393,7 +1429,7 @@ button.nav-item {
     border-radius: 99px;
     background: var(--green-soft);
     color: var(--green);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     font-weight: 800;
 }
 
@@ -1467,7 +1503,7 @@ button.nav-item {
 }
 
 .eyebrow {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     letter-spacing: 1.8px;
     text-transform: uppercase;
     color: var(--green);
@@ -1488,7 +1524,7 @@ button.nav-item {
 }
 
 .formgroup label {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 800;
     color: var(--label-ink, var(--muted, #5f6b63));
 }
@@ -1591,7 +1627,7 @@ button.nav-item {
 }
 
 .booking-fieldset legend {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1619,7 +1655,7 @@ button.nav-item {
 }
 
 .small {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
 }
 
 .empty {
@@ -1811,7 +1847,7 @@ button.nav-item {
     margin: 8px 0 0;
     padding: 8px 12px;
     border-radius: 10px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
     line-height: 1.4;
 }
@@ -1872,6 +1908,15 @@ button.nav-item {
     color: var(--accent-ink, #176b4b);
 }
 
+.time-picker-close {
+    width: 36px;
+    height: 36px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
 .time-picker-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1880,7 +1925,7 @@ button.nav-item {
 
 .time-picker-col-label {
     margin: 0 0 8px;
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1930,7 +1975,7 @@ button.nav-item {
 }
 
 .time-picker-sub {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--muted, #5f6a63);
 }
@@ -1945,13 +1990,112 @@ button.nav-item {
     margin-top: 16px;
 }
 
+/* Booking hero: cover backdrop with blurred scrim for readability */
+.booking-hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    background: var(--b2c-photo-well, #3b5543);
+}
+
+.booking-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.booking-hero-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 28px 30px;
+    color: var(--b2c-hero-ink, #f7f4e9);
+    background: linear-gradient(to top, rgba(18, 28, 20, 0.82), rgba(18, 28, 20, 0.35) 55%, rgba(18, 28, 20, 0.15));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.booking-hero-overlay .ref-kicker {
+    color: var(--b2c-hero-muted, #bdcbb7);
+}
+
+.booking-hero-overlay h2 {
+    margin: 8px 0 6px;
+    color: var(--b2c-hero-ink, #f7f4e9);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.booking-hero-overlay p {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--b2c-hero-muted, #bdcbb7);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
 /* Booking form grid alignment */
 .booking-schedule-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
 
-.booking-time-group {
-    grid-column: 1 / -1;
+.booking-time-display {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--line, #e8ede8);
+    border-radius: 10px;
+    background: var(--input-bg, #fbfcfa);
+    color: var(--ink, #18251f);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+.booking-availability-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.booking-availability-grid .availability-note {
+    grid-column: span 2;
+    margin: 0;
+    align-self: center;
+}
+
+.booking-availability-grid .availability-pill {
+    margin: 0;
+    align-self: center;
+}
+
+.booking-pick-group .time-picker-trigger {
+    width: 100%;
+}
+
+/* Custom chevron for booking selects (replaces native arrow) */
+.booking-form select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6b63' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.booking-form input[type="date"].form-control::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
 }
 
 .booking-details-grid {
@@ -2013,7 +2157,7 @@ button.nav-item {
 }
 
 .availability-note {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: var(--muted);
     margin-top: 6px;
 }
@@ -2076,6 +2220,8 @@ button.nav-item {
 
     .ref-filters {
         justify-content: flex-start;
+        flex: none;
+        width: 100%;
     }
 }
 
@@ -2135,7 +2281,7 @@ button.nav-item {
 
     .ref-trust {
         gap: 10px;
-        font-size: 0.65rem;
+        font-size: 0.8rem;
         letter-spacing: 0.5px;
     }
 
@@ -2206,6 +2352,15 @@ button.nav-item {
     .formgrid {
         grid-template-columns: 1fr;
     }
+
+    .booking-schedule-grid,
+    .booking-availability-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-availability-grid .availability-note {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 620px) {
@@ -2214,7 +2369,7 @@ button.nav-item {
     }
 
     .ref-intro p {
-        font-size: 0.75rem;
+        font-size: 0.8rem;
     }
 
     .ref-about-copy h2,
@@ -2263,7 +2418,7 @@ button.nav-item {
         border-radius: 0;
         box-shadow: none;
         color: #c5d0c0;
-        font-size: 0.65rem;
+        font-size: 0.8rem;
         font-weight: 400;
         text-align: left;
         cursor: pointer;
@@ -2276,6 +2431,15 @@ button.nav-item {
 }
 
 @media (max-width: 620px) {
+    .booking-schedule-grid,
+    .booking-availability-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-availability-grid .availability-note {
+        grid-column: auto;
+    }
+
     .time-split-group {
         grid-template-columns: 1fr;
     }
@@ -2339,7 +2503,7 @@ button.nav-item {
 }
 
 .ref-footer-top p {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: #aebca9;
     margin-top: 10px;
 }
@@ -2357,7 +2521,7 @@ button.nav-item {
     background: none;
     text-align: left;
     color: #c5d0c0;
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     padding: 0;
     cursor: pointer;
     text-decoration: none;
@@ -2375,7 +2539,7 @@ button.nav-item {
     justify-content: space-between;
     gap: 15px;
     color: #8fa18e;
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     flex-wrap: wrap;
 }
 
@@ -2417,17 +2581,6 @@ button.nav-item {
 .u-mb-0 { margin-bottom: 0; }
 .link-plain { color: inherit; text-decoration: none; }
 .link-plain:hover { text-decoration: underline; }
-.examiner-note {
-    margin: 1.5rem auto;
-    max-width: 1150px;
-    background: var(--card-cream);
-    border-color: var(--line, #e8e6d9);
-}
-
-.examiner-note a {
-    color: var(--accent-ink, #176b4b);
-}
-
 /* Cover images inside restaurant cards */
 .restaurant .foodcover img {
     width: 100%;
@@ -2447,4 +2600,12 @@ button.nav-item {
 
 .restaurant-hero-cover {
     height: 260px;
+}
+
+.restaurant-bio {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted, #5f6a63);
+    max-width: 62ch;
 }

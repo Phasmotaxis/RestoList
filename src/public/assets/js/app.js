@@ -225,10 +225,12 @@
             var startInput = form.querySelector('[data-start-at]');
             var pill = form.querySelector('[data-availability-pill]');
             var note = form.querySelector('[data-availability-note]');
+            var timeDisplay = form.querySelector('[data-time-display]');
             if (!dateInput || !hourSelect || !minuteSelect || !startInput) { return; }
 
             var loadSeq = 0;
             var lastSlots = [];
+            var minuteWindowEnd = { '00': '14', '15': '29', '30': '44', '45': '59' };
 
             function selectedPht() {
                 return (hourSelect.value || '19') + ':' + (minuteSelect.value || '00');
@@ -247,7 +249,7 @@
                 if (isNaN(h)) { return hhmm || ''; }
                 var suffix = h < 12 ? 'AM' : 'PM';
                 var h12 = h % 12 === 0 ? 12 : h % 12;
-                return h12 + ':' + m + ' ' + suffix;
+                return m === '00' ? h12 + ' ' + suffix : h12 + ':' + m + ' ' + suffix;
             }
 
             function refreshPill() {
@@ -264,10 +266,10 @@
                     return;
                 }
                 if (slot.available) {
-                    pill.textContent = '✓ ' + (slot.tables_available > 1 ? slot.tables_available + ' tables' : 'A table') + ' available at ' + hourLabel(pht) + ' PHT';
+                    pill.textContent = '✓ ' + (slot.tables_available > 1 ? slot.tables_available + ' tables' : 'A table') + ' available at ' + hourLabel(pht);
                     pill.className = 'availability-pill availability-pill--ok';
                 } else {
-                    pill.textContent = 'Fully booked at ' + hourLabel(pht) + ' PHT — pick another time.';
+                    pill.textContent = 'Fully booked at ' + hourLabel(pht) + ' — pick another time.';
                     pill.className = 'availability-pill availability-pill--full';
                 }
                 pill.hidden = false;
@@ -299,8 +301,19 @@
                     });
             }
 
+            function updateTimeDisplay() {
+                if (!timeDisplay) { return; }
+                var h = parseInt(hourSelect.value, 10);
+                var m = minuteSelect.value || '00';
+                if (isNaN(h)) { return; }
+                var h12 = h % 12 === 0 ? 12 : h % 12;
+                var suffix = h < 12 ? 'AM' : 'PM';
+                timeDisplay.textContent = h12 + ' ' + suffix + ' · :' + m + '–:' + (minuteWindowEnd[m] || '59');
+            }
+
             function onScheduleChange() {
                 syncStartAt();
+                updateTimeDisplay();
                 loadAvailability();
             }
 
@@ -345,6 +358,7 @@
 
             // Initial sync + availability fetch.
             syncStartAt();
+            updateTimeDisplay();
             if (dateInput.value) { loadAvailability(); }
         });
     }

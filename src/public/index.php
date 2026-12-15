@@ -100,6 +100,7 @@ $router->get('/invite/:token', function (Request $req, Response $res, array $par
 
 // 3b. Tenant Settings: mail transport diagnostics (Admin+)
 $router->get('/admin/settings', [AdminController::class, 'settings']);
+$router->post('/admin/settings/bio', [AdminController::class, 'updateBio']);
 $router->post('/admin/settings/test-email', [AdminController::class, 'testEmail']);
 
 // 4-7. SuperAdmin Cross-Tenant Subsystem (ROLE_SUPERADMIN only)

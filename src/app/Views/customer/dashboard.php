@@ -47,7 +47,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         <th>Reference</th>
                         <th>Restaurant</th>
                         <th>Party Size</th>
-                        <th>Date &amp; Time (PHT)</th>
+                        <th>Date &amp; Time</th>
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>

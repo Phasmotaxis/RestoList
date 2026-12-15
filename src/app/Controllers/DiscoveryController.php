@@ -309,6 +309,7 @@ class DiscoveryController
             'phone' => !empty($restaurant['phone']) ? (string)$restaurant['phone'] : '+63 46 415 0010',
             'operating_hours' => !empty($restaurant['operating_hours']) ? (string)$restaurant['operating_hours'] : '11:00 AM – 10:00 PM PHT',
             'parking' => !empty($restaurant['parking']) ? (string)$restaurant['parking'] : 'Dedicated customer parking lot and bicycle racks available',
+            'bio' => trim((string) ($restaurant['bio'] ?? '')),
             'average_rating' => $avgRating,
             'review_count' => $reviewCount,
             'reviews' => $reviews,

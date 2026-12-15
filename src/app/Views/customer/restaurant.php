@@ -55,6 +55,10 @@ $pricePhp = static function (int $centavos): string {
                 <span>&#128663; <?= htmlspecialchars((string) ($restaurantData['parking'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
                 <span>&#127860; <?= htmlspecialchars((string) ($restaurantData['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
             </div>
+            <?php $rBio = trim((string) ($restaurantData['bio'] ?? '')); ?>
+            <?php if ($rBio !== ''): ?>
+                <p class="restaurant-bio"><?= htmlspecialchars($rBio, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
         </div>
     </div>
 

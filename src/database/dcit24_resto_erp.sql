@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS tenants (
     subdomain VARCHAR(64) NOT NULL UNIQUE,
     is_active INTEGER NOT NULL DEFAULT 1,
     is_listed INTEGER NOT NULL DEFAULT 1,
+    bio VARCHAR(280) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -308,6 +309,11 @@ REPLACE INTO tenants (id, name, subdomain, is_active) VALUES
 ('tenant-hiraya-001', 'Hiraya Bistro & Farm-to-Table', 'hiraya-bistro', 1),
 ('tenant-katipunan-002', 'Katipunan Grill & Smokehouse', 'katipunan-grill', 1);
 
+-- Tenant storefront bios (Spotify-style short taglines shown to diners)
+UPDATE tenants SET bio = 'The university commissary kitchen — affordable meals for students, staff, and visitors.' WHERE subdomain = 'cvsu-main';
+UPDATE tenants SET bio = 'Farm-to-table Filipino dining with seasonal ingredients from our own backyard garden.' WHERE subdomain = 'hiraya-bistro';
+UPDATE tenants SET bio = 'Smoked meats, inasal, and grill favorites fired up daily over charcoal.' WHERE subdomain = 'katipunan-grill';
+
 -- 4. Seed Feature Flags
 REPLACE INTO org_feature_flags (id, org_id, flag_name, enabled) VALUES
 ('ff-hiraya-001', 'tenant-hiraya-001', 'enable_floor_plan', 1),
@@ -472,6 +478,14 @@ REPLACE INTO tenants (id, name, subdomain, is_active) VALUES
 ('tenant-kape-006', 'Kape & Pandesal', 'kape-pandesal', 1),
 ('tenant-ondwings-007', 'On D Wings', 'on-d-wings', 1),
 ('tenant-samgyup-008', 'Samgyup sa Farm Fresca Indang', 'samgyup-farm', 1);
+
+-- Featured partner storefront bios
+UPDATE tenants SET bio = 'Late-night Filipino comfort food — crispy, hearty, and always sharing-sized.' WHERE subdomain = 'kokoks';
+UPDATE tenants SET bio = 'Three generations of adobo and silog recipes, cooked the way lola intended.' WHERE subdomain = 'dos-tres';
+UPDATE tenants SET bio = 'Korean-style fried chicken and rice bowls — extra crispy, extra sarap.' WHERE subdomain = 'kripy-papi';
+UPDATE tenants SET bio = 'Fresh pandesal at dawn, kapeng barako all day — the neighborhood bakery stop.' WHERE subdomain = 'kape-pandesal';
+UPDATE tenants SET bio = 'Saucy, spicy, shareable wings — eat messy, leave happy.' WHERE subdomain = 'on-d-wings';
+UPDATE tenants SET bio = 'All-you-can-eat Korean BBQ fresh off the grill, garden-side seating.' WHERE subdomain = 'samgyup-farm';
 
 -- 23.2 Feature flags (floor plan, inventory ERP, deposits, loyalty enabled)
 REPLACE INTO org_feature_flags (id, org_id, flag_name, enabled) VALUES

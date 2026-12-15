@@ -53,12 +53,15 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
     </div>
 
     <section class="card">
-        <form method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="search-form">
-            <div class="grid-form">
+        <form method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="search-form discover-form">
+            <div class="discover-row discover-row--top">
                 <div class="form-group">
                     <label for="search-query" class="form-label">Search Venue</label>
                     <input type="text" id="search-query" name="q" value="<?= htmlspecialchars($currentQ, ENT_QUOTES, 'UTF-8') ?>" placeholder="Search by name or keyword..." class="form-control">
                 </div>
+                <a href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset Filters</a>
+            </div>
+            <div class="discover-row">
                 <div class="form-group">
                     <label for="dietary-filter" class="form-label">Dietary Preference</label>
                     <select id="dietary-filter" name="dietary" class="form-control">
@@ -77,10 +80,7 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
                     <label for="party-size-filter" class="form-label">Party Size</label>
                     <input type="number" id="party-size-filter" name="party_size" min="1" max="20" value="<?= htmlspecialchars($currentParty !== '' ? $currentParty : '2', ENT_QUOTES, 'UTF-8') ?>" class="form-control">
                 </div>
-            </div>
-            <div class="action-group">
                 <button type="submit" class="btn-primary">Search Availability</button>
-                <a href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset Filters</a>
             </div>
         </form>
     </section>

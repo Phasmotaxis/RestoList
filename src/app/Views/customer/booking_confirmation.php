@@ -30,7 +30,7 @@ use App\Core\Request;
                 <span class="stat-number"><?= (int) ($responseData['party_size'] ?? 1) ?> Guests</span>
             </div>
             <div class="stat-card">
-                <span class="stat-label">Date &amp; Time (PHT)</span>
+                <span class="stat-label">Date &amp; Time</span>
                 <span class="stat-number"><?= htmlspecialchars(eims_format_pht_utc((string) ($responseData['start_at_utc'] ?? '')), ENT_QUOTES, 'UTF-8') ?></span>
             </div>
             <div class="stat-card">
