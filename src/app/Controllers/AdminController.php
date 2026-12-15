@@ -360,11 +360,16 @@ class AdminController
         $bioFlash = Session::get('bio_flash');
         Session::remove('bio_flash');
         $bioResult = is_array($bioFlash) ? $bioFlash : null;
+        $partyFlash = Session::get('party_flash');
+        Session::remove('party_flash');
+        $partyResult = is_array($partyFlash) ? $partyFlash : null;
 
         $tenant = null;
         $orgId = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
         if ($orgId !== '') {
-            $stmt = Database::getConnection()->prepare('SELECT id, name, bio FROM tenants WHERE id = :id');
+            $hasBounds = Database::columnExists('tenants', 'min_party_size') && Database::columnExists('tenants', 'max_party_size');
+            $cols = $hasBounds ? 'id, name, bio, min_party_size, max_party_size' : 'id, name, bio';
+            $stmt = Database::getConnection()->prepare("SELECT {$cols} FROM tenants WHERE id = :id");
             $stmt->execute([':id' => $orgId]);
             $tenant = $stmt->fetch() ?: null;
         }
@@ -416,6 +421,63 @@ class AdminController
         );
 
         Session::set('bio_flash', ['ok' => true, 'message' => $bio !== '' ? 'Bio saved.' : 'Bio cleared.']);
+        $response->redirect('/admin/settings');
+    }
+
+    /**
+     * Update the tenant's online party size bounds (min/max guests per booking).
+     *
+     * Route: POST /admin/settings/party-limits
+     */
+    public function updatePartyLimits(Request $request, Response $response): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
+
+        $orgId = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
+        $min = (int) $request->getParam('min_party_size', 0);
+        $max = (int) $request->getParam('max_party_size', 0);
+
+        $fail = function (string $message) use ($response): void {
+            Session::set('party_flash', ['ok' => false, 'message' => $message]);
+            $response->redirect('/admin/settings');
+        };
+
+        if ($orgId === '') {
+            $fail('No tenant is associated with your session.');
+            return;
+        }
+        if (!Database::columnExists('tenants', 'min_party_size') || !Database::columnExists('tenants', 'max_party_size')) {
+            $fail('Party size limits are not available yet (migration pending).');
+            return;
+        }
+        if ($min < 1 || $min > 50 || $max < 1 || $max > 50) {
+            $fail('Party size bounds must each be between 1 and 50.');
+            return;
+        }
+        if ($min > $max) {
+            $fail('Minimum party size cannot exceed the maximum.');
+            return;
+        }
+
+        try {
+            $stmt = Database::getConnection()->prepare('UPDATE tenants SET min_party_size = :min, max_party_size = :max WHERE id = :id');
+            $stmt->execute([':min' => $min, ':max' => $max, ':id' => $orgId]);
+        } catch (\Throwable $e) {
+            $fail('Could not save party size limits. Please try again.');
+            return;
+        }
+
+        Audit::log(
+            $orgId,
+            (string) Session::get('user_id', ''),
+            'UPDATE_PARTY_LIMITS',
+            'settings',
+            'tenant',
+            "Party size bounds set to {$min}-{$max}"
+        );
+
+        Session::set('party_flash', ['ok' => true, 'message' => "Party size limits saved ({$min}–{$max} guests)."]);
         $response->redirect('/admin/settings');
     }
 

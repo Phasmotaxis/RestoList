@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS tenants (
     is_active INTEGER NOT NULL DEFAULT 1,
     is_listed INTEGER NOT NULL DEFAULT 1,
     bio VARCHAR(280) NULL,
+    min_party_size INTEGER NOT NULL DEFAULT 1,
+    max_party_size INTEGER NOT NULL DEFAULT 12,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -486,6 +488,12 @@ UPDATE tenants SET bio = 'Korean-style fried chicken and rice bowls — extra cr
 UPDATE tenants SET bio = 'Fresh pandesal at dawn, kapeng barako all day — the neighborhood bakery stop.' WHERE subdomain = 'kape-pandesal';
 UPDATE tenants SET bio = 'Saucy, spicy, shareable wings — eat messy, leave happy.' WHERE subdomain = 'on-d-wings';
 UPDATE tenants SET bio = 'All-you-can-eat Korean BBQ fresh off the grill, garden-side seating.' WHERE subdomain = 'samgyup-farm';
+
+-- Per-tenant party size bounds (online reservations). Defaults are 1-12;
+-- smaller venues tighten the cap, group-dining spots raise it.
+UPDATE tenants SET min_party_size = 1, max_party_size = 8 WHERE subdomain = 'kape-pandesal';
+UPDATE tenants SET min_party_size = 1, max_party_size = 10 WHERE subdomain = 'dos-tres';
+UPDATE tenants SET min_party_size = 2, max_party_size = 20 WHERE subdomain = 'samgyup-farm';
 
 -- 23.2 Feature flags (floor plan, inventory ERP, deposits, loyalty enabled)
 REPLACE INTO org_feature_flags (id, org_id, flag_name, enabled) VALUES

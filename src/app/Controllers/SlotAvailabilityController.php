@@ -64,7 +64,18 @@ class SlotAvailabilityController
             $date = date('Y-m-d');
         }
 
-        $partySize = max(1, min(20, (int) ($request->getParam('party_size') ?? 2)));
+        $partyMin = 1;
+        $partyMax = 20;
+        if (Database::columnExists('tenants', 'min_party_size') && Database::columnExists('tenants', 'max_party_size')) {
+            $boundStmt = $pdo->prepare('SELECT min_party_size, max_party_size FROM tenants WHERE id = :id');
+            $boundStmt->execute([':id' => $orgId]);
+            $bounds = $boundStmt->fetch();
+            if ($bounds) {
+                $partyMin = max(1, min(50, (int) $bounds['min_party_size']));
+                $partyMax = max($partyMin, min(50, (int) $bounds['max_party_size']));
+            }
+        }
+        $partySize = max($partyMin, min($partyMax, (int) ($request->getParam('party_size') ?? 2)));
 
         // Retrieve active tables for this restaurant
         $tableStmt = $pdo->prepare('SELECT id, capacity, is_combinable FROM dining_tables WHERE org_id = :org_id AND archived_at IS NULL ORDER BY capacity ASC');

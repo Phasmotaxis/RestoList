@@ -6,6 +6,7 @@ use App\Core\Session;
 $title = $title ?? 'Settings - Admin';
 $mailResult = $mailResult ?? null;
 $bioResult = $bioResult ?? null;
+$partyResult = $partyResult ?? null;
 $tenant = $tenant ?? null;
 
 require_once __DIR__ . '/../layouts/erp-header.php';
@@ -35,6 +36,30 @@ require_once __DIR__ . '/../layouts/erp-header.php';
             <textarea id="tenant-bio" name="bio" class="form-control" rows="3" maxlength="280" placeholder="e.g. Farm-to-table Filipino dining with seasonal ingredients from our own backyard garden."><?= htmlspecialchars((string) ($tenant['bio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
         </div>
         <button type="submit" class="btn-primary">Save bio</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>Party Size Limits</h3>
+    <p class="subtitle">The minimum and maximum number of guests diners can book online. The booking form picker, live availability check, and reservation validation all enforce these bounds.</p>
+
+    <?php if (is_array($partyResult)): ?>
+        <p class="<?= !empty($partyResult['ok']) ? 'text-success' : 'text-error' ?>">
+            <?= htmlspecialchars((string) ($partyResult['message'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+        </p>
+    <?php endif; ?>
+
+    <form method="POST" action="/admin/settings/party-limits">
+        <?= Session::csrfField() ?>
+        <div class="formgroup">
+            <label for="tenant-min-party">Minimum party size</label>
+            <input type="number" id="tenant-min-party" name="min_party_size" class="form-control" min="1" max="50" required value="<?= htmlspecialchars((string) (int) ($tenant['min_party_size'] ?? 1), ENT_QUOTES, 'UTF-8') ?>">
+        </div>
+        <div class="formgroup">
+            <label for="tenant-max-party">Maximum party size</label>
+            <input type="number" id="tenant-max-party" name="max_party_size" class="form-control" min="1" max="50" required value="<?= htmlspecialchars((string) (int) ($tenant['max_party_size'] ?? 12), ENT_QUOTES, 'UTF-8') ?>">
+        </div>
+        <button type="submit" class="btn-primary">Save party limits</button>
     </form>
 </section>
 

@@ -27,7 +27,7 @@ use App\Services\TableAllocator;
  *
  * Implements end-to-end customer reservation workflow:
  * - Real-time table allocation via TableAllocator (atomic double-booking prevention)
- * - Input validation (email RFC 5322, party size 1-20, no past bookings)
+ * - Input validation (email RFC 5322, per-tenant party bounds, no past bookings)
  * - Booking confirmation with booking token and cancellation link
  * - Email confirmation flow (status update to confirmed)
  * - Self-service cancellation with atomic slot release
@@ -71,7 +71,7 @@ class BookingFlowController
                 'fields' => [
                     'restaurant_id' => 'string (required)',
                     'customer_email' => 'email (required)',
-                    'party_size' => 'integer 1-20 (required)',
+                    'party_size' => 'integer within tenant min/max bounds (required)',
                     'start_at_utc' => 'ISO 8601 datetime (optional when date+hour+minute given); naive = PHT wall time, explicit Z/offset = UTC',
                     'date' => 'YYYY-MM-DD in PHT (alternative to start_at_utc)',
                     'hour' => 'HH 09-22 in PHT (paired with minute)',
@@ -148,6 +148,8 @@ class BookingFlowController
 
         // Validation envelope
         $errors = [];
+        $partyMin = 1;
+        $partyMax = 20;
 
         if ($orgId === '') {
             $errors['restaurant_id'] = 'Restaurant selection is required';
@@ -159,6 +161,15 @@ class BookingFlowController
                 $errors['restaurant_id'] = 'Selected restaurant not found or inactive';
             } else {
                 $orgId = $rest['id'];
+                if (Database::columnExists('tenants', 'min_party_size') && Database::columnExists('tenants', 'max_party_size')) {
+                    $boundStmt = $pdo->prepare('SELECT min_party_size, max_party_size FROM tenants WHERE id = :id');
+                    $boundStmt->execute([':id' => $orgId]);
+                    $bounds = $boundStmt->fetch();
+                    if ($bounds) {
+                        $partyMin = max(1, min(50, (int) $bounds['min_party_size']));
+                        $partyMax = max($partyMin, min(50, (int) $bounds['max_party_size']));
+                    }
+                }
             }
         }
 
@@ -166,8 +177,8 @@ class BookingFlowController
             $errors['customer_email'] = 'A valid email address is required';
         }
 
-        if ($partySize < 1 || $partySize > 20) {
-            $errors['party_size'] = 'Party size must be between 1 and 20';
+        if ($partySize < $partyMin || $partySize > $partyMax) {
+            $errors['party_size'] = "Party size must be between {$partyMin} and {$partyMax} for this restaurant";
         }
 
         if (strlen($customerName) > 200) {

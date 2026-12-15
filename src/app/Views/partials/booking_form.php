@@ -22,8 +22,31 @@ $bookingRestaurantId = (string) ($bookingRestaurantId ?? ($_GET['restaurant_id']
 $bookingRestaurantName = (string) ($bookingRestaurantName ?? '');
 $bookingPrefill = is_array($bookingPrefill ?? null) ? $bookingPrefill : [];
 
+// Per-tenant party size bounds (migration 013). Falls back to 1-20 when the
+// restaurant is unknown (generic form) or the columns are not migrated yet.
+$partyMin = 1;
+$partyMax = 20;
+if ($bookingRestaurantId !== '') {
+    try {
+        if (\App\Core\Database::columnExists('tenants', 'min_party_size') && \App\Core\Database::columnExists('tenants', 'max_party_size')) {
+            $boundStmt = \App\Core\Database::getConnection()->prepare(
+                'SELECT min_party_size, max_party_size FROM tenants WHERE (id = :id OR subdomain = :id)'
+            );
+            $boundStmt->execute([':id' => $bookingRestaurantId]);
+            $bounds = $boundStmt->fetch();
+            if ($bounds) {
+                $partyMin = max(1, min(50, (int) $bounds['min_party_size']));
+                $partyMax = max($partyMin, min(50, (int) $bounds['max_party_size']));
+            }
+        }
+    } catch (\Throwable $e) {
+        $partyMin = 1;
+        $partyMax = 20;
+    }
+}
+
 $phtNow = new \DateTime('now', new \DateTimeZone('Asia/Manila'));
-$prefillParty = max(1, min(20, (int) ($bookingPrefill['party_size'] ?? $_GET['party_size'] ?? 2)));
+$prefillParty = max($partyMin, min($partyMax, (int) ($bookingPrefill['party_size'] ?? $_GET['party_size'] ?? 2)));
 $prefillDate = (string) ($bookingPrefill['date'] ?? $_GET['date'] ?? $phtNow->format('Y-m-d'));
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $prefillDate)) {
     $prefillDate = $phtNow->format('Y-m-d');
@@ -233,7 +256,7 @@ if ($bookingRestaurantId === '') {
             <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close party size picker">&times;</button>
         </div>
         <ul class="party-picker-list" data-party-list role="listbox" aria-label="Party size">
-            <?php for ($n = 1; $n <= 20; $n++): ?>
+            <?php for ($n = $partyMin; $n <= $partyMax; $n++): ?>
                 <li><button type="button" class="party-picker-item<?= $n === $prefillParty ? ' is-active' : '' ?>" data-party-option="<?= $n ?>" role="option" aria-selected="<?= $n === $prefillParty ? 'true' : 'false' ?>"><?= $n ?> <?= $n === 1 ? 'guest' : 'guests' ?></button></li>
             <?php endfor; ?>
         </ul>

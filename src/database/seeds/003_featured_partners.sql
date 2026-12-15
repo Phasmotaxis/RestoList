@@ -156,3 +156,14 @@ REPLACE INTO reviews (id, org_id, reservation_id, customer_id, rating, comment, 
 ('rev-sg-002', 'tenant-samgyup-008', NULL, NULL, 5, 'Beef Bulgogi marinated perfectly. The ssam wraps with fresh lettuce were amazing.', 1, NULL, NULL),
 ('rev-sg-003', 'tenant-samgyup-008', NULL, NULL, 5, 'Fresh air, fresh food. Kimchi Fried Rice is the perfect ending.', 1, NULL, NULL),
 ('rev-sg-004', 'tenant-samgyup-008', NULL, NULL, 4, 'Great Korean BBQ experience with a view of the farm. A bit pricey but worth it.', 1, NULL, NULL);
+
+-- 7. Storefront bios + per-tenant party size bounds (online reservations)
+UPDATE tenants SET bio = 'Late-night Filipino comfort food — crispy, hearty, and always sharing-sized.' WHERE subdomain = 'kokoks';
+UPDATE tenants SET bio = 'Three generations of adobo and silog recipes, cooked the way lola intended.' WHERE subdomain = 'dos-tres';
+UPDATE tenants SET bio = 'Korean-style fried chicken and rice bowls — extra crispy, extra sarap.' WHERE subdomain = 'kripy-papi';
+UPDATE tenants SET bio = 'Fresh pandesal at dawn, kapeng barako all day — the neighborhood bakery stop.' WHERE subdomain = 'kape-pandesal';
+UPDATE tenants SET bio = 'Saucy, spicy, shareable wings — eat messy, leave happy.' WHERE subdomain = 'on-d-wings';
+UPDATE tenants SET bio = 'All-you-can-eat Korean BBQ fresh off the grill, garden-side seating.' WHERE subdomain = 'samgyup-farm';
+UPDATE tenants SET min_party_size = 1, max_party_size = 8 WHERE subdomain = 'kape-pandesal';
+UPDATE tenants SET min_party_size = 1, max_party_size = 10 WHERE subdomain = 'dos-tres';
+UPDATE tenants SET min_party_size = 2, max_party_size = 20 WHERE subdomain = 'samgyup-farm';
