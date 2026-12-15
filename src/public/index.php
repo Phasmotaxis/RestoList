@@ -295,6 +295,7 @@ $router->post('/loyalty/redeem', [LoyaltyPortalController::class, 'redeem']);
 $router->post('/loyalty/earn', [LoyaltyPortalController::class, 'earn']);
 
 $router->get('/concierge/recommendations', [ConciergeController::class, 'getRecommendations']);
+$router->post('/concierge/ask', [ConciergeController::class, 'ask']);
 
 // 11b. SEO surfaces: dynamic sitemap.xml and robots.txt (public).
 $router->get('/sitemap.xml', [SeoController::class, 'sitemap']);

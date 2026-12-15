@@ -586,8 +586,8 @@
     }
 
     /* ------------------------------------------------------------------
-     * Guest concierge drawer → GET /concierge/recommendations
-     * (Deterministic recommendation engine; no POST chat endpoint exists.)
+     * Guest concierge drawer → POST /concierge/ask (LLM, when configured)
+     * with GET /concierge/recommendations as the deterministic fallback.
      * ------------------------------------------------------------------ */
     var chatPanel = document.getElementById('guest-chat-panel');
     var chatMessages = document.getElementById('guest-chat-messages');
@@ -653,6 +653,79 @@
         return 'I can help with restaurant menus, booking a table, cancellations, waitlists, reviews, and dietary notes. What would you like to know?';
     }
 
+    function showThinking() {
+        var thinking = document.createElement('p');
+        thinking.className = 'bot-message';
+        thinking.textContent = 'Checking recommendations…';
+        if (chatMessages) { chatMessages.appendChild(thinking); chatMessages.scrollTop = chatMessages.scrollHeight; }
+        return thinking;
+    }
+
+    function removeThinking(thinking) {
+        if (thinking && thinking.parentNode) { thinking.remove(); }
+    }
+
+    function fetchRecommendations(question) {
+        var q = question.toLowerCase();
+        var params = new URLSearchParams();
+        var partyMatch = q.match(/([1-9]|10)\s*(?:people|guests?|persons?|pax)\b/) ||
+                         q.match(/(?:for|party of|table for)\s*([1-9]|10)\b/);
+        params.set('party_size', partyMatch ? partyMatch[1] : '2');
+        var dateMatch = q.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+        if (dateMatch) {
+            params.set('date', dateMatch[1]);
+        } else if (/tomorrow/.test(q)) {
+            var t = new Date(); t.setDate(t.getDate() + 1);
+            params.set('date', t.toISOString().slice(0, 10));
+        } else {
+            params.set('date', new Date().toISOString().slice(0, 10));
+        }
+        Object.keys(DIETARY_MAP).forEach(function (key) {
+            if (q.indexOf(key) !== -1) { params.set('dietary', DIETARY_MAP[key]); }
+        });
+
+        return getJson(url('/concierge/recommendations') + '?' + params.toString())
+            .then(function (payload) {
+                var recs = Array.isArray(payload.recommendations) ? payload.recommendations : [];
+                if (!recs.length) {
+                    appendChat('bot', conciergeFallback(question));
+                    return;
+                }
+                var frag = document.createElement('span');
+                frag.appendChild(document.createTextNode('Here are tonight\'s best matches: '));
+                recs.slice(0, 3).forEach(function (rec, i) {
+                    if (i > 0) { frag.appendChild(document.createTextNode(' · ')); }
+                    var a = document.createElement('a');
+                    a.href = url(rec.booking_url || '/restaurants');
+                    a.textContent = rec.restaurant_name + ' ' + (rec.time || '') + ' (' + rec.score + ')';
+                    frag.appendChild(a);
+                });
+                frag.appendChild(document.createElement('br'));
+                frag.appendChild(document.createTextNode((recs[0].reasons || []).join(' · ') || 'Scored by availability, rating, and dietary fit.'));
+                appendChatHtml('bot', frag);
+            });
+    }
+
+    function askLlm(question) {
+        return window.eimsFetch(url('/concierge/ask'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ message: question })
+        }).then(function (res) {
+            if (!res.ok) {
+                var err = new Error('HTTP ' + res.status);
+                err.status = res.status;
+                throw err;
+            }
+            return res.json();
+        }).then(function (payload) {
+            if (!payload || typeof payload.reply !== 'string' || !payload.reply.trim()) {
+                throw new Error('empty reply');
+            }
+            appendChat('bot', payload.reply.trim());
+        });
+    }
+
     if (chatForm && chatInput) {
         chatForm.addEventListener('submit', function (event) {
             event.preventDefault();
@@ -661,54 +734,14 @@
             appendChat('user', question);
             chatInput.value = '';
 
-            var q = question.toLowerCase();
-            var params = new URLSearchParams();
-            var partyMatch = q.match(/([1-9]|10)\s*(?:people|guests?|persons?|pax)\b/) ||
-                             q.match(/(?:for|party of|table for)\s*([1-9]|10)\b/);
-            params.set('party_size', partyMatch ? partyMatch[1] : '2');
-            var dateMatch = q.match(/\b(\d{4}-\d{2}-\d{2})\b/);
-            if (dateMatch) {
-                params.set('date', dateMatch[1]);
-            } else if (/tomorrow/.test(q)) {
-                var t = new Date(); t.setDate(t.getDate() + 1);
-                params.set('date', t.toISOString().slice(0, 10));
-            } else {
-                params.set('date', new Date().toISOString().slice(0, 10));
-            }
-            Object.keys(DIETARY_MAP).forEach(function (key) {
-                if (q.indexOf(key) !== -1) { params.set('dietary', DIETARY_MAP[key]); }
-            });
+            var thinking = showThinking();
 
-            var thinking = document.createElement('p');
-            thinking.className = 'bot-message';
-            thinking.textContent = 'Checking recommendations…';
-            if (chatMessages) { chatMessages.appendChild(thinking); chatMessages.scrollTop = chatMessages.scrollHeight; }
-
-            getJson(url('/concierge/recommendations') + '?' + params.toString())
-                .then(function (payload) {
-                    if (thinking.parentNode) { thinking.remove(); }
-                    var recs = Array.isArray(payload.recommendations) ? payload.recommendations : [];
-                    if (!recs.length) {
-                        appendChat('bot', conciergeFallback(question));
-                        return;
-                    }
-                    var frag = document.createElement('span');
-                    frag.appendChild(document.createTextNode('Here are tonight\'s best matches: '));
-                    recs.slice(0, 3).forEach(function (rec, i) {
-                        if (i > 0) { frag.appendChild(document.createTextNode(' · ')); }
-                        var a = document.createElement('a');
-                        a.href = url(rec.booking_url || '/restaurants');
-                        a.textContent = rec.restaurant_name + ' ' + (rec.time || '') + ' (' + rec.score + ')';
-                        frag.appendChild(a);
-                    });
-                    frag.appendChild(document.createElement('br'));
-                    frag.appendChild(document.createTextNode((recs[0].reasons || []).join(' · ') || 'Scored by availability, rating, and dietary fit.'));
-                    appendChatHtml('bot', frag);
-                })
-                .catch(function () {
-                    if (thinking.parentNode) { thinking.remove(); }
-                    appendChat('bot', conciergeFallback(question));
-                });
+            // Prefer the LLM concierge when configured; fall back to the
+            // deterministic recommendation engine on any failure.
+            askLlm(question)
+                .catch(function () { return fetchRecommendations(question); })
+                .catch(function () { appendChat('bot', conciergeFallback(question)); })
+                .then(function () { removeThinking(thinking); });
         });
     }
 
