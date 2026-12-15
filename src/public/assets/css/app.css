@@ -2113,14 +2113,9 @@ button.booking-field-trigger:focus-visible {
 }
 
 .party-picker-item.is-active {
-    background: var(--accent-ink, #176b4b);
-    color: #fff;
+    background: var(--forest-active, #2b5540);
+    color: #fffdf7;
     font-weight: 700;
-}
-
-.party-picker-item.is-active::before {
-    content: '\2713\00a0\00a0';
-    color: #fff;
 }
 
 .booking-availability-grid {
@@ -2272,9 +2267,9 @@ button.booking-field-trigger:focus-visible {
 }
 
 .date-picker-cell.is-active {
-    background: var(--accent-ink, #176b4b);
-    border-color: var(--accent-ink, #176b4b);
-    color: #fff;
+    background: var(--forest-active, #2b5540);
+    border-color: var(--forest-active, #2b5540);
+    color: #fffdf7;
 }
 
 .date-picker-cell:disabled {
