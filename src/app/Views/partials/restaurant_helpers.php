@@ -29,7 +29,8 @@ if (!function_exists('eims_restaurant_cover')) {
         );
 
         // Order matters: specific cuisine keywords must precede generic ones
-        // (e.g. 'samgyup sa farm' must hit samgyup before 'farm').
+        // (e.g. 'samgyup sa farm' must hit samgyup before 'farm', and
+        // 'pandesal' must precede 'kape' for 'Kape Pandesal' names).
         $map = [
             'kokok' => '/assets/images/kokok.jpg',
             'inasal' => '/assets/images/inasal.jpg',
@@ -37,12 +38,38 @@ if (!function_exists('eims_restaurant_cover')) {
             'lechon' => '/assets/images/lechon.jpg',
             'sisig' => '/assets/images/sisig.jpg',
             'pandesal' => '/assets/images/pandesal.jpg',
-            'kape' => '/assets/images/pandesal.jpg',
+            'silog' => '/assets/images/silog.jpg',
+            'pancit' => '/assets/images/pancit.jpg',
+            'noodle' => '/assets/images/pancit.jpg',
+            'kare' => '/assets/images/kare-kare.jpg',
+            'sinigang' => '/assets/images/sinigang.jpg',
+            'bulalo' => '/assets/images/bulalo.jpg',
+            'tinola' => '/assets/images/bulalo.jpg',
+            'kakanin' => '/assets/images/kakanin.jpg',
+            'bibingka' => '/assets/images/kakanin.jpg',
+            'flan' => '/assets/images/flan.jpg',
+            'turon' => '/assets/images/turon.jpg',
+            'korean fried' => '/assets/images/kfc.jpg',
+            'fried chicken' => '/assets/images/kfc.jpg',
+            'chimaek' => '/assets/images/kfc.jpg',
+            'isaw' => '/assets/images/skewers.jpg',
+            'seafood' => '/assets/images/seafood.jpg',
+            'fish' => '/assets/images/seafood.jpg',
+            'bangus' => '/assets/images/seafood.jpg',
+            'ihaw' => '/assets/images/skewers.jpg',
+            'halo' => '/assets/images/halo-halo.jpg',
+            'wing' => '/assets/images/wings.jpg',
             'samgyup' => '/assets/images/samgyup.jpg',
             'samg' => '/assets/images/samgyup.jpg',
             'bulgogi' => '/assets/images/samgyup.jpg',
-            'halo' => '/assets/images/halo-halo.jpg',
-            'wing' => '/assets/images/wings.jpg',
+            'korean bbq' => '/assets/images/samgyup.jpg',
+            'bbq' => '/assets/images/skewers.jpg',
+            'kape' => '/assets/images/coffee.jpg',
+            'kapehan' => '/assets/images/coffee.jpg',
+            'coffee' => '/assets/images/coffee.jpg',
+            'kapeng' => '/assets/images/coffee.jpg',
+            'koffee' => '/assets/images/coffee.jpg',
+            'barako' => '/assets/images/coffee.jpg',
             'grill' => '/assets/images/inasal.jpg',
             'smokehouse' => '/assets/images/inasal.jpg',
             'carinderia' => '/assets/images/adobo.jpg',
@@ -50,6 +77,7 @@ if (!function_exists('eims_restaurant_cover')) {
             'kripy' => '/assets/images/lechon.jpg',
             'papi' => '/assets/images/lechon.jpg',
             'bistro' => '/assets/images/filipino-dining.jpg',
+            'cafe' => '/assets/images/filipino-dining.jpg',
             'farm' => '/assets/images/adobo.jpg',
         ];
 
