@@ -9,6 +9,10 @@ storage/
 **/tmp/
 
 # User-Ignored Files
+# FreeFileSync generated filter lists (regenerate via: just ffs-ignore)
+.ffs_exclude.txt
+.ffs_exceptions.txt
+
 # SQLite Databases
 **/*.sqlite
 **/*.sqlite3
@@ -359,3 +363,12 @@ $RECYCLE.BIN/
 
 # E2E Playwright evidence screenshots (regenerable)
 dev/e2e/pw/shots/
+
+# FreeFileSync runtime lock
+sync.ffs_lock
+
+# Generated specimen DOM snapshots (regenerable via screenshot_routes.py; PNGs stay tracked)
+docs/specimens/screenshots/html/
+
+# FreeFileSync variant database
+.sync.ffs_db
