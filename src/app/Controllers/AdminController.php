@@ -357,7 +357,66 @@ class AdminController
         $mailFlash = Session::get('mail_test_flash');
         Session::remove('mail_test_flash');
         $mailResult = is_array($mailFlash) ? $mailFlash : null;
+        $bioFlash = Session::get('bio_flash');
+        Session::remove('bio_flash');
+        $bioResult = is_array($bioFlash) ? $bioFlash : null;
+
+        $tenant = null;
+        $orgId = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
+        if ($orgId !== '') {
+            $stmt = Database::getConnection()->prepare('SELECT id, name, bio FROM tenants WHERE id = :id');
+            $stmt->execute([':id' => $orgId]);
+            $tenant = $stmt->fetch() ?: null;
+        }
+
         require_once __DIR__ . '/../Views/admin/settings.php';
+    }
+
+    /**
+     * Update the tenant's public bio/tagline shown on the booking hero.
+     *
+     * Route: POST /admin/settings/bio
+     */
+    public function updateBio(Request $request, Response $response): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
+
+        $orgId = (string) (Session::get('tenant_id') ?? Session::get('org_id') ?? '');
+        $bio = trim((string) $request->getParam('bio', ''));
+
+        if (mb_strlen($bio) > 280) {
+            Session::set('bio_flash', ['ok' => false, 'message' => 'Bio must be 280 characters or fewer.']);
+            $response->redirect('/admin/settings');
+            return;
+        }
+
+        if ($orgId === '') {
+            Session::set('bio_flash', ['ok' => false, 'message' => 'No tenant is associated with your session.']);
+            $response->redirect('/admin/settings');
+            return;
+        }
+
+        try {
+            $stmt = Database::getConnection()->prepare('UPDATE tenants SET bio = :bio WHERE id = :id');
+            $stmt->execute([':bio' => $bio !== '' ? $bio : null, ':id' => $orgId]);
+        } catch (\Throwable $e) {
+            Session::set('bio_flash', ['ok' => false, 'message' => 'Could not save the bio. Please try again.']);
+            $response->redirect('/admin/settings');
+            return;
+        }
+
+        Audit::log(
+            $orgId,
+            (string) Session::get('user_id', ''),
+            'UPDATE_BIO',
+            'settings',
+            'tenant',
+            'Tenant bio updated'
+        );
+
+        Session::set('bio_flash', ['ok' => true, 'message' => $bio !== '' ? 'Bio saved.' : 'Bio cleared.']);
+        $response->redirect('/admin/settings');
     }
 
     /**

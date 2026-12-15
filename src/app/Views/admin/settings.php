@@ -5,6 +5,8 @@ use App\Core\Session;
 
 $title = $title ?? 'Settings - Admin';
 $mailResult = $mailResult ?? null;
+$bioResult = $bioResult ?? null;
+$tenant = $tenant ?? null;
 
 require_once __DIR__ . '/../layouts/erp-header.php';
 ?>
@@ -15,6 +17,26 @@ require_once __DIR__ . '/../layouts/erp-header.php';
     </div>
     <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
 </div>
+
+<section class="panel">
+    <h3>Public Bio</h3>
+    <p class="subtitle">A short tagline (280 characters max) shown on your restaurant's booking page hero, like a Spotify artist bio. Leave empty to show the default description.</p>
+
+    <?php if (is_array($bioResult)): ?>
+        <p class="<?= !empty($bioResult['ok']) ? 'text-success' : 'text-error' ?>">
+            <?= htmlspecialchars((string) ($bioResult['message'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+        </p>
+    <?php endif; ?>
+
+    <form method="POST" action="/admin/settings/bio">
+        <?= Session::csrfField() ?>
+        <div class="formgroup">
+            <label for="tenant-bio">Bio for <?= htmlspecialchars((string) ($tenant['name'] ?? 'your restaurant'), ENT_QUOTES, 'UTF-8') ?></label>
+            <textarea id="tenant-bio" name="bio" class="form-control" rows="3" maxlength="280" placeholder="e.g. Farm-to-table Filipino dining with seasonal ingredients from our own backyard garden."><?= htmlspecialchars((string) ($tenant['bio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Save bio</button>
+    </form>
+</section>
 
 <section class="panel">
     <h3>Email Delivery</h3>

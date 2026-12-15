@@ -31,7 +31,7 @@ if (!function_exists('eims_restaurant_cover')) {
         // Order matters: specific cuisine keywords must precede generic ones
         // (e.g. 'samgyup sa farm' must hit samgyup before 'farm').
         $map = [
-            'kokok' => '/assets/images/kokok.webp',
+            'kokok' => '/assets/images/kokok.jpg',
             'inasal' => '/assets/images/inasal.jpg',
             'adobo' => '/assets/images/adobo.jpg',
             'lechon' => '/assets/images/lechon.jpg',
@@ -41,7 +41,7 @@ if (!function_exists('eims_restaurant_cover')) {
             'samgyup' => '/assets/images/samgyup.jpg',
             'samg' => '/assets/images/samgyup.jpg',
             'bulgogi' => '/assets/images/samgyup.jpg',
-            'halo' => '/assets/images/halo-halo.svg',
+            'halo' => '/assets/images/halo-halo.jpg',
             'wing' => '/assets/images/wings.jpg',
             'grill' => '/assets/images/inasal.jpg',
             'smokehouse' => '/assets/images/inasal.jpg',
@@ -97,7 +97,7 @@ if (!function_exists('eims_format_pht_utc')) {
     /**
      * Format a stored UTC timestamp for diners in Philippine time.
      * Accepts 'Y-m-d H:i:s' or 'Y-m-d\TH:i[:s]' input; returns e.g.
-     * "Dec 10, 2026 · 7:00 PM PHT". Returns the raw input on parse failure.
+     * "Dec 10, 2026 · 7:00 PM". Returns the raw input on parse failure.
      */
     function eims_format_pht_utc(?string $utcDateTime): string
     {
@@ -109,7 +109,7 @@ if (!function_exists('eims_format_pht_utc')) {
             $normalized = str_replace('T', ' ', $raw);
             $dt = new \DateTime($normalized, new \DateTimeZone('UTC'));
             $pht = $dt->setTimezone(eims_tz_pht());
-            return $pht->format('M j, Y') . ' · ' . $pht->format('g:i A') . ' PHT';
+            return $pht->format('M j, Y') . ' · ' . $pht->format('g:i A');
         } catch (\Throwable $e) {
             return $raw;
         }
