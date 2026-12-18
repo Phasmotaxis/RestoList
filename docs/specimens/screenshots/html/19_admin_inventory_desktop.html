@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" data-theme="default"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Inventory - Ingredients</title>
     <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants.">
-    <meta name="csrf-token" content="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">
+    <meta name="csrf-token" content="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">
     <meta name="app-url-base" content="/">
     <link rel="canonical" href="https://panlasang-pinoy.lyra-on.top">
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
@@ -22,9 +22,16 @@
                                         <a class="nav-link" href="/admin/dashboard">Dashboard</a>                                        <a class="nav-link" href="/admin/tables">Floor board</a>                <a class="nav-link" href="/admin/reservations">Reservations</a>                <a class="nav-link" href="/admin/waitlist">Waitlist</a>                                        <a class="nav-link" href="/admin/menu">Menu</a>                                        <a class="nav-link" href="/admin/inventory" aria-current="page">Inventory</a>                <a class="nav-link" href="/admin/purchase-orders">Purchase orders</a>                                                    <a class="nav-link" href="/admin/staff">Staff</a>                <a class="nav-link" href="/admin/reviews">Reviews</a>                <a class="nav-link" href="/admin/analytics">Analytics</a>                <a class="nav-link" href="/admin/users">Users</a>                <a class="nav-link" href="/admin/settings">Settings</a>                    </nav>
         <div class="topbar-spacer"></div>
         <div class="topbar-actions">
+            <label class="sr-only" for="theme-select-trigger">Color theme</label>
+<div class="cselect" data-cf-label="Color theme"><select id="theme-select" class="theme-select" data-theme-select="" aria-label="Color theme" data-fc-ready="1" hidden="" tabindex="-1" aria-hidden="true">
+    <option value="default" selected="">Panlasang Pinoy (Warm Heritage)</option>
+    <option value="hiraya">Manila Bistro (Light)</option>
+    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+    <option value="lyra">Midnight Salo-Salo (Dark)</option>
+</select><button type="button" class="booking-field-trigger cselect-trigger theme-select" id="theme-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-select-menu" aria-label="Color theme"><span class="cselect-value">Panlasang Pinoy (Warm Heritage)</span></button><div class="cselect-menu" id="theme-select-menu" role="listbox" hidden=""><button type="button" class="cselect-option is-active" role="option" data-index="0" data-value="default" aria-selected="true">Panlasang Pinoy (Warm Heritage)</button><button type="button" class="cselect-option" role="option" data-index="1" data-value="hiraya" aria-selected="false">Manila Bistro (Light)</button><button type="button" class="cselect-option" role="option" data-index="2" data-value="katipunan" aria-selected="false">Katipunan Grill (Rustic Smokehouse)</button><button type="button" class="cselect-option" role="option" data-index="3" data-value="lyra" aria-selected="false">Midnight Salo-Salo (Dark)</button></div></div>
                             <form class="venue-switcher" method="POST" action="/admin/switch-venue">
-                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                    <label class="sr-only" for="venue-switcher-select">Active venue</label>
-                    <select id="venue-switcher-select" name="org_id" data-auto-submit="">
+                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                    <label class="sr-only" for="venue-switcher-select-trigger">Active venue</label>
+                    <div class="cselect" data-cf-label="Active venue"><select id="venue-switcher-select" name="org_id" data-auto-submit="" data-fc-ready="1" hidden="" tabindex="-1" aria-hidden="true" aria-label="Active venue">
                                                     <option value="tenant-banawe-008">
                                 Banawe Noodle Bar                            </option>
                                                     <option value="tenant-casa-003">
@@ -41,12 +48,12 @@
                                 Saffron Courtyard                            </option>
                                                     <option value="tenant-tide-004">
                                 Tide &amp; Tamarind                            </option>
-                                            </select>
+                                            </select><button type="button" class="booking-field-trigger cselect-trigger" id="venue-switcher-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="venue-switcher-select-menu"><span class="cselect-value">Ember &amp; Rye</span></button><div class="cselect-menu" id="venue-switcher-select-menu" role="listbox" hidden=""><button type="button" class="cselect-option" role="option" data-index="0" data-value="tenant-banawe-008" aria-selected="false">Banawe Noodle Bar</button><button type="button" class="cselect-option" role="option" data-index="1" data-value="tenant-casa-003" aria-selected="false">Casa Verde Kitchen</button><button type="button" class="cselect-option is-active" role="option" data-index="2" data-value="tenant-ember-001" aria-selected="true">Ember &amp; Rye</button><button type="button" class="cselect-option" role="option" data-index="3" data-value="tenant-miso-002" aria-selected="false">Miso Modern</button><button type="button" class="cselect-option" role="option" data-index="4" data-value="tenant-nori-007" aria-selected="false">Nori &amp; Ash</button><button type="button" class="cselect-option" role="option" data-index="5" data-value="tenant-ocho-005" aria-selected="false">Ocho Coffee Lab</button><button type="button" class="cselect-option" role="option" data-index="6" data-value="tenant-saffron-006" aria-selected="false">Saffron Courtyard</button><button type="button" class="cselect-option" role="option" data-index="7" data-value="tenant-tide-004" aria-selected="false">Tide &amp; Tamarind</button></div></div>
                     <button type="submit" class="btn btn-sm btn-secondary">Switch</button>
                 </form>
                         <a class="nav-link" href="/restaurants">Public site</a>
             <form method="POST" action="/logout" class="inline-form">
-                <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                <button type="submit" class="nav-link btn-ghost">Sign out</button>
+                <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                <button type="submit" class="nav-link btn-ghost">Sign out</button>
             </form>
         </div>
     </div>
@@ -89,14 +96,14 @@
                         <td>
                             <div class="table-actions">
                                 <form method="POST" action="/admin/inventory/ing-ember-rye-2/movements" data-async-form="" data-redirect="/admin/inventory" class="inline-form">
-                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <label class="sr-only" for="mv-q-ing-ember-rye-2">Quantity delta</label>
-                                    <input id="mv-q-ing-ember-rye-2" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required="">
+                                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                                    <label class="sr-only" for="mv-q-ing-ember-rye-2">Quantity delta</label>
+                                    <div class="cnumber cnumber-narrow"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease Quantity delta">−</button><input id="mv-q-ing-ember-rye-2" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required="" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase Quantity delta">+</button></div>
                                     <label class="sr-only" for="mv-r-ing-ember-rye-2">Reason</label>
                                     <input id="mv-r-ing-ember-rye-2" class="input-narrow" type="text" name="reason" maxlength="255" placeholder="Reason" required="">
                                     <button type="submit" class="btn btn-sm btn-secondary">Record</button>
                                 </form>
                                 <form method="POST" action="/admin/inventory/ing-ember-rye-2/delete" data-async-form="" data-redirect="/admin/inventory" data-confirm="Archive Cooking oil (ember-rye)?" data-confirm-label="Archive" class="inline-form">
-                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
+                                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
                                 </form>
                             </div>
                         </td>
@@ -109,14 +116,14 @@
                         <td>
                             <div class="table-actions">
                                 <form method="POST" action="/admin/inventory/ing-ember-rye-3/movements" data-async-form="" data-redirect="/admin/inventory" class="inline-form">
-                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <label class="sr-only" for="mv-q-ing-ember-rye-3">Quantity delta</label>
-                                    <input id="mv-q-ing-ember-rye-3" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required="">
+                                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                                    <label class="sr-only" for="mv-q-ing-ember-rye-3">Quantity delta</label>
+                                    <div class="cnumber cnumber-narrow"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease Quantity delta">−</button><input id="mv-q-ing-ember-rye-3" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required="" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase Quantity delta">+</button></div>
                                     <label class="sr-only" for="mv-r-ing-ember-rye-3">Reason</label>
                                     <input id="mv-r-ing-ember-rye-3" class="input-narrow" type="text" name="reason" maxlength="255" placeholder="Reason" required="">
                                     <button type="submit" class="btn btn-sm btn-secondary">Record</button>
                                 </form>
                                 <form method="POST" action="/admin/inventory/ing-ember-rye-3/delete" data-async-form="" data-redirect="/admin/inventory" data-confirm="Archive House spice blend (ember-rye)?" data-confirm-label="Archive" class="inline-form">
-                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
+                                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
                                 </form>
                             </div>
                         </td>
@@ -129,14 +136,14 @@
                         <td>
                             <div class="table-actions">
                                 <form method="POST" action="/admin/inventory/ing-ember-rye-1/movements" data-async-form="" data-redirect="/admin/inventory" class="inline-form">
-                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <label class="sr-only" for="mv-q-ing-ember-rye-1">Quantity delta</label>
-                                    <input id="mv-q-ing-ember-rye-1" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required="">
+                                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                                    <label class="sr-only" for="mv-q-ing-ember-rye-1">Quantity delta</label>
+                                    <div class="cnumber cnumber-narrow"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease Quantity delta">−</button><input id="mv-q-ing-ember-rye-1" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required="" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase Quantity delta">+</button></div>
                                     <label class="sr-only" for="mv-r-ing-ember-rye-1">Reason</label>
                                     <input id="mv-r-ing-ember-rye-1" class="input-narrow" type="text" name="reason" maxlength="255" placeholder="Reason" required="">
                                     <button type="submit" class="btn btn-sm btn-secondary">Record</button>
                                 </form>
                                 <form method="POST" action="/admin/inventory/ing-ember-rye-1/delete" data-async-form="" data-redirect="/admin/inventory" data-confirm="Archive Sea salt (ember-rye)?" data-confirm-label="Archive" class="inline-form">
-                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
+                                    <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
                                 </form>
                             </div>
                         </td>
@@ -152,7 +159,7 @@
             <button type="button" class="btn btn-ghost btn-sm" data-drawer-close="">Close</button>
         </div>
         <form method="POST" action="/admin/inventory" data-async-form="" data-redirect="/admin/inventory">
-            <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">            <div class="field">
+            <input type="hidden" name="_csrf" value="982eb67ce0e124e8cd45c60ea0664758e98fc5d6461d6e45eaea2ef0d56935e5">            <div class="field">
                 <label for="ing-name">Name</label>
                 <input id="ing-name" type="text" name="name" maxlength="120" required="">
             </div>
@@ -163,11 +170,11 @@
             <div class="field-row">
                 <div class="field">
                     <label for="ing-onhand">On hand</label>
-                    <input id="ing-onhand" type="number" name="on_hand" min="0" step="0.01" value="0">
+                    <div class="cnumber"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease On hand" disabled="">−</button><input id="ing-onhand" type="number" name="on_hand" min="0" step="0.01" value="0" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase On hand">+</button></div>
                 </div>
                 <div class="field">
                     <label for="ing-reorder">Reorder level</label>
-                    <input id="ing-reorder" type="number" name="reorder_level" min="0" step="0.01" value="0">
+                    <div class="cnumber"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease Reorder level" disabled="">−</button><input id="ing-reorder" type="number" name="reorder_level" min="0" step="0.01" value="0" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase Reorder level">+</button></div>
                 </div>
             </div>
             <div class="form-error" role="alert" hidden=""></div>

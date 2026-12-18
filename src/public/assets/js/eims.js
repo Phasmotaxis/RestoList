@@ -1530,6 +1530,18 @@
   initDietaryPicker();
   initCustomControls();
 
+  (function initTabFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("tab");
+    if (!requested) return;
+    const group = document.querySelector("[data-tab-group]");
+    if (!group) return;
+    const match = Array.prototype.slice.call(group.querySelectorAll("[data-tab]")).find(function (tab) {
+      return tab.getAttribute("data-tab") === requested;
+    });
+    if (match) match.click();
+  })();
+
   function initThemeSwitcher() {
     const select = document.querySelector("[data-theme-select]");
     if (!select) return;

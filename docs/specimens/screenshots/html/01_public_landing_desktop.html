@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" data-theme="default"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Panlasang Pinoy | Reserve a table tonight</title>
     <meta name="description" content="Browse independent restaurants across the Philippines, see open time slots, and reserve a table in under a minute.">
-    <meta name="csrf-token" content="53a593b1da0bc47b50cbc047267916537e4c4b0826a0899ba205ba8ecf7c7bfd">
+    <meta name="csrf-token" content="672de3b36ad7f1fd3164629342e7ec27967e8ac0255c90ee341c6ddf7b0d8671">
     <meta name="app-url-base" content="/">
     <link rel="canonical" href="https://panlasang-pinoy.lyra-on.top">
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
@@ -29,6 +29,13 @@
         </form>
         <div class="topbar-spacer"></div>
         <div class="topbar-actions">
+            <label class="sr-only" for="theme-select-trigger">Color theme</label>
+<div class="cselect" data-cf-label="Color theme"><select id="theme-select" class="theme-select" data-theme-select="" aria-label="Color theme" data-fc-ready="1" hidden="" tabindex="-1" aria-hidden="true">
+    <option value="default" selected="">Panlasang Pinoy (Warm Heritage)</option>
+    <option value="hiraya">Manila Bistro (Light)</option>
+    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+    <option value="lyra">Midnight Salo-Salo (Dark)</option>
+</select><button type="button" class="booking-field-trigger cselect-trigger theme-select" id="theme-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-select-menu" aria-label="Color theme"><span class="cselect-value">Panlasang Pinoy (Warm Heritage)</span></button><div class="cselect-menu" id="theme-select-menu" role="listbox" hidden=""><button type="button" class="cselect-option is-active" role="option" data-index="0" data-value="default" aria-selected="true">Panlasang Pinoy (Warm Heritage)</button><button type="button" class="cselect-option" role="option" data-index="1" data-value="hiraya" aria-selected="false">Manila Bistro (Light)</button><button type="button" class="cselect-option" role="option" data-index="2" data-value="katipunan" aria-selected="false">Katipunan Grill (Rustic Smokehouse)</button><button type="button" class="cselect-option" role="option" data-index="3" data-value="lyra" aria-selected="false">Midnight Salo-Salo (Dark)</button></div></div>
                             <a class="btn btn-secondary btn-sm" href="/login">Staff / Console</a>
                     </div>
     </div>
@@ -40,24 +47,43 @@
             <p class="small muted mono">TABLES ACROSS THE CITY</p>
             <h1>Find an open table without the phone tag.</h1>
             <p>Compare kitchens by neighborhood, check real-time table availability, and lock in your seating window in two minutes.</p>
-            <form class="quick-book" method="GET" action="/restaurants">
+            <form class="quick-book" id="hero-widget" method="GET" action="/restaurants">
                 <div class="field">
                     <label for="home-q">Cuisine, venue, or city</label>
                     <input id="home-q" type="search" name="q" placeholder="Steakhouse, Makati, ramen">
                 </div>
                 <div class="field">
-                    <label for="home-date">Date</label>
-                    <input id="home-date" type="date" name="date" value="2026-12-18">
+                    <label for="hero-guests-display">Party size</label>
+                    <button type="button" id="hero-guests-display" class="booking-time-display booking-field-trigger" data-party-display="" data-party-picker-open="" data-party-one="Person" data-party-many="People">2 People</button>
+                    <input type="hidden" id="hero-guests" name="party_size" value="2" data-party-size="">
+                    <noscript>
+                        <input type="number" name="party_size" min="1" max="20" value="2" aria-label="Party size">
+                    </noscript>
                 </div>
                 <div class="field">
-                    <label for="home-party">Party</label>
-                    <input id="home-party" type="number" name="party_size" min="1" max="20" value="2">
+                    <label for="hero-date-display">Date</label>
+                    <button type="button" id="hero-date-display" class="booking-time-display booking-field-trigger" data-date-display="" data-date-picker-open="">Fri, Dec 18, 2026</button>
+                    <input type="hidden" id="hero-date" name="date" value="2026-12-18" data-book-date="" data-min-date="2026-12-18">
+                    <noscript>
+                        <input type="date" name="date" value="2026-12-18" min="2026-12-18" aria-label="Date">
+                    </noscript>
+                </div>
+                <div class="field">
+                    <label for="hero-time-display">Time</label>
+                    <button type="button" id="hero-time-display" class="booking-time-display booking-field-trigger" data-time-display="" data-time-picker-open="">7:00 PM</button>
+                    <input type="hidden" id="hero-time" name="time" value="19:00" data-book-time="">
+                    <noscript>
+                        <input type="time" name="time" value="19:00" step="900" aria-label="Time">
+                    </noscript>
                 </div>
                 <button type="submit" class="btn">Find tables</button>
             </form>
         </div>
-        <div class="hero-art">
-            <img src="/assets/images/banner.svg" alt="Editorial layout of a table setting and reservation card" width="1280" height="640">
+        <div class="hero-art hero-gallery" aria-label="Filipino dishes">
+            <img src="/assets/images/adobo.jpg" alt="Filipino chicken adobo" width="320" height="240">
+            <img src="/assets/images/lechon.jpg" alt="Crispy lechon with rice" width="320" height="240">
+            <img src="/assets/images/sisig.jpg" alt="Sizzling pork sisig" width="320" height="240">
+            <img src="/assets/images/halo-halo.jpg" alt="Halo-halo Filipino dessert" width="320" height="240">
         </div>
     </section>
 
@@ -71,7 +97,7 @@
         </div>
                     <div class="card-grid">
                                                         <article class="card venue-card">
-                        <img class="cover" src="/assets/images/covers/noodle.svg" alt="">
+                        <img class="cover" src="/assets/images/pancit.jpg" alt="">
                         <div class="venue-card-body">
                             <div class="venue-meta">
                                 <span class="pill pill-neutral">Cantonese</span>
@@ -90,7 +116,7 @@
                         </div>
                     </article>
                                                         <article class="card venue-card">
-                        <img class="cover" src="/assets/images/covers/verde.svg" alt="">
+                        <img class="cover" src="/assets/images/pasta.jpg" alt="">
                         <div class="venue-card-body">
                             <div class="venue-meta">
                                 <span class="pill pill-neutral">Mediterranean</span>
@@ -109,7 +135,7 @@
                         </div>
                     </article>
                                                         <article class="card venue-card">
-                        <img class="cover" src="/assets/images/covers/ember.svg" alt="">
+                        <img class="cover" src="/assets/images/crispy-pata.jpg" alt="">
                         <div class="venue-card-body">
                             <div class="venue-meta">
                                 <span class="pill pill-neutral">Modern Steakhouse</span>
@@ -128,7 +154,7 @@
                         </div>
                     </article>
                                                         <article class="card venue-card">
-                        <img class="cover" src="/assets/images/covers/miso.svg" alt="">
+                        <img class="cover" src="/assets/images/siomai.jpg" alt="">
                         <div class="venue-card-body">
                             <div class="venue-meta">
                                 <span class="pill pill-neutral">Japanese Izakaya</span>
@@ -147,7 +173,7 @@
                         </div>
                     </article>
                                                         <article class="card venue-card">
-                        <img class="cover" src="/assets/images/covers/nori.svg" alt="">
+                        <img class="cover" src="/assets/images/skewers.jpg" alt="">
                         <div class="venue-card-body">
                             <div class="venue-meta">
                                 <span class="pill pill-neutral">Japanese Robata</span>
@@ -166,7 +192,7 @@
                         </div>
                     </article>
                                                         <article class="card venue-card">
-                        <img class="cover" src="/assets/images/covers/ocho.svg" alt="">
+                        <img class="cover" src="/assets/images/coffee.jpg" alt="">
                         <div class="venue-card-body">
                             <div class="venue-meta">
                                 <span class="pill pill-neutral">Specialty Cafe</span>
@@ -218,6 +244,97 @@
                             </div>
             </section>
 </div>
+<div class="time-picker-modal party-picker-modal hidden" data-modal="" data-party-picker-modal="" role="dialog" aria-modal="true" aria-labelledby="party-picker-title">
+    <div class="time-picker-panel party-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="party-picker-title">Party size</h3>
+            <button type="button" class="btn btn-secondary btn-sm time-picker-close" data-modal-close="" aria-label="Close party size picker">×</button>
+        </div>
+        <ul class="party-picker-list" data-party-list="" role="listbox" aria-label="Party size">
+                            <li><button type="button" class="party-picker-item" data-party-option="1" role="option" aria-selected="false">1 guest</button></li>
+                            <li><button type="button" class="party-picker-item is-active" data-party-option="2" role="option" aria-selected="true">2 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="3" role="option" aria-selected="false">3 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="4" role="option" aria-selected="false">4 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="5" role="option" aria-selected="false">5 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="6" role="option" aria-selected="false">6 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="7" role="option" aria-selected="false">7 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="8" role="option" aria-selected="false">8 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="9" role="option" aria-selected="false">9 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="10" role="option" aria-selected="false">10 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="11" role="option" aria-selected="false">11 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="12" role="option" aria-selected="false">12 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="13" role="option" aria-selected="false">13 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="14" role="option" aria-selected="false">14 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="15" role="option" aria-selected="false">15 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="16" role="option" aria-selected="false">16 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="17" role="option" aria-selected="false">17 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="18" role="option" aria-selected="false">18 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="19" role="option" aria-selected="false">19 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="20" role="option" aria-selected="false">20 guests</button></li>
+                    </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn btn-sm" data-party-done="">Done</button>
+        </div>
+    </div>
+</div>
+<div class="time-picker-modal hidden" data-modal="" data-time-picker-modal="" role="dialog" aria-modal="true" aria-labelledby="time-picker-title">
+    <div class="time-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="time-picker-title">Pick a time</h3>
+            <button type="button" class="btn btn-secondary btn-sm time-picker-close" data-modal-close="" aria-label="Close time picker">×</button>
+        </div>
+        <div class="time-picker-columns">
+            <div class="time-picker-col">
+                <p class="time-picker-col-label">Hour</p>
+                <ul class="time-picker-list" data-picker-hours="" role="listbox" aria-label="Hour">
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="11">11 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="12">12 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="13">1 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="14">2 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="15">3 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="16">4 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="17">5 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="18">6 PM</button></li>
+                                            <li><button type="button" class="time-picker-item is-active" data-picker-hour="19">7 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="20">8 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="21">9 PM</button></li>
+                                    </ul>
+            </div>
+            <div class="time-picker-col">
+                <p class="time-picker-col-label">15-minute window</p>
+                <ul class="time-picker-list" data-picker-minutes="" role="listbox" aria-label="Minute window">
+                                            <li><button type="button" class="time-picker-item is-active" data-picker-minute="00">:00 <span class="time-picker-sub">(00–14 min)</span></button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-minute="15">:15 <span class="time-picker-sub">(15–29 min)</span></button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-minute="30">:30 <span class="time-picker-sub">(30–44 min)</span></button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-minute="45">:45 <span class="time-picker-sub">(45–59 min)</span></button></li>
+                                    </ul>
+            </div>
+        </div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn btn-sm" data-time-picker-done="">Done</button>
+        </div>
+    </div>
+</div>
+<div class="time-picker-modal date-picker-modal hidden" data-modal="" data-date-picker-modal="" role="dialog" aria-modal="true" aria-labelledby="date-picker-title">
+    <div class="time-picker-panel date-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="date-picker-title">Pick a date</h3>
+            <button type="button" class="btn btn-secondary btn-sm time-picker-close" data-modal-close="" aria-label="Close date picker">×</button>
+        </div>
+        <div class="date-picker-nav">
+            <button type="button" class="date-picker-nav-btn" data-date-prev="" aria-label="Previous month">‹</button>
+            <span class="date-picker-month" data-date-month-label=""></span>
+            <button type="button" class="date-picker-nav-btn" data-date-next="" aria-label="Next month">›</button>
+        </div>
+        <div class="date-picker-weekdays" aria-hidden="true">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="date-picker-grid" data-date-grid="" role="grid" aria-label="Choose a date"></div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn btn-sm" data-date-done="">Done</button>
+        </div>
+    </div>
+</div>
 </main>
 <footer class="site-footer">
     <div class="footer-inner">
@@ -237,7 +354,7 @@
         </div>
         <p class="muted small">Enter your booking reference and the email used to reserve.</p>
         <form id="lookup-form" data-lookup-form="">
-            <input type="hidden" name="_csrf" value="53a593b1da0bc47b50cbc047267916537e4c4b0826a0899ba205ba8ecf7c7bfd">            <div class="field">
+            <input type="hidden" name="_csrf" value="672de3b36ad7f1fd3164629342e7ec27967e8ac0255c90ee341c6ddf7b0d8671">            <div class="field">
                 <label for="lookup-ref">Booking reference</label>
                 <input id="lookup-ref" name="ref" required="" autocomplete="off">
             </div>

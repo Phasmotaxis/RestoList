@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" data-theme="default"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Find a table tonight | Panlasang Pinoy</title>
     <meta name="description" content="Search restaurants by cuisine, neighborhood, price tier, and open time slots, then reserve a table in under a minute.">
-    <meta name="csrf-token" content="53a593b1da0bc47b50cbc047267916537e4c4b0826a0899ba205ba8ecf7c7bfd">
+    <meta name="csrf-token" content="672de3b36ad7f1fd3164629342e7ec27967e8ac0255c90ee341c6ddf7b0d8671">
     <meta name="app-url-base" content="/">
     <link rel="canonical" href="https://panlasang-pinoy.lyra-on.top/restaurants">
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
@@ -29,6 +29,13 @@
         </form>
         <div class="topbar-spacer"></div>
         <div class="topbar-actions">
+            <label class="sr-only" for="theme-select-trigger">Color theme</label>
+<div class="cselect" data-cf-label="Color theme"><select id="theme-select" class="theme-select" data-theme-select="" aria-label="Color theme" data-fc-ready="1" hidden="" tabindex="-1" aria-hidden="true">
+    <option value="default" selected="">Panlasang Pinoy (Warm Heritage)</option>
+    <option value="hiraya">Manila Bistro (Light)</option>
+    <option value="katipunan">Katipunan Grill (Rustic Smokehouse)</option>
+    <option value="lyra">Midnight Salo-Salo (Dark)</option>
+</select><button type="button" class="booking-field-trigger cselect-trigger theme-select" id="theme-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-select-menu" aria-label="Color theme"><span class="cselect-value">Panlasang Pinoy (Warm Heritage)</span></button><div class="cselect-menu" id="theme-select-menu" role="listbox" hidden=""><button type="button" class="cselect-option is-active" role="option" data-index="0" data-value="default" aria-selected="true">Panlasang Pinoy (Warm Heritage)</button><button type="button" class="cselect-option" role="option" data-index="1" data-value="hiraya" aria-selected="false">Manila Bistro (Light)</button><button type="button" class="cselect-option" role="option" data-index="2" data-value="katipunan" aria-selected="false">Katipunan Grill (Rustic Smokehouse)</button><button type="button" class="cselect-option" role="option" data-index="3" data-value="lyra" aria-selected="false">Midnight Salo-Salo (Dark)</button></div></div>
                             <a class="btn btn-secondary btn-sm" href="/login">Staff / Console</a>
                     </div>
     </div>
@@ -51,8 +58,8 @@
                     <input id="f-q" type="search" name="q" value="" placeholder="Name, cuisine, city">
                 </div>
                 <div class="field">
-                    <label for="f-cuisine">Cuisine</label>
-                    <select id="f-cuisine" name="cuisine" data-auto-submit="">
+                    <label for="f-cuisine-trigger">Cuisine</label>
+                    <div class="cselect" data-cf-label="Cuisine"><select id="f-cuisine" name="cuisine" data-auto-submit="" data-fc-ready="1" hidden="" tabindex="-1" aria-hidden="true" aria-label="Cuisine">
                         <option value="">All cuisines</option>
                                                                                                             <option value="Cantonese">Cantonese</option>
                                                                                                             <option value="Coastal Seafood">Coastal Seafood</option>
@@ -62,58 +69,60 @@
                                                                                                             <option value="Modern Steakhouse">Modern Steakhouse</option>
                                                                                                             <option value="North Indian">North Indian</option>
                                                                                                             <option value="Specialty Cafe">Specialty Cafe</option>
-                                            </select>
+                                            </select><button type="button" class="booking-field-trigger cselect-trigger" id="f-cuisine-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-cuisine-menu"><span class="cselect-value">All cuisines</span></button><div class="cselect-menu" id="f-cuisine-menu" role="listbox" hidden=""><button type="button" class="cselect-option is-active" role="option" data-index="0" data-value="" aria-selected="true">All cuisines</button><button type="button" class="cselect-option" role="option" data-index="1" data-value="Cantonese" aria-selected="false">Cantonese</button><button type="button" class="cselect-option" role="option" data-index="2" data-value="Coastal Seafood" aria-selected="false">Coastal Seafood</button><button type="button" class="cselect-option" role="option" data-index="3" data-value="Japanese Izakaya" aria-selected="false">Japanese Izakaya</button><button type="button" class="cselect-option" role="option" data-index="4" data-value="Japanese Robata" aria-selected="false">Japanese Robata</button><button type="button" class="cselect-option" role="option" data-index="5" data-value="Mediterranean" aria-selected="false">Mediterranean</button><button type="button" class="cselect-option" role="option" data-index="6" data-value="Modern Steakhouse" aria-selected="false">Modern Steakhouse</button><button type="button" class="cselect-option" role="option" data-index="7" data-value="North Indian" aria-selected="false">North Indian</button><button type="button" class="cselect-option" role="option" data-index="8" data-value="Specialty Cafe" aria-selected="false">Specialty Cafe</button></div></div>
                 </div>
                 <div class="field">
-                    <label for="f-price">Price tier</label>
-                    <select id="f-price" name="price" data-auto-submit="">
+                    <label for="f-price-trigger">Price tier</label>
+                    <div class="cselect" data-cf-label="Price tier"><select id="f-price" name="price" data-auto-submit="" data-fc-ready="1" hidden="" tabindex="-1" aria-hidden="true" aria-label="Price tier">
                         <option value="">Any price</option>
                                                     <option value="1">₱</option>
                                                     <option value="2">₱₱</option>
                                                     <option value="3">₱₱₱</option>
                                                     <option value="4">₱₱₱₱</option>
-                                            </select>
+                                            </select><button type="button" class="booking-field-trigger cselect-trigger" id="f-price-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-price-menu"><span class="cselect-value">Any price</span></button><div class="cselect-menu" id="f-price-menu" role="listbox" hidden=""><button type="button" class="cselect-option is-active" role="option" data-index="0" data-value="" aria-selected="true">Any price</button><button type="button" class="cselect-option" role="option" data-index="1" data-value="1" aria-selected="false">₱</button><button type="button" class="cselect-option" role="option" data-index="2" data-value="2" aria-selected="false">₱₱</button><button type="button" class="cselect-option" role="option" data-index="3" data-value="3" aria-selected="false">₱₱₱</button><button type="button" class="cselect-option" role="option" data-index="4" data-value="4" aria-selected="false">₱₱₱₱</button></div></div>
                 </div>
                 <div class="field">
-                    <label for="f-date">Date</label>
-                    <input id="f-date" type="date" name="date" value="2026-12-18">
+                    <label for="f-date-display">Date</label>
+                    <button type="button" id="f-date-display" class="booking-time-display booking-field-trigger" data-date-display="" data-date-picker-open="">Fri, Dec 18, 2026</button>
+                    <input type="hidden" id="f-date" name="date" value="2026-12-18" data-book-date="" data-min-date="2026-12-18">
+                    <noscript>
+                        <input type="date" name="date" value="2026-12-18" aria-label="Date">
+                    </noscript>
                 </div>
                 <div class="field-row">
                     <div class="field">
-                        <label for="f-time">Time (PHT)</label>
-                        <input id="f-time" type="time" name="time" step="900" value="">
+                        <label for="f-time-trigger">Time (PHT)</label>
+                        <div class="cfield-wrap" data-cf-label="Time (PHT)"><input id="f-time" type="time" name="time" step="900" value="" data-fc-time="1" hidden="" tabindex="-1" aria-label="Time (PHT)"><button type="button" class="booking-field-trigger cfield-trigger" id="f-time-trigger" aria-haspopup="dialog"><span class="cfield-value">Select time</span></button></div>
                     </div>
                     <div class="field">
                         <label for="f-party">Party size</label>
-                        <input id="f-party" type="number" name="party_size" min="1" max="20" value="">
+                        <div class="cnumber"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease Party size">−</button><input id="f-party" type="number" name="party_size" min="1" max="20" value="" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase Party size">+</button></div>
                     </div>
                 </div>
                 <div class="field">
                     <label for="f-cap">Minimum table capacity</label>
-                    <input id="f-cap" type="number" name="min_capacity" min="1" max="20" value="">
+                    <div class="cnumber"><button type="button" class="cnumber-btn cnumber-dec" aria-label="Decrease Minimum table capacity">−</button><input id="f-cap" type="number" name="min_capacity" min="1" max="20" value="" data-fc-number="1"><button type="button" class="cnumber-btn cnumber-inc" aria-label="Increase Minimum table capacity">+</button></div>
                 </div>
-                <fieldset class="field">
-                    <legend class="small">Dietary</legend>
-                                            <label class="checkbox-row">
-                            <input type="checkbox" name="dietary" value="vegan">
-                            <span>Vegan</span>
-                        </label>
-                                            <label class="checkbox-row">
-                            <input type="checkbox" name="dietary" value="vegetarian">
-                            <span>Vegetarian</span>
-                        </label>
-                                            <label class="checkbox-row">
-                            <input type="checkbox" name="dietary" value="gluten-free">
-                            <span>Gluten-free</span>
-                        </label>
-                                    </fieldset>
+                <div class="field">
+                    <label for="f-dietary-display">Dietary</label>
+                    <button type="button" id="f-dietary-display" class="booking-time-display booking-field-trigger" data-dietary-display="" data-dietary-picker-open="">Any dietary</button>
+                    <input type="hidden" id="f-dietary" name="dietary" value="">
+                    <noscript>
+                        <select name="dietary" aria-label="Dietary">
+                            <option value="">Any dietary</option>
+                                                            <option value="vegan">Vegan</option>
+                                                            <option value="vegetarian">Vegetarian</option>
+                                                            <option value="gluten-free">Gluten-free</option>
+                                                    </select>
+                    </noscript>
+                </div>
                 <button type="submit" class="btn btn-block">Apply filters</button>
             </form>
         </aside>
         <section aria-label="Venues">
                             <div class="card-grid">
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/noodle.svg" alt="">
+                            <img class="cover" src="/assets/images/pancit.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Cantonese</span>
@@ -141,7 +150,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/verde.svg" alt="">
+                            <img class="cover" src="/assets/images/pasta.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Mediterranean</span>
@@ -169,7 +178,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/ember.svg" alt="">
+                            <img class="cover" src="/assets/images/crispy-pata.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Modern Steakhouse</span>
@@ -197,7 +206,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/miso.svg" alt="">
+                            <img class="cover" src="/assets/images/siomai.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Japanese Izakaya</span>
@@ -225,7 +234,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/nori.svg" alt="">
+                            <img class="cover" src="/assets/images/skewers.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Japanese Robata</span>
@@ -253,7 +262,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/ocho.svg" alt="">
+                            <img class="cover" src="/assets/images/coffee.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Specialty Cafe</span>
@@ -281,7 +290,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/saffron.svg" alt="">
+                            <img class="cover" src="/assets/images/kare-kare.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">North Indian</span>
@@ -308,7 +317,7 @@
                             </div>
                         </article>
                                                                     <article class="card venue-card">
-                            <img class="cover" src="/assets/images/covers/tide.svg" alt="">
+                            <img class="cover" src="/assets/images/seafood.jpg" alt="">
                             <div class="venue-card-body">
                                 <div class="venue-meta">
                                     <span class="pill pill-neutral">Coastal Seafood</span>
@@ -338,6 +347,42 @@
                                     </section>
     </div>
 </div>
+<div class="time-picker-modal dietary-picker-modal hidden" data-modal="" data-dietary-picker-modal="" role="dialog" aria-modal="true" aria-labelledby="dietary-picker-title">
+    <div class="time-picker-panel dietary-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="dietary-picker-title">Dietary preferences</h3>
+            <button type="button" class="btn btn-secondary btn-sm time-picker-close" data-modal-close="" aria-label="Close dietary picker">×</button>
+        </div>
+        <ul class="dietary-picker-list" role="group" aria-label="Dietary preferences">
+                            <li><label class="dietary-picker-item"><input type="checkbox" data-dietary-option="vegan" data-dietary-label="Vegan"><span>Vegan</span></label></li>
+                            <li><label class="dietary-picker-item"><input type="checkbox" data-dietary-option="vegetarian" data-dietary-label="Vegetarian"><span>Vegetarian</span></label></li>
+                            <li><label class="dietary-picker-item"><input type="checkbox" data-dietary-option="gluten-free" data-dietary-label="Gluten-free"><span>Gluten-free</span></label></li>
+                    </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn btn-sm" data-dietary-done="">Done</button>
+        </div>
+    </div>
+</div>
+<div class="time-picker-modal date-picker-modal hidden" data-modal="" data-date-picker-modal="" role="dialog" aria-modal="true" aria-labelledby="date-picker-title">
+    <div class="time-picker-panel date-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="date-picker-title">Pick a date</h3>
+            <button type="button" class="btn btn-secondary btn-sm time-picker-close" data-modal-close="" aria-label="Close date picker">×</button>
+        </div>
+        <div class="date-picker-nav">
+            <button type="button" class="date-picker-nav-btn" data-date-prev="" aria-label="Previous month">‹</button>
+            <span class="date-picker-month" data-date-month-label=""></span>
+            <button type="button" class="date-picker-nav-btn" data-date-next="" aria-label="Next month">›</button>
+        </div>
+        <div class="date-picker-weekdays" aria-hidden="true">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="date-picker-grid" data-date-grid="" role="grid" aria-label="Choose a date"></div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn btn-sm" data-date-done="">Done</button>
+        </div>
+    </div>
+</div>
 </main>
 <footer class="site-footer">
     <div class="footer-inner">
@@ -357,7 +402,7 @@
         </div>
         <p class="muted small">Enter your booking reference and the email used to reserve.</p>
         <form id="lookup-form" data-lookup-form="">
-            <input type="hidden" name="_csrf" value="53a593b1da0bc47b50cbc047267916537e4c4b0826a0899ba205ba8ecf7c7bfd">            <div class="field">
+            <input type="hidden" name="_csrf" value="672de3b36ad7f1fd3164629342e7ec27967e8ac0255c90ee341c6ddf7b0d8671">            <div class="field">
                 <label for="lookup-ref">Booking reference</label>
                 <input id="lookup-ref" name="ref" required="" autocomplete="off">
             </div>
