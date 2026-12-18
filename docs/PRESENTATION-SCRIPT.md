@@ -2,23 +2,25 @@
 
 > **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 
-A timed, click-by-click presentation runbook for the DCIT24 capstone defense.
-Pair this with [DEMO-RUNBOOK.md](DEMO-RUNBOOK.md) (scenario details),
+A timed, click-by-click presentation runbook for the DCIT24 capstone defense,
+told as **one continuous story**: a diner's evening becomes a restaurant's
+morning shift becomes a platform operator's oversight — and every page in the
+app gets shown because the story needs it. Pair this with
+[DEMO-RUNBOOK.md](DEMO-RUNBOOK.md) (scenario details),
 [USER-GUIDE.md](USER-GUIDE.md) (canonical route matrix + credentials), and
 [GETTING-STARTED.md](GETTING-STARTED.md) (environment setup). Total runtime:
-~20 minutes of presentation + Q&A buffer, plus an optional page-blitz appendix
-that touches every remaining route once.
+~20 minutes of presentation + Q&A buffer.
 
 **Demo credentials** (all `Password123!`):
 
-| Persona | Login | Lands on |
+| Persona | Login | Story role |
 |---|---|---|
-| Customer | `customer@cvsu.edu.ph` | `/customer/dashboard` |
-| Restaurant admin (all feature flags) | `manager@hirayabistro.ph` | `/admin/dashboard` |
-| Front-of-house | `foh@cvsu.edu.ph` | floor-facing ERP nav |
-| Kitchen | `kitchen@cvsu.edu.ph` | `/admin/menu/86` |
-| Platform staff | `user@cvsu.edu.ph` | `/user/dashboard` |
-| SuperAdmin | `superadmin@cvsu.edu.ph` | `/superadmin/dashboard` |
+| Guest → Customer | `customer@cvsu.edu.ph` | The diner (no account, then registers) |
+| Restaurant admin | `manager@hirayabistro.ph` | Hiraya Bistro's manager — all feature flags on |
+| Front-of-house | `foh@cvsu.edu.ph` | The floor staff who live in the ERP all shift |
+| Kitchen | `kitchen@cvsu.edu.ph` | The line that only sees what it needs to see |
+| Platform staff | `user@cvsu.edu.ph` | Minimal workspace, no ERP surfaces |
+| SuperAdmin | `superadmin@cvsu.edu.ph` | The platform operator above all tenants |
 
 **Before you start:**
 
@@ -28,63 +30,161 @@ just doctor        # verify containers healthy
 curl -s localhost:8080/health   # expect "driver": "mysql" (or "sqlite" fallback)
 ```
 
-Have two browser windows ready: one normal, one **incognito** (for the
-multi-tenant isolation demo). Keep a terminal open for the chaos test.
+Have **two browser windows** ready: one normal, one **incognito** (the second
+customer / the isolation demo). Keep a terminal open for the chaos test.
 
 ---
 
-## 0:00–2:00 — Hook & Problem (slides or live)
+## Act 0 — The Problem & The Machine (0:00–5:00)
 
-> "Filipino restaurants still run reservations on paper logs and phone calls.
-> Walk-ins collide with bookings, deposits are IOUs, and owners can't see
-> floor status in real time. EIMS — the Enterprise Information Management
-> System — is a multi-tenant restaurant ERP and reservation platform built
-> for exactly this."
+### 0:00–2:00 — Hook
 
-Show the landing page (`http://localhost:8080/`). Point out: curated
-restaurant discovery, live availability widget, theme switcher (top-right —
-try **Katipunan** "midnight salo-salo" for the dark look).
+> "It's Friday night at a Filipino restaurant. The phone is ringing, the paper
+> reservation log is a mess, a walk-in is arguing about a table, and the owner
+> has no idea what's happening on the floor. EIMS — the Enterprise Information
+> Management System — replaces all of that with one multi-tenant platform:
+> discovery, booking, deposits, loyalty, floor plans, inventory, and staff
+> roles — for every restaurant on it."
 
-## 2:00–5:00 — Architecture in 90 seconds
+Show the landing page (`/`). Point out the live availability widget and the
+theme switcher (top-right — try **Katipunan** "midnight salo-salo" for the
+dark look; it persists per visitor).
 
-> "Clean-room vanilla PHP 8.3 — zero frameworks, zero npm runtime, zero CDN.
-> Everything is self-hosted so it runs air-gapped in an evaluation room with
-> no internet."
+### 2:00–5:00 — How it's built (90 seconds, while clicking)
 
-Hit these talking points while clicking:
+> "Under the hood: clean-room vanilla PHP 8.3 — zero frameworks, zero npm,
+> zero CDN. It runs air-gapped in an evaluation room with no internet."
 
-- **Request lifecycle**: every request passes `CsrfMiddleware` → `AuthMiddleware`
-  → `RoleMiddleware` → router (`src/public/index.php`).
+- **Request lifecycle**: every request passes `CsrfMiddleware` →
+  `AuthMiddleware` → `RoleMiddleware` → router (`src/public/index.php`).
 - **Dual database resilience**: `App\Core\Database` abstracts MySQL 8 primary
-  with an automatic SQLite fallback (`storage/fallback.sqlite`).
-- **Pseudonymity**: RA 10173 / DPA 2012 — the paper and repo use pseudonyms
-  only; no legal names anywhere.
+  with an automatic SQLite fallback — we'll kill the database on stage later.
+- **Pseudonymity**: RA 10173 / DPA 2012 — pseudonyms only, no legal names
+  anywhere in code, paper, or docs.
 
-## 5:00–9:00 — Live customer booking flow
+---
 
-1. `/` → pick a party size/date → **Find your table**.
-2. `/restaurants` → open **KOKOKS** (`/restaurants/kokoks`). The restaurant
-   detail page embeds the booking form: date picker is a **calendar modal**
-   (same widget as everywhere else), party size opens a **stepper modal**,
-   and the **Dietary Preference** filter is now a **multi-select modal** —
-   check Vegan + Halal and the directory only returns venues with both.
-3. Book a table; land on the confirmation page (`/bookings/<token>`, e.g.
-   `/bookings/res-demo-001` for the seed demo).
-4. Log in as `customer@cvsu.edu.ph` / `Password123!` → **My Account**
-   (`/customer/dashboard`): deposit ledger (signed centavos, append-only),
-   loyalty points, booking history, and the RA 10173 **Export Data** link.
+## Act 1 — Maya's Friday Night (5:00–10:00)
 
-## 9:00–13:00 — The "money" demos (do not skip)
+*Every click is Maya, a customer with no account yet.*
 
-**Multi-tenant isolation** — incognito window, log in as
-`manager@hirayabistro.ph`. Try to reach a Katipunan Grill resource. Every
-query is scoped `WHERE org_id = ...`; you get 403/404. Say:
+### 5:00–6:30 — Discover
+
+1. `/` → pick a party size and date → **Find your table** lands on
+   `/restaurants` — the public directory.
+2. On the filter bar, show the **Dietary Preference** picker: click it, check
+   **Vegetarian** and **Gluten-Free** — it's a multi-select modal, not a
+   dropdown. Submit the search: the whole directory narrows to exactly **2
+   venues** (Hiraya Bistro and Kape Pandesal) — the query ANDs one `EXISTS`
+   clause per tag against `menu_items.dietary_tags`, so a venue must satisfy
+   *every* selected preference. (Verified live: `dietary=vegetarian,gluten-free`.)
+3. Show the **Date** field too — same calendar-modal widget the booking form
+   uses; past dates are disabled. Everything on this row is the same 44px
+   control height — no more ragged select boxes.
+4. Click **HIRAYA BISTRO** → `/restaurants/hiraya-bistro`. (Deliberate
+   choice: this is the tenant our manager logs into in Act 2 — Maya's
+   booking has to land somewhere *we* can show the staff side of.) The
+   restaurant page embeds the whole booking form: calendar date picker,
+   party-size stepper modal, and 15-minute time-slot picker.
+
+### 6:30–8:00 — Book
+
+5. Pick tonight, 7:00 PM, party of 4 → submit → land on the confirmation page
+   (`/bookings/<token>`; the seed demo is `/bookings/res-demo-001`).
+   Point out: the confirmation is a **bearer-token URL** — Maya doesn't need
+   an account to manage her booking, and the GET is mail-scanner safe (only
+   POST mutates state).
+6. While she's here, flash the **Join waitlist** page
+   (`/waitlist/tenant-hiraya-001/join`) and the live **position tracker**
+   (`/waitlist/<token>/position`) — two more guest-facing surfaces that need
+   no login. And `/discover/tenant-hiraya-001/reviews` shows the public
+   reviews list + submission form for completed bookings.
+
+### 8:00–10:00 — Maya becomes a customer
+
+7. Sign in at `/login` as `customer@cvsu.edu.ph` / `Password123!` →
+   `/customer/dashboard`. This is "My Account": deposit ledger with **signed
+   centavos** (append-only — deposits can never be silently edited), loyalty
+   points, booking history, waitlist entries.
+8. Point at **Export My Data (CSV)** → `/user/export` — RA 10173 data
+   portability, one click.
+9. `/logout` (GET) shows a confirmation page first; the POST is CSRF-gated.
+   Log back in as the same customer to continue — or stay logged in; the
+   next act uses a different window anyway.
+
+> **Transition line:** "That's the whole guest side — discovery, booking,
+> waitlist, reviews, account, export. Now let's see what just landed on the
+> restaurant's side of the counter."
+
+---
+
+## Act 2 — Hiraya Bistro's Morning Shift (10:00–15:00)
+
+*Same booking, other side of the counter. Log in as
+`manager@hirayabistro.ph` / `Password123!` in the second window — Hiraya admin
+has every feature flag enabled.*
+
+Walk the ERP sidebar top to bottom — this is a manager's actual morning:
+
+1. **`/admin/dashboard`** — tenant ops overview; everything below is scoped
+   to Hiraya's `org_id`.
+2. **`/admin/reservations`** — Maya's 7 PM booking is on the board.
+   Confirm → seat → checkout; each transition atomically releases or holds
+   the slot. (The double-booking guard demo comes in Act 3.)
+3. **`/admin/waitlist`** — the walk-in queue: add, notify, reorder. This is
+   the staff-side mirror of the guest waitlist page Maya saw.
+4. **`/admin/tables`** — the 12×8 floor-plan grid: drag tables, set capacity,
+   status pills. **`/admin/zones`** groups them into dining zones.
+5. **`/admin/menu`** — items, prices, dietary tags (that's where the tags
+   Maya filtered on live). **`/admin/menu/86`** — the sold-out list; kitchen
+   flips items here and the public menu syncs live.
+6. **`/admin/inventory`** + **`/low-stock`** *(feature flag)* — ingredients,
+   stock movements, low-stock alerts. **`/admin/purchase-orders`** *(flag)* —
+   create a PO → mark received → stock updates.
+7. **`/admin/staff`** *(flag)* — invite staff, assign role bitmask
+   (Admin/FOH/Kitchen). This is where the next two demos come from.
+8. **`/admin/analytics`** — six reports: turnover, peak hours, no-show rate,
+   top items, revenue. Say: "this is the data the owner actually runs the
+   restaurant on."
+9. **`/admin/reviews`** — approve/reject/reply queue feeding the public
+   reviews Maya saw.
+10. **`/admin/settings`** — tenant bio, party-size limits, and the **mail
+    transport test** button.
+11. **`/admin/users`** — tenant-scoped account admin; **`/admin/restaurants`**
+    — the venue records themselves (create/edit/show).
+
+> **RBAC flex (30 seconds):** log in as `foh@cvsu.edu.ph` — the nav collapses
+to floor-facing pages only (tables, zones, reservations, waitlist, menu): no
+inventory, no POs, no staff, no settings. Then `kitchen@cvsu.edu.ph` — lands
+straight on `/admin/menu/86` and sees only sold-out items, menu catalog, and
+upcoming reservations. Same app, same database — the role bitmask decides
+everything. `user@cvsu.edu.ph` gets `/user/dashboard`: a minimal workspace
+with none of the ERP surfaces at all.
+
+---
+
+## Act 3 — The Platform & The Stress Tests (15:00–18:00)
+
+### 15:00–16:00 — SuperAdmin's view
+
+Log in as `superadmin@cvsu.edu.ph` → `/superadmin/dashboard` (**Control
+Plane**). Four pages: dashboard, **Organizations** (provision tenants, toggle
+feature flags — this is why Hiraya has inventory and Katipunan doesn't),
+**User Directory** (cross-tenant accounts), **Audit Logs** (immutable
+compliance ledger). This is the layer *above* multi-tenancy.
+
+### 16:00–17:00 — The "money" demos (do not skip)
+
+**Multi-tenant isolation** — incognito window, still logged in as the Hiraya
+manager. Try to reach a Katipunan Grill resource directly. Every query is
+scoped `WHERE org_id = ...`; you get 403/404. Say:
 
 > "Tenant isolation isn't a filter in the UI — it's enforced in SQL."
 
 **Double-booking guard** — two windows, same table, overlapping slot. First
 wins; second is rejected by the `UNIQUE` constraint on
-`reservation_slots` + driver-aware locking (`FOR UPDATE` / `BEGIN IMMEDIATE`).
+`reservation_slots` + driver-aware locking (`FOR UPDATE` on MySQL,
+`BEGIN IMMEDIATE` on SQLite).
 
 **Chaos failover** — terminal:
 
@@ -93,110 +193,110 @@ wins; second is rejected by the `UNIQUE` constraint on
 ```
 
 Narrate: `/health` flips `mysql → sqlite → mysql` while the site keeps
-serving. Refresh `/login` mid-test if you want the audience to see it live.
+serving — Maya can keep booking while the database is literally down.
+Refresh `/login` mid-test if you want the audience to see it live.
 
-## 13:00–16:00 — Defense-in-depth flexes (pick 2)
+### 17:00–18:00 — Defense-in-depth flexes (pick 2)
 
 - **Error shield**: `APP_DEBUG=true` in `.env`, `docker compose up -d app`,
   then `curl localhost:8080/diagnostics/sabotage` → the ErrorHandler renders
   a sanitized diagnostic page instead of a stack trace. **Note:** with
-  `APP_DEBUG=false` (production) the route deliberately returns **404** —
-  that 404 *is* the defense. Set it back to `false` afterward.
+  `APP_DEBUG=false` the route deliberately returns **404** — that 404 *is*
+  the defense (attackers can't fingerprint it). Set it back to `false` after.
 - **WCAG AA audit**: `docs/dev/audit/accessibility-report.md` — every route
   scored; show one AAA row.
-- **Theming engine**: switch themes live; mention the B2C design tokens are
-  fully re-themed per palette.
+- **Theming engine**: four palettes, fully re-themed design tokens; the theme
+  Maya picked in Act 1 is the same system the ERP uses.
 - **Specimen suite**: `just screenshot` → 35 routes × 3 viewports × 4 themes,
   full-page PNGs in `docs/specimens/screenshots/png/`.
+- **SEO surfaces** (30-second flex): `/sitemap.xml` and `/robots.txt` are
+  generated dynamically; `/health` is the JSON probe the chaos test uses.
 
-## 16:00–18:00 — Paper & provenance
+---
+
+## Act 4 — The Paper & The Close (18:00–20:00)
 
 > "The monograph isn't a write-up after the fact — it's typeset from the live
 > repository. Every listing in the appendix is `\lstinputlisting` of the
-> actual source file, so it cannot drift from the code."
+> actual source file, so it cannot drift from the code. And every page you
+> just saw follows the same path: middleware → controller → tenant-scoped
+> query → view."
 
 Flip to `paper/main.pdf`: ERD, data dictionary, concurrency chapter, and the
-**Third-Party Assets & License Credits** chapter (Commons photos, OFL
-fonts, MIT code).
+**Third-Party Assets & License Credits** chapter (Commons photos, OFL fonts,
+MIT code).
 
-## 18:00–20:00 — Close
-
-> "One codebase, two databases, five roles, four themes, zero external
+> "One codebase, two databases, six roles, four themes, zero external
 dependencies — verified by chaos tests, not vibes."
 
 ---
 
-## Appendix A — Every page, at least once (page blitz)
+## Appendix A — Coverage checklist (nothing missed)
 
-If the panel asks "show me everything," run this blitz. Public pages need no
-login; ERP pages use `manager@hirayabistro.ph` (Hiraya admin has every
-feature flag enabled — floor plan, inventory ERP, deposits, loyalty).
+Every GET surface, grouped by who sees it. If the panel asks "show me
+*everything*" after the story, run down this list — most were already shown
+in-story.
 
-### Public / diner surface
+### Guest / public
 
-| Page | URL | What to point at |
+| Page | URL | Shown in |
 |---|---|---|
-| Landing | `/` | Hero, steps, live availability widget, theme switcher |
-| Sign in | `/login` | Unified auth — same form for all six roles |
-| Restaurant directory | `/restaurants` | Filter bar: search, cuisine chips, **multi-select dietary modal**, **calendar date modal**, party size; responsive card grid |
-| Directory search | `/discover/search` | Legacy-compatible search endpoint view |
-| Restaurant detail | `/restaurants/kokoks`, `/restaurants/dos-tres` | Embedded booking form (calendar + party + time pickers), menu sync, dietary tags, reviews |
-| Booking form | `/bookings/new?restaurant_id=<id>` | 301s to the restaurant page — booking lives there now |
-| Booking confirmation | `/bookings/<token>` | Reference, slot summary, confirm/cancel/checkout actions; GET is mail-scanner safe |
-| Waitlist join | `/waitlist/<tenant>/join` | Walk-in queue signup (e.g. `/waitlist/tenant-kokoks-003/join`) |
-| Waitlist tracking | `/waitlist/<token>/position` | Live position + cancel for the guest |
-| Review list + form | `/discover/<id>/reviews` | Public approved-reviews list + submission tied to a completed booking |
-| Email verification | `/verify-email?token=…` | Token-gated verify + resend; `/invite/<token>` redirects here for staff invites |
-| SEO surfaces | `/sitemap.xml`, `/robots.txt` | Generated dynamically by `SeoController` |
-| Health probe | `/health` | JSON: driver, fallback_active, version — used by chaos test |
-| Sabotage diagnostic | `/diagnostics/sabotage` | **404 by design** unless `APP_DEBUG=true` (then sanitized 500 demo) |
-| Legacy alias | `/discover` | 302 → `/restaurants` |
+| Landing | `/` | Act 0 |
+| Sign in | `/login` | Act 1 (also Act 3 chaos refresh) |
+| Directory | `/restaurants` (+ `/discover` → 302 alias, `/discover/search`, `/customer` → same view) | Act 1 |
+| Restaurant detail | `/restaurants/hiraya-bistro`, `/restaurants/kokoks`, `/restaurants/dos-tres` (+ `/discover/:id` → 301 to slug) | Act 1 |
+| Booking form | `/bookings/new?restaurant_id=…` → 301s to restaurant page | Act 1 |
+| Booking confirmation | `/bookings/<token>` (+ `/bookings/<token>/confirm` GET) | Act 1 |
+| Waitlist join / track | `/waitlist/tenant-hiraya-001/join`, `/waitlist/<token>/position` | Act 1 |
+| Reviews | `/discover/tenant-hiraya-001/reviews` | Act 1 |
+| Email verify / invite | `/verify-email?token=…`, `/invite/<token>` → redirects | not shown — mention only |
+| SEO / ops | `/sitemap.xml`, `/robots.txt`, `/health` | Act 3 flex |
+| Sabotage diagnostic | `/diagnostics/sabotage` → 404 unless `APP_DEBUG=true` | Act 3 flex |
 
-### Customer account (`customer@cvsu.edu.ph`)
+### Customer (`customer@cvsu.edu.ph`)
 
-| Page | URL | What to point at |
+| Page | URL | Shown in |
 |---|---|---|
-| Customer portal index | `/customer` | Delegates to the discovery directory for guests |
-| Customer dashboard | `/customer/dashboard` | Deposit ledger (signed centavos, append-only), loyalty points, bookings, waitlist |
-| Data export | `/user/export` | RA 10173 portability download (CSV) — linked from the dashboard |
-| Logout confirm | `/logout` | GET shows confirmation; POST actually logs out (CSRF-gated) |
+| Dashboard | `/customer/dashboard` | Act 1 |
+| Data export | `/user/export` (CSV) | Act 1 |
+| Logout confirm | `/logout` | Act 1 |
 
-### Restaurant ERP (`manager@hirayabistro.ph`, tenant-scoped)
+### Restaurant ERP (`manager@hirayabistro.ph`)
 
-| Page | URL | What to point at |
+| Page | URL | Shown in |
 |---|---|---|
-| ERP dashboard | `/admin/dashboard` | Tenant ops overview |
-| Restaurants CRUD | `/admin/restaurants` (+`/create`, `/:id`, `/:id/edit`) | Tenant's venue records |
-| Reservations board | `/admin/reservations` (+ restaurant-scoped `/:id/reservations`, `/create`, `/:res_id/edit`) | Confirm/seat/checkout/no-show lifecycle; atomic slot release |
-| Waitlist queue | `/admin/waitlist` | Walk-in queue, notify, reorder |
-| Floor plan tables | `/admin/tables` (+ restaurant-scoped variants) | 12×8 coordinate grid, capacity, status |
-| Dining zones | `/admin/zones` | Zone CRUD feeding the floor plan |
-| Menu catalog | `/admin/menu` | Items, prices, dietary tags |
-| 86-list | `/admin/menu/86` | Sold-out toggles — kitchen landing page |
-| Inventory | `/admin/inventory` + `/low-stock` *(flag)* | Ingredients, stock movements, alerts |
-| Purchase orders | `/admin/purchase-orders` *(flag)* | PO create → receive flow |
-| Staff RBAC | `/admin/staff` *(flag)* | Invite staff, role bitmask assignment |
-| Analytics | `/admin/analytics` + `/turnover`, `/peak-hours`, `/no-show-rate`, `/top-items`, `/revenue` | Six report views |
-| Review moderation | `/admin/reviews` | Approve/reject/reply queue |
-| Tenant settings | `/admin/settings` | Bio, party-size limits, **mail transport test** |
-| User management | `/admin/users` (+`/edit`) | Tenant-scoped account admin |
+| Dashboard | `/admin/dashboard` | Act 2 |
+| Restaurants CRUD | `/admin/restaurants` (+`/create`, `/:id`, `/:id/edit`) | Act 2 |
+| Reservations | `/admin/reservations` (+ restaurant-scoped `/restaurants/:id/reservations`, `/create`, `/:res_id/edit`) | Act 2 |
+| Waitlist | `/admin/waitlist` | Act 2 |
+| Tables / floor plan | `/admin/tables` (+ restaurant-scoped variants) | Act 2 |
+| Dining zones | `/admin/zones` | Act 2 |
+| Menu catalog | `/admin/menu` | Act 2 |
+| 86-list | `/admin/menu/86` | Act 2 (+ kitchen Act 2 RBAC flex) |
+| Inventory | `/admin/inventory` + `/low-stock` *(flag)* | Act 2 |
+| Purchase orders | `/admin/purchase-orders` *(flag)* | Act 2 |
+| Staff RBAC | `/admin/staff` *(flag)* | Act 2 |
+| Analytics ×6 | `/admin/analytics`, `/turnover`, `/peak-hours`, `/no-show-rate`, `/top-items`, `/revenue` | Act 2 |
+| Review moderation | `/admin/reviews` | Act 2 |
+| Settings | `/admin/settings` | Act 2 |
+| Tenant users | `/admin/users` (+`/edit`) | Act 2 |
 
-### Platform superadmin (`superadmin@cvsu.edu.ph`)
+### Role-scoped quick hits
 
-| Page | URL | What to point at |
+| Persona | Login | Pages |
 |---|---|---|
-| Control plane | `/superadmin/dashboard` | Cross-tenant platform health |
-| Organizations | `/superadmin/organizations` (+`/edit`) | Provision tenants, toggle feature flags |
-| User directory | `/superadmin/users` | Cross-tenant account list |
-| Audit logs | `/superadmin/audit-logs` | Immutable compliance ledger |
+| FOH | `foh@cvsu.edu.ph` | `/admin/tables`, `/admin/zones`, `/admin/reservations`, `/admin/waitlist`, `/admin/menu` — floor-facing nav only |
+| Kitchen | `kitchen@cvsu.edu.ph` | `/admin/menu/86` (landing), `/admin/menu`, `/admin/reservations` |
+| Platform staff | `user@cvsu.edu.ph` | `/user/dashboard`, `/user/export` — no ERP surfaces |
 
-### Other roles (quick hits)
+### SuperAdmin (`superadmin@cvsu.edu.ph`)
 
-| Page | Login | URL | What to point at |
-|---|---|---|---|
-| Staff workspace | `user@cvsu.edu.ph` | `/user/dashboard` | Minimal ops views, no ERP surfaces |
-| FOH floor view | `foh@cvsu.edu.ph` | `/admin/tables`, `/admin/reservations`, `/admin/waitlist`, `/admin/menu` | Floor-facing nav only — no inventory/POs/staff/settings |
-| Kitchen view | `kitchen@cvsu.edu.ph` | `/admin/menu/86`, `/admin/menu`, `/admin/reservations` | Lands on sold-out list; sees upcoming services |
+| Page | URL | Shown in |
+|---|---|---|
+| Control plane | `/superadmin/dashboard` | Act 3 |
+| Organizations | `/superadmin/organizations` (+`/edit`) | Act 3 |
+| User directory | `/superadmin/users` | Act 3 |
+| Audit logs | `/superadmin/audit-logs` | Act 3 |
 
 ---
 
@@ -205,7 +305,7 @@ feature flag enabled — floor plan, inventory ERP, deposits, loyalty).
 - **"Why vanilla PHP?"** — zero supply-chain surface, air-gap safe, readable
   end-to-end for a capstone defense. ADR-001.
 - **"What happens when MySQL dies?"** — automatic SQLite fallback; run
-  `test-failover-chaos.sh` live if asked.
+  `test-failover-chaos.sh` live if asked. Act 3 already showed it.
 - **"Is customer data safe?"** — bcrypt/argon2id hashes, `hash_equals`,
   session regeneration on login, uniform auth errors, CSRF on all
   state-changing requests, DPA-2012 pseudonymity in all published artifacts.
@@ -217,7 +317,12 @@ feature flag enabled — floor plan, inventory ERP, deposits, loyalty).
 - **"How does multi-select dietary filtering work?"** — the modal submits one
   comma-separated `dietary` param; the controller splits it and ANDs one
   `EXISTS` clause per tag against `menu_items.dietary_tags`, so a venue must
-  satisfy *every* selected preference.
+  satisfy *every* selected preference. Demo combo `vegetarian,gluten-free`
+  narrows the directory to 2 venues; note no seeded venue has halal items, so
+  `halal` alone returns an empty state (which is correct behavior).
+- **"How do roles actually restrict access?"** — role bitmask checked in
+  middleware per route group, plus `org_id` tenant scoping in every ERP
+  query. FOH and Kitchen literally render different navs from the same code.
 
 ## Failure playbook
 
@@ -228,3 +333,4 @@ feature flag enabled — floor plan, inventory ERP, deposits, loyalty).
 | Login fails | Confirm seed ran: `just seed` (check `justfile` for exact recipe) |
 | Theme looks broken | Hard-refresh (Ctrl+F5); check `data-theme` on `<html>` |
 | `/diagnostics/sabotage` 404s during demo | Expected unless `APP_DEBUG=true`; flip `.env`, `docker compose up -d app` |
+| Dietary modal looks unselected | It's a checkbox modal — selections live in the hidden `dietary` input; check **Done** to close |
