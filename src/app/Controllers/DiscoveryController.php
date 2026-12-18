@@ -62,6 +62,19 @@ class DiscoveryController
         )));
         $date = trim((string) ($request->getParam('date') ?? ''));
         $partySize = (int) ($request->getParam('party_size') ?? 0);
+        // Preferred time (HH:MM, PHT) — normalized to a 15-minute slot inside
+        // the posted 11:00-22:00 window, mirroring SlotAvailabilityController.
+        // Invalid or out-of-window values disable the time filter.
+        $time = trim((string) ($request->getParam('time') ?? ''));
+        $slotTime = null;
+        if (preg_match('/^(\d{1,2}):(\d{2})$/', $time, $tm) === 1) {
+            $th = (int) $tm[1];
+            $tmin = intdiv((int) $tm[2], 15) * 15;
+            $mins = $th * 60 + $tmin;
+            if ($th >= 0 && $th <= 23 && $mins >= 660 && $mins <= 1320) {
+                $slotTime = sprintf('%02d:%02d', $th, $tmin);
+            }
+        }
         $page = max(1, (int) ($request->getParam('page') ?? 1));
         $perPage = max(1, min(100, (int) ($request->getParam('per_page') ?? 20)));
         $offset = ($page - 1) * $perPage;
@@ -146,13 +159,19 @@ class DiscoveryController
             // Derive cuisine tag from name/subdomain keywords
             $cuisineName = self::deriveCuisine((string) $rest['name'], (string) ($rest['subdomain'] ?? ''));
 
-            // Availability check if date and party_size specified
+            // Availability check if date and party_size specified. When a
+            // valid preferred time is present, verify a real bookable slot at
+            // that PHT instant (same semantics as /discover/:id/availability);
+            // otherwise fall back to the capacity-only date check.
             $hasAvailability = true;
-            if ($date !== '' && $partySize > 0) {
-                $hasAvailability = $this->checkDateAvailability($orgId, $date, $partySize);
+            $checkDate = $date !== '' ? $date : ($slotTime !== null ? date('Y-m-d') : '');
+            if ($checkDate !== '' && $partySize > 0) {
+                $hasAvailability = $slotTime !== null
+                    ? $this->checkSlotAvailability($orgId, $checkDate, $partySize, $slotTime)
+                    : $this->checkDateAvailability($orgId, $checkDate, $partySize);
             }
 
-            if (!$hasAvailability && $date !== '' && $partySize > 0) {
+            if (!$hasAvailability && $checkDate !== '' && $partySize > 0) {
                 continue;
             }
 
@@ -399,6 +418,76 @@ class DiscoveryController
         }
 
         return true;
+    }
+
+    /**
+     * Check whether a restaurant can seat the party at one specific PHT
+     * 15-minute slot on a given date — the same instant-level semantics as
+     * SlotAvailabilityController::getSlots (free single table, else enough
+     * free combinable capacity).
+     *
+     * @param string $orgId Tenant id.
+     * @param string $date Y-m-d PHT wall date.
+     * @param int $partySize Requested party size.
+     * @param string $timeHhmm PHT slot start, HH:MM on a 15-minute boundary.
+     *
+     * @return bool True if at least one booking unit is free at that instant.
+     */
+    private function checkSlotAvailability(string $orgId, string $date, int $partySize, string $timeHhmm): bool
+    {
+        $pdo = Database::getConnection();
+
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $dm) !== 1
+            || !checkdate((int) $dm[2], (int) $dm[3], (int) $dm[1])) {
+            return $this->checkDateAvailability($orgId, $date, $partySize);
+        }
+
+        // PHT wall instant -> UTC slot_start_utc (reservation_slots storage).
+        $phtTz = new \DateTimeZone('Asia/Manila');
+        $utcTz = new \DateTimeZone('UTC');
+        try {
+            $slotPht = new \DateTime("{$date} {$timeHhmm}:00", $phtTz);
+        } catch (\Throwable $e) {
+            return $this->checkDateAvailability($orgId, $date, $partySize);
+        }
+        $slotStartUtc = (clone $slotPht)->setTimezone($utcTz)->format('Y-m-d H:i:s');
+
+        $tableStmt = $pdo->prepare('SELECT id, capacity, is_combinable FROM dining_tables WHERE org_id = :org_id AND archived_at IS NULL');
+        $tableStmt->execute([':org_id' => $orgId]);
+        $tables = $tableStmt->fetchAll() ?: [];
+
+        $singleTables = [];
+        $combinableTables = [];
+        foreach ($tables as $tbl) {
+            if ((int) $tbl['capacity'] >= $partySize) {
+                $singleTables[] = $tbl;
+            }
+            if ((int) ($tbl['is_combinable'] ?? 0) === 1) {
+                $combinableTables[] = $tbl;
+            }
+        }
+
+        $occStmt = $pdo->prepare('SELECT table_id FROM reservation_slots WHERE org_id = :org_id AND slot_start_utc = :slot');
+        $occStmt->execute([':org_id' => $orgId, ':slot' => $slotStartUtc]);
+        $occupied = [];
+        while ($row = $occStmt->fetch()) {
+            $occupied[$row['table_id']] = true;
+        }
+
+        foreach ($singleTables as $tbl) {
+            if (!isset($occupied[$tbl['id']])) {
+                return true;
+            }
+        }
+
+        $freeCombinableCap = 0;
+        foreach ($combinableTables as $tbl) {
+            if (!isset($occupied[$tbl['id']])) {
+                $freeCombinableCap += (int) $tbl['capacity'];
+            }
+        }
+
+        return $freeCombinableCap >= $partySize;
     }
 
     /**
