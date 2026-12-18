@@ -330,6 +330,16 @@ ffs-ignore:
 ffs-sync:
     ./dev/scripts/sh/ffs-sync.sh
 
+# Trigger a Komodo DeployStack so production rebuilds the latest main
+# (reads KOMODO_BASE_URL / KOMODO_KEY / KOMODO_SECRET from .env; fail-safe).
+komodo-deploy:
+    ./dev/scripts/sh/komodo-deploy.sh
+
+# Ship a finished unit of work end-to-end: agent-push -> ffs-sync -> komodo-deploy.
+# Commit explicitly first (conventional message); this never commits for you.
+ship:
+    ./dev/scripts/sh/ship.sh
+
 # Verify markdown hyperlinks integrity
 check-links:
     python3 dev/scripts/py/check_links.py
