@@ -21,7 +21,7 @@ This project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0
 
 ### Changed
 
-- **Concierge LLM upstream moved to the secured public Ollama ingress**: `CONCIERGE_LLM_BASE_URL` is now `https://ollama-ckn.lyra-on.top/v1` (NetBird reverse proxy → bearer-gated Caddy on `ckn-deepseek-coder` `:11435` → Ollama `:11434`), with `CONCIERGE_LLM_MODEL=qwen2.5:3b-instruct` and the bearer token in `CONCIERGE_LLM_API_KEY`. Verified end-to-end: `POST /concierge/ask` returns grounded replies in ~6s. The Caddy layer (`/opt/ollama-caddy/Caddyfile`, `ollama-caddy` container, `--restart unless-stopped`, host network) rejects missing/invalid `Authorization: Bearer` with 401 and proxies authenticated traffic to Ollama.
+- **Concierge LLM upstream moved to the secured public Ollama ingress**: `CONCIERGE_LLM_BASE_URL` is now `https://ollama-ckn.lyra-on.top/v1` (NetBird reverse proxy → bearer-gated Caddy on `ckn-deepseek-coder` `:11435` → Ollama `:11434`), with `CONCIERGE_LLM_MODEL=llama3.2:3b` and the bearer token in `CONCIERGE_LLM_API_KEY`. Verified end-to-end: `POST /concierge/ask` returns grounded replies in ~6–14s. The Caddy layer (`/opt/ollama-caddy/Caddyfile`, `ollama-caddy` container, `--restart unless-stopped`, host network) rejects missing/invalid `Authorization: Bearer` with 401 and proxies authenticated traffic to Ollama.
 
 ### Added
 
