@@ -33,7 +33,7 @@ $pageTitle = htmlspecialchars($rawTitle, ENT_QUOTES, 'UTF-8');
 $author = htmlspecialchars($sys['author'] ?? 'Phasmotaxis Team', ENT_QUOTES, 'UTF-8');
 $defaultDesc = (string) ($sys['description'] ?? 'Panlasang Pinoy — The taste of Filipino hospitality.');
 $desc = htmlspecialchars((string) ($seo['description'] ?? $defaultDesc), ENT_QUOTES, 'UTF-8');
-$domain = htmlspecialchars($sys['domain'] ?? 'eims-cvsu.lyra-on.top', ENT_QUOTES, 'UTF-8');
+$domain = htmlspecialchars($sys['domain'] ?? 'panlasang-pinoy.lyra-on.top', ENT_QUOTES, 'UTF-8');
 $bannerPath = (string) ($sys['banner_image'] ?? '/assets/images/banner.png');
 $logo = htmlspecialchars($sys['logo_image'] ?? '/assets/images/icons/logo.png', ENT_QUOTES, 'UTF-8');
 
