@@ -9,6 +9,8 @@ All notable changes to this project are documented here. Format follows Keep a C
 - Session-flash toast messages after reload/redirect for successful async actions, plus explicit success messages for review moderation, waitlist join/leave, and waitlist removal.
 - Rubric coverage matrix and 10-15 minute video cut in `docs/PRESENTATION-SCRIPT.md`, plus scenes demonstrating invalid login handling, explicit sign out and protected-route redirect, Analytics search/sort controls, disposable-user creation and Super Admin deletion, live MySQL schema/relationship/record walkthrough with SQL SELECT/INSERT/UPDATE/DELETE, and a System Testing summary; Scene 27 now covers challenges and accomplishments.
 - `docs/DEMO-RUNBOOK.md` entries for invalid login, sign out, Analytics sorting, disposable-user deletion, and the MySQL/phpMyAdmin database demonstration.
+- Canonical MySQL 8.0 deliverable export at `src/database/dcit24_resto_erp.sql` (25 tables, 28 foreign keys, 422 INSERT statements) verified by clean import, plus XAMPP/WAMP/LAMP setup and test credentials in `README.md`.
+- Explicit System Requirements section in `paper/sections/09b-deployment-operations.tex`, missing ERD entities (`admin_venues`, `platform_settings`, `notification_logs`), and refreshed `docs/dev/ai/audit/compliance-rubric-audit.md` plus `compliance-summary.json`.
 
 ### Fixed
 - Restored popup picker modals for party size, date (calendar), time (hour plus 15-minute window), and discovery dietary preferences across home, venue booking, and discovery; hidden inputs keep the existing field names and `<noscript>` plain HTML fallbacks remain.
@@ -21,6 +23,9 @@ All notable changes to this project are documented here. Format follows Keep a C
 - Restored the four-theme switcher on public, auth, and console headers: Panlasang Pinoy (Warm Heritage), Manila Bistro / Hiraya (Light), Katipunan Grill (Rustic Smokehouse), and Midnight Salo-Salo / Lyra (Dark), persisted via cookie and resolved server-side with zero theme flash.
 - Updated `test_e2e_full.py` booking steps to drive the picker modals.
 - Rewrote `docs/PRESENTATION-SCRIPT.md` in singular first person and aligned every scene with the exact labels, custom controls, and server messages in the running UI.
+- `package-xampp.sh` now requires the canonical SQL export with schema and INSERT rows, removes stale staging before packaging, and documents the XAMPP import and credentials.
+- Paper documentation updated from stale 23-table and 6-account claims to the current 25-table schema and 8 evaluation accounts, rubric percentages aligned with the DCIT 24 PDF, and the full ERD figure regenerated.
+- Fixed LaTeX compile errors in the data dictionary seed path and removed the deleted `banner.svg` appendix entry; rebuilt `paper/main.pdf`.
 
 ### Removed
 - Generated `banner.svg` and `covers/*.svg` venue illustrations.

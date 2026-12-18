@@ -7,7 +7,7 @@
 
 The EIMS schema was designed top-down from the userspace analysis of \cref{chap:problem_context} and bottom-up from the concurrency requirements of \cref{chap:concurrency}. Two commitments governed every table: (1)~the schema must enforce correctness at the storage engine, not in application code --- constraints are the last line of defense and the first line of the proof; (2)~the schema must execute identically on MySQL 8.0 and SQLite3, so we restrict ourselves to the ANSI-SQL intersection plus the documented portability shims of \cref{sec:arch_ansi}.
 
-The resulting model contains 23 production tables organized into five domains (the 22 base relations plus the \cid{notification\_logs} delivery journal added by migration~009). Multi-tenancy is expressed relationally: nearly every entity carries an \cid{org\_id} discriminator referencing \cid{tenants.id}, so isolation is a query predicate enforced at the application boundary and a foreign-key boundary at the storage layer.
+The resulting model contains 25 production tables organized into five domains (the base relations plus migration extension tables for notification delivery, venue access grants, and platform settings). Multi-tenancy is expressed relationally: nearly every entity carries an \cid{org\_id} discriminator referencing \cid{tenants.id}, so isolation is a query predicate enforced at the application boundary and a foreign-key boundary at the storage layer.
 
 \section{Entity-Relationship Architecture}
 \label{sec:rd_erd}
@@ -145,7 +145,7 @@ A natural alternative design stores occupied intervals directly on \cid{reservat
 \section{Core Table Specifications}
 \label{sec:rd_tables}
 
-We present condensed specifications for the tables that carry the system's correctness obligations. The full data dictionary for all 23 tables appears in \cref{chap:data_dictionary}; here we focus on structure and constraint rationale.
+We present condensed specifications for the tables that carry the system's correctness obligations. The full data dictionary for all 25 tables appears in \cref{chap:data_dictionary}; here we focus on structure and constraint rationale.
 
 \subsection{Identity and Tenancy}
 \label{sec:rd_identity}

@@ -9,6 +9,49 @@ configured, seeded, and kept alive across the two deployment topologies the
 project supports: a containerized development stack and a turnkey
 Apache/XAMPP production package.
 
+\section{System Requirements}
+\label{sec:system_requirements}
+
+EIMS runs on standard commodity hardware in either evaluation topology. The
+requirements below are the minimums needed to operate the application, the
+MySQL database, and the presentation layer on one machine or across a small
+local network.
+
+\subsection{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Server or evaluation workstation:} 64-bit x86\_64 or ARM64
+          processor with at least 2 CPU cores (4 recommended), 4\,GB RAM
+          minimum (8\,GB recommended when Docker Desktop and MySQL run beside
+          the browser), and 2\,GB free disk space for the repository, database
+          volume, SQLite fallback, and container images. The extracted XAMPP
+          package needs roughly 100\,MB plus the MySQL data directory.
+    \item \textbf{Client device:} any desktop, laptop, tablet, or phone that
+          runs a current web browser; the interface is responsive from 360\,px
+          mobile width through desktop viewports.
+\end{itemize}
+
+\subsection{Software Requirements}
+\begin{itemize}
+    \item \textbf{Containerized path:} Docker Engine 24+ with Compose v2 (or
+          Docker Desktop). The compose stack supplies PHP 8.3 FPM Alpine with
+          \cid{pdo\_mysql}, \cid{pdo\_sqlite}, and \cid{mbstring}, Nginx 1.25
+          Alpine, and MySQL 8.0 inside the images; no host PHP or Node.js
+          runtime is required. Optional host tools are \cid{just}, Python
+          3.11+ for the deterministic seeder and verification helpers, and
+          XeLaTeX for rebuilding \cid{paper/main.pdf}.
+    \item \textbf{XAMPP / WAMP / LAMP path:} Apache 2.4 with
+          \cid{mod\_rewrite} and \cid{mod\_headers}, PHP 8.2 or 8.3 with
+          \cid{pdo\_mysql} and \cid{pdo\_sqlite}, MySQL 8.0 or MariaDB 10.4+,
+          and phpMyAdmin (bundled with XAMPP) for importing
+          \cid{database/dcit24\_resto\_erp.sql} and demonstrating tables,
+          relationships, and records. There is no Composer, npm, or build
+          step.
+    \item \textbf{Browser:} current Chrome, Edge, Firefox, or Safari with
+          HTML5, CSS custom properties, and JavaScript enabled. All fonts,
+          styles, scripts, and images are served locally; runtime internet
+          access is not required (ADR-005 air-gap invariant).
+\end{itemize}
+
 \section{Dual-Mode Deployment Topology}
 \label{sec:deploy_topology}
 
@@ -38,10 +81,9 @@ tarballs for venues where registry access is unavailable (ADR-005).
 
 \subsection{Portable Mode (XAMPP / WAMP / LAMP)}
 The second topology is a self-contained archive produced by
-\cid{dev/scripts/sh/package-xampp.sh} (and the PowerShell twin
-\cid{dev/scripts/ps1/package-xampp.ps1}) under \cid{dist/}. The packager
-copies the application source, compiled-free assets, the consolidated
-schema export, the
+\cid{dev/scripts/sh/package-xampp.sh} (\cid{just package}) under \cid{dist/}.
+The packager copies the application source, compiled-free assets, the canonical
+\cid{src/database/dcit24\_resto\_erp.sql} schema and sample-record export, the
 \cid{.htaccess} rewrite rules, and a plain-language README into a single
 archive that an evaluator can extract directly into an Apache document root
 (\cid{htdocs/}). Because the runtime is pure PHP~8.3 standard library with
@@ -111,12 +153,14 @@ team member ever hand-runs SQL:
         \cid{dev/scripts/py/migrate.py}, which first probes MySQL
         reachability and transparently retargets to the SQLite file when the
         primary is absent.
-  \item \cid{just seed} replays every \cid{*.sql} file under the seeds
-        directory in sorted order against whichever driver is active,
-        producing the clean-room multi-tenant fixture: eight original venue
-        organizations (Ember \& Rye, Miso Modern, Casa Verde Kitchen, Tide \& Tamarind,
-        Ocho Coffee Lab, Saffron Courtyard, Nori \& Ash, Banawe Noodle Bar), dining zones, tables,
-        menu items, and six role-masked evaluation accounts.
+  \item \cid{just seed} invokes \cid{dev/scripts/py/seed\_clean.py} to reset
+        and populate whichever driver is active, producing the deterministic
+        clean-room multi-tenant fixture: eight original venue organizations
+        (Ember \& Rye, Miso Modern, Casa Verde Kitchen, Tide \& Tamarind,
+        Ocho Coffee Lab, Saffron Courtyard, Nori \& Ash, Banawe Noodle Bar),
+        dining zones, tables, 48 menu items, 32 reservations, and eight
+        evaluation accounts (five role-scoped staff/admin accounts and three
+        diner accounts).
 \end{itemize}
 
 If Docker cannot be started---closed laptop lid, restricted socket
@@ -151,7 +195,7 @@ Admin & \cid{admin@panlasangpinoy.ph} & Ember \& Rye & Floor-plan zones and tabl
 Ops Admin & \cid{ops@panlasangpinoy.ph} & Miso Modern & Second-venue manager, multi-venue switcher \\
 FrontOfHouse & \cid{foh@panlasangpinoy.ph} & Ember \& Rye & Interactive 12$\times$8 floor grid, table status, reservation intake \\
 Kitchen & \cid{kitchen@panlasangpinoy.ph} & Ember \& Rye & Recipe bill-of-materials, ingredient stock, 86-list toggling \\
-Diner & \cid{diner1@example.com} & Portal (tenant-agnostic) & Discovery, real-time slot booking, waitlist join, deposit and loyalty ledgers \\
+Diner & \cid{diner1@example.com}, \cid{diner2@example.com}, \cid{diner3@example.com} & Portal (tenant-agnostic) & Discovery, real-time slot booking, waitlist join, deposit and loyalty ledgers \\
 \bottomrule
 \end{tabularx}
 \end{table}

@@ -80,7 +80,7 @@ We commit to the following measurable objectives:
 \begin{enumerate}[label=\textbf{O\arabic*.}]
     \item Engineer a framework-independent request pipeline on the PHP 8.3 standard library: zero backend frameworks, zero Composer runtime dependencies, zero client-side meta-frameworks, zero remote CDN assets, and zero inline styles.
     \item Formalize and implement a two-layer reservation concurrency engine coupling 15-minute slot discretization with driver-aware pessimistic locking, and prove that it prevents double-booking.
-    \item Design and normalize a 23-table relational model across five operational domains in Third Normal Form, with composite keys enforcing physical uniqueness at the storage engine.
+    \item Design and normalize a 25-table relational model across five operational domains in Third Normal Form, with composite keys enforcing physical uniqueness at the storage engine.
     \item Implement autonomous failover between primary MySQL 8.0 and a zero-configuration SQLite3 fallback, sustaining uninterrupted HTTP availability during primary database disruption.
     \item Enforce active-state mutation guards on floor-plan resources, returning HTTP 422 when edits would orphan live reservations.
     \item Implement immutable, append-only financial ledgers in signed 64-bit integer centavos, eliminating floating-point error from monetary state.

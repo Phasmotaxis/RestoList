@@ -27,7 +27,7 @@ L3 Concurrency / Race & \cid{TableAllocator} double-booking tests inside L2; \ci
 L4 Sabotage / Chaos & \cid{dev/scripts/sh/test-panel-sabotage.sh}; \cid{dev/scripts/sh/test-failover-chaos.sh}; \cid{/diagnostics/sabotage} route & Error-kernel interception, warning elevation, deliberate fault rendering, MySQL-kill failover drill & \textbf{PASS} (kernel holds; failover 18.4\,ms) \\
 L5 Smoke & \cid{GET /health} telemetry probe; \cid{just doctor} environment preflight & Driver detection, fallback state, container health, \cid{PHP}/\cid{extensions} sanity & \textbf{PASS} \\
 L6 End-to-End / A11Y & Live-HTTP specimen suite (26 routes $\times$ 3 viewports) via \cid{dev/scripts/py/screenshot\_routes.py}; Playwright full end-to-end, adversarial red-team, anti-slop, and human UI/UX audits with computed contrast and geometry checks & Full user journeys per role across the public, operations, superadmin, and customer spaces; focus order; ARIA labels; computed WCAG contrast ratios; Editorial Daylight token coverage & \textbf{PASS} (78 PNG + 26 HTML specimens archived) \\
-L7 Packaging & \cid{dev/scripts/sh/package-xampp.sh}; \cid{dev/scripts/ps1/package-xampp.ps1}; air-gapped asset audit & Turnkey \cid{XAMPP}/\cid{WAMP} archive, zero-CDN verification, Windows lifecycle test & \textbf{PASS} \\
+L7 Packaging & \cid{dev/scripts/sh/package-xampp.sh}; air-gapped asset audit & Turnkey \cid{XAMPP}/\cid{WAMP} archive from the canonical SQL export, zero-CDN verification & \textbf{PASS} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -190,4 +190,4 @@ A dedicated UI/UX red-team sweep (hundreds of checks across dead controls, termi
 
 \section{XAMPP Packaging and Air-Gapped Verification}
 \label{sec:test_xampp}
-The distribution pipeline (\cid{dev/scripts/sh/package-xampp.sh}, \cid{dev/scripts/ps1/package-xampp.ps1}) produces a turnkey archive containing the clean source tree, the genesis schema and seed dataset, and role-based install instructions. Air-gap compliance is verified by loading every specimen with outbound networking disabled: all fonts, icons, styles, and imagery resolve from \cid{src/public/assets/} with zero remote requests, consistent with the strict CSP emitted by the front controller.
+The distribution pipeline (\cid{dev/scripts/sh/package-xampp.sh}, invoked by \cid{just package}) produces a turnkey archive containing the clean source tree, the canonical \cid{src/database/dcit24\_resto\_erp.sql} export (25 tables, 28 foreign keys, and 422 sample-record inserts), and role-based install instructions. Air-gap compliance is verified by loading every specimen with outbound networking disabled: all fonts, icons, styles, and imagery resolve from \cid{src/public/assets/} with zero remote requests, consistent with the strict CSP emitted by the front controller.

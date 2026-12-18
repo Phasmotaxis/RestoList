@@ -63,6 +63,7 @@ src/
                         MailerService, NotificationService, FeatureFlagService, VenueAccess
     Views/              PHP templates (layouts, partials, public, admin, superadmin, auth, errors)
   database/
+    dcit24_resto_erp.sql  Exported MySQL 8.0 schema + sample records (25 tables, 28 foreign keys)
     migrations/         ANSI-SQL migrations (001…014)
     master_schema.sql   Full schema reference
 dev/
@@ -88,6 +89,25 @@ python3 dev/scripts/py/seed_clean.py --local --sqlite
 # 3. Run verification gates
 just test
 ```
+
+### XAMPP / WAMP / LAMP Setup (No Docker Required)
+
+Requirements: XAMPP (or WAMP/LAMP) with PHP 8.2 or 8.3 (`pdo_mysql` and `pdo_sqlite` enabled), MySQL or MariaDB running, and Apache `mod_rewrite` plus `mod_headers` enabled (both are on by default in XAMPP).
+
+```bash
+# Build the air-gapped distribution archive with schema, sample data, assets, and .env
+just package
+# Output: dist/dcit24-resto-erp-xampp.zip
+```
+
+1. Extract `dist/dcit24-resto-erp-xampp.zip` into your web root, for example `C:\xampp\htdocs\dcit24-resto-erp` or `/opt/lampp/htdocs/dcit24-resto-erp`.
+2. Start Apache and MySQL in the XAMPP control panel, then open `http://localhost/phpmyadmin/`.
+3. Create a database named `eims_db` with collation `utf8mb4_unicode_ci`.
+4. Select `eims_db`, open the **Import** tab, and import `database/dcit24_resto_erp.sql` from the extracted folder (the same export lives in this repository at `database/dcit24_resto_erp.sql`). It creates 25 tables with 28 foreign keys and inserts the deterministic sample records: 8 venues, 48 menu items, 8 users, and 32 reservations.
+5. Check `.env` in the extracted folder: `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_NAME=eims_db`, `DB_USER=root`, `DB_PASS=` (empty by default).
+6. Open `http://localhost/dcit24-resto-erp/public/` in a browser. `http://localhost/dcit24-resto-erp/` also works through the root `.htaccess` rewrite.
+
+The zip includes `README-XAMPP.txt` with the same steps and the full credential list. Start Docker-free evaluation from the **Seeded Accounts** table below.
 
 ### Seeded Accounts
 
@@ -115,8 +135,8 @@ Guests need no account to discover venues, book a table, look up/reschedule/canc
 | Casa Verde Kitchen | `casa-verde` | Mediterranean | Katipunan, Quezon City |
 | Tide & Tamarind | `tide-tamarind` | Coastal Seafood | IT Park, Cebu City |
 | Ocho Coffee Lab | `ocho-coffee-lab` | Specialty Cafe | Jaro, Iloilo City |
-| Saffron Courtyard | `saffron-courtyard` | Indian | Poblacion, Makati |
-| Nori & Ash | `nori-ash` | Charcoal Grill | Rockwell, Makati |
+| Saffron Courtyard | `saffron-courtyard` | North Indian | Intramuros, Manila |
+| Nori & Ash | `nori-ash` | Japanese Robata | Kapitolyo, Pasig |
 | Banawe Noodle Bar | `banawe-noodle-bar` | Cantonese | Binondo, Manila |
 
 ---
@@ -132,10 +152,17 @@ Guests need no account to discover venues, book a table, look up/reschedule/canc
 | Smoke route sweep | `just test-smoke` |
 | Playwright E2E (guest, FOH, admin, super admin, responsive) | `/tmp/eims-pw-venv/bin/python dev/e2e/pw/test_e2e_full.py` |
 | Screenshots / specimens | `just screenshot` |
+| XAMPP distribution archive | `just package` → `dist/dcit24-resto-erp-xampp.zip` |
 
 ---
 
 ## 5. Deployment
 
 - `just ship` runs `agent-push` (GitHub `main`) → `just ffs-sync` (FreeFileSync remote, detached) → `just komodo-deploy` (triggers production rebuild).
+- `just komodo-deploy` (alias `just deploy-komodo`) syncs the Komodo stack `file_paths` to `docker-compose.prod.yaml` before triggering `DeployStack`.
 - `.env` holds secrets and is never committed. See `.env.example`.
+
+## 6. DCIT 24 Deliverables
+
+- **Source code and SQL**: `src/` (PHP, HTML/CSS/JS, images/icons/assets) and `src/database/dcit24_resto_erp.sql` (exported MySQL schema plus sample records). `just package` produces the turnkey zip at `dist/dcit24-resto-erp-xampp.zip`.
+- **Project documentation**: `paper/main.pdf` (XeLaTeX monograph: introduction, objectives, scope, system requirements, ERD, database design, features, testing, conclusion) and `docs/PRESENTATION-SCRIPT.md` plus `docs/DEMO-RUNBOOK.md` for the video walkthrough.

@@ -1,5 +1,5 @@
 %% EIMS Entity-Relationship Diagram — generated via mermaid-cli (mmdc)
-%% Source of truth: src/database/dcit24_resto_erp.sql (22 tables, dual-driver DDL)
+%% Source of truth: src/database/dcit24_resto_erp.sql (25 tables, dual-driver DDL)
 %% Render: mmdc -p dev/scripts/mermaid/puppeteer-config.json -c dev/scripts/mermaid/mermaid-config.json \
 %%         -i paper/figures/erd_full.mmd -o paper/figures/fig_erd_full.pdf -b white
 
@@ -150,8 +150,29 @@ erDiagram
         int points_delta
         string reason
     }
+    ADMIN_VENUES {
+        string user_id PK,FK
+        string org_id PK,FK
+        timestamp created_at
+    }
+    PLATFORM_SETTINGS {
+        string setting_key PK
+        string setting_value
+        timestamp updated_at
+    }
+    NOTIFICATION_LOGS {
+        string id PK
+        string org_id FK
+        string channel
+        string recipient
+        string status
+    }
 
     TENANTS ||--o{ USERS : "tenant_id"
+    TENANTS ||--o{ ADMIN_VENUES : "org_id"
+    USERS ||--o{ ADMIN_VENUES : "user_id"
+    TENANTS ||--o{ NOTIFICATION_LOGS : "org_id"
+    TENANTS ||--o{ DINING_TABLES : "org_id"
     TENANTS ||--o{ AUDIT_LOGS : "tenant_id"
     TENANTS ||--o{ ORG_FEATURE_FLAGS : "org_id"
     TENANTS ||--o{ ORG_INVITES : "org_id"

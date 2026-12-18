@@ -113,7 +113,7 @@ The primary verification recipe `just test` implements an adaptive dual-mode run
 
 The migration and seed runner `dev/scripts/py/migrate.py` performs empirical availability checks:
 - If MySQL is active: Applies migrations or seeds to the MySQL container.
-- If MySQL is unreachable: Automatically inspects offline SQLite fallback readiness (`src/database/eims.db` and `storage/fallback.sqlite`), verifies schema table parity (22 tables), and prints clear advice on how to boot MySQL.
+- If MySQL is unreachable: Automatically inspects offline SQLite fallback readiness (`src/database/eims.db` and `storage/fallback.sqlite`), verifies schema table parity (25 tables), and prints clear advice on how to boot MySQL.
 
 ### 4.4 Academic Paper Pre-Flight (`just paper`)
 
