@@ -1,10 +1,13 @@
 # DCIT 24 Finals Rubric Compliance Audit: Panlasang Pinoy (EIMS)
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 > **Repository hub:** [README.md](../../../../README.md) | **Presentation script:** [PRESENTATION-SCRIPT.md](../../../PRESENTATION-SCRIPT.md) | **Demo runbook:** [DEMO-RUNBOOK.md](../../../DEMO-RUNBOOK.md)
 
 - **Evaluation target:** Cavite State University, DCIT 24 (Information Management) final project, 1st Semester AY 2026-2027, submission December 18, 2026.
 - **Source rubric:** `DCIT-24-PROJECT.pdf` (deliverables, database requirements, functionality list, video requirements, weighted grading).
-- **Audited snapshot:** `main` at `34f11b7` plus the uncommitted Unit 3 deliverable fixes described below.
+- **Audited snapshot:** `main` at `fe95ed7` plus the live deployment promotion described below.
+- **Live deployment:** https://panlasang-pinoy.lyra-on.top (verified HTTP 200).
 - **Method:** Cartesian zero-trust verification against live files, MySQL 8.0, the running application, built paper PDF, and the packaged zip.
 
 ## 1. Weighted Rubric Status
@@ -15,8 +18,8 @@
 | Functionality and CRUD | 30% | COMPLIANT | Authentication, invalid-login handling, logout, create/read/update/delete flows, search/filter/sort, role dashboards, validation, and error handling verified in controllers, views, and E2E suites. |
 | User Interface and Usability | 15% | COMPLIANT | Responsive HTML5/CSS3 interface, role-aware navigation, custom controls, four themes, strict CSP, zero inline styles, accessible forms and feedback. |
 | Source Code and Project Documentation | 10% | COMPLIANT | Native PHP 8.3 `declare(strict_types=1)`, vanilla HTML/CSS/JS assets, clean-room zero-dependency code, README install/credential guide, exported SQL, paper PDF, and XAMPP package. |
-| Demonstration Video | 10% | READY TO RECORD | `docs/PRESENTATION-SCRIPT.md` maps every required video segment to scenes in a 10-15 minute cut; the video itself must still be recorded by the group. |
-| Individual Participation and Technical Understanding | 10% | READY | Author attribution and Q&A preparation are in the script; the paper records a single pseudonymous author (Lyra Phasma), so the course rule requiring every group member to speak must be confirmed against the final group roster. |
+| Demonstration Video | 10% | NOT RECORDED; LIVE URL PUBLISHED | `docs/PRESENTATION-SCRIPT.md` maps every required video segment to scenes in a 10-15 minute cut. No video file was recorded; the deployed system at https://panlasang-pinoy.lyra-on.top is publicly reachable for direct evaluation. |
+| Individual Participation and Technical Understanding | 10% | READY | Solo author (Lyra Phasma), so the every-member requirement is satisfied by the sole member. Attribution and Q&A preparation are in the paper and script. |
 
 ## 2. Clause-by-Clause Matrix
 
@@ -58,11 +61,11 @@
 | ID | Requirement | Status | Evidence |
 | :--- | :--- | :--- | :--- |
 | DOC-01 | Source code ZIP contents | COMPLIANT | `just package` builds `dist/dcit24-resto-erp-xampp.zip` with PHP app, HTML/CSS/JS, images/assets, `.htaccess`, `.env`, `README.md`, `README-XAMPP.txt`, and `database/dcit24_resto_erp.sql`. |
-| DOC-02 | README install/run instructions and test credentials | COMPLIANT | Root `README.md` has Docker and XAMPP/WAMP/LAMP steps, SQL import path, package command, and all 8 seeded accounts with `DemoPass!2026`. |
-| DOC-03 | Project documentation sections | COMPLIANT | `paper/main.pdf` rebuilt with Title Page, Introduction, Objectives, Scope and Limitations, System Requirements, ERD (25 entities), Database Design/Data Dictionary (25 tables), System Features, Testing and Results, Deployment, and Conclusion. |
-| VID-01 | 10-15 minute video coverage | READY TO RECORD | Script has a 13-minute sequence covering introduction, overview, auth, CRUD, search/filter/sort, MySQL demo, system testing, and conclusion, with exact scene commands and expected outputs. |
-| VID-02 | Database demonstration in phpMyAdmin/MySQL client | READY TO RECORD | Scene 26A documents both `docker compose exec db sh -c 'mysql ...'` and XAMPP phpMyAdmin alternatives, with 25 tables, 28 FKs, and live SQL CRUD. |
-| ORAL-01 | Individual technical understanding | READY | Q&A bank and Recovery Card updated for SQL export, XAMPP, real DELETE, sorting, and architecture challenges. Confirm group-member speaking requirement against final roster. |
+| DOC-02 | README install/run instructions and test credentials | COMPLIANT | Root `README.md` headlines the live URL https://panlasang-pinoy.lyra-on.top, has Docker and XAMPP/WAMP/LAMP steps, SQL import path, package command, and all 8 seeded accounts with `DemoPass!2026`. |
+| DOC-03 | Project documentation sections | COMPLIANT | `paper/main.pdf` rebuilt with Title Page (live URL headline), Introduction, Objectives, Scope and Limitations, System Requirements, ERD (25 entities), Database Design/Data Dictionary (25 tables), System Features, Testing and Results, Deployment, and Conclusion. |
+| VID-01 | 10-15 minute video coverage | NOT RECORDED | Script has a 13-minute sequence covering introduction, overview, auth, CRUD, search/filter/sort, MySQL demo, system testing, and conclusion. Video was not recorded; live URL promoted across repo and paper as compensation. |
+| VID-02 | Database demonstration in phpMyAdmin/MySQL client | NOT RECORDED | Scene 26A documents both `docker compose exec db sh -c 'mysql ...'` and XAMPP phpMyAdmin alternatives, with 25 tables, 28 FKs, and live SQL CRUD. |
+| ORAL-01 | Individual technical understanding | READY | Solo author Lyra Phasma; Q&A bank and Recovery Card updated for SQL export, XAMPP, real DELETE, sorting, and architecture challenges. |
 
 ## 3. Gaps Found and Fixed in This Audit Pass
 
@@ -73,6 +76,6 @@
 
 ## 4. Remaining Submission Actions (Non-Code)
 
-- Record the 10-15 minute video following the script sequence; every group member required by the course must speak their assigned segment.
-- If submitting as a group, align `paper/main.pdf` author attribution and the video roster with the official group membership; the current repository is pseudonymously attributed to the sole author Lyra Phasma.
+- Live system is public at https://panlasang-pinoy.lyra-on.top for direct evaluation. Author is the sole group member (Lyra Phasma), so no multi-member roster applies.
+- No demonstration video was recorded; if a make-up recording is possible, follow `docs/PRESENTATION-SCRIPT.md`.
 - Confirm the exported SQL import on the evaluation machine's XAMPP/phpMyAdmin before the demo, and keep `dist/dcit24-resto-erp-xampp.zip` attached to the submission.

@@ -1,5 +1,7 @@
 # Design System — Editorial Daylight & Obsidian Hospitality OS
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [README](../README.md)
 - **Product Requirements**: [PRD](PRD.md)
 - **Architecture Decisions**: [Architecture](dev/specifications/architecture.md)

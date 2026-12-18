@@ -1,6 +1,9 @@
 {
   "audited_at": "2026-12-18",
-  "snapshot": "main 34f11b7 plus Unit 3 deliverable fixes",
+  "snapshot": "main fe95ed7 plus live deployment promotion",
+  "live_url": "https://panlasang-pinoy.lyra-on.top",
+  "solo_author": "Lyra Phasma",
+  "demonstration_video_recorded": false,
   "post_remediation_score": 100.0,
   "total_items": 18,
   "compliant_count": 16,
@@ -51,16 +54,18 @@
     },
     {
       "name": "Demonstration Video & Oral Defense (20%)",
-      "status": "READY_TO_RECORD",
+      "status": "NOT_RECORDED_LIVE_URL_PUBLISHED",
       "highlights": [
+        "Live deployment accessible at https://panlasang-pinoy.lyra-on.top (HTTP 200) for direct evaluator access",
         "docs/PRESENTATION-SCRIPT.md contains a 10-15 minute video cut and rubric coverage matrix",
         "docs/DEMO-RUNBOOK.md matches every scene with commands and expected outputs",
         "MySQL client and phpMyAdmin database demonstration documented",
-        "Q&A bank and recovery card cover sorting, real DELETE, SQL export, XAMPP, and challenges"
+        "Solo author Lyra Phasma; Q&A bank and recovery card cover sorting, real DELETE, SQL export, XAMPP, and challenges"
       ]
     }
   ],
   "deliverables": {
+    "live_url": "https://panlasang-pinoy.lyra-on.top",
     "sql_export": "src/database/dcit24_resto_erp.sql",
     "source_archive": "dist/dcit24-resto-erp-xampp.zip",
     "documentation": "paper/main.pdf",
@@ -69,7 +74,7 @@
     "readme": "README.md"
   },
   "remaining_open_items": [
-    "Record the 10-15 minute demonstration video and confirm every required group member speaks",
-    "Confirm final group roster and author attribution if submission is as a group"
+    "No demonstration video was recorded; live URL published across GitHub, repo docs, and paper as compensation",
+    "Solo author (Lyra Phasma); no multi-member roster applies"
   ]
 }

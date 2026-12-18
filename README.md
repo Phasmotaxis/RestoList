@@ -1,7 +1,10 @@
 # Panlasang Pinoy — Restaurant Discovery & Reservation Platform
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 Self-hosted multi-venue restaurant discovery and reservation platform with an integrated operations console and platform super-admin workspace. Native PHP 8.3, vanilla CSS/JS, zero external runtime dependencies, zero CDNs, strict CSP.
 
+- **Live Deployment**: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 - **Institution**: Cavite State University - Main Campus
 - **College**: College of Engineering and Information Technology (CEIT)
 - **Department**: Department of Information Technology (DIT)
@@ -16,6 +19,7 @@ Self-hosted multi-venue restaurant discovery and reservation platform with an in
 
 | I am a… | Start here |
 | :--- | :--- |
+| **Opening the live application** | **[https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)** |
 | **Evaluator / panel examiner** | [User Guide](docs/USER-GUIDE.md) → [Demo Runbook](docs/DEMO-RUNBOOK.md) → [Presentation Script](docs/PRESENTATION-SCRIPT.md) |
 | **Developer touching the code** | [Code Map](docs/CODE-MAP.md) → [Architecture Decisions](docs/dev/specifications/architecture.md) → [AI Briefing](docs/AI-BRIEFING.md) |
 | **Reviewing the UI** | [Design System](docs/DESIGN.md) → [PRD](docs/PRD.md) → `paper/main.pdf` |
@@ -158,11 +162,13 @@ Guests need no account to discover venues, book a table, look up/reschedule/canc
 
 ## 5. Deployment
 
+- **Production URL**: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 - `just ship` runs `agent-push` (GitHub `main`) → `just ffs-sync` (FreeFileSync remote, detached) → `just komodo-deploy` (triggers production rebuild).
 - `just komodo-deploy` (alias `just deploy-komodo`) syncs the Komodo stack `file_paths` to `docker-compose.prod.yaml` before triggering `DeployStack`.
 - `.env` holds secrets and is never committed. See `.env.example`.
 
 ## 6. DCIT 24 Deliverables
 
+- **Live system**: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 - **Source code and SQL**: `src/` (PHP, HTML/CSS/JS, images/icons/assets) and `src/database/dcit24_resto_erp.sql` (exported MySQL schema plus sample records). `just package` produces the turnkey zip at `dist/dcit24-resto-erp-xampp.zip`.
 - **Project documentation**: `paper/main.pdf` (XeLaTeX monograph: introduction, objectives, scope, system requirements, ERD, database design, features, testing, conclusion) and `docs/PRESENTATION-SCRIPT.md` plus `docs/DEMO-RUNBOOK.md` for the video walkthrough.

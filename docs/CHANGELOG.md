@@ -11,6 +11,7 @@ All notable changes to this project are documented here. Format follows Keep a C
 - `docs/DEMO-RUNBOOK.md` entries for invalid login, sign out, Analytics sorting, disposable-user deletion, and the MySQL/phpMyAdmin database demonstration.
 - Canonical MySQL 8.0 deliverable export at `src/database/dcit24_resto_erp.sql` (25 tables, 28 foreign keys, 422 INSERT statements) verified by clean import, plus XAMPP/WAMP/LAMP setup and test credentials in `README.md`.
 - Explicit System Requirements section in `paper/sections/09b-deployment-operations.tex`, missing ERD entities (`admin_venues`, `platform_settings`, `notification_logs`), and refreshed `docs/dev/ai/audit/compliance-rubric-audit.md` plus `compliance-summary.json`.
+- Live deployment URL `https://panlasang-pinoy.lyra-on.top` promoted as the front-page headline across GitHub repository description and homepage, README, primary documentation headers, compliance audit, and the LaTeX paper title page plus key chapters.
 
 ### Fixed
 - Responsive layout alignment across public and console pages: console header now places brand and actions on the top row with the full workspace nav on a second scroll-safe row (three compact rows on mobile) so links no longer overlap or wrap into the brand; theme selector shows full names on desktop and stays compact on mobile; inline action rows, selects, steppers, and password fields align without truncation; static table actions stay horizontal and tables scroll safely on narrow screens without document overflow; review cards, stat tiles, floor-board zone cards, hero quick-book fields, and section spacing are equalized; venue reserve tabs honor `?tab=` query state and `.sr-only` labels no longer escape scroll containers; regenerated all 78 PNG specimens and 26 desktop HTML snapshots.
@@ -27,6 +28,7 @@ All notable changes to this project are documented here. Format follows Keep a C
 - `package-xampp.sh` now requires the canonical SQL export with schema and INSERT rows, removes stale staging before packaging, and documents the XAMPP import and credentials.
 - Paper documentation updated from stale 23-table and 6-account claims to the current 25-table schema and 8 evaluation accounts, rubric percentages aligned with the DCIT 24 PDF, and the full ERD figure regenerated.
 - Fixed LaTeX compile errors in the data dictionary seed path and removed the deleted `banner.svg` appendix entry; rebuilt `paper/main.pdf`.
+- Recorded solo author status (Lyra Phasma) and the absence of a recorded demonstration video in the compliance audit, replacing the live deployment URL as the primary evaluation path.
 
 ### Removed
 - Generated `banner.svg` and `covers/*.svg` venue illustrations.

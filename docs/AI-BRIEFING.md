@@ -1,5 +1,6 @@
 # AI Agent Briefing — EIMS (Read This First, Then Everything Else)
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 
 > **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **What this is**: the single document you hand to an AI coding agent (Devin, Claude, or any agent that can read files) so it understands this repository completely — what it is, where everything lives, how requests flow, what the rules are, and how to verify its own work.

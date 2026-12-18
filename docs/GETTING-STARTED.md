@@ -1,5 +1,7 @@
 # Getting Started & Operations Runbook
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [Project Overview](../README.md)
 - **Architecture Context**: [Architecture Decision Records](dev/specifications/architecture.md)
 - **Subsystem Tasks**: [Task Ledger](dev/ai/tasks.md)

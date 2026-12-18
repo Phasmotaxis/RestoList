@@ -1,5 +1,6 @@
 # EIMS Modification Guides — "I Want to Change X, So I Edit Y"
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 
 > **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **Purpose**: Task-based recipes for common modifications. Each entry lists the exact files to open, in order, plus the invariants that will break if you skip them. If your task isn't listed, find the nearest entry and read [CODE-MAP.md](CODE-MAP.md) §3–§5 for the file inventory.

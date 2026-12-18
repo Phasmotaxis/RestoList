@@ -1,5 +1,7 @@
 # Presentation Script - Panlasang Pinoy
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [README](../README.md)
 - **Demo Runbook**: [DEMO-RUNBOOK](DEMO-RUNBOOK.md)
 - **User Guide**: [USER-GUIDE](USER-GUIDE.md)

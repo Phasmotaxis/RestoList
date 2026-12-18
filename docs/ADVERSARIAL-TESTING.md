@@ -1,5 +1,6 @@
 # Adversarial Testing & Hardening Log
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 
 > **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **Purpose**: Durable record of the two-wave Playwright green/red-team E2E

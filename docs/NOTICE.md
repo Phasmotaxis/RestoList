@@ -1,5 +1,7 @@
 # Notice and Clean-Room Attribution
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [Project Overview](../README.md)
 - **License**: [MIT License](LICENSE.md)
 - **Architecture Context**: [Architecture Decision Records](dev/specifications/architecture.md)

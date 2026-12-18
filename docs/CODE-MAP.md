@@ -1,5 +1,7 @@
 # Code Map
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [README](../README.md)
 
 Annotated inventory of runtime files. Request lifecycle: `src/public/index.php` → `App\Core\Router` → middleware (`CsrfMiddleware`, `AuthMiddleware`, `RoleMiddleware`) → Controller → Service/Core → View partials/layouts.

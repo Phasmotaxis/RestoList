@@ -1,5 +1,7 @@
 # Architecture Decision Records & System Architecture (WHY)
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [Project Overview](../../../README.md)
 - **Operational Guide**: [Getting Started Runbook](../../GETTING-STARTED.md)
 - **Active Task State**: [Subsystem Task Ledger](../ai/tasks.md)

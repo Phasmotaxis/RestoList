@@ -1,5 +1,7 @@
 # Panlasang Pinoy — Product Requirements Document
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [README](../README.md)
 - **Design System**: [DESIGN](DESIGN.md)
 - **Architecture Decisions**: [Architecture](dev/specifications/architecture.md)

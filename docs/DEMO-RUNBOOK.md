@@ -1,10 +1,13 @@
 # Demo Runbook — Panlasang Pinoy
 
+> ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
+
 - **Root Navigation**: [README](../README.md)
 - **User Guide**: [USER-GUIDE](USER-GUIDE.md)
 
 ## 0. Preflight
 
+- Live deployment: https://panlasang-pinoy.lyra-on.top (production, HTTP 200).
 - Local stack: `docker compose up -d` (app on `http://localhost:8080`).
 - Seed data: `python3 dev/scripts/py/seed_clean.py --local --sqlite` (idempotent; syncs local MySQL, SQLite fallback, and remote MySQL when reachable).
 - All demo accounts use password `DemoPass!2026`.
