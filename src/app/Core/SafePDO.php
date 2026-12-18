@@ -23,6 +23,12 @@ use PDOStatement;
 class SafePDO extends PDO
 {
     /**
+     * True when this connection IS the SQLite write-through replica. Replica
+     * statements must not be mirrored again (no replication loops).
+     */
+    public bool $isMirrorReplica = false;
+
+    /**
      * Prepare a statement, expanding duplicate named placeholders when needed.
      *
      * @param string $query SQL query.
@@ -37,9 +43,26 @@ class SafePDO extends PDO
         if ($stmt instanceof SafePDOStatement) {
             $stmt->paramGroups = self::$lastParamGroups;
             $stmt->placeholderNames = self::$lastPlaceholderNames;
+            $stmt->ownerPdo = $this;
         }
 
         return $stmt;
+    }
+
+    /**
+     * Execute a statement directly, mirroring writes to the SQLite replica.
+     *
+     * @param string $statement SQL statement.
+     *
+     * @return int|false
+     */
+    public function exec($statement): int|false
+    {
+        $result = parent::exec($statement);
+        if ($result !== false && !$this->isMirrorReplica) {
+            Database::replicateWrite((string) $statement, []);
+        }
+        return $result;
     }
 
     /** @var array<string, list<string>> Placeholder groups for the most recent prepare() call. */
@@ -120,6 +143,9 @@ class SafePDOStatement extends PDOStatement
     /** @var list<string> */
     public array $placeholderNames = [];
 
+    /** Connection that prepared this statement (for write mirroring). */
+    public ?SafePDO $ownerPdo = null;
+
     protected function __construct()
     {
     }
@@ -152,6 +178,12 @@ class SafePDOStatement extends PDOStatement
             $params = $normalized;
         }
 
-        return parent::execute($params);
+        $ok = parent::execute($params);
+
+        if ($ok && $this->ownerPdo !== null && !$this->ownerPdo->isMirrorReplica) {
+            Database::replicateWrite($this->queryString, is_array($params) ? $params : null);
+        }
+
+        return $ok;
     }
 }

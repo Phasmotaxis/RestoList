@@ -15,9 +15,16 @@ use App\Core\Session;
 
 Session::start();
 $pageTitle = $title ?? null;
+
+// Honor the persisted theme choice on auth surfaces (theme-engine.js also
+// re-applies client-side; this keeps the server-rendered data-theme correct).
+$authCookieTheme = $_COOKIE['theme'] ?? $_COOKIE['eims_theme'] ?? null;
+$authTheme = in_array($authCookieTheme, ['lyra', 'hiraya', 'katipunan', 'default'], true)
+    ? $authCookieTheme
+    : 'default';
 ?>
 <!DOCTYPE html>
-<html lang="en" data-theme="default">
+<html lang="en" data-theme="<?= htmlspecialchars($authTheme, ENT_QUOTES, 'UTF-8') ?>">
 <?php
 require __DIR__ . '/../partials/header.php';
 ?>

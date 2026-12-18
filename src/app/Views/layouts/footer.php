@@ -17,7 +17,7 @@
             <div class="ref-footer-top">
                 <div>
                     <a class="ref-mark footer-brand" href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
-                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span class="mark-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                         <span>PANLASANG PINOY</span>
                     </a>
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; <?= htmlspecialchars(\App\Core\Config::get('system.short_name', 'Panlasang Pinoy'), ENT_QUOTES, 'UTF-8') ?></p>

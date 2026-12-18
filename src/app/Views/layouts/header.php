@@ -80,7 +80,7 @@ require __DIR__ . '/../partials/header.php';
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="<?= htmlspecialchars(Request::url('/'), ENT_QUOTES, 'UTF-8') ?>">
-                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                 <span>PANLASANG PINOY
                     <span class="brand-tag"><?= htmlspecialchars($sys['tagline'] ?? 'The taste of Filipino hospitality.', ENT_QUOTES, 'UTF-8') ?></span>
                 </span>

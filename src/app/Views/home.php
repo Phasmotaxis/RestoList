@@ -152,8 +152,10 @@ require_once __DIR__ . '/layouts/header.php';
     </section>
 
     <section class="ref-about" id="about">
-        <div class="ref-about-image">
-            <img src="/assets/images/filipino-dining.jpg" alt="Filipino family-style dining table" loading="lazy">
+        <div class="ref-about-media">
+            <div class="ref-about-image">
+                <img src="/assets/images/filipino-dining.jpg" alt="Filipino family-style dining table" loading="lazy">
+            </div>
             <?php if ($platformReviewCount > 0): ?>
             <div class="ref-rating">
                 <strong><?= htmlspecialchars((string) $platformRating, ENT_QUOTES, 'UTF-8') ?> <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
@@ -185,7 +187,7 @@ require_once __DIR__ . '/layouts/header.php';
             </div>
             <div class="ref-filters">
                 <a class="ref-filter" href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>">View all restaurants</a>
-                <a class="ref-filter" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>">Book a table &#8599;</a>
+                <a class="ref-filter ref-filter-cta" href="<?= htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8') ?>">Book a table &#8599;</a>
             </div>
         </div>
 
@@ -196,6 +198,17 @@ require_once __DIR__ . '/layouts/header.php';
             </div>
         <?php else: ?>
         <div class="ref-restaurants">
+            <?php
+            // Seed the set with the editorial photos already used above the fold
+            // (hero collage + about band) so no cover repeats anywhere on the page.
+            $usedCovers = [
+                '/assets/images/adobo.jpg' => true,
+                '/assets/images/lechon.jpg' => true,
+                '/assets/images/sisig.jpg' => true,
+                '/assets/images/halo-halo.jpg' => true,
+                '/assets/images/filipino-dining.jpg' => true,
+            ];
+            ?>
             <?php foreach ($featuredRestaurants as $restaurant): ?>
                 <?php
                 $rid = (string) $restaurant['id'];
@@ -211,7 +224,7 @@ require_once __DIR__ . '/layouts/header.php';
                 }
                 $rating = round((float) ($restaurant['avg_rating'] ?? 0.0), 1);
                 $reviewCount = (int) ($restaurant['review_count'] ?? 0);
-                $cover = eims_restaurant_cover($restaurant);
+                $cover = eims_restaurant_cover($restaurant, $usedCovers);
                 $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
                 $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
                 $bookUrl = $detailUrl . '#reserve';
@@ -249,19 +262,18 @@ require_once __DIR__ . '/layouts/header.php';
         <h2>Book a table.<br><em>Gather around.</em></h2>
         <div class="ref-steps">
             <article>
-                <span>01</span>
                 <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
                 <h3>Discover</h3>
                 <p>Explore restaurants and menus that suit your mood.</p>
             </article>
+            <span class="ref-step-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
             <article>
-                <span>02</span>
                 <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15.5 2 2 3.5-3.5"/></svg></div>
                 <h3>Reserve</h3>
                 <p>Choose your date, time, party size, and preferences.</p>
             </article>
+            <span class="ref-step-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
             <article>
-                <span>03</span>
                 <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></div>
                 <h3>Enjoy</h3>
                 <p>Arrive, settle in, and make the moment yours.</p>

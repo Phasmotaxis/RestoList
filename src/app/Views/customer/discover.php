@@ -86,6 +86,7 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
     </section>
 
     <div class="restaurants-list ref-restaurants" id="restaurant-grid">
+        <?php $usedCovers = []; ?>
         <?php if (empty($data)): ?>
             <section class="card empty-state">
                 <h3>No restaurants found</h3>
@@ -96,7 +97,7 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
                 <?php
                 $rid = (string) $restaurant['id'];
                 $rName = (string) $restaurant['name'];
-                $cover = eims_restaurant_cover($restaurant);
+                $cover = eims_restaurant_cover($restaurant, $usedCovers);
                 $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
                 $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
                 $bookUrl = $detailUrl . '#reserve';

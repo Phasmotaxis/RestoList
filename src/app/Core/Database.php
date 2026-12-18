@@ -20,6 +20,12 @@ class Database
     private static ?PDO $pdo = null;
     private static bool $isFallback = false;
 
+    /** Write-through SQLite replica (hot standby) of the MySQL primary. */
+    private static ?PDO $replica = null;
+    private static int $replicaWrites = 0;
+    private static int $replicaFailures = 0;
+    private static bool $replicaFailed = false;
+
     /**
      * Retrieve primary MySQL connection or initialize SQLite3 fallback.
      *
@@ -119,6 +125,139 @@ class Database
     }
 
     /**
+     * Lazily initialize the SQLite write-through replica of the MySQL primary.
+     *
+     * The replica lives at DB_SQLITE_PATH — the same file the failover path
+     * uses — so a MySQL outage promotes an already-populated database instead
+     * of an empty schema shell. Schema is bootstrapped WITH the seed dataset
+     * (REPLACE INTO statements are idempotent) so the replica mirrors the
+     * primary's baseline state. Disabled when DB_REPLICA_ENABLED=false, when
+     * the active driver is already SQLite, or after a fatal replica error.
+     *
+     * @return PDO|null Configured replica PDO, or null when mirroring is off.
+     */
+    private static function getReplica(): ?PDO
+    {
+        if (self::$replica !== null || self::$replicaFailed) {
+            return self::$replica;
+        }
+        if (self::$isFallback || (getenv('DB_REPLICA_ENABLED') ?: 'true') === 'false') {
+            return null;
+        }
+
+        $sqlitePath = getenv('DB_SQLITE_PATH') ?: '/var/www/html/storage/fallback.sqlite';
+        $dir = dirname($sqlitePath);
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0777, true);
+        }
+
+        try {
+            $replica = new SafePDO("sqlite:{$sqlitePath}", null, null, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_STATEMENT_CLASS => [SafePDOStatement::class],
+            ]);
+            $replica->isMirrorReplica = true;
+            $freshSchema = self::bootstrapSqliteSchema($replica, true);
+            self::$replica = $replica;
+            if ($freshSchema && self::$pdo !== null) {
+                // Snapshot the primary into the replica once so dual-write
+                // replication starts from a consistent baseline. FK enforcement
+                // is suspended for the bulk load because SHOW TABLES order does
+                // not guarantee parents land before children.
+                try {
+                    $replica->exec('PRAGMA foreign_keys = OFF');
+                    self::syncReplicaFromPrimary($replica);
+                    $replica->exec('PRAGMA foreign_keys = ON');
+                } catch (\Throwable $e) {
+                    error_log('[REPLICA] initial snapshot sync failed: ' . $e->getMessage());
+                }
+            }
+        } catch (\Throwable $e) {
+            self::$replicaFailed = true;
+            error_log('[REPLICA] SQLite replica initialization failed: ' . $e->getMessage());
+        }
+
+        return self::$replica;
+    }
+
+    /**
+     * Mirror a successful primary write to the SQLite replica (best-effort).
+     *
+     * Invoked by SafePDO/SafePDOStatement after a write statement commits on
+     * the MySQL primary. Only INSERT/UPDATE/DELETE/REPLACE/DDL statements are
+     * mirrored; reads, transaction control, and PRAGMA statements are skipped.
+     * MySQL-specific functions are translated to SQLite equivalents. Mirror
+     * failures are logged and counted but never propagate — the primary write
+     * is already durable, so replication lag is preferable to request failure.
+     *
+     * @param string $sql SQL exactly as executed on the primary.
+     * @param array|null $params Bound parameter map, or null for parameterless calls.
+     *
+     * @return void
+     */
+    public static function replicateWrite(string $sql, ?array $params): void
+    {
+        $replica = self::getReplica();
+        if ($replica === null || !self::isWriteStatement($sql)) {
+            return;
+        }
+
+        try {
+            $stmt = $replica->prepare(self::toSqliteDialect($sql));
+            $stmt->execute($params ?? []);
+            self::$replicaWrites++;
+        } catch (\Throwable $e) {
+            self::$replicaFailures++;
+            error_log('[REPLICA] mirror failed (' . self::$replicaFailures . ' total): ' . $e->getMessage()
+                . ' | SQL: ' . substr(preg_replace('/\s+/', ' ', $sql) ?? $sql, 0, 200));
+        }
+    }
+
+    /**
+     * Whether a statement mutates state and therefore needs mirroring.
+     */
+    private static function isWriteStatement(string $sql): bool
+    {
+        return (bool) preg_match(
+            '/^\s*(INSERT|UPDATE|DELETE|REPLACE|CREATE|ALTER|DROP)\b/i',
+            $sql
+        );
+    }
+
+    /**
+     * Translate common MySQL idioms in a write statement to SQLite dialect.
+     */
+    private static function toSqliteDialect(string $sql): string
+    {
+        $sql = preg_replace('/\bINSERT\s+IGNORE\s+INTO\b/i', 'INSERT OR IGNORE INTO', $sql) ?? $sql;
+        // Mirror inserts as REPLACE so a row already landed via the initial
+        // snapshot (or a prior mirror) converges instead of erroring on the
+        // unique constraint — the primary remains the source of truth.
+        $sql = preg_replace('/^\s*INSERT\s+INTO\b/i', 'INSERT OR REPLACE INTO', $sql, 1) ?? $sql;
+        $sql = str_ireplace('UTC_TIMESTAMP()', "datetime('now')", $sql);
+        $sql = preg_replace('/\bNOW\(\)/i', "datetime('now')", $sql) ?? $sql;
+        $sql = preg_replace('/\bCURDATE\(\)/i', "date('now')", $sql) ?? $sql;
+        $sql = str_ireplace('LAST_INSERT_ID()', 'last_insert_rowid()', $sql);
+        return $sql;
+    }
+
+    /**
+     * Replica health counters for diagnostics and the chaos runbook.
+     *
+     * @return array{enabled: bool, driver: string|null, writes: int, failures: int}
+     */
+    public static function getReplicaStats(): array
+    {
+        return [
+            'enabled' => self::getReplica() !== null,
+            'driver' => self::$replica === null ? null : 'sqlite',
+            'writes' => self::$replicaWrites,
+            'failures' => self::$replicaFailures,
+        ];
+    }
+
+    /**
      * Bootstrap SQLite3 schema with idempotent table creation and seed data.
      *
      * Creates PRAGMA foreign_keys constraint tables: tenants (multi-tenant scope), roles (RBAC),
@@ -127,17 +266,21 @@ class Database
      * Subsequent invocations are safe no-ops (idempotent via IF NOT EXISTS and INSERT OR IGNORE).
      *
      * @param PDO $pdo Initialized SQLite3 PDO connection.
+     * @param bool $withSeeds When true, also apply the master schema's seed
+     *        dataset (used for the write-through replica so failover promotes
+     *        a populated database; REPLACE INTO keeps it idempotent).
      *
-     * @return void
+     * @return bool True when the schema was freshly created by this call
+     *         (callers use this to trigger a one-time primary snapshot sync).
      *
      * @throws PDOException If table creation or constraint violations occur.
      */
-    private static function bootstrapSqliteSchema(PDO $pdo): void
+    private static function bootstrapSqliteSchema(PDO $pdo, bool $withSeeds = false): bool
     {
         // Idempotent: skip if tenants table already exists from prior invocation.
         $check = $pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name='tenants'")->fetch();
         if ($check) {
-            return;
+            return false;
         }
 
         // Enable foreign key constraint enforcement (SQLite3 default is OFF).
@@ -160,7 +303,18 @@ class Database
                     $parts = preg_split('/--\s*=+[\r\n]+--\s*REALISTIC SEED DATASET/i', $cleanSql);
                     $ddl = $parts[0] ?? $cleanSql;
                     $pdo->exec($ddl);
-                    return;
+                    // The master schema predates migrations 010-011; apply the
+                    // dual-driver migration files so the SQLite schema carries
+                    // the same columns as the migrated MySQL primary.
+                    self::applySqliteMigrations($pdo);
+                    if ($withSeeds && isset($parts[1]) && trim($parts[1]) !== '') {
+                        // Seed rows reference parents inserted later in the
+                        // same script; suspend FK checks for the bulk load.
+                        $pdo->exec('PRAGMA foreign_keys = OFF');
+                        self::execSqliteScript($pdo, $parts[1], 'seed dataset');
+                        $pdo->exec('PRAGMA foreign_keys = ON');
+                    }
+                    return true;
                 }
             }
         }
@@ -243,6 +397,149 @@ class Database
 
         // SuperAdmin user creation is deferred to src/database/bootstrap_superadmin.php
         // to allow operator-supplied password at deployment time.
+
+        return true;
+    }
+
+    /**
+     * Apply src/database/migrations/*.sql to a SQLite connection.
+     *
+     * Migration files are written ANSI-SQL dual-driver (MySQL 8.0 + SQLite 3),
+     * but they are not idempotent (plain ALTER TABLE ADD COLUMN), so each
+     * statement is executed independently and per-statement failures
+     * (duplicate column, table already exists) are tolerated.
+     *
+     * @param PDO $pdo SQLite connection with the master schema already applied.
+     *
+     * @return void
+     */
+    private static function applySqliteMigrations(PDO $pdo): void
+    {
+        $migrationDir = dirname(__DIR__, 2) . '/database/migrations';
+        if (!is_dir($migrationDir)) {
+            return;
+        }
+
+        $files = glob($migrationDir . '/*.sql') ?: [];
+        sort($files);
+        foreach ($files as $file) {
+            $sql = file_get_contents($file);
+            if ($sql === false) {
+                continue;
+            }
+            self::execSqliteScript($pdo, $sql, basename($file));
+
+            // Migrations 010/011 hide their DDL inside MySQL prepared-statement
+            // blocks (PREPARE/EXECUTE) so information_schema guards can skip
+            // already-applied columns. SQLite has no PREPARE, so the runner
+            // skips those statements — recover the literal ALTER/CREATE text
+            // and apply it directly (duplicate-column errors are tolerated).
+            if (preg_match_all("/'((?:ALTER|CREATE)\s+TABLE[^']+)'/i", $sql, $quoted)) {
+                foreach ($quoted[1] as $statement) {
+                    $statement = trim((string) preg_replace('/\s+AFTER\s+\w+\s*$/i', '', $statement));
+                    try {
+                        $pdo->exec($statement);
+                    } catch (\Throwable $e) {
+                        error_log('[DB] sqlite migration literal skipped (' . basename($file) . '): ' . $e->getMessage());
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Execute a semicolon-separated SQL script on SQLite, statement by statement.
+     *
+     * Each chunk is anchored at its first SQL keyword so leading comment blocks
+     * (including non-'--' annotation lines like '(Parents strictly inserted
+     * before children)') cannot produce syntax errors. Per-statement failures
+     * are logged and tolerated — migration/seed scripts are not idempotent.
+     *
+     * @param PDO $pdo SQLite connection.
+     * @param string $sql Raw script contents.
+     * @param string $context Label used in skip logs (filename or 'seed dataset').
+     *
+     * @return void
+     */
+    private static function execSqliteScript(PDO $pdo, string $sql, string $context): void
+    {
+        foreach (preg_split('/;\s*[\r\n]+/', $sql) ?: [] as $chunk) {
+            if (!preg_match('/\b(REPLACE|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|PRAGMA)\b/i', $chunk, $m, PREG_OFFSET_CAPTURE)) {
+                continue;
+            }
+            $statement = substr($chunk, $m[0][1]);
+            $statement = trim((string) preg_replace('/\s*--[^\n]*$/', '', $statement));
+            if ($statement === '') {
+                continue;
+            }
+            try {
+                $pdo->exec($statement);
+            } catch (\Throwable $e) {
+                error_log('[DB] sqlite script statement skipped (' . $context . '): ' . $e->getMessage());
+            }
+        }
+    }
+
+    /**
+     * One-time snapshot sync: copy every primary table into the fresh replica.
+     *
+     * Runs only when the replica schema was just created, so steady-state
+     * replication is handled by dual-write mirroring instead. Uses
+     * INSERT OR REPLACE keyed on each table's primary key; per-table failures
+     * are logged and skipped so one incompatible table cannot abort the sync.
+     *
+     * @param PDO $replica Initialized replica connection (isMirrorReplica=true).
+     *
+     * @return void
+     */
+    private static function syncReplicaFromPrimary(PDO $replica): void
+    {
+        $primary = self::$pdo;
+        if ($primary === null) {
+            return;
+        }
+
+        $tables = $primary->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN) ?: [];
+        foreach ($tables as $table) {
+            try {
+                $table = str_replace('`', '', (string) $table);
+                // Intersect primary columns with the replica's actual schema so
+                // residual drift (runtime-created columns, missed migrations)
+                // degrades to a partial copy instead of a failed statement.
+                $replicaColumns = $replica
+                    ->query('PRAGMA table_info(`' . $table . '`)')
+                    ->fetchAll(PDO::FETCH_COLUMN, 1) ?: [];
+                if ($replicaColumns === []) {
+                    continue; // Table absent on replica (e.g. runtime-created).
+                }
+                $replicaColumns = array_flip($replicaColumns);
+
+                $rows = $primary->query('SELECT * FROM `' . $table . '`')->fetchAll(PDO::FETCH_ASSOC);
+                if ($rows === []) {
+                    continue;
+                }
+                $columns = [];
+                foreach (array_keys($rows[0]) as $col) {
+                    if (isset($replicaColumns[$col])) {
+                        $columns[] = '`' . str_replace('`', '', $col) . '`';
+                    }
+                }
+                if ($columns === []) {
+                    continue;
+                }
+                $commonCols = array_map(static fn (string $c): string => trim($c, '`'), $columns);
+                $placeholders = implode(',', array_fill(0, count($columns), '?'));
+                $insert = $replica->prepare(
+                    'INSERT OR REPLACE INTO `' . $table . '` ('
+                    . implode(',', $columns) . ") VALUES ({$placeholders})"
+                );
+                foreach ($rows as $row) {
+                    $insert->execute(array_map(static fn (string $c) => $row[$c] ?? null, $commonCols));
+                }
+            } catch (\Throwable $e) {
+                error_log('[REPLICA] snapshot sync skipped table ' . $table . ': ' . $e->getMessage());
+            }
+        }
     }
 
     /**
