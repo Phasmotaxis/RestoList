@@ -91,3 +91,35 @@
     --review-response-ink: #f5f6f7;
     --review-response-border: #4ade80;
 }
+
+/* B2C storefront bands retuned to the ember/smokehouse palette so the public
+   landing page does not fall back to Panlasang Pinoy forest green. */
+[data-theme="katipunan"] {
+    --forest-deep: #171310;
+    --forest-hero: #241a12;
+    --forest-active: #b45309;
+
+    --b2c-hero-ink: #f5f6f7;
+    --b2c-hero-muted: #cfc4b8;
+    --b2c-hero-line: #8a7a68;
+    --b2c-hero-dots: rgba(255, 150, 60, 0.15);
+    --b2c-photo-well: #2c231b;
+    --b2c-cover-well: #23262b;
+    --b2c-trust-ink: #b8ab98;
+    --b2c-cta-ink: #241505;
+    --b2c-cta-hover: #ffd08a;
+    --b2c-rating-ink: #3a2a12;
+    --b2c-rating-star: #7a4d12;
+    --b2c-band-ink: #f5f6f7;
+    --b2c-band-muted: #c9bfae;
+    --b2c-band-line: #4a3a2c;
+    --b2c-band-num: #f5a524;
+    --b2c-review-arrow: #ffd08a;
+
+    /* Chrome: smokehouse header bar + ember CTA (was forest green) */
+    --forest-sidebar-top: #241a12;
+    --forest-sidebar-bot: #171310;
+    --gold-cta: #fbbf24;
+    --gold-cta-alias: #fbbf24;
+    --gold-cta-alias-2: #fcd34d;
+}

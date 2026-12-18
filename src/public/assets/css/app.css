@@ -517,6 +517,11 @@ button.nav-item {
     flex: 0 0 auto;
 }
 
+.site-header .brand .brand-mark svg,
+.mark-icon svg {
+    display: block;
+}
+
 .site-header .brand .brand-tag {
     display: block;
     font-size: 0.8rem;
@@ -867,6 +872,10 @@ button.nav-item {
     align-items: center;
 }
 
+.ref-about-media {
+    position: relative;
+}
+
 .ref-about-image {
     height: 340px;
     position: relative;
@@ -884,13 +893,14 @@ button.nav-item {
 
 .ref-rating {
     position: absolute;
-    right: -22px;
+    right: -14px;
     top: 22px;
     background: var(--gold-cta-alias);
-    padding: 15px 19px;
+    padding: 15px 26px;
     border-radius: 5px;
     color: var(--b2c-rating-ink);
     box-shadow: 0 10px 25px rgba(37, 60, 43, 0.12);
+    white-space: nowrap;
 }
 
 .ref-rating strong {
@@ -975,8 +985,9 @@ button.nav-item {
 }
 
 .ref-filters {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     gap: 7px;
     flex: 1 1 320px;
     min-width: 0;
@@ -1001,6 +1012,19 @@ button.nav-item {
     background: var(--forest-active);
     color: #fff;
     border-color: var(--forest-active);
+}
+
+.ref-filter-cta {
+    background: var(--gold-cta-alias);
+    border-color: var(--gold-cta-alias);
+    color: var(--b2c-cta-ink);
+}
+
+.ref-filter-cta:hover,
+.ref-filter-cta.active {
+    background: var(--b2c-cta-hover);
+    border-color: var(--b2c-cta-hover);
+    color: var(--b2c-cta-ink);
 }
 
 .ref-restaurants {
@@ -1167,22 +1191,28 @@ button.nav-item {
 .ref-steps {
     max-width: 950px;
     margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    display: flex;
+    align-items: stretch;
+    gap: 26px;
     text-align: left;
 }
 
 .ref-steps article {
+    flex: 1 1 0;
+    min-width: 0;
     border-top: 1px solid var(--b2c-band-line);
     padding: 19px 7px;
 }
 
-.ref-steps article > span {
+.ref-step-star {
+    align-self: center;
+    flex: 0 0 auto;
+    display: flex;
     color: var(--b2c-band-num);
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    font-family: var(--font-serif);
+}
+
+.ref-step-star svg {
+    display: block;
 }
 
 .ref-steps article > div {
@@ -2471,19 +2501,25 @@ button.booking-field-trigger:focus-visible {
     }
 
     .ref-steps {
+        display: grid;
         grid-template-columns: 1fr;
         gap: 8px;
     }
 
+    .ref-step-star {
+        display: none;
+    }
+
     .ref-steps article {
         display: grid;
-        grid-template-columns: 34px 35px 1fr;
+        grid-template-columns: 35px 1fr;
         align-items: center;
-        gap: 10px;
+        gap: 4px 10px;
         padding: 12px 3px;
     }
 
     .ref-steps article > div {
+        grid-row: span 2;
         margin: 0;
     }
 
@@ -2492,7 +2528,7 @@ button.booking-field-trigger:focus-visible {
     }
 
     .ref-steps p {
-        grid-column: 3;
+        grid-column: 2;
         margin: 0;
     }
 

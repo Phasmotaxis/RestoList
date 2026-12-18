@@ -91,3 +91,34 @@
     --review-response-ink: #ffffff;
     --review-response-border: #ae89ff;
 }
+
+/* B2C storefront bands retuned to the blurple/neon palette. */
+[data-theme="lyra"] {
+    --forest-deep: #141126;
+    --forest-hero: #1e1836;
+    --forest-active: #6d28d9;
+
+    --b2c-hero-ink: #ffffff;
+    --b2c-hero-muted: #cfc4ea;
+    --b2c-hero-line: #8f83b8;
+    --b2c-hero-dots: rgba(185, 168, 217, 0.18);
+    --b2c-photo-well: #2a2148;
+    --b2c-cover-well: #262a45;
+    --b2c-trust-ink: #b7aede;
+    --b2c-cta-ink: #2a1440;
+    --b2c-cta-hover: #ff9ed2;
+    --b2c-rating-ink: #33244d;
+    --b2c-rating-star: #6d4a12;
+    --b2c-band-ink: #ffffff;
+    --b2c-band-muted: #cfc4ea;
+    --b2c-band-line: #3f3670;
+    --b2c-band-num: #ff8fd0;
+    --b2c-review-arrow: #ff8fd0;
+
+    /* Chrome: twilight-violet header bar + bubblegum-pink CTA (was neon amber) */
+    --forest-sidebar-top: #1e1836;
+    --forest-sidebar-bot: #141126;
+    --gold-cta: #ff59c6;
+    --gold-cta-alias: #ff59c6;
+    --gold-cta-alias-2: #ff8fd0;
+}

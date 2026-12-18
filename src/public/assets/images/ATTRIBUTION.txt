@@ -132,3 +132,126 @@ wings.jpg
   License: CC0
   Artist: Andy Li
   File: https://commons.wikimedia.org/wiki/File:3_Chicken_Wings,_PERi-Salted_Chips,_Corn_on_the_Cob_-_Nando%27s.jpg
+
+============================================================
+Batch 2 — additional cover photos
+============================================================
+
+
+crispy-pata.jpg
+  Source: File:Crispy Pata, Aristocrat Restaurant, Manila.jpg
+  License: CC BY-SA 4.0
+  Artist: Ralff Nestor Nacor
+  File: https://commons.wikimedia.org/wiki/File%3ACrispy_Pata%2C_Aristocrat_Restaurant%2C_Manila.jpg
+
+afritada.jpg
+  Source: File:0050jfCuisine Foods Philippines Baliuag Bulacanfvf 16.jpg
+  License: CC0
+  Artist: Judgefloro
+  File: https://commons.wikimedia.org/wiki/File%3A0050jfCuisine_Foods_Philippines_Baliuag_Bulacanfvf_16.jpg
+
+mechado.jpg
+  Source: File:Mechado.jpg
+  License: CC BY-SA 4.0
+  Artist: Buszmail
+  File: https://commons.wikimedia.org/wiki/File%3AMechado.jpg
+
+
+paksiw.jpg
+  Source: File:2638Tulyahan fillets Paksiw 20.jpg
+  License: CC0
+  Artist: Judgefloro
+  File: https://commons.wikimedia.org/wiki/File%3A2638Tulyahan_fillets_Paksiw_20.jpg
+
+lumpia.jpg
+  Source: File:2008-01-23 making Lumpia at home.jpg
+  License: CC BY 2.0
+  Artist: MiNe
+  File: https://commons.wikimedia.org/wiki/File%3A2008-01-23_making_Lumpia_at_home.jpg
+
+siomai.jpg
+  Source: File:SIOMAI WRAPPED WITH GREEN LEAVES IN PANGASINAN.jpg
+  License: CC BY-SA 4.0
+  Artist: Elmer Centeno Guevarra
+  File: https://commons.wikimedia.org/wiki/File%3ASIOMAI_WRAPPED_WITH_GREEN_LEAVES_IN_PANGASINAN.jpg
+
+mami.jpg
+  Source: File:175Home cooking in the Philippines 03.jpg
+  License: CC0
+  Artist: Judgefloro
+  File: https://commons.wikimedia.org/wiki/File%3A175Home_cooking_in_the_Philippines_03.jpg
+
+empanada.jpg
+  Source: File:Beef Empanada - Malo Argentinian Empanadas, Brighton 2023-11-25.jpg
+  License: CC0
+  Artist: Andy Li
+  File: https://commons.wikimedia.org/wiki/File%3ABeef_Empanada_-_Malo_Argentinian_Empanadas%2C_Brighton_2023-11-25.jpg
+
+puto.jpg
+  Source: File:Banana Puto Cheese.jpg
+  License: CC BY-SA 4.0
+  Artist: ShmilyDigital
+  File: https://commons.wikimedia.org/wiki/File%3ABanana_Puto_Cheese.jpg
+
+biko.jpg
+  Source: File:Biko-this rice cake or kakanin is made by glutinous rice,coconut and muscovado sugar.A native kakanin in Philippines.The texture of this rice cake is chewy.It is topped with 'latik'.Perfect pair with coffee.jpg
+  License: CC BY-SA 4.0
+  Artist: Glenda226
+  File: https://commons.wikimedia.org/wiki/File%3ABiko-this_rice_cake_or_kakanin_is_made_by_glutinous_rice%2Ccoconut_and_muscovado_sugar.A_native_kakanin_in_Philippines.The_texture_of_this_rice_cake_is_chewy.It_is_topped_with_%27latik%27.Perfect_pair_with_coffee.jpg
+
+ensaymada.jpg
+  Source: File:Cafe Roces Ensaymada at Tsokolate (Philippines).jpg
+  License: CC BY 2.0
+  Artist: Yvette Tan
+  File: https://commons.wikimedia.org/wiki/File%3ACafe_Roces_Ensaymada_at_Tsokolate_%28Philippines%29.jpg
+
+tsokolate.jpg
+  Source: File:Tsokolate de Ylocos.jpg
+  License: CC BY-SA 4.0
+  Artist: Dreimartinez
+  File: https://commons.wikimedia.org/wiki/File%3ATsokolate_de_Ylocos.jpg
+
+kinilaw.jpg
+  Source: File:09481jfCuisine Foods Fruits Philippines Baliuag Bulacanfvf 41.jpg
+  License: CC0
+  Artist: Judgefloro
+  File: https://commons.wikimedia.org/wiki/File%3A09481jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_41.jpg
+
+
+pizza.jpg
+  Source: File:Eq it-na pizza-margherita sep2005 sml.jpg
+  License: CC BY-SA 3.0
+  Artist: Valerio Capello at English Wikipedia
+  File: https://commons.wikimedia.org/wiki/File%3AEq_it-na_pizza-margherita_sep2005_sml.jpg
+
+burger.jpg
+  Source: File:190524-classic-american-cheeseburger-ew-207p.jpg
+  License: CC BY-SA 4.0
+  Artist: Dallaire8888
+  File: https://commons.wikimedia.org/wiki/File%3A190524-classic-american-cheeseburger-ew-207p.jpg
+
+pasta.jpg
+  Source: File:Carbonara 2025.jpg
+  License: CC BY-SA 4.0
+  Artist: Louiesemendez
+  File: https://commons.wikimedia.org/wiki/File%3ACarbonara_2025.jpg
+
+longganisa.jpg
+  Source: File:Filipino native longganisa 01.jpg
+  License: CC BY-SA 4.0
+  Artist: CNEcija12345
+  File: https://commons.wikimedia.org/wiki/File%3AFilipino_native_longganisa_01.jpg
+
+tocino.jpg
+  Source: File:Jochi Tocino.jpg
+  License: CC BY-SA 4.0
+  Artist: RightCowLeftCoast
+  File: https://commons.wikimedia.org/wiki/File%3AJochi_Tocino.jpg
+
+
+sago-gulaman.jpg
+  Source: File:Guinomis (Ilonggo Sago Gulaman) at Imay's.jpg
+  License: CC BY 2.0
+  Artist: George Parrilla
+  File: https://commons.wikimedia.org/wiki/File%3AGuinomis_%28Ilonggo_Sago_Gulaman%29_at_Imay%27s.jpg
+

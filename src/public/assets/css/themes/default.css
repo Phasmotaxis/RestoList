@@ -98,6 +98,8 @@
         --sand-discover: #16241b;
         --card-cream: #16241b;
         --paper: #16241b;
+        --forest-sidebar-top: #16281d;
+        --forest-sidebar-bot: #0f1d15;
         --ink: #eef3ea;
         --muted: #a9b8ab;
         --line: #2c4033;
@@ -127,5 +129,22 @@
 
         /* Soft green surfaces used by status pills & availability badges */
         --green-soft: #1c2f24;
+
+        /* B2C hero/band accents for the dark forest variant */
+        --forest-deep: #0f1d15;
+        --forest-hero: #16281d;
+        --forest-active: #2f7a55;
+        --b2c-hero-ink: #eef3ea;
+        --b2c-hero-muted: #b9cdb4;
+        --b2c-hero-line: #7ba886;
+        --b2c-hero-dots: rgba(190, 220, 190, 0.14);
+        --b2c-photo-well: #1d2f24;
+        --b2c-cover-well: #1a241d;
+        --b2c-trust-ink: #9db8a4;
+        --b2c-band-ink: #eef3ea;
+        --b2c-band-muted: #b9cdb4;
+        --b2c-band-line: #33503e;
+        --b2c-band-num: #d7e7b6;
+        --b2c-review-arrow: #e8c37a;
     }
 }

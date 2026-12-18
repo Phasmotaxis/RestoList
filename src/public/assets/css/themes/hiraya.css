@@ -79,3 +79,35 @@
     --review-response-ink: #24160e;
     --review-response-border: #8c3b2d;
 }
+
+/* B2C storefront bands retuned to the warm heritage (Vigan/barako) palette. */
+[data-theme="hiraya"] {
+    --forest-deep: #33200f;
+    --forest-hero: #4a2f1d;
+    --forest-active: #8c3b2d;
+    --sage-display: #f2dfae;
+
+    --b2c-hero-ink: #f7ecdd;
+    --b2c-hero-muted: #d9c3a8;
+    --b2c-hero-line: #b08d5f;
+    --b2c-hero-dots: rgba(240, 205, 140, 0.16);
+    --b2c-photo-well: #4a2f1d;
+    --b2c-cover-well: #efe4d2;
+    --b2c-trust-ink: #cbb294;
+    --b2c-cta-ink: #3a2418;
+    --b2c-cta-hover: #ffe1a8;
+    --b2c-rating-ink: #3a2418;
+    --b2c-rating-star: #7a4d12;
+    --b2c-band-ink: #f7ecdd;
+    --b2c-band-muted: #d9c3a8;
+    --b2c-band-line: #6d4a2e;
+    --b2c-band-num: #e8c37a;
+    --b2c-review-arrow: #f2dfae;
+
+    /* Chrome: barako header bar + antique-gold CTA (was forest green) */
+    --forest-sidebar-top: #4a2f1d;
+    --forest-sidebar-bot: #33200f;
+    --gold-cta: #d9b36a;
+    --gold-cta-alias: #e6c684;
+    --gold-cta-alias-2: #cfa54e;
+}
