@@ -1766,6 +1766,26 @@ button.nav-item {
     line-height: 1;
 }
 
+.guest-chat-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.guest-chat-head .guest-chat-clear {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.guest-chat-head .guest-chat-clear:hover,
+.guest-chat-head .guest-chat-clear:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+}
+
 .guest-chat-messages {
     padding: 14px;
     overflow: auto;

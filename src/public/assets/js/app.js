@@ -611,10 +611,20 @@
     function chatClose() {
         if (chatPanel) { chatPanel.hidden = true; }
     }
+    function chatClear() {
+        if (!chatMessages) { return; }
+        Array.prototype.slice.call(chatMessages.children).forEach(function (el) {
+            if (!el.classList.contains('bot-greeting')) { el.remove(); }
+        });
+        if (window.sessionStorage) {
+            try { sessionStorage.removeItem(CHAT_STORAGE_KEY); } catch (e) { /* storage may be unavailable */ }
+        }
+    }
 
     document.addEventListener('click', function (event) {
         if (event.target.closest('[data-concierge-open]')) { chatOpen(); }
         if (event.target.closest('[data-concierge-close]')) { chatClose(); }
+        if (event.target.closest('[data-concierge-clear]')) { chatClear(); }
     });
 
     var CHAT_STORAGE_KEY = 'eims_guest_chat';

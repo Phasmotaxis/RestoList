@@ -79,7 +79,10 @@
     <section class="guest-chat-panel" id="guest-chat-panel" hidden aria-label="Dining assistant">
         <div class="guest-chat-head">
             <strong>Panlasang Pinoy Dining Assistant</strong>
-            <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
+            <div class="guest-chat-head-actions">
+                <button type="button" class="guest-chat-clear" data-concierge-clear aria-label="Clear conversation">Clear</button>
+                <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
+            </div>
         </div>
         <div class="guest-chat-messages" id="guest-chat-messages">
             <p class="bot-message bot-greeting">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
