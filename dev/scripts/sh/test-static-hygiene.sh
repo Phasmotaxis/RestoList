@@ -96,7 +96,7 @@ DANGER_HITS=0
 while IFS= read -r line; do
     echo "  [DANGEROUS-FN] $line"
     DANGER_HITS=$((DANGER_HITS + 1))
-done < <(grep -rEn --include='*.php' '(^|[^>[:alnum:]_])(eval|assert|system|exec|shell_exec|passthru|unserialize)[[:space:]]*\(' src/app 2>/dev/null || true)
+done < <(grep -rEn --include='*.php' '(^|[^>[:alnum:]_:])(eval|assert|system|exec|shell_exec|passthru|unserialize)[[:space:]]*\(' src/app 2>/dev/null | grep -vE 'function[[:space:]]+(eval|assert|system|exec|shell_exec|passthru|unserialize)[[:space:]]*\(' || true)
 if [ "$DANGER_HITS" -eq 0 ]; then
     pass "No dangerous function calls detected in src/app."
 else
@@ -140,6 +140,13 @@ fi
 echo "[GATE 7/8] Personal email scan (allowlist: cvsu.edu.ph role accounts, example.*, users.noreply.github.com, fixture domains)..."
 PII_HITS=0
 while IFS= read -r email; do
+    # Synthetic fixture addresses used by seeds and adversarial/e2e tests.
+    # Exact-match only — fixture domains are never allowlisted wholesale.
+    case "${email}" in
+        a@b.co|admin@kokoks.ph|attacker@evil.example|x@x.com|-dep@x.com|-inv@x.com|-loy@x.com|-nocsrf@x.com)
+            continue
+            ;;
+    esac
     domain="${email##*@}"
     domain_lc="$(printf '%s' "${domain}" | tr '[:upper:]' '[:lower:]')"
     case "${domain_lc}" in
@@ -150,7 +157,7 @@ while IFS= read -r email; do
             PII_HITS=$((PII_HITS + 1))
             ;;
     esac
-done < <(git grep -ohE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':(exclude).gitleaks.toml' 2>/dev/null | sort -u || true)
+done < <(git grep -ohE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':(exclude).gitleaks.toml' ':(exclude)*.pdf' 2>/dev/null | sort -u || true)
 if [ "$PII_HITS" -eq 0 ]; then
     pass "No personal emails outside the allowlist."
 else

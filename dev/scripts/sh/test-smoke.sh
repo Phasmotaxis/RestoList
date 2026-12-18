@@ -11,7 +11,7 @@ set -uo pipefail
 #   /login                   -> 200
 #   POST /login (bad creds)  -> 4xx, never 500
 #   /admin/dashboard (anon)  -> redirect (3xx) or 403
-#   /discover                -> 200
+#   /discover                -> 301 to /restaurants (canonical slug routing), /restaurants -> 200
 #   /bookings/new            -> 200
 #   POST /bookings no _csrf  -> 403 (feature-detected; SKIP until CSRF middleware lands)
 #   /diagnostics/sabotage    -> 404 when APP_DEBUG=false (SKIP while route renders sanitized 500)
@@ -88,13 +88,25 @@ else
     fail "GET /admin/dashboard (anon) -> ${CODE} (expected redirect or 403)"
 fi
 
-echo "[CHECK] Restaurant discovery page"
+echo "[CHECK] Restaurant discovery page (canonical redirect + directory)"
 CODE=$(http_code "${BASE_URL}/discover" "${TMP_BODY}")
-[ "${CODE}" = "200" ] && pass "GET /discover -> 200" || fail "GET /discover -> ${CODE} (expected 200)"
+if [ "${CODE}" = "301" ] || [ "${CODE}" = "302" ]; then
+    CODE2=$(http_code "${BASE_URL}/restaurants" "${TMP_BODY}")
+    [ "${CODE2}" = "200" ] && pass "GET /discover -> ${CODE} redirect, /restaurants -> 200" || fail "GET /discover -> ${CODE} but /restaurants -> ${CODE2} (expected 200)"
+else
+    fail "GET /discover -> ${CODE} (expected 301/302 to /restaurants)"
+fi
 
-echo "[CHECK] Booking form page"
+echo "[CHECK] Booking form page (canonical redirect to restaurant storefront)"
 CODE=$(http_code "${BASE_URL}/bookings/new" "${TMP_BODY}")
-[ "${CODE}" = "200" ] && pass "GET /bookings/new -> 200" || fail "GET /bookings/new -> ${CODE} (expected 200)"
+if [ "${CODE}" = "301" ] || [ "${CODE}" = "302" ]; then
+    CODE2=$(http_code "${BASE_URL}/restaurants" "${TMP_BODY}")
+    [ "${CODE2}" = "200" ] && pass "GET /bookings/new -> ${CODE} redirect, /restaurants -> 200" || fail "GET /bookings/new -> ${CODE} but /restaurants -> ${CODE2} (expected 200)"
+elif [ "${CODE}" = "200" ]; then
+    pass "GET /bookings/new -> 200"
+else
+    fail "GET /bookings/new -> ${CODE} (expected 200 or redirect)"
+fi
 
 echo "[CHECK] POST /bookings without _csrf token (CSRF enforcement — feature-detected)"
 CODE=$(curl -s -o "${TMP_BODY}" -w '%{http_code}' --max-time 10 \

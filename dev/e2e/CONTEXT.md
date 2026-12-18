@@ -1,5 +1,7 @@
 # EIMS Playwright E2E — Shared Agent Context
 
+
+> **Repository hub:** [README.md](../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../README.md#1-documentation-map)).
 Read this fully before writing any test. Your own task prompt defines your scope.
 
 ## Target

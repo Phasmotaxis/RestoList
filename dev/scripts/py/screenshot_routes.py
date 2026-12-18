@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """EIMS Route Testing, Multi-Viewport Specimen & Accessibility Evaluation Suite.
 
-Captures HTML DOM snapshots and PNG renders across 3 viewports:
+Captures HTML DOM snapshots and full-page PNG renders across 3 viewports:
 - Desktop: 1440 x 900
 - Tablet: 768 x 1024
-- Mobile: 375 x 812
+- Mobile: 390 x 844
+
+Every PNG specimen is captured once per viewport AND once per platform theme
+(default, lyra, hiraya, katipunan) with full_page=True so the entire scroll
+length of each route is archived, not just the fold. Theme selection seeds the
+same localStorage keys the runtime theme engine reads, so captures reflect the
+real user-facing themed render.
 
 Audits WCAG AA conformance (contrast, labels, heading hierarchy, semantic tags)
 and emits docs/dev/audit/accessibility-report.md.
@@ -31,9 +37,12 @@ VIEWPORTS = [
     {"name": "mobile", "width": 390, "height": 844},
 ]
 
+# Platform themes exercised by theme-engine.js (data-theme on <html>).
+THEMES = ["default", "lyra", "hiraya", "katipunan"]
+
 # Full-stack route matrix: public/diner, restaurant ERP, and platform
 # superadmin userspaces. Every entry renders a complete PHP view; styled
-# PNG specimens are captured against live HTTP for each viewport.
+# PNG specimens are captured against live HTTP for each viewport x theme.
 ROUTES = [
     # --- Public & diner userspace -------------------------------------
     {"path": "/", "name": "01_public_landing", "auth": None, "expected_status": 200},
@@ -206,8 +215,8 @@ def jar_to_playwright_cookies(cj):
     return cookies
 
 
-def capture_live_specimen(browser, page_url, cookies, png_file: Path, width: int, height: int):
-    """Capture a styled PNG against live HTTP.
+def capture_live_specimen(browser, page_url, cookies, png_file: Path, width: int, height: int, theme: str = "default"):
+    """Capture a styled, full-page PNG against live HTTP.
 
     Returns (ok, problems): fails if any /assets/css|js|img request errors,
     stylesheets did not parse, the body font fell back to a UA default, or a
@@ -216,6 +225,15 @@ def capture_live_specimen(browser, page_url, cookies, png_file: Path, width: int
     """
     context = browser.new_context(viewport={"width": width, "height": height})
     try:
+        # Seed the theme before any page script runs: theme-engine.js reads
+        # localStorage('theme'|'eims_theme') first, then the cookie, then the
+        # server-rendered data-theme attribute.
+        context.add_init_script(
+            "try {"
+            f"localStorage.setItem('theme', '{theme}');"
+            f"localStorage.setItem('eims_theme', '{theme}');"
+            "} catch (e) {}"
+        )
         if cookies:
             context.add_cookies(cookies)
         page = context.new_page()
@@ -236,10 +254,28 @@ def capture_live_specimen(browser, page_url, cookies, png_file: Path, width: int
         content_type = page.evaluate("() => document.contentType || ''")
         if "html" not in content_type:
             # Non-HTML probes (e.g. /health JSON) have no stylesheets by design.
-            page.screenshot(path=str(png_file))
+            page.screenshot(path=str(png_file), full_page=True)
             return True, []
+        # Force lazy images eager and wait for every <img> to finish loading
+        # before asserting/screenshotting — otherwise below-fold covers are
+        # still pending (or absent from the full-page render) at check time.
+        page.evaluate(
+            "() => { document.querySelectorAll('img[loading=\"lazy\"]').forEach(i => { i.loading = 'eager'; }); window.scrollTo(0, 0); }"
+        )
+        try:
+            # img.decode() resolves once each image is fetched+decoded; broken
+            # images reject and are swallowed here so the DOM assert below can
+            # report them properly.
+            page.evaluate(
+                "() => { window.__eimsImgsDecoded = false;"
+                " Promise.all(Array.from(document.images).map(i => i.decode().catch(() => {})))"
+                "   .then(() => { window.__eimsImgsDecoded = true; }); }"
+            )
+            page.wait_for_function("() => window.__eimsImgsDecoded === true", timeout=20000)
+        except Exception:
+            pass
         state = page.evaluate(STYLED_DOM_ASSERT_JS)
-        page.screenshot(path=str(png_file))
+        page.screenshot(path=str(png_file), full_page=True)
     finally:
         context.close()
 
@@ -352,17 +388,19 @@ def run_specimen_pipeline():
             with open(html_dest, "w", encoding="utf-8") as f:
                 f.write(html_text)
 
-            png_dest = PNG_DIR / f"{name}_{vp_name}.png"
+            # Styled PNG specimens: every viewport x every theme, full page.
             cookies = jar_to_playwright_cookies(sessions.get(role, (None, None))[1])
-            try:
-                ok, problems = capture_live_specimen(browser, url, cookies, png_dest, w, h)
-            except Exception as e:
-                ok, problems = False, [f"capture exception: {e}"]
-            if not ok:
-                print(f"[FAIL] {name}_{vp_name} styled specimen: {'; '.join(problems)}")
-                failures += 1
-            else:
-                print(f"[PASS] {name}_{vp_name} styled specimen ({w}x{h})")
+            for theme in THEMES:
+                png_dest = PNG_DIR / f"{name}_{vp_name}_{theme}.png"
+                try:
+                    ok, problems = capture_live_specimen(browser, url, cookies, png_dest, w, h, theme)
+                except Exception as e:
+                    ok, problems = False, [f"capture exception: {e}"]
+                if not ok:
+                    print(f"[FAIL] {name}_{vp_name}_{theme} styled specimen: {'; '.join(problems)}")
+                    failures += 1
+                else:
+                    print(f"[PASS] {name}_{vp_name}_{theme} styled specimen ({w}x{h}, full-page)")
     finally:
         if browser:
             browser.close()
@@ -373,9 +411,9 @@ def run_specimen_pipeline():
     generate_accessibility_report(a11y_results)
 
     print("================================================================================")
-    total_png = len(ROUTES) * len(VIEWPORTS)
+    total_png = len(ROUTES) * len(VIEWPORTS) * len(THEMES)
     if failures == 0:
-        print(f"[SUCCESS] All {len(ROUTES)} canonical routes verified; {total_png} HTML & PNG specimens generated.")
+        print(f"[SUCCESS] All {len(ROUTES)} canonical routes verified; {total_png} full-page themed PNG specimens generated.")
         return True
     else:
         print(f"[ERROR] {failures} route assertions failed.", file=sys.stderr)
@@ -425,17 +463,20 @@ def generate_accessibility_report(a11y_results: dict):
         "",
         "---",
         "",
-        "## 3. Viewport Matrix Partitioning",
+        "## 3. Viewport & Theme Matrix Partitioning",
         "Specimens are archived in strict accordance with Task Contract 006:",
         "- **HTML DOM Snapshots**: `docs/specimens/screenshots/html/<slug>_<viewport>.html`",
-        "- **PNG Visual Renders**: `docs/specimens/screenshots/png/<slug>_<viewport>.png`",
+        "- **PNG Visual Renders**: `docs/specimens/screenshots/png/<slug>_<viewport>_<theme>.png` (full-page)",
         "",
         "Viewports Tested:",
         "1. `desktop`: 1440 x 900",
         "2. `tablet`: 768 x 1024",
         "3. `mobile`: 390 x 844",
         "",
-        f"Total Generated Specimens: `{len(ROUTES)} HTML files` + `{len(ROUTES) * len(VIEWPORTS)} PNG renders` across {len(ROUTES)} routes.",
+        "Themes Tested (full scroll length per capture):",
+        *[f"- `{t}`" for t in THEMES],
+        "",
+        f"Total Generated Specimens: `{len(ROUTES)} HTML files` + `{len(ROUTES) * len(VIEWPORTS) * len(THEMES)} full-page themed PNG renders` across {len(ROUTES)} routes.",
     ])
 
     with open(A11Y_REPORT, "w", encoding="utf-8") as f:
