@@ -7,7 +7,7 @@
 - **User Guide**: [USER-GUIDE](USER-GUIDE.md)
 - **Design System**: [DESIGN](DESIGN.md)
 
-This script is written for a live defense demo. Move at whatever pace the room needs.
+This script is written for a live defense demo. Move at whatever pace the room needs. For the exact login sequence, every header label and route, a screenshot index, and complete click-by-click journeys from one view to another (guest booking, lookup/reschedule/cancel, waitlist, reviews, FOH, Kitchen, Admin, Super Admin, cross-role verification), see `docs/USER-GUIDE.md` sections 1, 2, and 4.
 
 ## Rubric Coverage and 10-15 Minute Video Cut
 

@@ -3,7 +3,7 @@
 > ## LIVE DEPLOYMENT: [https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)
 
 - **Root Navigation**: [README](../README.md)
-- **User Guide**: [USER-GUIDE](USER-GUIDE.md)
+- **User Guide**: [USER-GUIDE](USER-GUIDE.md) - exact login steps, header navigation map by role, screenshot index, and click-by-click user journeys from one view to the next.
 
 ## 0. Preflight
 

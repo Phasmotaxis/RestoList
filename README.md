@@ -20,7 +20,7 @@ Self-hosted multi-venue restaurant discovery and reservation platform with an in
 | I am a… | Start here |
 | :--- | :--- |
 | **Opening the live application** | **[https://panlasang-pinoy.lyra-on.top](https://panlasang-pinoy.lyra-on.top)** |
-| **Evaluator / panel examiner** | [User Guide](docs/USER-GUIDE.md) → [Demo Runbook](docs/DEMO-RUNBOOK.md) → [Presentation Script](docs/PRESENTATION-SCRIPT.md) |
+| **Evaluator / panel examiner** | [User Guide](docs/USER-GUIDE.md) (login, navigation, screenshot index, and step-by-step user journeys) → [Demo Runbook](docs/DEMO-RUNBOOK.md) → [Presentation Script](docs/PRESENTATION-SCRIPT.md) |
 | **Developer touching the code** | [Code Map](docs/CODE-MAP.md) → [Architecture Decisions](docs/dev/specifications/architecture.md) → [AI Briefing](docs/AI-BRIEFING.md) |
 | **Reviewing the UI** | [Design System](docs/DESIGN.md) → [PRD](docs/PRD.md) → `paper/main.pdf` |
 | **Release / ops engineer** | [Getting Started](docs/GETTING-STARTED.md) · `just up` · `just seed` · `just ship` |
@@ -35,7 +35,7 @@ Self-hosted multi-venue restaurant discovery and reservation platform with an in
 - [Code Map](docs/CODE-MAP.md)
 - [Modification Guides](docs/MODIFICATION-GUIDES.md)
 - [AI Briefing](docs/AI-BRIEFING.md) · [AI Tooling](docs/AI-TOOLING.md)
-- [User Guide](docs/USER-GUIDE.md) · [Demo Runbook](docs/DEMO-RUNBOOK.md) · [Presentation Script](docs/PRESENTATION-SCRIPT.md)
+- [User Guide](docs/USER-GUIDE.md) (how to sign in, role navigation map, screenshot index, view-to-view user journeys) · [Demo Runbook](docs/DEMO-RUNBOOK.md) · [Presentation Script](docs/PRESENTATION-SCRIPT.md)
 - [Adversarial Testing](docs/ADVERSARIAL-TESTING.md)
 - [Architecture Decision Records](docs/dev/specifications/architecture.md)
 - [Task Ledger](docs/dev/ai/tasks.md) · [Agent Handoff](docs/dev/ai/agent-handoff.md)
