@@ -1,0 +1,289 @@
+\chapter{User Journeys and Navigation Guide}
+\label{chap:user_journeys}
+
+This chapter is the evaluator's click-by-click guide to the running application at \url{https://panlasang-pinoy.lyra-on.top}. It explains how to sign in, what every header control opens, and how to move from one view to the next for each role. Each journey below pairs a desktop screenshot specimen with an ordered walkthrough that names the on-screen control, the destination URL, and the message or screen the user should see. The same material is maintained in \cid{docs/USER-GUIDE.md} with a full 26-route screenshot index.
+
+\section{How to Sign In and Sign Out}
+\label{sec:journey_login}
+
+\subsection{Seeded accounts and role landings}
+All seeded accounts use password \cid{DemoPass!2026} and sign in at \cid{/login}. Table~\ref{tab:journey_accounts} lists each role, its scope, and the screen it lands on immediately after a successful sign in.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.2cm}p{4.1cm}p{3.3cm}X@{}}
+\toprule
+\textbf{Role} & \textbf{Email} & \textbf{Scope} & \textbf{Landing URL and first screen} \\
+\midrule
+Super Admin & \cid{superadmin@panlasangpinoy.ph} & Platform-wide & \cid{/superadmin/dashboard}, heading \textit{Platform overview} \\
+Admin & \cid{admin@panlasangpinoy.ph} & Ember \& Rye plus multi-venue switcher & \cid{/admin/dashboard}, venue cards and \textit{Recent audit activity} \\
+Ops Admin & \cid{ops@panlasangpinoy.ph} & Miso Modern & \cid{/admin/dashboard}, Miso Modern dashboard \\
+Front of House & \cid{foh@panlasangpinoy.ph} & Ember \& Rye & \cid{/admin/tables}, heading \textit{Floor board} \\
+Kitchen & \cid{kitchen@panlasangpinoy.ph} & Ember \& Rye & \cid{/admin/menu/86}, heading \textit{86 Board} \\
+Diner & \cid{diner1@example.com} & Customer portal & \cid{/customer/dashboard}, heading \textit{My reservations} \\
+\bottomrule
+\end{tabularx}
+\caption{Seeded evaluation accounts and role landing screens. All accounts share password \cid{DemoPass!2026}.}
+\label{tab:journey_accounts}
+\end{table}
+
+\subsection{Sign-in procedure}
+\begin{enumerate}
+    \item Open \url{https://panlasang-pinoy.lyra-on.top}. The public landing page loads at \cid{/}. At the top right, click \textbf{Staff / Console} to open \cid{/login}, or navigate directly to \cid{/login}. The page heading is \textit{Sign in to your workspace} (Figure~\ref{fig:journey_login}).
+    \item Enter the account email in \textbf{Email address} and its password in \textbf{Password}.
+    \item Click \textbf{Sign in}. The server redirects by role as listed in Table~\ref{tab:journey_accounts}: Super Admin to \cid{/superadmin/dashboard}; Admin and Ops Admin to \cid{/admin/dashboard}; Front of House to \cid{/admin/tables}; Kitchen to \cid{/admin/menu/86}; and a diner to \cid{/customer/dashboard}.
+    \item For the rejection path, enter a wrong password and click \textbf{Sign in}. The page stays on \cid{/login} and shows the red alert \textit{Invalid email or password.} without revealing whether the email exists.
+    \item To sign out from a staff or diner header, click \textbf{Sign out} at the top right. Opening \cid{/logout} directly shows a confirmation panel headed \textit{Sign out} with a red \textbf{Sign out} button and a \textbf{Stay signed in} link. After confirmation the browser returns to \cid{/login?logged\_out=1} with the green message \textit{You have been signed out.}
+    \item Visiting any protected URL after sign-out redirects back to \cid{/login}. A guest can return to the public site through the \textbf{venue directory} link on the login card or \textbf{Browse venues} in the auth header, both pointing to \cid{/restaurants}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_login.png}
+\caption{Sign-in view at \texttt{/login}: heading \textit{Sign in to your workspace}, \textbf{Email address} and \textbf{Password} fields, \textbf{Sign in} button, and the guest link to the \textbf{venue directory}. This is the entry point for Journeys E--H.}
+\label{fig:journey_login}
+\end{figure}
+
+\section{Navigation Map by Role}
+\label{sec:journey_nav}
+
+\subsection{Public header (guest and signed-in diner)}
+The public header (Figure~\ref{fig:spec_public}) carries the brand \textbf{Panlasang Pinoy} to \cid{/}, the \textbf{Discover} link to \cid{/restaurants}, the \textbf{Lookup reservation} button that opens the lookup drawer, a search field and \textbf{Search} button submitting to \cid{/restaurants?q=...}, and a theme switcher. The top-right action depends on session state: a guest sees \textbf{Staff / Console} opening \cid{/login}; a signed-in staff member sees \textbf{Staff console} opening their role landing; a signed-in diner sees \textbf{My account} opening \cid{/user/dashboard}. The \textbf{Lookup reservation} drawer contains \textbf{Booking reference} and \textbf{Email address} fields plus a \textbf{Find booking} button; its result card carries an \textbf{Open booking page} button to \cid{/bookings/\{reference\}}.
+
+\subsection{Staff console header}
+Staff and superadmin pages use the console shell: brand \textbf{Panlasang Pinoy Console} at top left, workspace links in the header, and actions at top right including \textbf{Public site} (opens \cid{/restaurants}), \textbf{Sign out} (posts \cid{/logout}), the theme switcher, and, for multi-venue accounts, the \textbf{Active venue} / \textbf{Switch} control. Only links permitted by the signed-in role are rendered. Tables~\ref{tab:journey_staff_nav} and~\ref{tab:journey_super_nav} map every label to its destination.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}p{4.3cm}X@{}}
+\toprule
+\textbf{Header label} & \textbf{URL} & \textbf{Screen opened} \\
+\midrule
+\textbf{Dashboard} & \cid{/admin/dashboard} & Venue overview cards and recent audit activity \\
+\textbf{Floor board} & \cid{/admin/tables} & Zone-grouped tables with status actions \\
+\textbf{Reservations} & \cid{/admin/reservations} & Reservation queue, filters, and row actions \\
+\textbf{Waitlist} & \cid{/admin/waitlist} & Queue entries with Notify, Promote, Remove \\
+\textbf{Menu} & \cid{/admin/menu} & Menu manager with Add item, 86, Restore, Archive \\
+\textbf{Inventory} & \cid{/admin/inventory} & Ingredients, stock movements, low-stock filter \\
+\textbf{Purchase orders} & \cid{/admin/purchase-orders} & Orders with Receive and New purchase order \\
+\textbf{86 list} & \cid{/admin/menu/86} & Sold-out dishes with Restore (Kitchen only when not Admin or FOH) \\
+\textbf{Staff} & \cid{/admin/staff} & Invite staff, Update role, Revoke (Admin) \\
+\textbf{Reviews} & \cid{/admin/reviews} & Moderation with Approve, Reject, Publish response (Admin) \\
+\textbf{Analytics} & \cid{/admin/analytics} & Peak booking hours and menu item sorting (Admin) \\
+\textbf{Users} & \cid{/admin/users} & New user, Filter, Edit (Admin) \\
+\textbf{Settings} & \cid{/admin/settings} & Platform booking policy, venue profile, mail transport (Admin) \\
+\bottomrule
+\end{tabularx}
+\caption{Staff workspace navigation labels and routes. Role-restricted links are hidden when the signed-in role cannot open them.}
+\label{tab:journey_staff_nav}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}p{4.3cm}X@{}}
+\toprule
+\textbf{Header label} & \textbf{URL} & \textbf{Screen opened} \\
+\midrule
+\textbf{Overview} & \cid{/superadmin/dashboard} & Platform overview with Manage venues and Open audit log \\
+\textbf{Venues} & \cid{/superadmin/organizations} & Venue list with New venue, Edit, Public page \\
+\textbf{Administrators} & \cid{/superadmin/users} & Accounts table with Filter, Save, Delete \\
+\textbf{Audit log} & \cid{/superadmin/audit-logs} & Cross-tenant audit entries with Export CSV \\
+\bottomrule
+\end{tabularx}
+\caption{Super Admin workspace navigation labels and routes.}
+\label{tab:journey_super_nav}
+\end{table}
+
+\subsection{Diner portal controls}
+On \cid{/customer/dashboard} the heading is \textit{My reservations}. Each reservation row ends with a \textbf{Manage} action opening \cid{/bookings/\{reference\}}. The buttons \textbf{Find a table} and \textbf{Export my data} open \cid{/restaurants} and \cid{/user/export} respectively. The same controls appear on \cid{/user/dashboard}, headed \textit{Hello, \{first\_name\}} with a \textit{Recent activity} panel.
+
+\section{Journey A: Guest Discovers a Venue and Books a Table}
+\label{sec:journey_book}
+
+This journey requires no account and starts at the public landing page \cid{/} (Figure~\ref{fig:spec_public}).
+
+\begin{enumerate}
+    \item Click \textbf{Discover} in the top navigation, or the hero button \textbf{View all venues}. The browser opens \cid{/restaurants}, the directory with its filter rail, venue cards, and live slot chips (Figure~\ref{fig:directory}). Typing in the top search field or changing a filter reloads \cid{/restaurants?...} with the narrowed result set.
+    \item Click the \textbf{Ember \& Rye} venue card or one of its slot chips. The browser opens \cid{/restaurants/ember-rye} (Figure~\ref{fig:storefront_booking}). The hero shows two buttons, \textbf{Reserve a table} and \textbf{Join waitlist}, above three tabs: \textbf{Overview \& Menu}, \textbf{Reserve a Table}, and \textbf{Reviews \& Waitlist}.
+    \item Click \textbf{Reserve a table}. The page scrolls to the reserve section and switches to the reserve tab; the direct URL is \cid{/restaurants/ember-rye?tab=reserve}. The \textbf{Select a table} panel and the \textbf{Reservation details} form become visible.
+    \item Complete \textbf{Email address}, optional \textbf{Guest name}, \textbf{Phone}, \textbf{Party size}, \textbf{Date}, and \textbf{Time (PHT)} using the pickers, optionally choose specific table or zone chips, add \textbf{Notes for the team}, and click \textbf{Request reservation}.
+    \item The browser opens \cid{/bookings/\{reference\}}. The page heading is the venue name, with a status pill and a copyable \textbf{Reference} code. Pending bookings display the notice \textit{This reservation is pending venue confirmation.} and the \textbf{Reschedule} and \textbf{Cancel reservation} panels appear below the details.
+\end{enumerate}
+
+\section{Journey B: Guest or Diner Looks Up, Reschedules, or Cancels a Booking}
+\label{sec:journey_manage}
+
+Start on any public page, including \cid{/} or \cid{/restaurants}.
+
+\begin{enumerate}
+    \item Click \textbf{Lookup reservation} in the top navigation. The \textbf{Lookup reservation} drawer slides open with \textbf{Booking reference} and \textbf{Email address} fields.
+    \item Enter the booking reference and the email used to reserve, then click \textbf{Find booking}. The drawer posts to \cid{/bookings/lookup} and renders the reservation card: venue, status pill, reference, PHT date and time, party size, tables, and an \textbf{Open booking page} button. An invalid reference or email pair keeps the drawer open with an inline error alert.
+    \item Click \textbf{Open booking page}. The browser opens \cid{/bookings/\{reference\}}.
+    \item To reschedule, fill \textbf{Booking email}, choose \textbf{New date}, \textbf{New time (PHT)}, and \textbf{Party size} in the \textbf{Reschedule} panel, then click \textbf{Update reservation}. On success the page reloads with the green message \textit{Reservation updated}. The server re-validates table capacity and overlap, so a conflicting slot returns an error instead of overwriting the existing booking.
+    \item To cancel, fill \textbf{Booking email} in the \textbf{Cancel reservation} panel and click \textbf{Cancel reservation}. Confirm the dialog \textit{Cancel this reservation and release the table?}. The page returns with \textit{Reservation cancelled}, the status pill updates, and the table and slot buckets are released immediately.
+    \item A signed-in diner has a second route to the same page: click \textbf{My account}, land on \cid{/customer/dashboard} headed \textit{My reservations} (Figure~\ref{fig:spec_customer}), click \textbf{Manage} on a reservation row, and arrive at \cid{/bookings/\{reference\}}. The dashboard's \textbf{Find a table} button opens \cid{/restaurants} and \textbf{Export my data} opens \cid{/user/export}.
+\end{enumerate}
+
+\section{Journey C: Guest Joins the Waitlist and Tracks Position}
+\label{sec:journey_waitlist}
+
+Start on the venue detail page \cid{/restaurants/ember-rye} (Figure~\ref{fig:storefront_booking}).
+
+\begin{enumerate}
+    \item Click \textbf{Join waitlist} in the venue hero, or open the \textbf{Reviews \& Waitlist} tab and use its waitlist link. The browser opens \cid{/waitlist/ember-rye/join}, headed \textit{Join the waitlist at Ember \& Rye} (Figure~\ref{fig:journey_waitlist_join}), with \textbf{Email address}, \textbf{Party size}, \textbf{Preferred zone}, and \textbf{Join waitlist}.
+    \item Fill the fields and click \textbf{Join waitlist}. The success message \textit{Joined the waitlist} appears and the browser opens \cid{/waitlist/\{token\}/position}, headed \textit{WAITLIST STATUS}, showing the stat tiles \textbf{Queue position}, \textbf{Estimated wait}, and \textbf{Party size}, the Entry reference chip, and a \textbf{Leave waitlist} button.
+    \item To leave the queue, click \textbf{Leave waitlist} and confirm \textit{Leave the waitlist queue?}. The message \textit{Removed from waitlist} appears.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_waitlist_join.png}
+\caption{Waitlist join view at \texttt{/waitlist/ember-rye/join}: email, party size, and preferred zone fields with the \textbf{Join waitlist} button. Submitting opens the position-tracking screen at \texttt{/waitlist/\{token\}/position}.}
+\label{fig:journey_waitlist_join}
+\end{figure}
+
+\section{Journey D: Guest Submits a Review and Admin Publishes It}
+\label{sec:journey_review}
+
+\begin{enumerate}
+    \item On \cid{/restaurants/ember-rye}, click the \textbf{Reviews \& Waitlist} tab. The \textbf{Guest reviews} panel lists published reviews and the review submission form.
+    \item Complete the star rating and comment and submit. The message \textit{Review submitted for moderation} appears and the review is held from public view until approved.
+    \item Sign in as Admin at \cid{/login} following Section~\ref{sec:journey_login} and land on \cid{/admin/dashboard} (Figure~\ref{fig:journey_admin_dashboard}).
+    \item Click \textbf{Reviews} in the workspace navigation. The browser opens \cid{/admin/reviews} (Figure~\ref{fig:journey_admin_reviews}), listing pending items with \textbf{Approve}, \textbf{Reject}, and \textbf{Publish response} controls.
+    \item Click \textbf{Approve}. The message \textit{Review approved and published.} appears, and the review is now visible on the public \textbf{Reviews \& Waitlist} tab of \cid{/restaurants/ember-rye}. Clicking \textbf{Reject} instead shows \textit{Review rejected and removed.}
+\end{enumerate}
+
+\section{Journey E: Front of House Works the Floor, Reservations, and Waitlist}
+\label{sec:journey_foh}
+
+Start at \cid{/login} (Figure~\ref{fig:journey_login}).
+
+\begin{enumerate}
+    \item Sign in as \cid{foh@panlasangpinoy.ph} with password \cid{DemoPass!2026}. The browser redirects to \cid{/admin/tables}, headed \textit{Floor board} (Figure~\ref{fig:spec_tables}).
+    \item On the floor board, use the zone-grouped table cards: click \textbf{Mark available}, \textbf{Seat walk-in}, \textbf{Cleaning}, \textbf{Reserved}, or \textbf{Assign} to change a table state. The \textbf{Manage zones} button opens \cid{/admin/zones}, \textbf{New table} opens the table creation form, and \textbf{Filter} narrows the board. Table and zone CRUD is detailed in Figure~\ref{fig:spec_floorplan}.
+    \item Click \textbf{Reservations} in the workspace navigation. The browser opens \cid{/admin/reservations} (Figure~\ref{fig:journey_admin_reservations}), with \textbf{Export CSV}, \textbf{New reservation}, and \textbf{Filter}. Row actions \textbf{Confirm}, \textbf{Seat}, \textbf{Complete}, \textbf{Cancel}, \textbf{No-show}, and \textbf{Edit} move a booking through its lifecycle. \textbf{Edit} opens the \textit{Edit reservation} panel with \textbf{Save reservation} and \textbf{Back to queue}.
+    \item Click \textbf{Waitlist}. The browser opens \cid{/admin/waitlist} (Figure~\ref{fig:journey_admin_waitlist}), with \textbf{Add party}, \textbf{Filter}, and per-row \textbf{Notify}, \textbf{Promote} (choose date and time, then \textbf{Confirm table}), \textbf{Set pos}, and \textbf{Remove}.
+    \item Verify that the header shows only links permitted to FOH: Staff, Reviews, Analytics, Users, and Settings are absent. Click \textbf{Public site} to open \cid{/restaurants}, then click \textbf{Sign out} to see \textit{You have been signed out.} on \cid{/login?logged\_out=1}. Visiting \cid{/admin/tables} afterward redirects to \cid{/login}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_reservations.png}
+\caption{Reservation queue at \texttt{/admin/reservations}: filter bar, \textbf{Export CSV} and \textbf{New reservation} actions, and per-row lifecycle controls \textbf{Confirm}, \textbf{Seat}, \textbf{Complete}, \textbf{Cancel}, \textbf{No-show}, and \textbf{Edit}.}
+\label{fig:journey_admin_reservations}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_waitlist.png}
+\caption{Waitlist console at \texttt{/admin/waitlist}: queue entries with \textbf{Notify}, \textbf{Promote}, \textbf{Set pos}, and \textbf{Remove}, plus the \textbf{Add party} drawer trigger.}
+\label{fig:journey_admin_waitlist}
+\end{figure}
+
+\section{Journey F: Kitchen Manages the 86 Board and Inventory}
+\label{sec:journey_kitchen}
+
+Start at \cid{/login} (Figure~\ref{fig:journey_login}).
+
+\begin{enumerate}
+    \item Sign in as \cid{kitchen@panlasangpinoy.ph} with password \cid{DemoPass!2026}. The browser redirects to \cid{/admin/menu/86}, headed \textit{86 Board} (Figure~\ref{fig:journey_admin_86}).
+    \item Click \textbf{Restore} on a sold-out dish to return it to the public menu, or click \textbf{Full menu} to open \cid{/admin/menu} (Figure~\ref{fig:journey_admin_menu}) and use the row action \textbf{86} with a reason to mark an item sold out.
+    \item Click \textbf{Inventory}. The browser opens \cid{/admin/inventory}, with \textbf{Add ingredient}, \textbf{Filter}, and per-row \textbf{Record} (quantity delta plus reason) or \textbf{Archive}.
+    \item Click \textbf{Purchase orders}. The browser opens \cid{/admin/purchase-orders}, with \textbf{New purchase order}, \textbf{Filter}, and per-row \textbf{Receive}.
+    \item Click \textbf{Sign out} when finished.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_86.png}
+\caption{Kitchen landing view at \texttt{/admin/menu/86}, headed \textit{86 Board}: sold-out dishes with \textbf{Restore} actions and the \textbf{Full menu} link back to \texttt{/admin/menu}.}
+\label{fig:journey_admin_86}
+\end{figure}
+
+\section{Journey G: Admin Manages Menu, Staff, Reviews, Analytics, and Settings}
+\label{sec:journey_admin}
+
+Start at \cid{/login} (Figure~\ref{fig:journey_login}).
+
+\begin{enumerate}
+    \item Sign in as \cid{admin@panlasangpinoy.ph} with password \cid{DemoPass!2026}. The browser redirects to \cid{/admin/dashboard} (Figure~\ref{fig:journey_admin_dashboard}), showing venue cards, \textbf{Open public venue page} to \cid{/restaurants/ember-rye}, and \textbf{Recent audit activity}.
+    \item Click \textbf{Menu}. The browser opens \cid{/admin/menu} (Figure~\ref{fig:journey_admin_menu}), with \textbf{86 board} to \cid{/admin/menu/86}, \textbf{Add item} opening the \textit{Add menu item} drawer with \textbf{Create item}, \textbf{Filter}, and row actions \textbf{86}, \textbf{Restore}, \textbf{Archive}, or \textbf{Edit} opening the \textit{Edit menu item} drawer with \textbf{Save changes}.
+    \item Click \textbf{Analytics}. The browser opens \cid{/admin/analytics} (Figure~\ref{fig:spec_analytics}), with \textbf{Peak booking hours (UTC)} and \textbf{Menu items}. Type in the menu search field, choose \textbf{Sort items} and \textbf{Direction}, then click \textbf{Apply} to re-sort the table.
+    \item Click \textbf{Staff}. The browser opens \cid{/admin/staff}, with \textbf{Invite staff} opening the \textit{Invite staff member} drawer and \textbf{Send invite}, plus per-row \textbf{Update role} and \textbf{Revoke}.
+    \item Click \textbf{Users}. The browser opens \cid{/admin/users}, with \textbf{New user} opening the \textit{New user} drawer and \textbf{Create user}, \textbf{Filter}, and row \textbf{Edit}.
+    \item Click \textbf{Settings}. The browser opens \cid{/admin/settings}, with \textbf{Platform booking policy} and \textbf{Save policy}, \textbf{Venue profile} with \textbf{Save description} and \textbf{Save party limits}, and \textbf{Mail transport} with \textbf{Send test email}.
+    \item If the header shows the venue switcher (\textbf{Active venue} / \textbf{Switch}), select another venue to rebind the console. Click \textbf{Public site} to inspect the public page, then \textbf{Sign out}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_dashboard.png}
+\caption{Admin landing view at \texttt{/admin/dashboard}: venue summary cards, \textbf{Open public venue page}, and \textbf{Recent audit activity}. This is the redirect target after Admin or Ops Admin sign-in.}
+\label{fig:journey_admin_dashboard}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_menu.png}
+\caption{Menu manager at \texttt{/admin/menu}: \textbf{86 board} and \textbf{Add item} actions, filter bar, and per-row \textbf{86}, \textbf{Restore}, \textbf{Archive}, and \textbf{Edit} controls.}
+\label{fig:journey_admin_menu}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admin_reviews.png}
+\caption{Review moderation queue at \texttt{/admin/reviews}: pending reviews with \textbf{Approve}, \textbf{Reject}, and the management response form with \textbf{Publish response}.}
+\label{fig:journey_admin_reviews}
+\end{figure}
+
+\section{Journey H: Super Admin Manages Venues, Accounts, and the Audit Log}
+\label{sec:journey_super}
+
+Start at \cid{/login} (Figure~\ref{fig:journey_login}).
+
+\begin{enumerate}
+    \item Sign in as \cid{superadmin@panlasangpinoy.ph} with password \cid{DemoPass!2026}. The browser redirects to \cid{/superadmin/dashboard}, headed \textit{Platform overview} (Figure~\ref{fig:spec_superadmin}), with \textbf{Manage venues} and \textbf{Open audit log} buttons and cards including \textbf{Venue directory} and \textbf{Administrators}.
+    \item Click \textbf{Manage venues}, or \textbf{Venues} in the header. The browser opens \cid{/superadmin/organizations} (Figure~\ref{fig:journey_superadmin_orgs}), with \textbf{New venue} opening the \textit{New venue} drawer and \textbf{Create venue}, plus per-row \textbf{Edit} and \textbf{Public page}.
+    \item Click \textbf{Administrators} in the header. The browser opens \cid{/superadmin/users}, headed \textit{Accounts} (Figure~\ref{fig:journey_superadmin_users}), with \textbf{Filter}, inline role, venue, and password fields, \textbf{Save}, and \textbf{Delete}. Clicking \textbf{Delete} opens a confirmation dialog naming the account; confirming removes it and refreshes the list.
+    \item Click \textbf{Audit log} in the header. The browser opens \cid{/superadmin/audit-logs} (Figure~\ref{fig:journey_superadmin_audit}), showing newest-first entries and an \textbf{Export CSV} button.
+    \item Click \textbf{Sign out} when finished.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_superadmin_orgs.png}
+\caption{Venue management at \texttt{/superadmin/organizations}: \textbf{New venue} action, tenant list, \textbf{Edit}, and \textbf{Public page} links.}
+\label{fig:journey_superadmin_orgs}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_superadmin_users.png}
+\caption{Account management at \texttt{/superadmin/users}, headed \textit{Accounts}: search and role filter, inline role/venue/password editing, \textbf{Save}, and \textbf{Delete}.}
+\label{fig:journey_superadmin_users}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_superadmin_audit.png}
+\caption{Cross-tenant audit log at \texttt{/superadmin/audit-logs}: newest-first action history and \textbf{Export CSV}.}
+\label{fig:journey_superadmin_audit}
+\end{figure}
+
+\section{Journey I: Cross-Role Verification}
+\label{sec:journey_verify}
+
+This sequence verifies that state changes made in one view appear in the next view and role.
+
+\begin{enumerate}
+    \item Complete Journey A as a guest and record the booking reference, venue, date and time, and party size.
+    \item Sign in as \cid{foh@panlasangpinoy.ph}. The floor board at \cid{/admin/tables} shows the booked table in a Reserved or Occupied state, and \cid{/admin/reservations} lists the new booking with \textbf{Confirm} or \textbf{Seat} actions.
+    \item In \textbf{Reservations}, click \textbf{Seat} and then \textbf{Complete}. Return to \textbf{Floor board} to confirm the table status transitions and releases. Open \textbf{Waitlist} to inspect promoted or notified parties.
+    \item Sign in as \cid{kitchen@panlasangpinoy.ph} and use \textbf{86 Board} or \textbf{Menu} to mark or restore a dish. Sign in as \cid{admin@panlasangpinoy.ph} and check \textbf{Reviews} for the submitted review and \textbf{Analytics} for updated totals.
+    \item Sign in as \cid{superadmin@panlasangpinoy.ph} and open \textbf{Audit log} to confirm the guest and staff actions were recorded with PHT timestamps.
+\end{enumerate}
+
+All screenshots in this chapter are desktop specimens rendered from the running application by \cid{dev/scripts/py/screenshot\_routes.py} and archived under \cid{docs/specimens/screenshots/png/}. Chapter~\ref{chap:testing_verification} describes the capture gate and accessibility verification; Appendix~\ref{appx:visual-gallery} lists all 26 canonical routes across desktop, tablet, and mobile viewports.

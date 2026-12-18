@@ -202,7 +202,7 @@ The booking workflow operates as follows:
     \item \textbf{Checkout and Slot Release:} Upon dining completion, the reservation transitions to \cid{'completed'}, releasing slot locks in \cid{reservation\_slots}, settling the deposit capture, and accruing customer loyalty reward points.
 \end{enumerate}
 
-Figure~\ref{fig:storefront_booking} renders the canonical diner surface end to end: the \cid{/restaurants/ember-rye} venue detail combines the tabbed Overview \& Menu catalogue, Reserve a Table booking panel, and Reviews \& Waitlist surface. The capture is a live styled specimen produced by the same pipeline described in \S\ref{sec:test_specimens}.
+Figure~\ref{fig:storefront_booking} renders the canonical diner surface end to end: the \cid{/restaurants/ember-rye} venue detail combines the tabbed Overview \& Menu catalogue, Reserve a Table booking panel, and Reviews \& Waitlist surface. The capture is a live styled specimen produced by the same pipeline described in \S\ref{sec:test_specimens}. The click-by-click guest journey that accompanies this screenshot, from discovery through confirmation, is given in Section~\ref{sec:journey_book} of Chapter~\ref{chap:user_journeys}.
 
 \begin{figure}[htbp]
 \centering
@@ -274,7 +274,7 @@ Each restaurant page embeds a JSON-LD \texttt{Restaurant} entity --- name, \text
 \subsection{Render-Path Discipline}
 All stylesheets, scripts, and fonts ship locally from \cid{src/public/assets/} with deferred or non-blocking loading, preserving the zero-render-blocking and air-gap invariants. SEO gains therefore come exclusively from semantic markup (landmarks, a single \texttt{h1} per page, descriptive alt text) and routing --- never from third-party tags that would violate the self-hosted CSP.
 
-Figure~\ref{fig:directory} shows the canonical \cid{/restaurants} directory that anchors the public surface: every card links to the semantic slug URL, carries descriptive cover imagery, and exposes cuisine and dietary filters evaluated server-side.
+Figure~\ref{fig:directory} shows the canonical \cid{/restaurants} directory that anchors the public surface: every card links to the semantic slug URL, carries descriptive cover imagery, and exposes cuisine and dietary filters evaluated server-side. The controls that move a guest from this directory into a venue and booking form are walked through step by step in Section~\ref{sec:journey_book} of Chapter~\ref{chap:user_journeys}.
 
 \begin{figure}[htbp]
 \centering
