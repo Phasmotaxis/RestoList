@@ -7,6 +7,8 @@ All notable changes to this project are documented here. Format follows Keep a C
 ### Added
 - Custom HTML/CSS/JS form controls across all public, auth, staff, and superadmin views: select listbox dropdowns, shared date and time picker modals, number steppers, and custom checkboxes and radios, with required-field validation, keyboard support, and dynamic control enhancement.
 - Session-flash toast messages after reload/redirect for successful async actions, plus explicit success messages for review moderation, waitlist join/leave, and waitlist removal.
+- Rubric coverage matrix and 10-15 minute video cut in `docs/PRESENTATION-SCRIPT.md`, plus scenes demonstrating invalid login handling, explicit sign out and protected-route redirect, Analytics search/sort controls, disposable-user creation and Super Admin deletion, live MySQL schema/relationship/record walkthrough with SQL SELECT/INSERT/UPDATE/DELETE, and a System Testing summary; Scene 27 now covers challenges and accomplishments.
+- `docs/DEMO-RUNBOOK.md` entries for invalid login, sign out, Analytics sorting, disposable-user deletion, and the MySQL/phpMyAdmin database demonstration.
 
 ### Fixed
 - Restored popup picker modals for party size, date (calendar), time (hour plus 15-minute window), and discovery dietary preferences across home, venue booking, and discovery; hidden inputs keep the existing field names and `<noscript>` plain HTML fallbacks remain.

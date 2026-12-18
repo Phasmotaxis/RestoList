@@ -7,6 +7,41 @@
 
 This script is written for a live defense demo. Move at whatever pace the room needs.
 
+## Rubric Coverage and 10-15 Minute Video Cut
+
+The DCIT 24 project rubric requires eight items in the 10-15 minute demonstration video and lists six weighted grading areas. This section maps each requirement to the exact scene that satisfies it. Scene 27 closes with both accomplishments and challenges, and the optional Database Demonstration scene shows the live MySQL schema, relationships, records, and SQL CRUD directly.
+
+| Rubric Item | Where It Is Demonstrated | Required Evidence |
+|---|---|---|
+| 1. Project Introduction | Opening Scene, Scene 1 | Problem, system purpose, clean-room stack, local media and themes |
+| 2. System Overview | Scene 1, Scene 3, Scene 4, Scene 27 | Guest discovery, venue workspace, four roles, architecture summary |
+| 3. User Authentication | Scene 11 (invalid then valid login), Scene 16 (Sign out and `/login?logged_out=1`), Scene 15 (RBAC) | Wrong-password error **Invalid email or password.**, successful staff login, explicit sign out message, 403 on direct admin URL |
+| 4. CRUD Operations | Scene 19A (create user), Scene 25 (delete user), Scene 18 (add/edit menu item), Scene 5 (create booking), Scene 6 (update/reschedule), Scene 8 (cancel), Scene 26A (SQL SELECT/INSERT/UPDATE/DELETE) | Actual INSERT, retrieve, UPDATE, and DELETE visible in UI and MySQL |
+| 5. Search / Filter / Sorting | Scene 3 (directory search, filters, live slot chips), Scene 17A (Analytics menu search, Sort items, Direction), Scene 13 (reservation filters) | Filtered directory and re-ordered menu table (Price/Name, Ascending/Descending) |
+| 6. Database Demonstration | Scene 26A | MySQL client (or phpMyAdmin) showing 25 tables, 28 foreign keys, live records, and SQL CRUD on `item-sql-demo` |
+| 7. System Testing | Scene 11, Scene 6, Scene 7, Scene 15, Scene 21, plus the System Testing Summary before Scene 27 | Invalid password, out-of-window dates, wrong booking email, 403 access denial, server policy rejection |
+| 8. Conclusion | Scene 27 | Accomplishments and challenges encountered |
+| Weighted Grading Areas | Whole repository and presentation | DB design 25%, functionality and CRUD 30%, UI and usability 15%, source code and docs 10%, demo video 10%, individual participation and technical understanding 10% |
+
+Presenter note: the rubric states that every group member must appear and speak their assigned part. Assign one presenter to each segment below; if the group is larger, split the CRUD and Database Demonstration segments. Do not skip the Introduction, Authentication, and Conclusion segments.
+
+### Recommended 10-15 Minute Video Sequence
+
+Record one continuous walkthrough using only the scenes listed below. Keep the full script for the live defense and Q&A.
+
+| Time | Video Section | Scenes and Exact Cues |
+|---|---|---|
+| 0:00-1:00 | Project Introduction | Opening Scene (problem, purpose, clean-room stack) |
+| 1:00-1:45 | System Overview | Scene 1 (four local photos and theme switcher, keep it brief), Scene 4 (venue detail and categorized menu) |
+| 1:45-3:15 | User Authentication | Scene 11: wrong password `WrongPass!2026` -> **Invalid email or password.**, then valid `foh@panlasangpinoy.ph` sign-in; Scene 16: click **Sign out** -> **You have been signed out.**, sign in as Kitchen |
+| 3:15-6:45 | CRUD Operations | Scene 5 (create booking), Scene 6 (out-of-window rejection, then successful reschedule update), Scene 18 (Admin adds and edits **Sizzling Bangus Sisig**), Scene 19A (Admin creates `temp.demo@panlasangpinoy.ph`), Scene 25 (Super Admin deletes that account with the custom confirm dialog), Scene 8 (cancel reservation and release slot) |
+| 6:45-8:00 | Search / Filter / Sorting | Scene 3 (Cuisine and Dietary filters), Scene 17A (Sign in as Admin, open Analytics, sort by Price Descending, then Name Ascending, then search `Ribeye`) |
+| 8:00-10:15 | Database Demonstration | Scene 26A: `SHOW TABLES;` (25), foreign-key metadata query (28), venue and reservation records, `item-sql-demo` INSERT / SELECT / UPDATE / SELECT / DELETE |
+| 10:15-11:45 | System Testing | Scene 6 out-of-window reschedule error, Scene 7 wrong-email error **Email does not match this booking.**, Scene 15 direct `/admin/settings` 403 **You do not have access to this area**, Scene 21 tightened advance window rejected by the booking form (then restored to 30) |
+| 11:45-13:00 | Conclusion | Scene 27: accomplishments, challenges, architecture and verification counts |
+
+Total run time: approximately 13 minutes, within the 10-15 minute requirement. Cut pauses and failed attempts during editing; do not cut the invalid-input or SQL DELETE segments because those directly satisfy rubric items 6 and 7.
+
 ## How to Read Each Scene
 
 Every scene uses the same blocks:
@@ -40,6 +75,7 @@ Run these checks before the audience arrives. Do not run them during the demo.
 6. In both windows, set the theme selector to **Panlasang Pinoy (Warm Heritage)** before starting.
 7. Set browser zoom so the page is readable from the back of the room. Keep one consistent zoom level in both windows.
 8. Close notifications, chat tabs, and unrelated windows. Keep a scratch note open with the demo values below and the booking reference as it is generated.
+9. For Scene 26A, open a terminal in the project root. Confirm `docker compose ps` shows the `db` service healthy. For XAMPP/WAMP instead, start Apache and MySQL in XAMPP Control Panel and open `http://localhost/phpmyadmin`, then select the imported `eims_db` database.
 
 ### Demo Accounts
 
@@ -68,7 +104,11 @@ Use the same values throughout so every screen stays consistent:
 - Time for booking: `7:00 PM` and `:00` in the time picker
 - New menu item for Admin: `Sizzling Bangus Sisig`, price `420`, category `Mains`, dietary tag `gluten-free`, allergen tag `fish`
 - Invite email for Admin staff demo: `newfoh@panlasangpinoy.ph`
+- invalid login attempt for Scene 11: `foh@panlasangpinoy.ph` with wrong password `WrongPass!2026`
+- Disposable account for Admin create and Super Admin delete: first name `Temp`, last name `Demo`, email `temp.demo@panlasangpinoy.ph`, password `DemoPass!2026`, role `User`
 - New venue for Super Admin: `Dalisay Kitchen`, slug `dalisay-kitchen`, cuisine `Filipino Heritage`, location `Tagaytay`
+- Analytics sort demo: default `Price` + `Descending` puts **Charred Ribeye** (`₱1850.00`) first; `Name` + `Ascending` puts **Burnt Honey Carrots** (`₱360.00`) first; search `Ribeye` narrows the table
+- SQL scratch row for Scene 26A: `item-sql-demo`, venue `tenant-ember-001`, name `SQL Demo Dish`, initial price `25000` centavos (`₱250.00`), updated price `27500` centavos (`₱275.00`)
 
 ### Reset If the Demo State Gets Messy
 
@@ -340,26 +380,31 @@ Use these lines when any page load, form submit, or live update takes a long tim
 
 **IF IT FAILS:** If the form rejects the submission, check the rating and email, then submit again. If rate limiting triggers, say: "The submission guard is active; I will use the seeded pending review during moderation instead." Remember that fallback for the Admin review scene.
 
-## Scene 11 - Front of House Sign-In and Role-Aware Navigation
+## Scene 11 - Front of House Sign-In, Invalid Login Handling, and Role-Aware Navigation
 
 **SAY:**
-"I now switch to the staff console in the private window. Front of House signs in and lands directly on the floor board. Notice the navigation is role-aware: Front of House sees Dashboard, Floor board, Reservations, Waitlist, and Menu. The admin-only workspace links such as Staff, Reviews, Analytics, Users, and Settings are not rendered for this role. That is both a usability choice and a security boundary, and the server middleware enforces the same boundary on direct requests."
+"I now switch to the staff console in the private window. First I will show the failure path: a valid staff email with the wrong password. The server returns the same generic message for a bad email or a bad password so it does not reveal which accounts exist, and it answers with HTTP 401 instead of creating a session."
+
+"Now I sign in with the correct password. Front of House lands directly on the floor board. Notice the navigation is role-aware: Front of House sees Dashboard, Floor board, Reservations, Waitlist, and Menu. The admin-only workspace links such as Staff, Reviews, Analytics, Users, and Settings are not rendered for this role. That is both a usability choice and a security boundary, and the server middleware enforces the same boundary on direct requests."
 
 **DO:**
 1. In Window B, open `http://localhost:8080/login`.
 2. Type `foh@panlasangpinoy.ph` into **Email address**.
-3. Type `DemoPass!2026` into **Password**.
-4. Click **Sign in**.
-5. Let the floor board load. Point across the workspace navigation.
-6. Point at the header theme dropdown and the venue pill or switcher area.
+3. Type the wrong password `WrongPass!2026` into **Password**.
+4. Click **Sign in**. Wait for the error alert.
+5. Point at the error alert **Invalid email or password.** and confirm the page stays on `/login` with no session created.
+6. Type `foh@panlasangpinoy.ph` again into **Email address** (the failed form reload clears both fields) and type `DemoPass!2026` into **Password**.
+7. Click **Sign in**.
+8. Let the floor board load. Point across the workspace navigation.
+9. Point at the header theme dropdown and the venue pill or switcher area.
 
-**MOUSE HIGHLIGHT:** In the login form, circle **STAFF & CONSOLE ACCESS** and **Sign in to your workspace**, then point at the **Sign in** button. On the floor board, sweep from left to right across the console navigation and park on **Floor board**.
+**MOUSE HIGHLIGHT:** In the login form, circle **STAFF & CONSOLE ACCESS** and **Sign in to your workspace**. After the failed attempt, underline the error alert **Invalid email or password.** Then point at the **Sign in** button for the valid attempt. On the floor board, sweep from left to right across the console navigation and park on **Floor board**.
 
-**SHOW:** The login heading **Sign in to your workspace**, button **Sign in**, console brand **Panlasang Pinoy Console**, navigation items **Dashboard**, **Floor board**, **Reservations**, **Waitlist**, **Menu**, and the absence of **Staff**, **Reviews**, **Analytics**, **Users**, and **Settings**.
+**SHOW:** The error alert **Invalid email or password.** after the wrong password, the login heading **Sign in to your workspace**, button **Sign in**, console brand **Panlasang Pinoy Console**, navigation items **Dashboard**, **Floor board**, **Reservations**, **Waitlist**, **Menu**, and the absence of **Staff**, **Reviews**, **Analytics**, **Users**, and **Settings**.
 
 **IF IT IS SLOW:** Use the "Login narration" line. Add: "Once the session is created, the role mask drives both the redirect target and the navigation rendered in the console header."
 
-**IF IT FAILS:** If sign-in returns an error, re-enter the exact email `foh@panlasangpinoy.ph` and password `DemoPass!2026`. If login throttling activated from repeated failures, wait and use a fresh browser profile, or reset with the seeder outside the demo. Say: "Let me verify the demo email and password and submit the sign-in again."
+**IF IT FAILS:** If the wrong password is accepted, stop and say: "That would be a serious authentication defect; I will verify the password check before continuing." For the valid attempt, re-enter the exact email `foh@panlasangpinoy.ph` and password `DemoPass!2026`. If login throttling activated from repeated failures, wait and use a fresh browser profile, or reset with the seeder outside the demo. Say: "Let me verify the demo email and password and submit the sign-in again."
 
 ## Scene 12 - Floor Board Transitions and Walk-In Assignment
 
@@ -455,30 +500,34 @@ Use these lines when any page load, form submit, or live update takes a long tim
 
 **IF IT FAILS:** If the Settings page unexpectedly opens, stop and say: "That would be a defect; I will verify the role middleware before continuing." Close the tab and proceed. Do not try to demo around an authorization gap.
 
-## Scene 16 - Kitchen Role, 86 Board, and ERP Views
+## Scene 16 - Sign Out, Kitchen Role, 86 Board, and ERP Views
 
 **SAY:**
-"Now I sign out Front of House and sign in as Kitchen. The kitchen role lands on the 86 Board and its navigation is limited to Dashboard, Menu, Inventory, Purchase orders, and 86 list. It does not get floor management, staff, reviews, analytics, users, or settings."
+"I will sign out Front of House to show the logout path. The session is destroyed and the server redirects to the login page with the confirmation message **You have been signed out.** A direct request to a protected console URL after logout now redirects back to the login page instead of rendering data."
+
+"Now I sign in as Kitchen. The kitchen role lands on the 86 Board and its navigation is limited to Dashboard, Menu, Inventory, Purchase orders, and 86 list. It does not get floor management, staff, reviews, analytics, users, or settings."
 
 "Kitchen can mark a menu item unavailable with a reason, then restore it when stock returns. I will sign out, sign in, toggle an item to 86, view it on the 86 Board, then restore it."
 
 **DO:**
 1. In Window B, click **Sign out** in the console header.
-2. On the login page, sign in as `kitchen@panlasangpinoy.ph` with `DemoPass!2026`.
-3. Let the 86 Board load. Point across the navigation.
-4. Click **Menu** in the console navigation.
-5. Find the row for **Charred Ribeye**.
-6. Type `Sold out` into the inline **Reason** field next to the item, then click **86**.
-7. Wait for the row status pill to change to **86**.
-8. Click **86 board** in the page header.
-9. Point at the listed item on the **86 Board**.
-10. Click **Restore** and let the board return to the empty state **Nothing is 86 right now. Every menu item is available.**
-11. Click **Inventory** in the navigation and point at the stock table and **Record** controls.
-12. Click **Purchase orders** and point at the pending purchase order row and the **Receive** action. Do not click **Receive** unless you want a stock movement; the view is enough.
+2. Wait for `/login?logged_out=1`. Point at the success banner **You have been signed out.**
+3. Open a new tab in Window B and go to `http://localhost:8080/admin/tables`. Show it redirects to `/login` because the session is gone. Close that tab and return to the login tab.
+4. On the login page, sign in as `kitchen@panlasangpinoy.ph` with `DemoPass!2026`.
+5. Let the 86 Board load. Point across the navigation.
+6. Click **Menu** in the console navigation.
+7. Find the row for **Charred Ribeye**.
+8. Type `Sold out` into the inline **Reason** field next to the item, then click **86**.
+9. Wait for the row status pill to change to **86**.
+10. Click **86 board** in the page header.
+11. Point at the listed item on the **86 Board**.
+12. Click **Restore** and let the board return to the empty state **Nothing is 86 right now. Every menu item is available.**
+13. Click **Inventory** in the navigation and point at the stock table and **Record** controls.
+14. Click **Purchase orders** and point at the pending purchase order row and the **Receive** action. Do not click **Receive** unless you want a stock movement; the view is enough.
 
-**MOUSE HIGHLIGHT:** At login, point at the role landing URL in the address bar. On the console, sweep the limited navigation and park on **86 list**. On the menu row, underline the **Reason** input and park on **86**. On the 86 Board, circle the item row and **Restore**. On Inventory and Purchase orders, circle the page headings and point at the row actions.
+**MOUSE HIGHLIGHT:** After clicking **Sign out**, underline the banner **You have been signed out.** Then circle the address bar showing `/login` after the protected URL redirect. At login, point at the role landing URL in the address bar. On the console, sweep the limited navigation and park on **86 list**. On the menu row, underline the **Reason** input and park on **86**. On the 86 Board, circle the item row and **Restore**. On Inventory and Purchase orders, circle the page headings and point at the row actions.
 
-**SHOW:** The 86 Board heading **86 Board**, empty state text **Nothing is 86 right now. Every menu item is available.**, Menu page heading **Menu** with the inline **Reason** field and **86** button, status pill **86**, restore button **Restore**, and navigation items **Dashboard**, **Menu**, **Inventory**, **Purchase orders**, **86 list**. Show that Floor board, Reservations, Waitlist, Staff, Reviews, Analytics, Users, and Settings are absent.
+**SHOW:** The logout confirmation banner **You have been signed out.**, the protected URL redirecting to `/login`, the 86 Board heading **86 Board**, empty state text **Nothing is 86 right now. Every menu item is available.**, Menu page heading **Menu** with the inline **Reason** field and **86** button, status pill **86**, restore button **Restore**, and navigation items **Dashboard**, **Menu**, **Inventory**, **Purchase orders**, **86 list**. Show that Floor board, Reservations, Waitlist, Staff, Reviews, Analytics, Users, and Settings are absent.
 
 **IF IT IS SLOW:** Say: "The 86 toggle updates the item's availability flag and writes an audit entry. The public venue menu also reads that availability flag, so the service state stays consistent."
 
@@ -503,6 +552,27 @@ Use these lines when any page load, form submit, or live update takes a long tim
 **IF IT IS SLOW:** Use the "Login narration" line adapted to Admin. Say: "The dashboard is scoped to the active venue session, and the recent audit list is pulled from the same audit table that the Super Admin views across all venues."
 
 **IF IT FAILS:** If sign-in fails, verify `admin@panlasangpinoy.ph` and `DemoPass!2026`. If the dashboard shows Miso Modern instead of Ember & Rye, use the header venue switcher to select **Ember & Rye** and click **Switch**. Say: "I will switch the active venue back to Ember and Rye."
+
+## Scene 17A - Admin Analytics: Search, Filter, and Sorting
+
+**SAY:**
+"Analytics combines venue metrics with a server-side search, filter, and sorting example. The **Menu search**, **Sort items**, and **Direction** controls submit query parameters to the server, where the sort field and direction are checked against an allowlist before the SQL query runs. I will sort the menu table by price, then by name, then filter it with a search term."
+
+**DO:**
+1. Click **Analytics** in the console navigation.
+2. Point at the stat tiles and the **Menu items** panel.
+3. Leave **Menu search** blank. Open the **Sort items** dropdown and choose **Price**, open **Direction** and choose **Descending**, then click **Apply**. Show **Charred Ribeye** at `₱1850.00` at the top of the table.
+4. Open **Sort items** and choose **Name**, open **Direction** and choose **Ascending**, then click **Apply**. Show **Burnt Honey Carrots** at `₱360.00` at the top.
+5. Type `Ribeye` into **Menu search**, keep **Name** and **Ascending**, then click **Apply**. Show the table narrows to **Charred Ribeye**.
+6. Clear **Menu search**, set **Sort items** back to **Price** and **Direction** back to **Descending**, then click **Apply** to restore the default view.
+
+**MOUSE HIGHLIGHT:** Circle the **Analytics** heading and the filter bar labels **Menu search**, **Sort items**, **Direction**, and **Apply**. On the menu table, underline the header **Item** and point at the first row before and after sorting.
+
+**SHOW:** The heading **Analytics**, filter labels **From**, **To**, **Menu search**, **Sort items**, **Direction**, options **Price**, **Name**, **Newest**, and **Descending**, **Ascending**, button **Apply**, table headers **Item**, **Price**, **Status**, the first row changing from **Charred Ribeye** to **Burnt Honey Carrots**, and the search result containing **Charred Ribeye**.
+
+**IF IT IS SLOW:** Say: "The server receives the search, sort, and direction parameters, validates them against the allowlist, and re-renders the analytics view from the database."
+
+**IF IT FAILS:** If the table appears unchanged, confirm you clicked **Apply** after changing the custom dropdowns. If the search returns no rows, clear **Menu search** and click **Apply**. Say: "I will clear the search and restore the default price sort."
 
 ## Scene 18 - Admin Menu Management: Add, Edit, 86, Restore
 
@@ -559,6 +629,32 @@ Use these lines when any page load, form submit, or live update takes a long tim
 **IF IT IS SLOW:** Say: "The invite is written as a pending record, and the role update writes the new bitmask value with an audit entry. Both responses return before the page updates."
 
 **IF IT FAILS:** If the invite email is rejected as already pending, use `newfoh2@panlasangpinoy.ph` instead. If a role update returns an error, verify you chose a different option in the role dropdown and click **Update role** again. If anything looks inconsistent, restore `foh@panlasangpinoy.ph` to **Front of House**. Say: "I will restore the seeded Front of House role before moving on."
+
+## Scene 19A - Admin Creates a Disposable User for the DELETE Demo
+
+**SAY:**
+"To show a real DELETE end to end, I first create a disposable user in the venue Users workspace. The server validates the fields, hashes the password with bcrypt, inserts the row into the `users` table, and writes a `USER_CREATE` audit entry. I will delete this exact account as Super Admin later so the final state stays clean."
+
+**DO:**
+1. Click **Users** in the console navigation.
+2. Point at the heading **Users** and the account count. Click **New user**.
+3. In the drawer titled **New user**, fill:
+   - **First name**: `Temp`
+   - **Last name**: `Demo`
+   - **Email**: `temp.demo@panlasangpinoy.ph`
+   - **Password**: `DemoPass!2026`
+   - **Role**: leave **User** selected (or choose **User**).
+4. Click **Create user**. Wait for the redirect back to `/admin/users`.
+5. Type `temp.demo` into **Search name or email** and click **Filter**.
+6. Point at the new row showing **Temp Demo**, `temp.demo@panlasangpinoy.ph`, and role **User**.
+
+**MOUSE HIGHLIGHT:** Circle **New user**, then the drawer title **New user**. Sweep the fields, park on **Create user**, and after the redirect underline the new row with the `temp.demo@panlasangpinoy.ph` email.
+
+**SHOW:** The heading **Users**, button **New user**, drawer title **New user**, fields **First name**, **Last name**, **Email**, **Password**, **Role**, button **Create user**, filter **Search name or email**, button **Filter**, table headers **Name**, **Email**, **Role**, **Registered (PHT)**, **Actions**, and the new **Temp Demo** row with role **User**.
+
+**IF IT IS SLOW:** Say: "The insert is waiting on the server; the list refreshes only after the user row is committed and the audit entry is written."
+
+**IF IT FAILS:** If the error says **This email address is already registered.**, reset with the seeder before the demo or choose another email and say it aloud so it matches the delete step in Scene 25. If validation rejects a field, confirm First name and Last name are filled, the email is valid, and the password has at least 8 characters with upper, lower, and a number.
 
 ## Scene 20 - Admin Review Moderation, Reply, and Public Verification
 
@@ -684,29 +780,35 @@ Use these lines when any page load, form submit, or live update takes a long tim
 
 **IF IT FAILS:** If the slug is rejected, verify it uses lowercase letters and hyphens only. If the venue already exists from a prior attempt, use `dalisay-kitchen-2` and update the spoken slug to match. If toggling listing does not show the expected pill, reload the Venues page. Say: "I will reload the venue table and verify the listing state from the saved row."
 
-## Scene 25 - Super Admin Accounts and Role/Tenant Controls
+## Scene 25 - Super Admin Accounts: Update and Actual DELETE
 
 **SAY:**
 "Administrators opens the Accounts page. Super Admin can search or filter accounts, update a role, assign a venue, set a new password, or delete a non-self account. These controls are restricted to Super Admin and the changes are audited."
+
+"Now I will demonstrate a real DELETE. I filter for the disposable account created earlier as Admin, click Delete, and confirm in the custom dialog. The server deletes the account row, records a `USER_DELETE` audit entry, and the search returns no match afterward. The super admin's own row shows Current session instead of Delete, and the server also rejects self-deletion with HTTP 422."
 
 **DO:**
 1. Click **Administrators** in the console navigation.
 2. Point at the page heading **Accounts**, the **Search name or email** field, the **Role** filter, and the **Filter** button.
 3. Filter by **Role** set to **Manager / Admin** and click **Filter**.
-4. Point at the inline controls on a row: custom role dropdown, custom venue dropdown, **New password** field, **Save**, and **Delete**.
+4. Point at the inline controls on a row: custom role dropdown, custom venue dropdown, **New password** field, **Save**, and **Delete**. Note the super admin's own row shows **Current session** instead of **Delete**.
 5. Locate `ops@panlasangpinoy.ph`.
 6. Open its inline role dropdown, choose **Front of House**, then click **Save**.
 7. Verify the role pill updates.
 8. Open the same account's role dropdown, choose **Manager / Admin**, then click **Save** to restore the clean state.
-9. Click **Filter** or reset the role filter to **All roles** to return to the full account list.
+9. Set the **Role** filter back to **All roles** and click **Filter**.
+10. Type `temp.demo@panlasangpinoy.ph` into **Search name or email** and click **Filter**.
+11. On the **Temp Demo** row, click **Delete**. In the custom confirmation dialog, read **Delete account temp.demo@panlasangpinoy.ph?** and click **Delete**.
+12. Wait for the redirect back to `/superadmin/users`. Type `temp.demo@panlasangpinoy.ph` into **Search name or email** and click **Filter**. Show the empty state **No accounts match this view.**
+13. Clear **Search name or email** and click **Filter** to return to the full account list.
 
-**MOUSE HIGHLIGHT:** Circle the **Accounts** heading. Point at the role filter and **Filter** button. On the `ops@panlasangpinoy.ph` row, circle the inline role dropdown and **Save** button. Park on the role pill while it updates, then restore it.
+**MOUSE HIGHLIGHT:** Circle the **Accounts** heading. Point at the role filter and **Filter** button. On the `ops@panlasangpinoy.ph` row, circle the inline role dropdown and **Save** button. Park on the role pill while it updates, then restore it. On the `temp.demo@panlasangpinoy.ph` row, circle **Delete**, underline **Delete account temp.demo@panlasangpinoy.ph?** in the dialog, and park on the dialog's **Delete** button. After the redirect, underline **No accounts match this view.**
 
-**SHOW:** The heading **Accounts**, filter labels **Search name or email** and **Role**, button **Filter**, inline role dropdown, venue dropdown with **Platform-wide**, **New password** field, **Save** button, **Delete** button, role labels **Super Admin**, **Manager / Admin**, **User**, **Front of House**, **Kitchen**, **Customer**, and the account row for `ops@panlasangpinoy.ph`.
+**SHOW:** The heading **Accounts**, filter labels **Search name or email** and **Role**, button **Filter**, inline role dropdown, venue dropdown with **Platform-wide**, **New password** field, **Save** button, **Delete** button, **Current session** label on the self row, role labels **Super Admin**, **Manager / Admin**, **User**, **Front of House**, **Kitchen**, **Customer**, the account row for `ops@panlasangpinoy.ph`, the custom confirmation dialog **Delete account temp.demo@panlasangpinoy.ph?**, and the post-delete empty state **No accounts match this view.**
 
-**IF IT IS SLOW:** Say: "The account update writes the role mask and tenant membership, then records the change in the audit trail. The row refreshes with the new role label."
+**IF IT IS SLOW:** Say: "The account update writes the role mask and tenant membership, and the delete call removes the user row and its venue links before writing the audit entry. The page returns only after the server confirms the write."
 
-**IF IT FAILS:** If the role update returns an error, verify the account is not your own Super Admin account and that you selected a valid role. If the row is missing, set Role to **All roles** and click **Filter**. Always restore `ops@panlasangpinoy.ph` to **Manager / Admin** before leaving. Say: "I will restore the seeded Manager role for the ops account."
+**IF IT FAILS:** If the role update returns an error, verify the account is not your own Super Admin account and that you selected a valid role. If the row is missing, set Role to **All roles** and click **Filter**. Always restore `ops@panlasangpinoy.ph` to **Manager / Admin** before leaving. If `temp.demo@panlasangpinoy.ph` was not created in Scene 19A, skip the delete or create it now and retry; if it still fails, check that the confirmation dialog was accepted. Say: "I will restore the seeded Manager role for the ops account and return to the Accounts list."
 
 ## Scene 26 - Super Admin Audit Log and CSV Export
 
@@ -716,7 +818,7 @@ Use these lines when any page load, form submit, or live update takes a long tim
 **DO:**
 1. Click **Audit log** in the console navigation.
 2. Point at the columns **When (PHT)**, **Venue**, **Action**, **Entity**, **Details**, and **IP**.
-3. Point at recent entries generated during the demo, such as `AUTH_LOGIN`, `SWITCH_VENUE`, `UPDATE_PLATFORM_SETTINGS`, or reservation/review events.
+3. Point at recent entries generated during the demo, such as `AUTH_LOGIN`, `AUTH_LOGOUT`, `SWITCH_VENUE`, `UPDATE_PLATFORM_SETTINGS`, `USER_CREATE`, `USER_DELETE`, or reservation/review events.
 4. Click **Export CSV** to trigger the download. Do not open the file during the presentation. Save it or point to the browser download indicator.
 5. Optional: switch to Window A, open `http://localhost:8080/restaurants`, and show that **Dalisay Kitchen** appears in the public directory because it is listed again.
 
@@ -728,6 +830,73 @@ Use these lines when any page load, form submit, or live update takes a long tim
 
 **IF IT FAILS:** If the download is blocked by browser settings, point at the download icon or the URL `/superadmin/audit-logs/export` and say: "The export endpoint is a server stream; the browser is only prompting for download permission." If the audit list looks empty, reload the page. If **Dalisay Kitchen** is not visible in the directory, check that **Listed in the public directory** was saved and click **Reset filters**.
 
+## Scene 26A - Database Demonstration (MySQL Client / phpMyAdmin)
+
+**SAY:**
+"The final technical check is the database itself. The application runs on a live MySQL 8.0 database named `eims_db`. The schema has 25 base tables, every table has a primary key, and there are 28 foreign-key relationships between them. The columns use appropriate types including `VARCHAR`, `INT` and `BIGINT`, `TEXT`, `DATETIME` and `TIMESTAMP`, and `DECIMAL` for ingredient stock and recipe quantities."
+
+"These are the live records the application reads at runtime, not hardcoded page values. I will show the table list, the foreign-key relationships, and real rows, then run a complete INSERT, SELECT, UPDATE, and DELETE sequence on a scratch menu item so the live database returns to its original state."
+
+**DO:**
+1. Open a terminal in the project root and connect to MySQL:
+   ```bash
+   docker compose exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" eims_db'
+   ```
+   XAMPP/WAMP alternative: open `http://localhost/phpmyadmin`, select `eims_db`, and use the **SQL** tab for the same statements.
+2. List the tables and verify the counts:
+   ```sql
+   SHOW TABLES;
+   SELECT COUNT(*) AS table_count FROM information_schema.TABLES WHERE TABLE_SCHEMA = 'eims_db' AND TABLE_TYPE = 'BASE TABLE';
+   SELECT COUNT(*) AS fk_count FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = 'eims_db' AND REFERENCED_TABLE_NAME IS NOT NULL;
+   ```
+3. Show the foreign-key relationships:
+   ```sql
+   SELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
+   FROM information_schema.KEY_COLUMN_USAGE
+   WHERE TABLE_SCHEMA = 'eims_db' AND REFERENCED_TABLE_NAME IS NOT NULL
+   ORDER BY TABLE_NAME;
+   ```
+4. Show stored records:
+   ```sql
+   SELECT id, name, cuisine, location FROM tenants ORDER BY name;
+   SELECT status, COUNT(*) AS total FROM reservations GROUP BY status;
+   SELECT COUNT(*) AS menu_items FROM menu_items;
+   ```
+5. Run the SQL CRUD demonstration on the scratch item:
+   ```sql
+   INSERT INTO menu_items (id, org_id, name, description, price_centavos, category, is_available)
+   VALUES ('item-sql-demo', 'tenant-ember-001', 'SQL Demo Dish', 'Created in MySQL client', 25000, 'Sides', 1);
+   SELECT id, name, price_centavos FROM menu_items WHERE id = 'item-sql-demo';
+   UPDATE menu_items SET price_centavos = 27500 WHERE id = 'item-sql-demo';
+   SELECT id, name, price_centavos FROM menu_items WHERE id = 'item-sql-demo';
+   DELETE FROM menu_items WHERE id = 'item-sql-demo';
+   SELECT COUNT(*) AS remaining FROM menu_items WHERE id = 'item-sql-demo';
+   ```
+6. Type `exit;` to leave the MySQL client.
+7. Mention that the same schema and deterministic sample rows are exported in `database/dcit24_resto_erp.sql` for the source ZIP and phpMyAdmin import.
+
+**MOUSE HIGHLIGHT:** Point at the table list in the terminal, then trace the foreign-key columns `TABLE_NAME`, `COLUMN_NAME`, `REFERENCED_TABLE_NAME`, and `REFERENCED_COLUMN_NAME`. On the CRUD results, underline the price changing from `25000` to `27500`, then the final `remaining` value `0`.
+
+**SHOW:** `SHOW TABLES;` returning 25 tables (`tenants`, `users`, `roles`, `permissions`, `reservations`, `reservation_slots`, `reservation_tables`, `waitlist_entries`, `menu_items`, `reviews`, `ingredients`, `purchase_orders`, and the rest), `table_count` = `25`, `fk_count` = `28`, relationship rows such as `reservations.org_id -> tenants.id` and `reservation_slots.table_id -> dining_tables.id`, the seeded venues, live reservation status totals, the menu item count, and the scratch row sequence: `25000`, `27500`, then `remaining` = `0`.
+
+**IF IT IS SLOW:** Say: "The MySQL client is running inside the db container against the same database the PHP application uses, so every query here is the live schema and live data."
+
+**IF IT FAILS:** If `docker compose exec` says the container is not running, run `docker compose up -d` and wait for the `db` service to become healthy, then reconnect. If the `INSERT` reports a duplicate key for `item-sql-demo` from a prior take, run `DELETE FROM menu_items WHERE id = 'item-sql-demo';` first and repeat the sequence. In phpMyAdmin, paste each statement into the SQL tab and run; `SHOW TABLES` and the metadata queries return the same rows.
+
+## System Testing Summary - Invalid Inputs and Failed Operations
+
+The demo already exercises server-side failure handling in these scenes. Use this table when the rubric asks for System Testing evidence.
+
+| Failure Case | Scene | Expected System Response |
+|---|---|---|
+| Wrong password login | Scene 11 | Stays on `/login`, shows **Invalid email or password.**, returns HTTP 401, creates no session |
+| Reschedule beyond advance booking window | Scene 6 | Server rejects the reschedule with a field-level error; no slot change |
+| Wrong email for booking lookup | Scene 7 | Shows **Email does not match this booking.** instead of returning the booking |
+| Direct request to admin-only route as Front of House | Scene 15 | HTTP 403 page **You do not have access to this area** |
+| Booking date beyond the tightened advance window | Scene 21 | Server rejects the guest booking with a validation error; setting is restored to `30` |
+| Duplicate user email | Scene 19A | Server rejects with **This email address is already registered.** and HTTP 422 |
+| Self-delete attempt in Accounts | Scene 25 | Self row hides Delete; server rejects with HTTP 422 |
+
 ## Scene 27 - Architecture Close and Thank You
 
 **SAY:**
@@ -735,7 +904,9 @@ Use these lines when any page load, form submit, or live update takes a long tim
 
 "The UI is built with semantic HTML, CSS custom properties, four server-resolved themes, local Wikimedia Commons photography with attribution, and progressive JavaScript for custom dropdowns, calendar and time modals, number steppers, custom checkboxes and radios, drawers, async forms, and slot chips. Every dropdown, date field, time field, number field, checkbox, and radio is rendered with HTML, CSS, and JavaScript rather than browser-default controls. There are zero inline styles, zero inline event handlers, and a strict Content Security Policy. The booking core discretizes slots to quarter-hour intervals, reserves table slots under a unique database constraint, and releases table links when a booking is cancelled or completed."
 
-"My verification gates include the Playwright end-to-end suite at 114 passing checks, the human UI and UX audit at 65 passing checks, and the anti-slop design gate at 31 passing checks. The documentation triad is maintained in `docs/dev/specifications/architecture.md`, `docs/dev/ai/tasks.md`, and `docs/CHANGELOG.md`. Thank you. I am ready for questions."
+"Two challenges shaped the build. The hardest correctness problem was preventing two guests from claiming the same table at the same time. I solved it by snapping timestamps to quarter-hour slot buckets, adding a unique constraint on reservation slots, and locking the table row inside a transaction using `SELECT ... FOR UPDATE` on MySQL or `BEGIN IMMEDIATE` on SQLite. The second challenge was keeping one clean-room application consistent across the MySQL primary and the offline SQLite fallback while enforcing a strict Content Security Policy with zero inline styles, custom form controls, four themes, and deterministic demo resets. I met that with a shared database abstraction, the same deterministic seed script for both engines, semantic CSS tokens, and automated browser verification."
+
+"My accomplishments include the complete guest-to-platform workflow across 25 relational tables and 28 foreign keys, full CRUD with real deletes, role-aware dashboards, server-side validation and RBAC, and a reproducible air-gapped package. My verification gates include the Playwright end-to-end suite at 114 passing checks, the human UI and UX audit at 65 passing checks, and the anti-slop design gate at 31 passing checks. The documentation triad is maintained in `docs/dev/specifications/architecture.md`, `docs/dev/ai/tasks.md`, and `docs/CHANGELOG.md`. Thank you. I am ready for questions."
 
 **DO:** Remain on the Super Admin audit log or switch Window A to `/restaurants` so the public directory is visible. Stop clicking.
 
@@ -763,6 +934,10 @@ Answer in plain language first, then name the implementation evidence.
 - **How is CSV export protected?** Export endpoints require the appropriate role, and cell values that could be interpreted as spreadsheet formulas are neutralized before writing the CSV.
 - **How is privacy handled?** The system uses pseudonymous demo identities and seeded synthetic data only. No real personal data is stored in the repository or demo dataset.
 - **What does the test suite cover?** The Playwright end-to-end suite covers the public journey, all staff roles, RBAC boundaries, adversarial checks, and cleanup paths. The UI audit covers responsive layouts, contrast, labels, touch target sizes, and overflow. The anti-slop gate checks design discipline and forbidden patterns.
+- **How is sorting demonstrated?** Admin **Analytics** exposes **Menu search**, **Sort items** (`Price`, `Name`, `Newest`), and **Direction** (`Descending`, `Ascending`). The server allowlists the sort key and direction before applying the SQL `ORDER BY`. Admin list views and `ListQuery` apply the same allowlist pattern for search and filtering.
+- **How do you demonstrate DELETE in the application?** Admin creates the disposable user in **Users**, then Super Admin deletes it in **Accounts** through the custom confirmation dialog. The server issues `DELETE FROM admin_venues` and `DELETE FROM users`, writes a `USER_DELETE` audit entry, and blocks self-delete with HTTP 422. Menu items can also be archived, and cancelling a reservation deletes slot locks and releases table links.
+- **Where is the exported SQL file and how do I run the app on XAMPP?** `database/dcit24_resto_erp.sql` contains the complete 25-table schema and deterministic sample records. The root `README.md` gives Docker and XAMPP instructions; `just package` builds `dist/dcit24-resto-erp-xampp.zip`. In phpMyAdmin, create `eims_db`, import the SQL file, copy the package into `htdocs`, and open `/public/`.
+- **What were the main challenges?** Preventing concurrent double bookings required quarter-hour slot discretization, a unique constraint on `reservation_slots`, and transactional row locking with driver-aware SQL for MySQL and SQLite. Keeping dual-database parity, strict CSP with zero inline styles, custom form controls, four themes, and deterministic seeding consistent required a shared database layer, one seed script for both engines, semantic CSS tokens, and automated Playwright checks.
 
 ## Recovery Card
 
@@ -778,4 +953,7 @@ Use these compact lines when improvisation is needed.
 - **Table or slot conflict**: Choose another available table or another quarter-hour bucket. Say: "The overlap guard rejected that slot, which is the server protecting table integrity. I will use another open slot."
 - **Maintenance mode was left on**: Sign in as Admin, go to `/admin/settings`, uncheck **Maintenance mode (pause public bookings)**, and click **Save policy**. Say: "I will turn maintenance mode back off from Settings."
 - **Demo state is cluttered**: Run `python3 dev/scripts/py/seed_clean.py --local --sqlite` outside the live scene, reload both windows, and sign in again where needed.
+- **Database client will not connect**: Run `docker compose ps` and confirm `eims_db` is healthy. If not, run `docker compose up -d`, wait for the health check, and reconnect. For XAMPP, use phpMyAdmin and select `eims_db`. Say: "I will confirm the database service is healthy and reconnect."
+- **Disposable user already exists**: If Scene 19A reports the email is already registered, reset with the seeder before the demo or use a fresh email and say the new email during both Scene 19A and Scene 25.
+- **SQL demo row already exists**: Run `DELETE FROM menu_items WHERE id = 'item-sql-demo';` in the MySQL client, then repeat the INSERT sequence.
 - **Page returns 500 or blank error**: Reload once. If the error persists, check that `docker compose up -d` is running and that the database container is healthy. Say: "Let me verify the local stack is up and reload the app."
