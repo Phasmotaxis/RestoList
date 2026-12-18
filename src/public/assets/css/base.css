@@ -1103,6 +1103,17 @@ textarea.form-control {
     grid-column: span 3;
 }
 
+/* Uniform 44px control heights across discover filter rows so picker
+   triggers, inputs, and action buttons line up on the same baseline. */
+.discover-row .form-control,
+.discover-row .booking-time-display,
+.discover-row .btn-primary,
+.discover-row .btn-secondary,
+.discover-row--top .form-control,
+.discover-row--top .btn-secondary {
+    min-height: 44px;
+}
+
 .restaurants-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

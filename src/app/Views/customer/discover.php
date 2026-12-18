@@ -11,8 +11,30 @@ use App\Core\Request;
 $discoverUrl = Request::url('/restaurants');
 $currentQ = (string) ($_GET['q'] ?? '');
 $currentCuisine = (string) ($_GET['cuisine'] ?? '');
-$currentDietary = (string) ($_GET['dietary'] ?? '');
+
+// Dietary filter accepts a comma-separated list (multi-select modal submits
+// one hidden `dietary` field; direct ?dietary=a,b URLs work the same way).
+$dietaryRaw = $_GET['dietary'] ?? '';
+if (is_array($dietaryRaw)) { $dietaryRaw = implode(',', array_map('strval', $dietaryRaw)); }
+$currentDietaryList = array_values(array_unique(array_filter(
+    array_map('trim', explode(',', (string) $dietaryRaw)),
+    static fn(string $v): bool => $v !== ''
+)));
+$currentDietary = implode(',', $currentDietaryList);
+
+$dietaryOptions = [
+    'vegan' => 'Vegan',
+    'vegetarian' => 'Vegetarian',
+    'gluten-free' => 'Gluten-Free',
+    'halal' => 'Halal',
+];
+$dietaryDisplay = $currentDietaryList === []
+    ? 'Any Dietary'
+    : implode(', ', array_map(static fn(string $v): string => $dietaryOptions[$v] ?? $v, $currentDietaryList));
+
 $currentDate = (string) ($_GET['date'] ?? '');
+$currentDateValue = $currentDate !== '' ? $currentDate : date('Y-m-d');
+$currentDateDisplay = (new \DateTimeImmutable($currentDateValue . ' 00:00:00'))->format('D, M j, Y');
 $currentParty = (string) ($_GET['party_size'] ?? '');
 
 // Distinct cuisine values present in the current result set drive the chips.
@@ -53,7 +75,7 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
     </div>
 
     <section class="card">
-        <form method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="search-form discover-form">
+        <form method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="search-form discover-form" id="discover-form">
             <div class="discover-row discover-row--top">
                 <div class="form-group">
                     <label for="search-query" class="form-label">Search Venue</label>
@@ -63,18 +85,25 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
             </div>
             <div class="discover-row">
                 <div class="form-group">
-                    <label for="dietary-filter" class="form-label">Dietary Preference</label>
-                    <select id="dietary-filter" name="dietary" class="form-control">
-                        <option value="">Any Dietary</option>
-                        <option value="vegan" <?= $currentDietary === 'vegan' ? 'selected' : '' ?>>Vegan</option>
-                        <option value="vegetarian" <?= $currentDietary === 'vegetarian' ? 'selected' : '' ?>>Vegetarian</option>
-                        <option value="gluten-free" <?= $currentDietary === 'gluten-free' ? 'selected' : '' ?>>Gluten-Free</option>
-                        <option value="halal" <?= $currentDietary === 'halal' ? 'selected' : '' ?>>Halal</option>
-                    </select>
+                    <label for="dietary-filter-display" class="form-label">Dietary Preference</label>
+                    <button type="button" id="dietary-filter-display" class="booking-time-display booking-field-trigger" data-dietary-picker-open title="Click to pick dietary preferences"><?= htmlspecialchars($dietaryDisplay, ENT_QUOTES, 'UTF-8') ?></button>
+                    <input type="hidden" id="dietary-filter-value" name="dietary" value="<?= htmlspecialchars($currentDietary, ENT_QUOTES, 'UTF-8') ?>">
+                    <noscript>
+                        <select id="dietary-filter" name="dietary" class="form-control">
+                            <option value="">Any Dietary</option>
+                            <?php foreach ($dietaryOptions as $dv => $dl): ?>
+                                <option value="<?= htmlspecialchars($dv, ENT_QUOTES, 'UTF-8') ?>"<?= in_array($dv, $currentDietaryList, true) ? ' selected' : '' ?>><?= htmlspecialchars($dl, ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </noscript>
                 </div>
                 <div class="form-group">
-                    <label for="date-filter" class="form-label">Date</label>
-                    <input type="date" id="date-filter" name="date" value="<?= htmlspecialchars($currentDate !== '' ? $currentDate : date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" class="form-control">
+                    <label for="date-filter-display" class="form-label">Date</label>
+                    <button type="button" id="date-filter-display" class="booking-time-display booking-field-trigger" data-date-picker-open title="Click to pick a date"><?= htmlspecialchars($currentDateDisplay, ENT_QUOTES, 'UTF-8') ?></button>
+                    <input type="hidden" id="date-filter" name="date" value="<?= htmlspecialchars($currentDateValue, ENT_QUOTES, 'UTF-8') ?>" data-min-date="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>">
+                    <noscript>
+                        <input type="date" id="date-filter-noscript" name="date" value="<?= htmlspecialchars($currentDateValue, ENT_QUOTES, 'UTF-8') ?>" class="form-control">
+                    </noscript>
                 </div>
                 <div class="form-group">
                     <label for="party-size-filter" class="form-label">Party Size</label>
@@ -151,6 +180,25 @@ $chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, 
         </nav>
     <?php endif; ?>
 </section>
+
+<?php require_once __DIR__ . '/../partials/date_picker_modal.php'; ?>
+
+<div class="time-picker-modal dietary-picker-modal hidden" data-modal data-dietary-picker-modal role="dialog" aria-modal="true" aria-labelledby="dietary-picker-title">
+    <div class="time-picker-panel dietary-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="dietary-picker-title">Dietary preferences</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close dietary picker">&times;</button>
+        </div>
+        <ul class="dietary-picker-list" role="group" aria-label="Dietary preferences">
+            <?php foreach ($dietaryOptions as $dv => $dl): ?>
+                <li><label class="dietary-picker-item"><input type="checkbox" data-dietary-option="<?= htmlspecialchars($dv, ENT_QUOTES, 'UTF-8') ?>" data-dietary-label="<?= htmlspecialchars($dl, ENT_QUOTES, 'UTF-8') ?>"<?= in_array($dv, $currentDietaryList, true) ? ' checked' : '' ?>><span><?= htmlspecialchars($dl, ENT_QUOTES, 'UTF-8') ?></span></label></li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-dietary-done>Done</button>
+        </div>
+    </div>
+</div>
 </div>
 
 <?php

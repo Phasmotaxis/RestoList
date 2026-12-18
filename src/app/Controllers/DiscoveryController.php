@@ -53,7 +53,13 @@ class DiscoveryController
         // and escaped again at render time, so no decode step is needed here.
         $q = trim((string) ($request->getParam('q') ?? ''));
         $cuisine = trim((string) ($request->getParam('cuisine') ?? ''));
-        $dietary = trim((string) ($request->getParam('dietary') ?? ''));
+        // Dietary accepts a comma-separated list (multi-select filter modal);
+        // every selected tag must match an available menu item (AND semantics).
+        $dietaryRaw = (string) ($request->getParam('dietary') ?? '');
+        $dietaryList = array_values(array_unique(array_filter(
+            array_map('trim', explode(',', $dietaryRaw)),
+            static fn(string $v): bool => $v !== ''
+        )));
         $date = trim((string) ($request->getParam('date') ?? ''));
         $partySize = (int) ($request->getParam('party_size') ?? 0);
         $page = max(1, (int) ($request->getParam('page') ?? 1));
@@ -81,9 +87,10 @@ class DiscoveryController
             }
         }
 
-        if ($dietary !== '') {
-            $where[] = "EXISTS (SELECT 1 FROM menu_items mi WHERE mi.org_id = t.id AND mi.is_available = 1 AND mi.dietary_tags LIKE :dietary ESCAPE '!')";
-            $params[':dietary'] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $dietary) . '%';
+        foreach ($dietaryList as $di => $dietaryTag) {
+            $dKey = ':dietary_' . $di;
+            $where[] = "EXISTS (SELECT 1 FROM menu_items mi WHERE mi.org_id = t.id AND mi.is_available = 1 AND mi.dietary_tags LIKE {$dKey} ESCAPE '!')";
+            $params[$dKey] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $dietaryTag) . '%';
         }
 
         $whereSql = implode(' AND ', $where);

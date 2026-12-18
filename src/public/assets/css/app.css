@@ -2148,6 +2148,49 @@ button.booking-field-trigger:focus-visible {
     font-weight: 700;
 }
 
+/* Dietary multi-select picker modal (discover filters) */
+.dietary-picker-panel {
+    width: min(360px, 100%);
+}
+
+.dietary-picker-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    max-height: 264px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line, #e8ede8);
+    border-radius: 12px;
+    background: var(--input-bg, #fbfcfa);
+}
+
+.dietary-picker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: var(--ink, #18251f);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dietary-picker-item:hover {
+    background: var(--green-soft, #e8f2eb);
+    color: var(--accent-ink, #176b4b);
+}
+
+.dietary-picker-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--forest-active, #2b5540);
+    cursor: pointer;
+}
+
 .booking-availability-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
