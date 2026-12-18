@@ -50,7 +50,7 @@ $token = (string) ($payloadData['id'] ?? $entryData['id'] ?? '');
             <p class="small muted mono">VIRTUAL QUEUE</p>
             <h1>Join the waitlist at <?= htmlspecialchars($venueName, ENT_QUOTES, 'UTF-8') ?></h1>
             <p class="muted">We will hold your spot in line and show your live position. No account needed.</p>
-            <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($restId) . '/join'), ENT_QUOTES, 'UTF-8') ?>" data-waitlist-form>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($restId) . '/join'), ENT_QUOTES, 'UTF-8') ?>" data-waitlist-form data-success-message="Joined the waitlist">
                 <?= Session::csrfField() ?>
                 <div class="field">
                     <label for="wl-email">Email address</label>

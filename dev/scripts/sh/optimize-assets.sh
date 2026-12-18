@@ -28,16 +28,16 @@ for svg in $(find "${ASSETS_DIR}" -name "*.svg"); do
 done
 echo "[PASS] All SVGs maintain valid viewBox coordinates."
 
-# 3. Verify Primary Vector Assets
-echo "[STEP 3/4] Verifying primary brand and cover vector assets..."
-for svg in "${IMG_DIR}/banner.svg" "${IMG_DIR}/logo.svg" "${IMG_DIR}/covers/ember.svg"; do
-    if [ ! -f "${svg}" ]; then
-        echo "[FAIL] Required image asset missing: ${svg}"
+# 3. Verify Primary Brand and Photo Assets
+echo "[STEP 3/4] Verifying primary brand and photo assets..."
+for asset in "${IMG_DIR}/filipino-dining.jpg" "${IMG_DIR}/logo.svg" "${IMG_DIR}/ATTRIBUTION.txt"; do
+    if [ ! -f "${asset}" ]; then
+        echo "[FAIL] Required image asset missing: ${asset}"
         exit 1
     fi
-    echo "  [OK] Found ${svg}"
+    echo "  [OK] Found ${asset}"
 done
-echo "[PASS] All primary vector assets present."
+echo "[PASS] All primary brand and photo assets present."
 
 # 4. Verify CSS Custom Properties
 echo "[STEP 4/4] Verifying CSS architecture in live stylesheets..."

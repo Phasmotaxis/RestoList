@@ -43,7 +43,7 @@ Browser → Nginx (:8080) → src/public/index.php
 | Area | Path | Role |
 |---|---|---|
 | Entry point + routes | `src/public/index.php` | Front controller, route table, security headers |
-| Web assets | `src/public/assets/` | `css/eims.css` (single Editorial Daylight design system), `css/diagnostic.css` (debug error kernel), `js/eims.js` (`window.EIMS.apiFetch` CSRF wrapper — use it for ALL fetch POSTs), `images/` (original SVG logo, banner, venue covers) |
+| Web assets | `src/public/assets/` | `css/eims.css` (single Editorial Daylight design system), `css/diagnostic.css` (debug error kernel), `js/eims.js` (`window.EIMS.apiFetch` CSRF wrapper — use it for ALL fetch POSTs), `images/` (SVG logo plus Wikimedia Commons food photographs with `ATTRIBUTION.txt`) |
 | Framework core | `src/app/Core/` | `Config` (YAML-ish reader), `Database` (MySQL primary + SQLite write-through replica/failover, `executeQuery()` is THE query API, `getReplicaStats()` for mirror health), `SafePDO` (mirrors writes to replica), `ErrorHandler`, `Request`, `Response`, `Router`, `Session` (CSRF + fixation defense), `Validator`, `ListQuery`, `Audit` (append-only log), `LoginThrottle` |
 | Guards | `src/app/Middleware/` | `CsrfMiddleware` (global), `AuthMiddleware`, `RoleMiddleware` (bitmask RBAC: SUPERADMIN=1, ADMIN=2, USER=4, FRONTOFHOUSE=8, KITCHEN=16, CUSTOMER=32 — never renumber) |
 | Controllers | `src/app/Controllers/` (27 files) | One per feature area; signature `(Request $r, Response $res, array $params = [])`; each `require`s its view(s) |

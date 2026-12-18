@@ -103,7 +103,7 @@ $today = (new DateTimeImmutable('now', eims_tz_pht()))->format('Y-m-d');
                                         <input id="pp-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>" class="input-narrow mono" type="number" name="position" min="1" value="<?= (int) ($entry['position'] ?? 1) ?>">
                                         <button type="submit" class="btn btn-sm btn-ghost">Set pos</button>
                                     </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/remove'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-confirm="Remove this party from the waitlist?" data-confirm-label="Remove" class="inline-form">
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/remove'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-confirm="Remove this party from the waitlist?" data-confirm-label="Remove" data-success-message="Party removed from the waitlist" class="inline-form">
                                         <?= Session::csrfField() ?>
                                         <button type="submit" class="btn btn-sm btn-ghost">Remove</button>
                                     </form>

@@ -19,8 +19,22 @@ $reviews = is_array($venue['reviews'] ?? null) ? $venue['reviews'] : [];
 $today = (new \DateTimeImmutable('now', eims_tz_pht()))->format('Y-m-d');
 $getStr = static fn(string $key, string $default = ''): string => is_scalar($_GET[$key] ?? null) ? trim((string) $_GET[$key]) : $default;
 $selDate = $getStr('date', $today);
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $selDate)) {
+    $selDate = $today;
+}
 $selTime = $getStr('time', '19:00');
-$selParty = $getStr('party_size', (string) max(1, (int) ($venue['min_party_size'] ?? 2)));
+if (!preg_match('/^(\d{2}):(\d{2})$/', $selTime, $timeMatch)) {
+    $selTime = '19:00';
+    $timeMatch = ['19', '00'];
+}
+$venuePartyMin = max(1, (int) ($venue['min_party_size'] ?? 1));
+$venuePartyMax = max($venuePartyMin, (int) ($venue['max_party_size'] ?? 20));
+$selParty = (string) max($venuePartyMin, min($venuePartyMax, (int) $getStr('party_size', (string) max(1, (int) ($venue['min_party_size'] ?? 2)))));
+$selHour = max(9, min(22, (int) $timeMatch[1]));
+$selMinute = (int) (floor((int) $timeMatch[2] / 15) * 15);
+$selTime = sprintf('%02d:%02d', $selHour, $selMinute);
+$selDateLabel = (new \DateTimeImmutable($selDate . ' 00:00:00'))->format('D, M j, Y');
+$selTimeLabel = (($selHour % 12 === 0 ? 12 : $selHour % 12) . ':' . sprintf('%02d', $selMinute) . ' ' . ($selHour < 12 ? 'AM' : 'PM'));
 $groupedMenu = [];
 foreach ($menu as $item) {
     $cat = trim((string) ($item['category'] ?? '')) ?: 'Menu';
@@ -148,16 +162,28 @@ $blocking = ['occupied', 'seated', 'cleaning', 'turnaround', 'unavailable', 'mai
                         </div>
                         <div class="field-row">
                             <div class="field">
-                                <label for="b-party">Party size</label>
-                                <input id="b-party" type="number" name="party_size" min="<?= (int) ($venue['min_party_size'] ?? 1) ?>" max="<?= (int) ($venue['max_party_size'] ?? 20) ?>" value="<?= htmlspecialchars($selParty, ENT_QUOTES, 'UTF-8') ?>" required>
+                                <label for="b-party-display">Party size</label>
+                                <button type="button" id="b-party-display" class="booking-time-display booking-field-trigger" data-party-display data-party-picker-open data-party-one="guest" data-party-many="guests"><?= htmlspecialchars($selParty, ENT_QUOTES, 'UTF-8') ?> <?= (int) $selParty === 1 ? 'guest' : 'guests' ?></button>
+                                <input type="hidden" id="b-party" name="party_size" value="<?= htmlspecialchars($selParty, ENT_QUOTES, 'UTF-8') ?>" data-party-size>
+                                <noscript>
+                                    <input type="number" name="party_size" min="<?= $venuePartyMin ?>" max="<?= $venuePartyMax ?>" value="<?= htmlspecialchars($selParty, ENT_QUOTES, 'UTF-8') ?>" aria-label="Party size" required>
+                                </noscript>
                             </div>
                             <div class="field">
-                                <label for="b-date">Date</label>
-                                <input id="b-date" type="date" name="date" value="<?= htmlspecialchars($selDate, ENT_QUOTES, 'UTF-8') ?>" required>
+                                <label for="b-date-display">Date</label>
+                                <button type="button" id="b-date-display" class="booking-time-display booking-field-trigger" data-date-display data-date-picker-open><?= htmlspecialchars($selDateLabel, ENT_QUOTES, 'UTF-8') ?></button>
+                                <input type="hidden" id="b-date" name="date" value="<?= htmlspecialchars($selDate, ENT_QUOTES, 'UTF-8') ?>" data-book-date data-min-date="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>">
+                                <noscript>
+                                    <input type="date" name="date" value="<?= htmlspecialchars($selDate, ENT_QUOTES, 'UTF-8') ?>" min="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" aria-label="Date" required>
+                                </noscript>
                             </div>
                             <div class="field">
-                                <label for="b-time">Time (PHT)</label>
-                                <input id="b-time" type="time" name="time" step="900" value="<?= htmlspecialchars($selTime, ENT_QUOTES, 'UTF-8') ?>" required>
+                                <label for="b-time-display">Time (PHT)</label>
+                                <button type="button" id="b-time-display" class="booking-time-display booking-field-trigger" data-time-display data-time-picker-open><?= htmlspecialchars($selTimeLabel, ENT_QUOTES, 'UTF-8') ?></button>
+                                <input type="hidden" id="b-time" name="time" value="<?= htmlspecialchars($selTime, ENT_QUOTES, 'UTF-8') ?>" data-book-time>
+                                <noscript>
+                                    <input type="time" name="time" step="900" value="<?= htmlspecialchars($selTime, ENT_QUOTES, 'UTF-8') ?>" aria-label="Time (PHT)" required>
+                                </noscript>
                             </div>
                         </div>
                         <div class="field">
@@ -202,7 +228,7 @@ $blocking = ['occupied', 'seated', 'cleaning', 'turnaround', 'unavailable', 'mai
                 </div>
                 <div class="panel">
                     <h2>Write a review</h2>
-                    <form method="POST" action="<?= htmlspecialchars(Request::url('/discover/' . rawurlencode((string) ($venue['id'] ?? '')) . '/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-success-message="Review submitted for moderation">
+                    <form method="POST" action="<?= htmlspecialchars(Request::url('/discover/' . rawurlencode((string) ($venue['id'] ?? '')) . '/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-reload="false" data-success-message="Review submitted for moderation">
                         <?= Session::csrfField() ?>
                         <div class="field">
                             <label for="rev-rating">Rating</label>
@@ -224,6 +250,7 @@ $blocking = ['occupied', 'seated', 'cleaning', 'turnaround', 'unavailable', 'mai
                             <label for="rev-comment">Your review</label>
                             <textarea id="rev-comment" name="comment" minlength="10" required></textarea>
                         </div>
+                        <p class="alert alert-info hidden" data-success-notice role="status"></p>
                         <button type="submit" class="btn btn-block">Submit review</button>
                     </form>
                 </div>
@@ -231,4 +258,16 @@ $blocking = ['occupied', 'seated', 'cleaning', 'turnaround', 'unavailable', 'mai
         </section>
     </div>
 </div>
-<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
+<?php
+$partyMin = $venuePartyMin;
+$partyMax = $venuePartyMax;
+$selectedParty = (int) $selParty;
+require __DIR__ . '/../partials/party_picker_modal.php';
+$hourStart = 9;
+$hourEnd = 22;
+$selectedHour = $selHour;
+$selectedMinute = $selMinute;
+require __DIR__ . '/../partials/time_picker_modal.php';
+require __DIR__ . '/../partials/date_picker_modal.php';
+require_once __DIR__ . '/../layouts/footer.php';
+?>

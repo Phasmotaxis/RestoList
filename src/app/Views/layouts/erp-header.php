@@ -86,6 +86,7 @@ require __DIR__ . '/../partials/header.php';
         </nav>
         <div class="topbar-spacer"></div>
         <div class="topbar-actions">
+            <?php require __DIR__ . '/../partials/theme_switcher.php'; ?>
             <?php if (count($venues) > 1): ?>
                 <form class="venue-switcher" method="POST" action="<?= htmlspecialchars(Request::url('/admin/switch-venue'), ENT_QUOTES, 'UTF-8') ?>">
                     <?= Session::csrfField() ?>

@@ -104,7 +104,7 @@ class Config
                 'domain' => 'panlasang-pinoy.lyra-on.top',
                 'site_url' => 'https://panlasang-pinoy.lyra-on.top',
                 'description' => 'Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants.',
-                'banner_image' => '/assets/images/banner.svg',
+                'banner_image' => '/assets/images/filipino-dining.jpg',
                 'logo_image' => '/assets/images/logo.svg',
             ],
         ];

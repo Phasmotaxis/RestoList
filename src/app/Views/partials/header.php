@@ -33,9 +33,14 @@ $canonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
 $logo = htmlspecialchars(Request::url('/assets/images/logo.svg'), ENT_QUOTES, 'UTF-8');
 $css = htmlspecialchars(Request::url('/assets/css/eims.css'), ENT_QUOTES, 'UTF-8');
 $js = htmlspecialchars(Request::url('/assets/js/eims.js'), ENT_QUOTES, 'UTF-8');
+$eimsThemes = ['default', 'hiraya', 'katipunan', 'lyra'];
+$activeTheme = (string) ($_COOKIE['theme'] ?? 'default');
+if (!in_array($activeTheme, $eimsThemes, true)) {
+    $activeTheme = 'default';
+}
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="<?= htmlspecialchars($activeTheme, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

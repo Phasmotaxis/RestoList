@@ -68,19 +68,19 @@ foreach ($reviews as $rev) {
                 <?php endif; ?>
                 <div class="table-actions">
                     <?php if (!$approved): ?>
-                        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reviews/' . rawurlencode($rid) . '/approve'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reviews/' . rawurlencode($rid) . '/approve'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-success-message="Review approved and published." class="inline-form">
                             <?= Session::csrfField() ?>
                             <button type="submit" class="btn btn-sm">Approve</button>
                         </form>
                     <?php endif; ?>
-                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reviews/' . rawurlencode($rid) . '/reject'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Reject and remove this review?" data-confirm-label="Reject" class="inline-form">
+                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reviews/' . rawurlencode($rid) . '/reject'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Reject and remove this review?" data-confirm-label="Reject" data-success-message="Review rejected and removed." class="inline-form">
                         <?= Session::csrfField() ?>
                         <button type="submit" class="btn btn-sm btn-secondary">Reject</button>
                     </form>
                 </div>
                 <details class="inline-details small">
                     <summary><?= $responseText !== '' ? 'Update response' : 'Write response' ?></summary>
-                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reviews/' . rawurlencode($rid) . '/reply'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>">
+                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reviews/' . rawurlencode($rid) . '/reply'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-success-message="Management response published.">
                         <?= Session::csrfField() ?>
                         <div class="field">
                             <label for="resp-<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>">Response</label>

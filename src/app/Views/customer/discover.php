@@ -18,10 +18,18 @@ $q = $getStr('q');
 $cuisine = $getStr('cuisine');
 $price = $getStr('price');
 $date = $getStr('date') ?: $today;
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+    $date = $today;
+}
+$dateLabel = (new \DateTimeImmutable($date . ' 00:00:00'))->format('D, M j, Y');
 $time = $getStr('time');
 $party = $getStr('party_size');
 $minCap = $getStr('min_capacity');
 $dietary = $getStr('dietary');
+$dietaryOptions = ['vegan' => 'Vegan', 'vegetarian' => 'Vegetarian', 'gluten-free' => 'Gluten-free'];
+$dietaryList = array_values(array_unique(array_filter(array_map('trim', explode(',', $dietary)), static fn(string $v): bool => $v !== '' && isset($dietaryOptions[$v]))));
+$dietary = implode(',', $dietaryList);
+$dietaryDisplay = $dietaryList === [] ? 'Any dietary' : implode(', ', array_map(static fn(string $v): string => $dietaryOptions[$v], $dietaryList));
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $totalPages = (int) ($pagination['pages'] ?? ceil(count($venues) / 20));
 $totalCount = (int) ($pagination['total'] ?? count($venues));
@@ -67,8 +75,12 @@ $usedCovers = [];
                     </select>
                 </div>
                 <div class="field">
-                    <label for="f-date">Date</label>
-                    <input id="f-date" type="date" name="date" value="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8') ?>">
+                    <label for="f-date-display">Date</label>
+                    <button type="button" id="f-date-display" class="booking-time-display booking-field-trigger" data-date-display data-date-picker-open><?= htmlspecialchars($dateLabel, ENT_QUOTES, 'UTF-8') ?></button>
+                    <input type="hidden" id="f-date" name="date" value="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8') ?>" data-book-date data-min-date="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>">
+                    <noscript>
+                        <input type="date" name="date" value="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8') ?>" aria-label="Date">
+                    </noscript>
                 </div>
                 <div class="field-row">
                     <div class="field">
@@ -84,15 +96,19 @@ $usedCovers = [];
                     <label for="f-cap">Minimum table capacity</label>
                     <input id="f-cap" type="number" name="min_capacity" min="1" max="20" value="<?= htmlspecialchars($minCap, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
-                <fieldset class="field">
-                    <legend class="small">Dietary</legend>
-                    <?php foreach (['vegan' => 'Vegan', 'vegetarian' => 'Vegetarian', 'gluten-free' => 'Gluten-free'] as $val => $label): ?>
-                        <label class="checkbox-row">
-                            <input type="checkbox" name="dietary" value="<?= $val ?>"<?= $dietary === $val ? ' checked' : '' ?>>
-                            <span><?= $label ?></span>
-                        </label>
-                    <?php endforeach; ?>
-                </fieldset>
+                <div class="field">
+                    <label for="f-dietary-display">Dietary</label>
+                    <button type="button" id="f-dietary-display" class="booking-time-display booking-field-trigger" data-dietary-display data-dietary-picker-open><?= htmlspecialchars($dietaryDisplay, ENT_QUOTES, 'UTF-8') ?></button>
+                    <input type="hidden" id="f-dietary" name="dietary" value="<?= htmlspecialchars($dietary, ENT_QUOTES, 'UTF-8') ?>">
+                    <noscript>
+                        <select name="dietary" aria-label="Dietary">
+                            <option value="">Any dietary</option>
+                            <?php foreach ($dietaryOptions as $val => $label): ?>
+                                <option value="<?= htmlspecialchars($val, ENT_QUOTES, 'UTF-8') ?>"<?= in_array($val, $dietaryList, true) ? ' selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </noscript>
+                </div>
                 <button type="submit" class="btn btn-block">Apply filters</button>
             </form>
         </aside>
@@ -167,4 +183,21 @@ $usedCovers = [];
         </section>
     </div>
 </div>
+<div class="time-picker-modal dietary-picker-modal hidden" data-modal data-dietary-picker-modal role="dialog" aria-modal="true" aria-labelledby="dietary-picker-title">
+    <div class="time-picker-panel dietary-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="dietary-picker-title">Dietary preferences</h3>
+            <button type="button" class="btn btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close dietary picker">&times;</button>
+        </div>
+        <ul class="dietary-picker-list" role="group" aria-label="Dietary preferences">
+            <?php foreach ($dietaryOptions as $val => $label): ?>
+                <li><label class="dietary-picker-item"><input type="checkbox" data-dietary-option="<?= htmlspecialchars($val, ENT_QUOTES, 'UTF-8') ?>" data-dietary-label="<?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>"<?= in_array($val, $dietaryList, true) ? ' checked' : '' ?>><span><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></span></label></li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn btn-sm" data-dietary-done>Done</button>
+        </div>
+    </div>
+</div>
+<?php require __DIR__ . '/../partials/date_picker_modal.php'; ?>
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

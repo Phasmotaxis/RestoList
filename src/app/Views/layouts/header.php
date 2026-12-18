@@ -44,6 +44,7 @@ require __DIR__ . '/../partials/header.php';
         </form>
         <div class="topbar-spacer"></div>
         <div class="topbar-actions">
+            <?php require __DIR__ . '/../partials/theme_switcher.php'; ?>
             <?php if ($isLoggedIn && $isStaff): ?>
                 <a class="btn btn-secondary btn-sm" href="<?= htmlspecialchars(Request::url($consoleUrl), ENT_QUOTES, 'UTF-8') ?>">Staff console</a>
             <?php elseif ($isLoggedIn): ?>

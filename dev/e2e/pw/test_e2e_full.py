@@ -80,9 +80,26 @@ def main():
         page.click('button[data-tab="reserve"]')
         page.fill("#b-email", f"e2e-guest-{stamp}@example.com")
         page.fill("#b-name", "E2E Guest")
-        page.fill("#b-party", "2")
-        page.fill("#b-date", future)
-        page.fill("#b-time", "18:00")
+        page.click("[data-party-picker-open]")
+        check("party picker modal opens", page.locator("[data-party-picker-modal]").is_visible())
+        page.click('[data-party-option="2"]')
+        page.click("[data-party-done]")
+        check("party picker updates hidden input", page.locator("#b-party").input_value() == "2")
+        page.click("[data-date-picker-open]")
+        check("date picker modal opens", page.locator("[data-date-picker-modal]").is_visible())
+        for _ in range(3):
+            if page.locator(f'[data-date-day="{future}"]').count():
+                break
+            page.click("[data-date-next]")
+        page.click(f'[data-date-day="{future}"]')
+        page.click("[data-date-done]")
+        check("date picker updates hidden input", page.locator("#b-date").input_value() == future)
+        page.click("[data-time-picker-open]")
+        check("time picker modal opens", page.locator("[data-time-picker-modal]").is_visible())
+        page.click('[data-picker-hour="18"]')
+        page.click('[data-picker-minute="00"]')
+        page.click("[data-time-picker-done]")
+        check("time picker updates hidden input", page.locator("#b-time").input_value() == "18:00")
         table = page.locator('input[name="table_ids[]"]:not([disabled])').first
         table_id = table.get_attribute("value")
         table.check()
@@ -164,6 +181,9 @@ def main():
         # floor walk-in guest assignment + cleaning cycle
         assign = api(page, "POST", "/admin/tables/tbl-ember-rye-3/assign", {"guest_name": "E2E Walkin", "guest_email": f"e2e-walkin-{stamp}@example.com", "party_size": 2})
         check("floor walk-in guest assignment 200", assign["status"] == 200, f"{assign['status']} {str(assign['body'])[:160]}")
+        walkin_id = assign["body"].get("reservation_id") if isinstance(assign["body"], dict) else None
+        if walkin_id:
+            api(page, "POST", f"/admin/reservations/{walkin_id}/complete", {})
         api(page, "POST", "/admin/tables/tbl-ember-rye-3/status", {"status": "cleaning"})
         t3free = api(page, "POST", "/admin/tables/tbl-ember-rye-3/status", {"status": "available"})
         check("floor cleanup returns available", t3free["status"] == 200, t3free["status"])

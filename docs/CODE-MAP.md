@@ -12,8 +12,10 @@ Annotated inventory of runtime files. Request lifecycle: `src/public/index.php` 
 | `src/public/.htaccess` | Apache rewrite to `index.php` |
 | `src/public/assets/css/eims.css` | Design tokens and all component styles |
 | `src/public/assets/js/eims.js` | Pessimistic async forms/actions, drawers, tabs, modals, live slots, lookup |
-| `src/public/assets/images/{logo.svg,banner.svg}` | Brand SVG artwork |
-| `src/public/assets/images/covers/*.svg` | Eight venue cover SVGs mapped by slug in `eims_restaurant_cover()` |
+| `src/public/assets/images/logo.svg` | Brand SVG logo |
+| `src/public/assets/images/*.jpg` | Wikimedia Commons food photographs mapped by slug/cuisine in `eims_restaurant_cover()` |
+| `src/public/assets/images/ATTRIBUTION.txt` | Source file, license, and author credits for every photo |
+| `src/app/Views/partials/{date_picker_modal,party_picker_modal,time_picker_modal}.php` | Shared CSP-safe popup pickers driven by `eims.js` |
 
 ## Core (`src/app/Core`)
 

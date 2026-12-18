@@ -16,7 +16,8 @@ The original multi-theme implementation was removed during the clean-room UI reb
 - `src/public/assets/css/eims.css` — single Editorial Daylight design system with `:root` custom properties for canvas/surfaces, ink/slate text, the vermilion accent, status pairs (teal, indigo, amber, slate, crimson), typography stacks, radii, and focus rings.
 - `src/public/assets/js/eims.js` — vanilla interaction layer exposing `window.EIMS.apiFetch()` (CSRF header injection), `window.EIMS.toast()`, and accessible custom confirmation dialogs.
 - `src/public/assets/css/diagnostic.css` — isolated high-contrast stylesheet for the debug-only `ErrorHandler` diagnostic screen.
-- `src/public/assets/images/` — original SVG identity assets (`logo.svg`, `banner.svg`) and eight per-venue cover illustrations (`covers/*.svg`).
+- `src/public/assets/images/` — SVG brand mark (`logo.svg`) plus the Wikimedia Commons food photograph set (`*.jpg`) with credits in `ATTRIBUTION.txt`.
+- `src/public/assets/css/eims.css` — `[data-theme]` token overrides for the four themes (`default`, `hiraya`, `katipunan`, `lyra` / Midnight Salo-Salo) switched from `partials/theme_switcher.php` and persisted in the `theme` cookie.
 
 ## 2. Tokens & Contrast Contract
 
@@ -31,7 +32,7 @@ The original multi-theme implementation was removed during the clean-room UI reb
 
 1. Zero inline `style="..."` attributes and zero inline event handlers across views.
 2. Zero external fonts, frameworks, or CDNs; strict CSP assets served from `/assets/`.
-3. No per-tenant theme files, no client-side theme switcher, and no localStorage mock persistence.
+3. One stylesheet carries all four themes as `[data-theme]` token overrides; the switcher persists via the `theme` cookie resolved server-side in `partials/header.php`.
 4. Automated checks: `just lint`, `just test-static`, Playwright UI/UX audit (`dev/e2e/pw/test_human_ui_ux.py`), anti-slop audit (`dev/e2e/pw/test_anti_slop.py`).
 
 ## 4. Verification Evidence

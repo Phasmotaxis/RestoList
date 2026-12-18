@@ -397,19 +397,8 @@ class DiscoveryController
 
     private function coverFor(string $subdomain, string $cuisine): string
     {
-        return '/assets/images/covers/' . rawurlencode($this->artKey($subdomain . '-' . $cuisine)) . '.svg';
-    }
-
-    private function artKey(string $seed): string
-    {
-        $map = ['ember-rye' => 'ember', 'miso-modern' => 'miso', 'casa-verde' => 'verde', 'tide-tamarind' => 'tide', 'ocho-coffee-lab' => 'ocho', 'saffron-courtyard' => 'saffron', 'nori-ash' => 'nori', 'banawe-noodle-bar' => 'noodle'];
-        foreach ($map as $needle => $key) {
-            if (str_contains(strtolower($seed), $needle)) {
-                return $key;
-            }
-        }
-        $all = array_values($map);
-        return $all[abs(crc32(strtolower($seed))) % count($all)];
+        require_once __DIR__ . '/../Views/partials/restaurant_helpers.php';
+        return eims_restaurant_cover(['subdomain' => $subdomain, 'cuisine' => $cuisine]);
     }
 
     private static function listedClause(string $alias): string

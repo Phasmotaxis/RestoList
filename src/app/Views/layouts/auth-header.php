@@ -15,7 +15,10 @@ require __DIR__ . '/../partials/header.php';
             <span>Panlasang Pinoy</span>
         </a>
         <div class="topbar-spacer"></div>
-        <a class="nav-link" href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Browse venues</a>
+        <div class="topbar-actions">
+            <?php require __DIR__ . '/../partials/theme_switcher.php'; ?>
+            <a class="nav-link" href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Browse venues</a>
+        </div>
     </div>
 </header>
 <main class="auth-shell" id="main-content">

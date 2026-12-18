@@ -138,6 +138,22 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
   - Positive: Zero copied assets, classes, palette tokens, copy, or credentials; WCAG AA contrast, 44px mobile touch targets, keyboard-accessible drawers/tabs, zero horizontal overflow on public, admin, and superadmin routes; strict CSP preserved with no inline styles or event handlers.
   - Negative: View templates and tests must consume the new semantic component classes and cannot rely on legacy selectors.
 
+### ADR-017: Restored Four-Theme Color Switcher
+- **Status**: Accepted (supersedes the single-static-palette clause of ADR-014 and the theme removal of ADR-012)
+- **Context**: Removing the theme switcher also removed Midnight Salo-Salo (the dark violet/pink `lyra` theme) and the Hiraya and Katipunan palettes that had been part of the product identity.
+- **Decision**: Implement the four themes as `[data-theme]` token overrides at the top of `eims.css`: `default` (Editorial Daylight warm heritage), `hiraya` (ivory/parchment/terracotta/gold), `katipunan` (charcoal/ember orange/bamboo green), and `lyra` (Midnight Salo-Salo: twilight violet, blurple, bubblegum pink). Render a shared `.theme-select` in `partials/theme_switcher.php` inside public, auth, and console top bars. `eims.js` applies changes immediately and writes a `theme` cookie; `partials/header.php` validates the cookie and stamps `data-theme` on `<html>` server-side to avoid flash. Add `--on-accent`, `--danger-*`, and `--console-*` tokens so buttons, toasts, and the console bar keep WCAG AA contrast in every theme.
+- **Consequences**:
+  - Positive: One stylesheet, four server-resolved themes with no external assets, full contrast and 44px tap-target compliance in all four palettes, and persistent per-browser preference.
+  - Negative: New components must consume semantic tokens (never hardcoded colors) so every theme keeps working.
+
+### ADR-016: Licensed Photo Media & Shared Popup Pickers
+- **Status**: Accepted (supersedes the SVG-only media clause of ADR-014)
+- **Context**: The clean-room rebuild removed the Wikimedia Commons photo set and the popup picker modals, leaving generated SVG covers and native date/number/time inputs. Food photography communicates the product better than vector illustrations, and modal pickers keep party/date/time/dietary selection consistent across mobile and desktop without wrestling native controls.
+- **Decision**: Restore the 41 local Wikimedia Commons photographs with `ATTRIBUTION.txt` and map venues to them through `eims_restaurant_cover()` in `restaurant_helpers.php`; delete the generated `covers/*.svg` and `banner.svg`. Provide shared CSP-safe modals in `partials/{date_picker_modal,party_picker_modal,time_picker_modal}.php` plus a dietary multi-select on discovery, all driven by vanilla JS in `eims.js` with hidden inputs that keep existing form field names and `<noscript>` native fallbacks.
+- **Consequences**:
+  - Positive: Licensed, attributed real food photography with unique fallback covers; accessible 44px picker targets; no native browser control inconsistencies; existing booking/filter endpoints unchanged.
+  - Negative: Every new booking/filter surface must include the matching modal partial and hidden input hooks; tests drive modal triggers instead of filling hidden fields.
+
 ### ADR-015: Booking Integrity, Settings Enforcement, RBAC & Export Safety
 - **Status**: Accepted
 - **Context**: Adversarial review exposed gaps between stored platform settings/permissions and runtime enforcement: guest edits could bypass capacity checks, cancelled reservations could leave `reservation_tables` links behind, maintenance mode was not blocking public writes, and CSV exports allowed spreadsheet formula injection.
@@ -146,6 +162,13 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
   - Positive: Server-side invariants are authoritative regardless of client state; guest and staff flows produce consistent, auditable outcomes; exports are safe to open in spreadsheets.
   - Negative: Reschedules that require a different table capacity must either explicitly select a valid table or use automatic allocation, which may return 409 conflict when no table fits.
 
+### ADR-018: Uniform HTML/CSS/JS Form Controls
+- **Status**: Accepted
+- **Context**: Native browser select, date, time, number, checkbox, and radio widgets render differently across browsers and operating systems and ignore the four `[data-theme]` palettes. ADR-016 left most admin and filter forms on browser-default controls, creating visual inconsistency and making mobile tap targets unpredictable.
+- **Decision**: Enhance every `<select>`, `input[type=date]`, `input[type=time]`, `input[type=number]`, checkbox, and radio through one progressive layer in `eims.js` (`initCustomControls`) and semantic styles in `eims.css`. Selects become a hidden native element plus a `.cselect` trigger and fixed-position `.cselect-menu` listbox with keyboard navigation. Date and time inputs use a trigger plus shared `#cdate-modal` and `#ctime-modal` dialogs (calendar grid, Clear, Done, 24 hour buttons, quarter-hour buttons). Number inputs become `.cnumber` steppers with `−`/`+` buttons respecting `min`, `max`, `step`, and decimals. Checkboxes and radios use `appearance:none` custom marks while keeping the real input as the accessible control. Required flags move to the wrapper (`data-cf-required`) and a capture-phase submit listener blocks empty required fields with a toast and focus. Dynamically inserted controls are picked up through a `MutationObserver`; hidden inputs retain original field names and `<noscript>` fallbacks remain where picker partials are used; async form success messages are shown as toasts or inline notices after the server confirms.
+- **Consequences**:
+  - Positive: One visual and interaction language across public, auth, staff, and superadmin surfaces in all four themes; 44px mobile touch targets; consistent keyboard and focus behavior; CSP-safe positioning via CSSOM; existing form endpoints and `<noscript>` fallbacks unchanged.
+  - Negative: Tests and scripts must drive the enhanced triggers (dropdown options, modal day/hour/minute buttons, stepper buttons) rather than native widget interactions; new custom widgets must reuse the shared layer instead of adding ad hoc handlers.
 
 ## 3. Failure Mode Analysis & Defenses
 

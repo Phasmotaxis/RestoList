@@ -77,11 +77,15 @@ All CSS lives in one file: `src/public/assets/css/eims.css`. All interactivity l
 
 All mutations are pessimistic: buttons submit via `fetch` with `X-CSRF-Token`, wait for HTTP 2xx, then redirect or refresh. Destructive actions route through an accessible custom confirm dialog (`askConfirm`) instead of native `confirm()`/`prompt()`/`alert()`. Server errors render field messages into `.form-error, [role="alert"]`.
 
-`data-*` hooks: `data-async-form`, `data-async-action`, `data-booking-form`, `data-reschedule-form`, `data-cancel-booking-form`, `data-waitlist-form`, `data-drawer-target`, `data-drawer-close`, `data-tab`, `data-tab-group`, `data-tab-panel`, `data-tab-open`, `data-table-action`, `data-copy`, `data-menu-edit`, `data-auto-submit`, `data-live-slots`, `data-lookup-form`.
+`data-*` hooks: `data-async-form`, `data-async-action`, `data-booking-form`, `data-reschedule-form`, `data-cancel-booking-form`, `data-waitlist-form`, `data-drawer-target`, `data-drawer-close`, `data-tab`, `data-tab-group`, `data-tab-panel`, `data-tab-open`, `data-table-action`, `data-copy`, `data-menu-edit`, `data-auto-submit`, `data-live-slots`, `data-lookup-form`, `data-party-picker-open`, `data-party-picker-modal`, `data-date-picker-open`, `data-date-picker-modal`, `data-time-picker-open`, `data-time-picker-modal`, `data-dietary-picker-open`, `data-dietary-picker-modal`, `data-theme-select`.
+
+## 7b. Themes
+
+The `#theme-select` control (`partials/theme_switcher.php`) in public, auth, and console headers switches four palettes via `data-theme` on `<html>`: `default` Panlasang Pinoy (Warm Heritage), `hiraya` Manila Bistro (Light), `katipunan` Katipunan Grill (Rustic Smokehouse), and `lyra` Midnight Salo-Salo (Dark twilight violet, blurple, bubblegum pink). `eims.js` updates the attribute and writes the `theme` cookie; `partials/header.php` validates the cookie and renders `data-theme` server-side before CSS loads. All components consume semantic tokens (`--canvas`, `--surface`, `--recessed`, `--hairline`, `--ink`, `--slate`, `--accent`, `--accent-hover`, `--accent-soft`, `--on-accent`, status pairs, and `--console-*`).
 
 ## 8. Visual Media
 
-All artwork is original SVG: `logo.svg`, `banner.svg`, and eight geometric venue covers under `src/public/assets/images/covers/` (`ember`, `miso`, `verde`, `tide`, `ocho`, `saffron`, `nori`, `noodle`). Venues resolve deterministically to a cover via `eims_restaurant_cover()`.
+The brand mark remains `src/public/assets/images/logo.svg`. All food and venue photography comes from the local Wikimedia Commons set in `src/public/assets/images/*.jpg` (41 files, credits and licenses in `ATTRIBUTION.txt`). `eims_restaurant_cover()` maps each venue by slug or cuisine keyword and falls back across the unique photo pool so no two cards share a default cover.
 
 ## 9. Accessibility & Responsive Rules
 

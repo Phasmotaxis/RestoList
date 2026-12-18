@@ -83,7 +83,7 @@ paper/                  XeLaTeX monograph sources
 docker compose up -d
 
 # 2. Apply migrations and clean-room seed (local MySQL + SQLite fallback + remote when reachable)
-python3 dev/scripts/py/seed_clean.py --apply-all
+python3 dev/scripts/py/seed_clean.py --local --sqlite
 
 # 3. Run verification gates
 just test

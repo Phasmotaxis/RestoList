@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. Format follows Keep a Changelog v1.1.0 and Semantic Versioning v2.0.0.
 
+## [Unreleased]
+
+### Added
+- Custom HTML/CSS/JS form controls across all public, auth, staff, and superadmin views: select listbox dropdowns, shared date and time picker modals, number steppers, and custom checkboxes and radios, with required-field validation, keyboard support, and dynamic control enhancement.
+- Session-flash toast messages after reload/redirect for successful async actions, plus explicit success messages for review moderation, waitlist join/leave, and waitlist removal.
+
+### Fixed
+- Restored popup picker modals for party size, date (calendar), time (hour plus 15-minute window), and discovery dietary preferences across home, venue booking, and discovery; hidden inputs keep the existing field names and `<noscript>` plain HTML fallbacks remain.
+- Restored the 41 local Wikimedia Commons food photographs with `ATTRIBUTION.txt`; venue cards and detail heroes again use attributed photography via `eims_restaurant_cover()` instead of generated SVG covers.
+- Corrected the seeder command in `README.md`, `docs/DEMO-RUNBOOK.md`, and `docs/PRESENTATION-SCRIPT.md` to `python3 dev/scripts/py/seed_clean.py --local --sqlite`.
+
+### Changed
+- Replaced the home hero banner with a four-photo gallery and extended `.quick-book` to five fields including time.
+- Restored the four-theme switcher on public, auth, and console headers: Panlasang Pinoy (Warm Heritage), Manila Bistro / Hiraya (Light), Katipunan Grill (Rustic Smokehouse), and Midnight Salo-Salo / Lyra (Dark), persisted via cookie and resolved server-side with zero theme flash.
+- Updated `test_e2e_full.py` booking steps to drive the picker modals.
+- Rewrote `docs/PRESENTATION-SCRIPT.md` in singular first person and aligned every scene with the exact labels, custom controls, and server messages in the running UI.
+
+### Removed
+- Generated `banner.svg` and `covers/*.svg` venue illustrations.
+
 ## [3.0.0] - 2026-12-18
 
 ### Changed

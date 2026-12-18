@@ -6,7 +6,7 @@
 ## 0. Preflight
 
 - Local stack: `docker compose up -d` (app on `http://localhost:8080`).
-- Seed data: `python3 dev/scripts/py/seed_clean.py --apply-all` (idempotent; syncs local MySQL, SQLite fallback, and remote MySQL when reachable).
+- Seed data: `python3 dev/scripts/py/seed_clean.py --local --sqlite` (idempotent; syncs local MySQL, SQLite fallback, and remote MySQL when reachable).
 - All demo accounts use password `DemoPass!2026`.
 
 ## 1. Public Diner Journey (5 min)
@@ -48,4 +48,4 @@
 
 ## 6. Reset
 
-Re-run `python3 dev/scripts/py/seed_clean.py --apply-all` to restore the deterministic clean dataset.
+Re-run `python3 dev/scripts/py/seed_clean.py --local --sqlite` to restore the deterministic clean dataset.
