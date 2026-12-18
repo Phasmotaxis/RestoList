@@ -122,6 +122,14 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
   - Positive: Authentic heritage brand representation, zero visual regressions, instantaneous client-side theme switching, 100% WCAG AAA/AA accessibility, and zero external frontend dependencies.
   - Negative: View templates must strictly consume semantic CSS classes and variables rather than hardcoded colors.
 
+### ADR-013: Komodo Production Compose Stack
+- **Status**: Accepted
+- **Context**: The public deployment target is a Docker host managed by Komodo (`ckn-omv-main`, server `10.0.0.30`) rather than Cloudflare Pages/Workers. The dev compose file is bind-mount heavy and publishes MySQL on the host, which is unsuitable for a shared production stack.
+- **Decision**: Ship a dedicated `compose.prod.yaml` (`name: panlasang-pinoy`) that builds the PHP-FPM `production` image target, keeps MySQL off the host network, publishes only `APP_PORT` (8021) through nginx, persists `db_data` and `app_storage` named volumes, and bootstraps MySQL through `deploy/mysql-initdb/00-panlasang-init.sh` (master schema → migrations → seeds). Komodo stack `ckn-omv-main_08021_panlasang-pinoy` clones the deploy branch and interpolates secrets from its stack environment.
+- **Consequences**:
+  - Positive: Deterministic production topology on the Komodo host, no host MySQL port exposure, persistent SQLite replica storage, and a single compose file for `docker compose -f compose.prod.yaml` parity.
+  - Negative: Schema changes after first boot require re-running migrations; the init script tolerates duplicate-column errors via `mysql --force` but is not a substitute for a migration ledger.
+
 ## 3. Failure Mode Analysis & Defenses
 
 | Failure Scenario | Root Cause | System Defense |
