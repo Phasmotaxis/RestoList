@@ -91,6 +91,30 @@ $today = date('Y-m-d');
 $discoverUrl = Request::url('/restaurants');
 $bookingUrl = Request::url('/restaurants');
 
+// Hero "Find your table" widget state — mirrors the booking pickers:
+// party stepper (1-10), calendar date, and hour + 15-minute window time
+// (11:00-21:45). `time` submits as HH:MM, a dining preference carried to
+// /restaurants alongside party_size/date/q.
+$heroParty = 2;
+$heroTime = '19:00';
+$heroTimeParts = array_pad(explode(':', $heroTime), 2, '00');
+$heroHour = (int) $heroTimeParts[0];
+$heroMinute = (int) $heroTimeParts[1];
+$heroH12 = $heroHour % 12 === 0 ? 12 : $heroHour % 12;
+$heroTimeLabel = sprintf('%d:%02d %s', $heroH12, $heroMinute, $heroHour < 12 ? 'AM' : 'PM');
+$heroDateLabel = (new \DateTimeImmutable($today . ' 00:00:00'))->format('D, M j, Y');
+$heroTimeOptions = [];
+for ($h = 11; $h <= 21; $h++) {
+    $h12 = $h % 12 === 0 ? 12 : $h % 12;
+    $suffix = $h < 12 ? 'AM' : 'PM';
+    foreach ([0, 15, 30, 45] as $m) {
+        $heroTimeOptions[] = [
+            'value' => sprintf('%02d:%02d', $h, $m),
+            'label' => sprintf('%d:%02d %s', $h12, $m, $suffix),
+        ];
+    }
+}
+
 require_once __DIR__ . '/layouts/header.php';
 ?>
 <div class="reference-page">
@@ -117,24 +141,36 @@ require_once __DIR__ . '/layouts/header.php';
         <form class="ref-booking" id="reservation-widget" method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>">
             <div class="ref-book-fields">
                 <div class="ref-field">
-                    <label for="hero-guests">Party size</label>
-                    <select id="hero-guests" name="party_size">
-                        <?php for ($n = 1; $n <= 10; $n++): ?>
-                            <option value="<?= $n ?>"<?= $n === 2 ? ' selected' : '' ?>><?= $n ?> <?= $n === 1 ? 'Person' : 'People' ?></option>
-                        <?php endfor; ?>
-                    </select>
+                    <label for="hero-guests-display">Party size</label>
+                    <button type="button" id="hero-guests-display" class="booking-time-display booking-field-trigger ref-field-trigger" data-hero-party-open title="Click to pick party size"><?= $heroParty ?> <?= $heroParty === 1 ? 'Person' : 'People' ?></button>
+                    <input type="hidden" id="hero-guests" name="party_size" value="<?= $heroParty ?>">
+                    <noscript>
+                        <select name="party_size" aria-label="Party size">
+                            <?php for ($n = 1; $n <= 10; $n++): ?>
+                                <option value="<?= $n ?>"<?= $n === $heroParty ? ' selected' : '' ?>><?= $n ?> <?= $n === 1 ? 'Person' : 'People' ?></option>
+                            <?php endfor; ?>
+                        </select>
+                    </noscript>
                 </div>
                 <div class="ref-field">
-                    <label for="hero-date">Date</label>
-                    <input id="hero-date" name="date" type="date" min="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>">
+                    <label for="hero-date-display">Date</label>
+                    <button type="button" id="hero-date-display" class="booking-time-display booking-field-trigger ref-field-trigger" data-date-picker-open title="Click to pick a date"><?= htmlspecialchars($heroDateLabel, ENT_QUOTES, 'UTF-8') ?></button>
+                    <input type="hidden" id="hero-date" name="date" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" data-min-date="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>">
+                    <noscript>
+                        <input type="date" name="date" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" min="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" aria-label="Date">
+                    </noscript>
                 </div>
                 <div class="ref-field">
-                    <label for="hero-time">Time</label>
-                    <select id="hero-time" name="time">
-                        <?php foreach (['11:00', '12:00', '13:00', '14:00', '17:00', '18:00', '19:00', '20:00', '21:00'] as $t): ?>
-                            <option><?= htmlspecialchars($t, ENT_QUOTES, 'UTF-8') ?></option>
-                        <?php endforeach; ?>
-                    </select>
+                    <label for="hero-time-display">Time</label>
+                    <button type="button" id="hero-time-display" class="booking-time-display booking-field-trigger ref-field-trigger" data-hero-time-open title="Click to pick a time"><?= htmlspecialchars($heroTimeLabel, ENT_QUOTES, 'UTF-8') ?></button>
+                    <input type="hidden" id="hero-time" name="time" value="<?= htmlspecialchars($heroTime, ENT_QUOTES, 'UTF-8') ?>">
+                    <noscript>
+                        <select name="time" aria-label="Time">
+                            <?php foreach ($heroTimeOptions as $opt): ?>
+                                <option value="<?= htmlspecialchars($opt['value'], ENT_QUOTES, 'UTF-8') ?>"<?= $opt['value'] === $heroTime ? ' selected' : '' ?>><?= htmlspecialchars($opt['label'], ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </noscript>
                 </div>
                 <div class="ref-field">
                     <label for="hero-place">Find a place</label>
@@ -316,6 +352,57 @@ require_once __DIR__ . '/layouts/header.php';
     </section>
 
 </div>
+
+<?php require_once __DIR__ . '/partials/date_picker_modal.php'; ?>
+
+<div class="time-picker-modal party-picker-modal hidden" data-modal id="hero-party-picker-modal" role="dialog" aria-modal="true" aria-labelledby="hero-party-picker-title">
+    <div class="time-picker-panel party-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="hero-party-picker-title">Party size</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close party size picker">&times;</button>
+        </div>
+        <ul class="party-picker-list" role="listbox" aria-label="Party size">
+            <?php for ($n = 1; $n <= 10; $n++): ?>
+                <li><button type="button" class="party-picker-item<?= $n === $heroParty ? ' is-active' : '' ?>" data-hero-party-option="<?= $n ?>" role="option" aria-selected="<?= $n === $heroParty ? 'true' : 'false' ?>"><?= $n ?> <?= $n === 1 ? 'guest' : 'guests' ?></button></li>
+            <?php endfor; ?>
+        </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-hero-party-done>Done</button>
+        </div>
+    </div>
+</div>
+
+<div class="time-picker-modal hidden" data-modal id="hero-time-picker-modal" role="dialog" aria-modal="true" aria-labelledby="hero-time-picker-title">
+    <div class="time-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="hero-time-picker-title">Pick a time</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close time picker">&times;</button>
+        </div>
+        <div class="time-picker-columns">
+            <div class="time-picker-col">
+                <p class="time-picker-col-label">Hour</p>
+                <ul class="time-picker-list" role="listbox" aria-label="Hour">
+                    <?php for ($h = 11; $h <= 21; $h++): ?>
+                        <li><button type="button" class="time-picker-item" data-hero-hour="<?= sprintf('%02d', $h) ?>"><?= sprintf('%d %s', ($h % 12 === 0 ? 12 : $h % 12), $h < 12 ? 'AM' : 'PM') ?></button></li>
+                    <?php endfor; ?>
+                </ul>
+            </div>
+            <div class="time-picker-col">
+                <p class="time-picker-col-label">15-minute window</p>
+                <ul class="time-picker-list" role="listbox" aria-label="Minute window">
+                    <li><button type="button" class="time-picker-item" data-hero-minute="00">:00 <span class="time-picker-sub">(00&ndash;14 min)</span></button></li>
+                    <li><button type="button" class="time-picker-item" data-hero-minute="15">:15 <span class="time-picker-sub">(15&ndash;29 min)</span></button></li>
+                    <li><button type="button" class="time-picker-item" data-hero-minute="30">:30 <span class="time-picker-sub">(30&ndash;44 min)</span></button></li>
+                    <li><button type="button" class="time-picker-item" data-hero-minute="45">:45 <span class="time-picker-sub">(45&ndash;59 min)</span></button></li>
+                </ul>
+            </div>
+        </div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-hero-time-done>Done</button>
+        </div>
+    </div>
+</div>
+
 <?php
 require_once __DIR__ . '/layouts/footer.php';
 ?>

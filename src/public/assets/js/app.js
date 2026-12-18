@@ -917,6 +917,123 @@
     }
 
     /* ------------------------------------------------------------------
+     * Landing page "Find your table" widget: party/date/time picker modals
+     * ------------------------------------------------------------------ */
+    function initHeroWidget() {
+        var form = document.getElementById('reservation-widget');
+        if (!form) { return; }
+
+        var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+
+        // Date: shared calendar modal (same partial as booking + discover).
+        var dateInput = document.getElementById('hero-date');
+        var dateDisplay = document.getElementById('hero-date-display');
+        function updateHeroDate() {
+            if (!dateDisplay || !dateInput || !dateInput.value) { return; }
+            var d = new Date(dateInput.value + 'T00:00:00');
+            if (isNaN(d.getTime())) { return; }
+            dateDisplay.textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        initDatePickerModal(
+            dateInput,
+            document.querySelector('[data-date-picker-modal]'),
+            form.querySelector('[data-date-picker-open]'),
+            updateHeroDate
+        );
+
+        // Party size: option-list modal (same pattern as the booking form).
+        var partyModal = document.getElementById('hero-party-picker-modal');
+        var partyOpenBtn = form.querySelector('[data-hero-party-open]');
+        var partyValue = document.getElementById('hero-guests');
+        var partyDisplay = document.getElementById('hero-guests-display');
+        function syncHeroParty() {
+            if (!partyDisplay || !partyValue) { return; }
+            var n = parseInt(partyValue.value, 10) || 1;
+            partyDisplay.textContent = n + (n === 1 ? ' Person' : ' People');
+        }
+        if (partyModal && partyOpenBtn && partyValue) {
+            partyOpenBtn.addEventListener('click', function () {
+                partyModal.classList.remove('hidden');
+                var active = partyModal.querySelector('.party-picker-item.is-active');
+                if (active) { active.focus(); }
+            });
+            partyModal.addEventListener('click', function (event) {
+                var opt = event.target.closest('[data-hero-party-option]');
+                if (opt) {
+                    partyValue.value = opt.getAttribute('data-hero-party-option');
+                    partyModal.querySelectorAll('[data-hero-party-option]').forEach(function (b) {
+                        var on = b === opt;
+                        b.classList.toggle('is-active', on);
+                        b.setAttribute('aria-selected', on ? 'true' : 'false');
+                    });
+                    syncHeroParty();
+                } else if (event.target.closest('[data-hero-party-done]')) {
+                    partyModal.classList.add('hidden');
+                }
+            });
+        }
+        syncHeroParty();
+
+        // Time: hour + 15-minute window modal (booking-style two-column picker).
+        var timeModal = document.getElementById('hero-time-picker-modal');
+        var timeOpenBtn = form.querySelector('[data-hero-time-open]');
+        var timeValue = document.getElementById('hero-time');
+        var timeDisplay = document.getElementById('hero-time-display');
+        if (timeModal && timeOpenBtn && timeValue) {
+            var initial = (timeValue.value || '19:00').split(':');
+            var selHour = pad2(parseInt(initial[0], 10) || 19);
+            var selMinuteRaw = parseInt(initial[1], 10) || 0;
+            var selMinute = '00';
+            ['00', '15', '30', '45'].forEach(function (b) {
+                if (parseInt(b, 10) <= selMinuteRaw) { selMinute = b; }
+            });
+
+            function heroTimeLabel(hh, mm) {
+                var h = parseInt(hh, 10);
+                var h12 = h % 12 === 0 ? 12 : h % 12;
+                return h12 + ':' + mm + ' ' + (h < 12 ? 'AM' : 'PM');
+            }
+            function markHeroTime() {
+                timeModal.querySelectorAll('[data-hero-hour]').forEach(function (b) {
+                    b.classList.toggle('is-active', b.getAttribute('data-hero-hour') === selHour);
+                });
+                timeModal.querySelectorAll('[data-hero-minute]').forEach(function (b) {
+                    b.classList.toggle('is-active', b.getAttribute('data-hero-minute') === selMinute);
+                });
+            }
+            function syncHeroTime() {
+                timeValue.value = selHour + ':' + selMinute;
+                if (timeDisplay) { timeDisplay.textContent = heroTimeLabel(selHour, selMinute); }
+            }
+            timeOpenBtn.addEventListener('click', function () {
+                markHeroTime();
+                timeModal.classList.remove('hidden');
+                var active = timeModal.querySelector('.time-picker-item.is-active');
+                if (active) { active.focus(); }
+            });
+            timeModal.addEventListener('click', function (event) {
+                var hourBtn = event.target.closest('[data-hero-hour]');
+                var minuteBtn = event.target.closest('[data-hero-minute]');
+                if (hourBtn) {
+                    selHour = hourBtn.getAttribute('data-hero-hour');
+                } else if (minuteBtn) {
+                    selMinute = minuteBtn.getAttribute('data-hero-minute');
+                } else if (event.target.closest('[data-hero-time-done]')) {
+                    timeModal.classList.add('hidden');
+                    return;
+                } else {
+                    return;
+                }
+                markHeroTime();
+                syncHeroTime();
+            });
+            syncHeroTime();
+        }
+
+        updateHeroDate();
+    }
+
+    /* ------------------------------------------------------------------
      * Boot
      * ------------------------------------------------------------------ */
     document.addEventListener('DOMContentLoaded', function () {
@@ -925,5 +1042,6 @@
         initMenuSync();
         initAvailabilityHints();
         initDiscoverFilters();
+        initHeroWidget();
     });
 })();

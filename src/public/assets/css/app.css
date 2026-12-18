@@ -824,6 +824,19 @@ button.nav-item {
     font-weight: 500;
 }
 
+/* Picker triggers inside the hero booking widget stay borderless like the
+   native inputs they replaced, instead of the boxed booking-field look. */
+.ref-field .booking-field-trigger.ref-field-trigger {
+    border: 0;
+    background: transparent;
+    min-height: 0;
+    padding: 2px 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--input-ink, #304735);
+    cursor: pointer;
+}
+
 .ref-submit {
     width: 100%;
     margin-top: 10px;
