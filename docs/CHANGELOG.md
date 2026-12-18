@@ -19,6 +19,10 @@ This project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Concierge LLM upstream moved to the secured public Ollama ingress**: `CONCIERGE_LLM_BASE_URL` is now `https://ollama-ckn.lyra-on.top/v1` (NetBird reverse proxy → bearer-gated Caddy on `ckn-deepseek-coder` `:11435` → Ollama `:11434`), with `CONCIERGE_LLM_MODEL=qwen2.5:3b-instruct` and the bearer token in `CONCIERGE_LLM_API_KEY`. Verified end-to-end: `POST /concierge/ask` returns grounded replies in ~6s. The Caddy layer (`/opt/ollama-caddy/Caddyfile`, `ollama-caddy` container, `--restart unless-stopped`, host network) rejects missing/invalid `Authorization: Bearer` with 401 and proxies authenticated traffic to Ollama.
+
 ### Added
 
 - **Git-push auto-deploy webhook**: the Komodo stack `ckn-omv-main_08021_panlasang-pinoy` now has `webhook_enabled` + a per-resource `webhook_secret` + `webhook_force_deploy`, and the GitHub repo `Phasmotaxis/RestoList` has a `push` webhook targeting `https://komodo-ckn-omv-main.lyra-on.top/listener/github/stack/6b24b7c8feaa2db58866b286/deploy` (HMAC `X-Hub-Signature-256` verified). Every push to `main` now rebuilds and redeploys production automatically; `just ship` remains the manual path.
