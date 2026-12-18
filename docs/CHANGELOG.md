@@ -14,6 +14,7 @@ All notable changes to this project are documented here. Format follows Keep a C
 - Corrected the seeder command in `README.md`, `docs/DEMO-RUNBOOK.md`, and `docs/PRESENTATION-SCRIPT.md` to `python3 dev/scripts/py/seed_clean.py --local --sqlite`.
 
 ### Changed
+- Renamed the production compose file from `compose.prod.yaml` to `docker-compose.prod.yaml`; `komodo-deploy.sh` now validates the file and syncs the Komodo stack `file_paths` through the API before triggering `DeployStack`, with `just deploy-komodo` added as an alias of `just komodo-deploy`.
 - Replaced the home hero banner with a four-photo gallery and extended `.quick-book` to five fields including time.
 - Restored the four-theme switcher on public, auth, and console headers: Panlasang Pinoy (Warm Heritage), Manila Bistro / Hiraya (Light), Katipunan Grill (Rustic Smokehouse), and Midnight Salo-Salo / Lyra (Dark), persisted via cookie and resolved server-side with zero theme flash.
 - Updated `test_e2e_full.py` booking steps to drive the picker modals.

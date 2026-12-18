@@ -321,9 +321,13 @@ ffs-sync:
     ./dev/scripts/sh/ffs-sync.sh
 
 # Trigger a Komodo DeployStack so production rebuilds the latest main
-# (reads KOMODO_BASE_URL / KOMODO_KEY / KOMODO_SECRET from .env; fail-safe).
+# (reads KOMODO_BASE_URL / KOMODO_KEY / KOMODO_SECRET from .env; fail-safe;
+# syncs stack file_paths to docker-compose.prod.yaml before deploying).
 komodo-deploy:
     ./dev/scripts/sh/komodo-deploy.sh
+
+# Alias for komodo-deploy.
+deploy-komodo: komodo-deploy
 
 # Ship a finished unit of work end-to-end: agent-push -> ffs-sync -> komodo-deploy.
 # Commit explicitly first (conventional message); this never commits for you.

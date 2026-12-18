@@ -13,11 +13,12 @@
 #   - Non-2xx or API error body     -> warn, exit 0 unless KOMODO_STRICT=1.
 #
 # Env overrides:
-#   KOMODO_BASE_URL  — Komodo Core base URL (scheme optional; https assumed).
-#   KOMODO_KEY       — Komodo API key.
-#   KOMODO_SECRET    — Komodo API secret.
-#   KOMODO_STACK     — stack name or id (default: ADR-013 production stack).
-#   KOMODO_STRICT=1  — return non-zero when the deploy cannot be triggered.
+#   KOMODO_BASE_URL      — Komodo Core base URL (scheme optional; https assumed).
+#   KOMODO_KEY           — Komodo API key.
+#   KOMODO_SECRET        — Komodo API secret.
+#   KOMODO_STACK         — stack name or id (default: ADR-013 production stack).
+#   KOMODO_COMPOSE_FILE  — compose filename (default: docker-compose.prod.yaml).
+#   KOMODO_STRICT=1      — return non-zero when the deploy cannot be triggered.
 
 set -euo pipefail
 
@@ -58,6 +59,65 @@ BASE_URL="${BASE_URL%/}"
 if ! command -v curl >/dev/null 2>&1; then
     log "WARN: curl not found — skipping deploy trigger."
     exit 0
+fi
+
+COMPOSE_FILE="${KOMODO_COMPOSE_FILE:-docker-compose.prod.yaml}"
+if [ ! -f "$COMPOSE_FILE" ]; then
+    log "WARN: ${COMPOSE_FILE} not found - skipping deploy trigger."
+    [ "${KOMODO_STRICT:-0}" = "1" ] && exit 1
+    exit 0
+fi
+
+# Keep the Komodo stack config pointed at the current compose filename.
+if command -v python3 >/dev/null 2>&1; then
+    SYNC_MSG="$(KD_1="$BASE_URL" KD_2="$API_KEY" KD_3="$API_SECRET" STACK="$STACK" COMPOSE_FILE="$COMPOSE_FILE" python3 - <<'PY'
+import json, os, sys, urllib.request
+
+base = os.environ["KD_1"].rstrip("/")
+stack_name = os.environ["STACK"]
+compose_file = os.environ["COMPOSE_FILE"]
+headers = {
+    "Content-Type": "application/json",
+    "X-Api-Key": os.environ["KD_2"],
+    "X-Api-Secret": os.environ["KD_3"],
+}
+
+def call(path, payload):
+    req = urllib.request.Request(base + path, data=json.dumps(payload).encode(), headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.status, json.loads(resp.read() or b"{}")
+
+try:
+    _, res = call("/read/GetStack", {"stack": stack_name})
+except Exception:
+    sys.exit(1)
+
+stack = res.get("stack", res)
+if not isinstance(stack, dict) or not isinstance(stack.get("config"), dict):
+    sys.exit(1)
+cfg = stack["config"]
+if cfg.get("file_paths") != [compose_file]:
+    oid = stack.get("_id")
+    if isinstance(oid, dict):
+        oid = oid.get("$oid")
+    if not oid:
+        sys.exit(1)
+    updated = dict(cfg)
+    updated["file_paths"] = [compose_file]
+    try:
+        call("/write/UpdateStack", {"id": str(oid), "config": updated})
+    except Exception:
+        sys.exit(1)
+    print(f"Komodo stack {stack_name} file_paths -> [{compose_file}]")
+else:
+    print(f"Komodo stack {stack_name} file_paths already [{compose_file}]")
+PY
+)" || SYNC_MSG=""
+    if [ -n "$SYNC_MSG" ]; then
+        log "$SYNC_MSG"
+    else
+        log "WARN: could not sync Komodo stack file_paths - continuing with DeployStack."
+    fi
 fi
 
 # Strip characters that could break the JSON body (stack names are safe, but be strict).
