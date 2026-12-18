@@ -622,9 +622,11 @@
     function persistChat() {
         if (!chatMessages || !window.sessionStorage) { return; }
         try {
-            var items = Array.prototype.slice.call(chatMessages.children).map(function (el) {
-                return { c: el.className, h: el.innerHTML };
-            });
+            var items = Array.prototype.slice.call(chatMessages.children)
+                .filter(function (el) { return !el.classList.contains('bot-greeting'); })
+                .map(function (el) {
+                    return { c: el.className, h: el.innerHTML };
+                });
             // Cap at the most recent 60 messages to bound storage.
             sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(items.slice(-60)));
         } catch (e) { /* storage may be unavailable; chat still works in-page */ }
@@ -637,7 +639,12 @@
             if (!raw) { return; }
             var items = JSON.parse(raw);
             if (!Array.isArray(items)) { return; }
+            // The greeting is static markup — skip any copies persisted by
+            // older versions so it never duplicates on restore.
+            var greeting = chatMessages.querySelector('.bot-greeting');
+            var greetingHtml = greeting ? greeting.innerHTML : null;
             items.forEach(function (item) {
+                if (greetingHtml !== null && item.h === greetingHtml) { return; }
                 var p = document.createElement('p');
                 p.className = item.c === 'user-message' ? 'user-message' : 'bot-message';
                 p.innerHTML = item.h;

@@ -82,7 +82,7 @@
             <button type="button" data-concierge-close aria-label="Close assistant">&times;</button>
         </div>
         <div class="guest-chat-messages" id="guest-chat-messages">
-            <p class="bot-message">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
+            <p class="bot-message bot-greeting">Hello! Ask me about reservations, menus, cancellations, waitlists, or dietary notes.</p>
         </div>
         <form class="guest-chat-form" id="guest-chat-form">
             <input id="guest-chat-input" name="message" placeholder="Type your question..." aria-label="Your question" autocomplete="off" required>
