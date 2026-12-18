@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# DCIT24 Restaurant ERP: XAMPP Distribution Packaging Script
+# Panlasang Pinoy: XAMPP Distribution Packaging Script
 # Packages application source, SQL bootstrap schema, and runtime config
 # into a production-ready, air-gapped zip file for Apache/MySQL (XAMPP).
 # ==============================================================================
@@ -13,7 +13,7 @@ STAGE_DIR="${REPO_ROOT}/dev/tmp/xampp-build"
 ZIP_TARGET="${DIST_DIR}/dcit24-resto-erp-xampp.zip"
 SQL_SOURCE="${REPO_ROOT}/database/dcit24_resto_erp.sql"
 
-echo "[INFO] === Starting DCIT24 Restaurant ERP XAMPP Packaging ==="
+echo "[INFO] === Starting Panlasang Pinoy XAMPP Packaging ==="
 
 # 1. Ensure target directories
 mkdir -p "${DIST_DIR}" "${STAGE_DIR}"
@@ -41,7 +41,7 @@ cp "${SQL_SOURCE}" "${STAGE_DIR}/database/dcit24_resto_erp.sql"
 
 # 4. Generate XAMPP-ready .env configuration
 cat << 'EOF' > "${STAGE_DIR}/.env"
-# DCIT24 Restaurant ERP - XAMPP Configuration
+# Panlasang Pinoy - XAMPP Configuration
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=http://localhost/dcit24-resto-erp/public
@@ -99,12 +99,12 @@ INSTALLATION INSTRUCTIONS:
    - http://localhost/dcit24-resto-erp/public/
 
 DEFAULT DEMO CREDENTIALS:
-- SuperAdmin:   superadmin@cvsu.edu.ph / Password123!
-- Admin:        manager@hirayabistro.ph / Password123!
-- Staff:        user@cvsu.edu.ph       / Password123!
-- FrontOfHouse: foh@cvsu.edu.ph        / Password123!
-- Kitchen:      kitchen@cvsu.edu.ph    / Password123!
-- Customer:     customer@cvsu.edu.ph   / Password123!
+- SuperAdmin:   superadmin@panlasangpinoy.ph / DemoPass!2026
+- Admin:        admin@panlasangpinoy.ph / DemoPass!2026
+- FrontOfHouse: foh@panlasangpinoy.ph / DemoPass!2026
+- Kitchen:      kitchen@panlasangpinoy.ph / DemoPass!2026
+- Ops Admin:    ops@panlasangpinoy.ph / DemoPass!2026
+- Diners:       diner1@example.com .. diner3@example.com / DemoPass!2026
 ================================================================================
 EOF
 

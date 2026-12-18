@@ -1,75 +1,87 @@
 <?php
 
 declare(strict_types=1);
+
+use App\Core\Request;
 use App\Core\Session;
 
-$title = 'Edit Tenant User - Admin';
+$title = $title ?? 'Edit user';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$errors = $errors ?? [];
-$e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
-$v = static fn (string $field): string => htmlspecialchars((string) ($user[$field] ?? ''), ENT_QUOTES, 'UTF-8');
+
+$user = is_array($user ?? null) ? $user : [];
+$errors = is_array($errors ?? null) ? $errors : [];
+$uid = (string) ($user['id'] ?? '');
+$mask = (int) ($user['role_mask'] ?? 4);
+$labels = [
+    2 => 'Manager / Admin', 4 => 'User', 8 => 'Front of House', 16 => 'Kitchen',
+];
+$options = [4 => $labels[4], 2 => $labels[2]];
+if ($mask !== 0 && !isset($options[$mask])) {
+    $options[$mask] = $labels[$mask] ?? 'Custom role';
+}
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-            <h1>Edit Tenant User</h1>
-            <p class="erp-page-sub">Email is fixed after provisioning. Changes are recorded in the audit log.</p>
-        </div>
-    <div class="erp-page-actions"><a href="/admin/users" class="btn-secondary">&larr; Back to Roster</a></div>
+        <h1>Edit user</h1>
+        <p class="muted"><?= htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
+    </div>
+    <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>">Back to users</a>
 </div>
 
-<section class="panel">
-    <?php if (isset($errors['_form'])): ?>
-        <div class="alert-error" role="alert"><?= $e('_form') ?></div>
-    <?php endif; ?>
-    <form method="POST" action="/admin/users/update" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <input type="hidden" name="id" value="<?= $v('id') ?>">
-        <div>
-            <label for="first_name" class="form-label">First Name</label>
-            <input type="text" id="first_name" name="first_name" class="form-input" required maxlength="128" value="<?= $v('first_name') ?>" aria-describedby="first_name_error">
-            <?php if (isset($errors['first_name'])): ?><p id="first_name_error" class="field-error"><?= $e('first_name') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="last_name" class="form-label">Last Name</label>
-            <input type="text" id="last_name" name="last_name" class="form-input" required maxlength="128" value="<?= $v('last_name') ?>" aria-describedby="last_name_error">
-            <?php if (isset($errors['last_name'])): ?><p id="last_name_error" class="field-error"><?= $e('last_name') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="email" class="form-label">Email Address</label>
-            <input type="email" id="email" class="form-input" value="<?= $v('email') ?>" disabled>
-        </div>
-        <div>
-            <label for="role_mask" class="form-label">Role</label>
-            <select id="role_mask" name="role_mask" class="form-input" aria-describedby="role_mask_error">
-                <option value="4" <?= (int) ($user['role_mask'] ?? 4) === 4 ? 'selected' : '' ?>>User</option>
-                <option value="2" <?= (int) ($user['role_mask'] ?? 0) === 2 ? 'selected' : '' ?>>Admin</option>
-            </select>
-            <?php if (isset($errors['role_mask'])): ?><p id="role_mask_error" class="field-error"><?= $e('role_mask') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="password" class="form-label">New Password (leave blank to keep current password)</label>
-            <input type="password" id="password" name="password" class="form-input" minlength="12" maxlength="72" autocomplete="new-password" aria-describedby="password_error">
-            <?php if (isset($errors['password'])): ?><p id="password_error" class="field-error"><?= $e('password') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <button type="submit" class="btn-primary">Save Changes</button>
-        </div>
-    </form>
-</section>
+<?php if ($errors !== []): ?>
+    <div class="alert alert-error" role="alert">
+        <ul>
+            <?php foreach ($errors as $err): ?><li><?= htmlspecialchars((string) $err, ENT_QUOTES, 'UTF-8') ?></li><?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
 
-<section class="panel">
-    <h3>Remove User From Tenant</h3>
-    <form method="POST" action="/admin/users/delete" novalidate>
-        <?= Session::csrfField() ?>
-        <input type="hidden" name="id" value="<?= $v('id') ?>">
-        <div class="form-group">
-            <input type="checkbox" id="confirm" name="confirm" value="1" aria-describedby="confirm_error">
-            <label for="confirm" class="form-label">I understand this permanently deletes the account for <?= $v('email') ?>.</label>
-            <?php if (isset($errors['confirm'])): ?><p id="confirm_error" class="field-error"><?= $e('confirm') ?></p><?php endif; ?>
-        </div>
-        <button type="submit" class="btn-danger-outline">Delete User</button>
-    </form>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/erp-footer.php';
-?>
+<div class="card-grid">
+    <section class="panel">
+        <h2>Profile</h2>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/users/update'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <input type="hidden" name="id" value="<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">
+            <div class="field-row">
+                <div class="field">
+                    <label for="ue-first">First name</label>
+                    <input id="ue-first" type="text" name="first_name" maxlength="80" value="<?= htmlspecialchars((string) ($user['first_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+                </div>
+                <div class="field">
+                    <label for="ue-last">Last name</label>
+                    <input id="ue-last" type="text" name="last_name" maxlength="80" value="<?= htmlspecialchars((string) ($user['last_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="ue-role">Role</label>
+                <select id="ue-role" name="role_mask">
+                    <?php foreach ($options as $val => $label): ?>
+                        <option value="<?= (int) $val ?>"<?= $mask === (int) $val ? ' selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="field">
+                <label for="ue-pass">New password (optional)</label>
+                <input id="ue-pass" type="password" name="password" minlength="8" autocomplete="new-password">
+                <p class="small muted">Leave blank to keep the current password. At least 8 characters with upper, lower, and a number.</p>
+            </div>
+            <button type="submit" class="btn">Save changes</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Delete account</h2>
+        <p class="muted small">Permanently removes this user from the venue. This cannot be undone.</p>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/users/delete'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <input type="hidden" name="id" value="<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">
+            <label class="checkbox-row">
+                <input type="checkbox" name="confirm" value="1" required>
+                <span>I confirm deleting this account</span>
+            </label>
+            <button type="submit" class="btn btn-danger">Delete user</button>
+        </form>
+    </section>
+</div>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

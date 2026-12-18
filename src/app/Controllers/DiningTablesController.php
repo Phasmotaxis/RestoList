@@ -9,6 +9,8 @@ require_once __DIR__ . '/../Core/Audit.php';
 require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
 require_once __DIR__ . '/../Services/FeatureFlagService.php';
+require_once __DIR__ . '/../Services/VenueAccess.php';
+require_once __DIR__ . '/../Services/TableAllocator.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -18,6 +20,8 @@ use App\Core\Response;
 use App\Core\Session;
 use App\Middleware\RoleMiddleware;
 use App\Services\FeatureFlagService;
+use App\Services\VenueAccess;
+use App\Services\TableAllocator;
 
 /**
  * Dining Tables Controller: Table configuration, floor plan positioning, and occupancy status.
@@ -61,7 +65,7 @@ class DiningTablesController
             $requestedOrgId = $sessionTenantId;
         }
 
-        if ($sessionTenantId !== '' && $requestedOrgId !== '' && $requestedOrgId !== $sessionTenantId) {
+        if ($requestedOrgId !== '' && !VenueAccess::canAccess($requestedOrgId)) {
             http_response_code(403);
             if ($this->isJsonRequest()) {
                 header('Content-Type: application/json');
@@ -128,9 +132,13 @@ class DiningTablesController
         }
         $whereSql = implode(' AND ', $where);
 
+        $hasStatus = Database::columnExists('dining_tables', 'status');
+        $statusExpr = $hasStatus ? "COALESCE(t.status, 'available')" : "'available'";
+        $changedExpr = Database::columnExists('dining_tables', 'status_changed_at') ? 't.status_changed_at' : 'NULL';
+        $currentExpr = Database::columnExists('dining_tables', 'current_reservation_id') ? 't.current_reservation_id' : 'NULL';
         $tablesStmt = Database::executeQuery(
-            "SELECT t.*, z.name as zone_name
-             FROM (SELECT dt.*, dt.label as code, '' as status FROM dining_tables dt) t
+            "SELECT t.*, t.label as code, {$statusExpr} as status, {$changedExpr} as status_changed_at, {$currentExpr} as current_reservation_id, z.name as zone_name
+             FROM dining_tables t
              LEFT JOIN dining_zones z ON t.zone_id = z.id
              WHERE {$whereSql}
              ORDER BY {$orderBy}",
@@ -145,35 +153,57 @@ class DiningTablesController
 
         $now = gmdate('Y-m-d H:i:s');
         $activeResStmt = Database::executeQuery(
-            'SELECT rt.table_id, r.status
+            "SELECT rt.table_id, r.id AS reservation_id, r.status, r.party_size, r.customer_email, r.guest_email, r.notes, r.start_at, r.end_at
              FROM reservation_tables rt
              JOIN reservations r ON rt.reservation_id = r.id
              WHERE r.org_id = :org_id
-               AND r.status IN ("confirmed", "seated")
+               AND r.status IN ('confirmed', 'seated')
                AND r.start_at <= :now
-               AND r.end_at >= :now',
+               AND r.end_at >= :now",
             ['org_id' => $orgId, 'now' => $now]
         );
         $activeMap = [];
         foreach ($activeResStmt->fetchAll() as $row) {
-            $activeMap[$row['table_id']] = $row['status'];
+            $activeMap[$row['table_id']] = $row;
         }
 
         foreach ($tables as &$table) {
             $tableId = $table['id'];
-            if (isset($activeMap[$tableId])) {
-                $table['occupancy_status'] = $activeMap[$tableId] === 'seated' ? 'occupied' : 'reserved';
-                $table['status_class'] = $activeMap[$tableId] === 'seated' ? 'status-occupied' : 'status-reserved';
-            } else {
-                $table['occupancy_status'] = 'available';
-                $table['status_class'] = 'status-available';
+            $storedStatus = strtolower((string) ($table['status'] ?? 'available'));
+            if ($storedStatus === 'available' && isset($activeMap[$tableId])) {
+                $resRow = $activeMap[$tableId];
+                $storedStatus = $resRow['status'] === 'seated' ? 'occupied' : 'reserved';
             }
+            $table['status'] = $storedStatus;
+            $table['occupancy_status'] = $storedStatus;
+            $table['status_class'] = 'status-' . $storedStatus;
+            if (isset($activeMap[$tableId])) {
+                $table['active_reservation'] = [
+                    'id' => $activeMap[$tableId]['reservation_id'],
+                    'party_size' => (int) $activeMap[$tableId]['party_size'],
+                    'status' => $activeMap[$tableId]['status'],
+                    'guest_email' => $activeMap[$tableId]['guest_email'] ?: $activeMap[$tableId]['customer_email'],
+                    'notes' => $activeMap[$tableId]['notes'],
+                    'start_at' => $activeMap[$tableId]['start_at'],
+                    'end_at' => $activeMap[$tableId]['end_at'],
+                ];
+            }
+            $changed = $table['status_changed_at'] ?? null;
+            $table['occupied_seconds'] = $changed ? max(0, time() - strtotime($changed . ' UTC')) : null;
             $table['x_coord'] = (int) $table['x_coord'];
             $table['y_coord'] = (int) $table['y_coord'];
             $table['capacity'] = (int) $table['capacity'];
             $table['is_combinable'] = (int) $table['is_combinable'];
         }
         unset($table);
+
+        $floorReservations = Database::executeQuery(
+            "SELECT r.id, r.party_size, r.status, r.start_at, r.end_at, r.notes, COALESCE(r.guest_email, r.customer_email) AS guest_email
+             FROM reservations r
+             WHERE r.org_id = :org_id AND r.status IN ('pending', 'confirmed', 'seated')
+             ORDER BY r.start_at ASC LIMIT 100",
+            ['org_id' => $orgId]
+        )->fetchAll();
 
         if ($this->isJsonRequest()) {
             $response->json([
@@ -269,8 +299,8 @@ class DiningTablesController
 
         $tableId = 'tbl-' . bin2hex(random_bytes(8));
         Database::executeQuery(
-            'INSERT INTO dining_tables (id, org_id, zone_id, label, capacity, x_coord, y_coord, is_combinable, created_at)
-             VALUES (:id, :org_id, :zone_id, :label, :capacity, :x, :y, :combinable, CURRENT_TIMESTAMP)',
+            "INSERT INTO dining_tables (id, org_id, zone_id, label, capacity, x_coord, y_coord, is_combinable, status, created_at)
+             VALUES (:id, :org_id, :zone_id, :label, :capacity, :x, :y, :combinable, 'available', CURRENT_TIMESTAMP)",
             [
                 'id' => $tableId,
                 'org_id' => $orgId,
@@ -516,6 +546,163 @@ class DiningTablesController
     public function archive(Request $request, Response $response, array $params = []): void
     {
         $this->delete($request, $response, $params);
+    }
+
+    /**
+     * Transition a table's operational status (available/occupied/cleaning/reserved).
+     * Route: POST /admin/tables/:table_id/status
+     */
+    public function transition(Request $request, Response $response, array $params = []): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
+        $orgId = $this->getAuthorizedOrgId($request, $params);
+        $tableId = (string) ($params['table_id'] ?? $request->getParam('table_id') ?? '');
+        $body = $request->getBody();
+        $next = strtolower(trim((string) ($body['status'] ?? '')));
+        $aliases = ['seated' => 'occupied', 'turnaround' => 'cleaning', 'free' => 'available'];
+        $next = $aliases[$next] ?? $next;
+        $allowed = ['available', 'occupied', 'cleaning', 'reserved'];
+        if (!in_array($next, $allowed, true)) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['status' => 'Status must be one of available, occupied, cleaning, reserved']], 422);
+            return;
+        }
+        $table = Database::executeQuery(
+            'SELECT * FROM dining_tables WHERE id = :id AND org_id = :org_id AND archived_at IS NULL',
+            ['id' => $tableId, 'org_id' => $orgId]
+        )->fetch();
+        if (!$table) {
+            $response->json(['error' => 'Dining table not found'], 404);
+            return;
+        }
+        $previous = (string) ($table['status'] ?? 'available');
+        $sets = ['status = :status'];
+        $bind = ['status' => $next, 'id' => $tableId, 'org_id' => $orgId];
+        if (Database::columnExists('dining_tables', 'status_changed_at')) {
+            $sets[] = 'status_changed_at = :changed';
+            $bind['changed'] = gmdate('Y-m-d H:i:s');
+        }
+        if (Database::columnExists('dining_tables', 'current_reservation_id') && in_array($next, ['available', 'cleaning'], true)) {
+            if ($next === 'available') {
+                $sets[] = 'current_reservation_id = NULL';
+            }
+        }
+        Database::executeQuery(
+            'UPDATE dining_tables SET ' . implode(', ', $sets) . ' WHERE id = :id AND org_id = :org_id',
+            $bind
+        );
+        Audit::record($orgId, 'TABLE_STATUS', 'dining_tables', $tableId, "Table {$table['label']} status {$previous} -> {$next}");
+        if (!$this->isJsonRequest()) {
+            $response->redirect('/admin/tables');
+            return;
+        }
+        $response->json([
+            'id' => $tableId,
+            'label' => $table['label'],
+            'previous_status' => $previous,
+            'status' => $next,
+            'status_changed_at' => gmdate('Y-m-d H:i:s'),
+        ], 200);
+    }
+
+    /**
+     * Assign a reservation or walk-in guest to a table and occupy it.
+     * Route: POST /admin/tables/:table_id/assign
+     */
+    public function assign(Request $request, Response $response, array $params = []): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
+        $orgId = $this->getAuthorizedOrgId($request, $params);
+        $tableId = (string) ($params['table_id'] ?? $request->getParam('table_id') ?? '');
+        $body = $request->getBody();
+        $table = Database::executeQuery(
+            'SELECT * FROM dining_tables WHERE id = :id AND org_id = :org_id AND archived_at IS NULL',
+            ['id' => $tableId, 'org_id' => $orgId]
+        )->fetch();
+        if (!$table) {
+            $response->json(['error' => 'Dining table not found'], 404);
+            return;
+        }
+        $resId = trim((string) ($body['reservation_id'] ?? ''));
+        try {
+            if ($resId !== '') {
+                $res = Database::executeQuery(
+                    'SELECT * FROM reservations WHERE id = :id AND org_id = :org_id',
+                    ['id' => $resId, 'org_id' => $orgId]
+                )->fetch();
+                if (!$res) {
+                    $response->json(['error' => 'Reservation not found'], 404);
+                    return;
+                }
+                if (in_array($res['status'], ['completed', 'cancelled', 'no_show'], true)) {
+                    $response->json(['error' => 'Cannot assign a closed reservation'], 422);
+                    return;
+                }
+                $currentTables = TableAllocator::tableIdsForReservation($resId);
+                if ($currentTables !== [$tableId]) {
+                    TableAllocator::rescheduleReservation(
+                        $resId,
+                        $orgId,
+                        [$tableId],
+                        (string) $res['start_at'],
+                        (string) $res['end_at'],
+                        (int) $res['party_size']
+                    );
+                }
+                Database::executeQuery(
+                    "UPDATE reservations SET status = 'seated', updated_at = CURRENT_TIMESTAMP WHERE id = :id AND org_id = :org_id",
+                    ['id' => $resId, 'org_id' => $orgId]
+                );
+            } else {
+                $partySize = max(1, (int) ($body['party_size'] ?? 2));
+                $guestName = trim((string) ($body['guest_name'] ?? 'Walk-in guest'));
+                $guestEmail = trim((string) ($body['guest_email'] ?? ''));
+                $start = new \DateTime('now', new \DateTimeZone('UTC'));
+                $min = (int) $start->format('i');
+                $start->setTime((int) $start->format('H'), (int) floor($min / 15) * 15, 0);
+                $end = (clone $start)->add(new \DateInterval('PT90M'));
+                $resId = TableAllocator::allocateReservation(
+                    $orgId,
+                    [$tableId],
+                    $start->format('Y-m-d H:i:s'),
+                    $end->format('Y-m-d H:i:s'),
+                    $partySize,
+                    null,
+                    'Walk-in: ' . $guestName,
+                    $guestEmail !== '' ? $guestEmail : null,
+                    'seated'
+                );
+            }
+            if (Database::columnExists('dining_tables', 'status')) {
+                $sets = ["status = 'occupied'"];
+                $bind = ['id' => $tableId, 'org_id' => $orgId];
+                if (Database::columnExists('dining_tables', 'status_changed_at')) {
+                    $sets[] = 'status_changed_at = :changed';
+                    $bind['changed'] = gmdate('Y-m-d H:i:s');
+                }
+                if (Database::columnExists('dining_tables', 'current_reservation_id')) {
+                    $sets[] = 'current_reservation_id = :res';
+                    $bind['res'] = $resId;
+                }
+                Database::executeQuery('UPDATE dining_tables SET ' . implode(', ', $sets) . ' WHERE id = :id AND org_id = :org_id', $bind);
+            }
+        } catch (\Throwable $e) {
+            $response->json(['error' => 'Assignment failed', 'message' => $e->getMessage()], 409);
+            return;
+        }
+        Audit::record($orgId, 'TABLE_ASSIGN', 'dining_tables', $tableId, "Assigned reservation {$resId} to table {$table['label']}");
+        if (!$this->isJsonRequest()) {
+            $response->redirect('/admin/tables');
+            return;
+        }
+        $response->json([
+            'id' => $tableId,
+            'label' => $table['label'],
+            'status' => 'occupied',
+            'current_reservation_id' => $resId,
+            'reservation_id' => $resId,
+        ], 200);
     }
 
     /**

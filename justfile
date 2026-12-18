@@ -155,9 +155,9 @@ test-chaos:
 migrate:
     python3 dev/scripts/py/migrate.py --migrate
 
-# Load database seed records with MySQL container pre-flight and SQLite fallback
+# Load deterministic clean-room seed data into MySQL and SQLite fallback
 seed:
-    python3 dev/scripts/py/migrate.py --seed
+    python3 dev/scripts/py/seed_clean.py --local --remote --sqlite
 
 # Execute chunked high-load stress seeder (10^5+ records)
 seed-stress:
@@ -166,16 +166,6 @@ seed-stress:
     else \
         echo "[NOTICE] MySQL container offline. Seeding high-load records into SQLite fallback..."; \
         python3 dev/scripts/py/seed_stress.py --driver sqlite; \
-    fi
-
-# Seed ~110 realistic restaurant tenants with zones, tables, menus, reviews,
-# reservations/slots, and waitlist entries for marketplace stress testing.
-seed-restaurants count="110":
-    @if ./dev/scripts/sh/ensure-docker.sh --check-only >/dev/null 2>&1 && docker compose ps --status running -q db >/dev/null 2>&1; then \
-        python3 dev/scripts/py/seed_restaurant_catalog.py --driver mysql --count {{count}}; \
-    else \
-        echo "[NOTICE] MySQL container offline. Seeding restaurant catalog into SQLite fallback..."; \
-        python3 dev/scripts/py/seed_restaurant_catalog.py --driver sqlite --count {{count}}; \
     fi
 
 # Benchmark database query latency and SLA conformance

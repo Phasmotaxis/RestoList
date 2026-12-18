@@ -12,9 +12,9 @@
     % \vspace*{1.0cm}
 
     {\Large\textbf{Republic of the Philippines}\par}
-    {\LARGE\bfseries\color{cvsuGreen} CAVITE STATE UNIVERSITY\par}
+    {\LARGE\bfseries\color{brandGreen} CAVITE STATE UNIVERSITY\par}
     {\large Don Severino delas Alas Campus (Main Campus)\par}
-    {\large Indang, Cavite, Philippines\par}
+    {\large Cavite, Philippines\par}
     \vspace{0.8cm}
     {\large College of Engineering and Information Technology (CEIT)\par}
     {\large Department of Information Technology (DIT)\par}
@@ -42,7 +42,7 @@
     {\normalsize 1st Semester, Academic Year 2026--2027\par}
 
     \vspace{0.8cm}
-    {\large\textbf{Panlasang Pinoy (EIMS) --- Phasmotaxis Team}\par}
+    {\large\textbf{Panlasang Pinoy (EIMS) --- Panlasang Pinoy Team}\par}
     {\normalsize Lyra Phasma \textemdash{} Sole Author, see Author Attribution\par}
     \vfill
     {\small\color{slateGray} Submission Date: December 18, 2026\par}
@@ -55,7 +55,7 @@
 \pagenumbering{roman}
 
 \begin{abstract}
-\noindent This academic monograph and comprehensive project documentation presents the system architecture, theoretical foundations, mathematical formalization, relational database design, and empirical verification of \textbf{Panlasang Pinoy} --- a curated Filipino-restaurant discovery and reservation marketplace paired with a multi-tenant restaurant enterprise resource planning platform, whose clean-room engine is designated the Enterprise Information Management System (EIMS). Developed as the capstone deliverable for DCIT 24 (Information Management) at Cavite State University (CvSU) - Main Campus, EIMS provides the marketplace's public SEO storefronts and diner booking flows alongside a multi-tenant restaurant ERP and high-concurrency table reservation scheduling engine engineered under strict clean-room invariants: native PHP 8.3 standard library with zero external backend frameworks, zero external composer packages, zero runtime JavaScript frameworks, zero remote CDN dependencies, and zero inline CSS styles.
+\noindent This academic monograph and comprehensive project documentation presents the system architecture, theoretical foundations, mathematical formalization, relational database design, and empirical verification of \textbf{Panlasang Pinoy} --- a curated Filipino-restaurant discovery and reservation marketplace paired with a multi-tenant restaurant enterprise resource planning platform, whose clean-room engine is designated the Enterprise Information Management System (EIMS). Developed as the capstone deliverable for DCIT 24 (Information Management) at Cavite State University - Main Campus, EIMS provides the marketplace's public SEO storefronts and diner booking flows alongside a multi-tenant restaurant ERP and high-concurrency table reservation scheduling engine engineered under strict clean-room invariants: native PHP 8.3 standard library with zero external backend frameworks, zero external composer packages, zero runtime JavaScript frameworks, zero remote CDN dependencies, and zero inline CSS styles.
 
 The monograph formalizes a 23-table relational data model spanning five operational domains: Tenant Core and Bitmask Access Control, Dining Operations and Floor Plan Topology, Menu Catalog and Moderated Reviews, Financial Ledgers (Deposit Holds and Loyalty Accruals), and ERP Inventory Lifecycle Management. Central to the system is the \texttt{TableAllocator} concurrency engine, which couples 15-minute discrete time-slot boundary discretization with driver-aware two-layer transactional isolation (\texttt{SELECT ... FOR UPDATE} under primary MySQL 8.0, and serialized transaction states under fallback SQLite3). We provide a formal mathematical proof establishing that this dual-layer construct prevents double-booking race conditions while enabling atomic combinable table allocations. Furthermore, we formalize the active-state mutation guard preventing dangling reservation anomalies (yielding HTTP 422 Unprocessable Content), signed integer centavo ledger arithmetic eliminating floating-point rounding errors, and a live panel sabotage diagnostic defense kernel intercepting runtime disruptions.
 
@@ -187,31 +187,12 @@ credited below with its source, author, and license terms. All photographic
 assets are hosted locally inside the repository; no runtime request ever
 leaves the deployment host for media.
 
-\section*{Food Photography (Wikimedia Commons)}
+\section*{Visual Assets}
 
-The public storefront and restaurant cover imagery uses documentary food
-photography retrieved from Wikimedia Commons under Creative Commons licenses.
-Attribution metadata is also shipped in-repository at
-\srcpath{src/public/assets/images/ATTRIBUTION.txt}.
-
-\begin{longtable}{@{}p{0.22\linewidth}p{0.30\linewidth}p{0.20\linewidth}p{0.20\linewidth}@{}}
-\toprule
-\textbf{Asset} & \textbf{Source File (Commons)} & \textbf{License} & \textbf{Author} \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-\cid{adobo.jpg} & Filipino chicken adobo with potatoes in lemon grass & CC0 & JFVelasquez Floro \\
-\cid{lechon.jpg} & Filipino (Visayan) lechon, with white rice & CC0 & Obsidian Soul \\
-\cid{wings.jpg} & Chicken wings, PERi-Salted chips, corn on the cob (Nando's) & CC0 & Andy Li \\
-\cid{halo-halo.jpg} & Halo-halo dessert & CC BY 4.0 & Lannaxsy \\
-\cid{filipino-dining.jpg} & Boodle Fight, Kasag Festival of Banate & CC BY-SA 3.0 & Dandy1022 \\
-\cid{pandesal.jpg} & Bag of pandesal & CC BY-SA 3.0 & BrokenSphere \\
-\cid{sisig.jpg} & Authentic Kapampangan sisig & CC BY-SA 4.0 & Joy L. Cruz \\
-\cid{inasal.jpg} & Chicken inasal with rice & CC BY-SA 4.0 & Roderick Suñaz Sumalinog \\
-\cid{kokok.jpg} & Chicken inasal (Philippines) & CC BY-SA 4.0 & Obsidian Soul \\
-\cid{samgyup.jpg} & Samgyeopsal (Korean grilled pork belly) & CC BY-SA 4.0 & Marsilar \\
-\end{longtable}
+All interface artwork in the application is original, self-authored SVG
+(\srcpath{src/public/assets/images/logo.svg}, \srcpath{src/public/assets/images/banner.svg},
+and the geometric venue covers under \srcpath{src/public/assets/images/covers/}).
+No third-party photographs or copied design assets are bundled.
 
 \section*{Typography}
 

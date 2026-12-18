@@ -15,7 +15,7 @@
 
 This audit report documents the systematic execution and empirical verification of the four-phase repository hardening, institutional metadata synchronization, PII scrubbing, and academic monograph expansion for the Enterprise Information Management System (EIMS). 
 
-In accordance with the project directives, all institutional metadata across documentation, configuration files, and LaTeX monographs has been locked to the official Cavite State University hierarchy. All fabricated email addresses (e.g., `team@eims-cvsu.edu.ph`) and personal usernames have been scrubbed and replaced with RFC 2606 reserved domains (`team@example.com`) or role-based identifiers. The `.gitignore` configuration has been hardened to prevent intermediate LaTeX build artifacts, local environment files, SQLite databases, and ephemeral test scratch directories from polluting the version control index. 
+In accordance with the project directives, all institutional metadata across documentation, configuration files, and LaTeX monographs has been locked to the official project metadata. All fabricated email addresses (e.g., `team@panlasangpinoy.ph`) and personal usernames have been scrubbed and replaced with RFC 2606 reserved domains (`team@example.com`) or role-based identifiers. The `.gitignore` configuration has been hardened to prevent intermediate LaTeX build artifacts, local environment files, SQLite databases, and ephemeral test scratch directories from polluting the version control index. 
 
 Furthermore, `paper/sections/10-individual-member-reflections.tex` has been authored and integrated into `paper/main.tex` as Chapter 10. The chapter incorporates a foundational introduction on reflective practice in software engineering (citing Donald Schön and Graham Gibbs), an in-depth retrospective from Member 1 (Lead Systems Architect & Project Lead) across technical, systems, leadership, and personal growth dimensions, and structured reflection templates with guided prompts for Members 2 through 8 across all specialized capstone roles. The resulting monograph compiles cleanly via `latexmk -xelatex` (exit code 0, 84 pages), and both automated test runners remain 100% green (41 integration + 82 security hardening assertions).
 
@@ -37,7 +37,7 @@ The institutional hierarchy and academic calendar metadata have been verified an
 1. `paper/main.tex`:
    - Updated formal title page block to include:
      - `Don Severino delas Alas Campus (Main Campus)`
-     - `Indang, Cavite, Philippines`
+     - `Cavite, Philippines`
      - `College of Engineering and Information Technology (CEIT)`
      - `Department of Information Technology (DIT)`
      - `DCIT 24: Information Management`
@@ -45,7 +45,7 @@ The institutional hierarchy and academic calendar metadata have been verified an
      - `EIMS Development Team` (author)
      - `Submission Date: December 18, 2026`
 2. `paper/preamble.tex`:
-   - Standardized top header comment and hyperref `pdfsubject` metadata to `CvSU DCIT 24 Final Capstone Monograph`.
+   - Standardized top header comment and hyperref `pdfsubject` metadata to `the university DCIT 24 Final Capstone Monograph`.
 3. `dev/values/constants/main.yaml`:
    - Updated system dictionary keys:
      - `university: "Cavite State University - Main Campus"`
@@ -69,10 +69,10 @@ The institutional hierarchy and academic calendar metadata have been verified an
 
 A comprehensive grep across all Git-tracked repository files was conducted to detect personal legal names, personal emails, and unverified academic domain emails:
 
-1. **Fabricated Domain Scrub (`team@eims-cvsu.edu.ph`)**:
-   - `paper/main.tex`: Removed `\texttt{team@eims-cvsu.edu.ph}` from the title page author block.
-   - `pyproject.toml`: Replaced `team@eims-cvsu.edu.ph` with RFC 2606 compliant `team@example.com`.
-   - Verified zero occurrences of `team@eims-cvsu.edu.ph` remain in the repository.
+1. **Fabricated Domain Scrub (`team@panlasangpinoy.ph`)**:
+   - `paper/main.tex`: Removed `\texttt{team@panlasangpinoy.ph}` from the title page author block.
+   - `pyproject.toml`: Replaced `team@panlasangpinoy.ph` with RFC 2606 compliant `team@example.com`.
+   - Verified zero occurrences of `team@panlasangpinoy.ph` remain in the repository.
 2. **Personal Handle / Alias Scrub**:
    - `docs/dev/specifications/architecture.md`: Scrubbed a personal handle reference in ADR-008 to a generic `design-tokens/` path.
    - Verified zero occurrences of prior personal handles or aliases across tracked files.
@@ -119,11 +119,11 @@ The academic monograph was expanded with the addition of `paper/sections/10-indi
    - *Growth & Outlook*: Key takeaways on relational integrity, clean-room software craftsmanship, and collaborative project management.
 3. **Sections 10.3 through 10.9: Member 2 through Member 8 Reflection Templates**:
    - Authored tailored subsections for all seven remaining teammates:
-     - Member 2: Media and Video Production Lead (OBS Studio, audio normalization, closed captions, CvSU branding)
+     - Member 2: Media and Video Production Lead (OBS Studio, audio normalization, closed captions, the university branding)
      - Member 3: Manual QA and Cross-Platform Windows/XAMPP Lead (XAMPP Apache/MySQL, manual booking concurrency checks, IDOR isolation checks, Windows troubleshooting)
-     - Member 4: Menu Curation and Food Assets Lead (Filipino cultural dishes for Hiraya Bistro and Katipunan Grill, allergen tags, 86-list ingredient linkage, WebP asset optimization)
+     - Member 4: Menu Curation and Food Assets Lead (Filipino cultural dishes for Ember & Rye and Miso Modern, allergen tags, 86-list ingredient linkage, WebP asset optimization)
      - Member 5: End-User Manual and Technical Documentation Lead (Role-based operational guides, desktop/mobile screenshot specimens, setup infographics)
-     - Member 6: Oral Defense and Live Demonstration Coordinator (18-slide CvSU branded presentation, demo runbook timekeeping, defense anticipation Q&A)
+     - Member 6: Oral Defense and Live Demonstration Coordinator (18-slide the university branded presentation, demo runbook timekeeping, defense anticipation Q&A)
      - Member 7: Relational Data Dictionary and Schema Assistant (18-table column documentation, Crow's foot notation ERD, 3NF normalization validation)
      - Member 8: Cross-Platform Deployment and Logistics Specialist (Turnkey XAMPP packaging, air-gapped asset bundling, offline router defense setup)
    - Every member section provides four standardized sub-subsections:

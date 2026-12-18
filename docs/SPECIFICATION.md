@@ -13,13 +13,13 @@
 **Status**: LOCKED for Waves 0–3 implementation  
 **Revision**: Final (no changes during Wave 0–3 execution without Red Team consensus)
 
-**Companion documents**: [PRD](PRD.md) (product requirements, Phasmotaxis brand & showcase contract) · [DESIGN](DESIGN.md) (Phasmotaxis Design System tokens/components + as-built architecture) · [Architecture ADRs](dev/specifications/architecture.md) · [Code Map](CODE-MAP.md)
+**Companion documents**: [PRD](PRD.md) (product requirements, Panlasang Pinoy brand & clean seed contract) · [DESIGN](DESIGN.md) (Editorial Daylight & Obsidian Hospitality OS tokens/components + as-built architecture) · [Architecture ADRs](dev/specifications/architecture.md) · [Code Map](CODE-MAP.md)
 
 ---
 
 ## 1. Executive Summary
 
-DCIT24 Restaurant ERP & Reservation Platform is a multi-tenant, real-time reservation and dining management system for restaurant chains and independent venues. The platform operates in three distinct user spaces:
+Panlasang Pinoy is a multi-tenant, real-time reservation and dining management system for restaurant chains and independent venues. The platform operates in three distinct user spaces:
 
 1. **SuperAdmin Portal**: Organization & tenant management, feature flags, audit logging
 2. **Restaurant Client ERP**: Dining zone floor plan management, table reservations, waitlist, staff RBAC, kitchen integration, 86-list (item unavailability), analytics
@@ -403,7 +403,7 @@ if (LoginThrottle::isBlocked($email)) {
 
 ### 5.4 CSP: Zero Inline Styles
 
-All CSS in `public/assets/css/app.css` (or external `<link>`); **zero `style=""` attributes**.
+All CSS in `public/assets/css/eims.css` (loaded via `<link>`); **zero `style=""` attributes**.
 
 ```html
 <!-- ✓ CORRECT -->
@@ -599,8 +599,8 @@ DB_SQLITE_PATH=/var/www/storage/fallback.sqlite
 CACHE_DRIVER=file
 SESSION_DRIVER=database
 
-MAIL_FROM_ADDRESS=noreply@restaurant.com
-MAIL_FROM_NAME=DCIT24 Restaurant ERP
+MAIL_FROM_ADDRESS=noreply@panlasangpinoy.ph
+MAIL_FROM_NAME=Panlasang Pinoy
 
 FEATURE_FLAGS_DEFAULT_JSON={"enable_floor_plan":false,"enable_inventory_erp":false,"enable_deposits":false,"enable_loyalty":false}
 

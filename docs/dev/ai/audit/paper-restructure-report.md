@@ -6,7 +6,7 @@
 **Task ID:** `task_202bd3bb0c48`  
 **Dispatch ID:** `ctx_e391f7dffed4`  
 **Evaluation Standard:** Cartesian Zero-Trust Verification ("Unless You See It, Don't Believe It"). Zero assertions accepted without empirical compiler or filesystem evidence.  
-**Course & Institution:** DCIT 24: Information Management, Department of Information Technology, College of Engineering and Information Technology (CEIT), Cavite State University (CvSU) - Don Severino delas Alas Campus, Indang, Cavite.  
+**Course & Institution:** DCIT 24: Information Management, Department of Information Technology, College of Engineering and Information Technology (CEIT), Cavite State University.  
 **Deliverable:** 10-Section Academic Monograph (`paper/main.pdf`)  
 **Compilation Date:** November 22, 2026  
 
@@ -14,7 +14,7 @@
 
 ## 1. Executive Summary
 
-In strict accordance with the official Cavite State University (CvSU) Department of Information Technology rubric guidelines (`docs/dev/ai/rubrics/dcit24-project-2.txt`), the academic monograph housed in `paper/` has been systematically restructured from a generic 7-chapter research paper layout into the exact **10 mandatory sections** stipulated by the syllabus.
+In strict accordance with the official Cavite State University Department of Information Technology rubric guidelines (`docs/dev/ai/rubrics/dcit24-project-2.txt`), the academic monograph housed in `paper/` has been systematically restructured from a generic 7-chapter research paper layout into the exact **10 mandatory sections** stipulated by the syllabus.
 
 All theoretical foundations, architectural proofs, relational data dictionaries, and empirical test matrices were preserved and expanded across the new structural baseline. The monograph compiles cleanly via XeLaTeX and Biber (`latexmk -xelatex -interaction=nonstopmode main.tex`) yielding a 63-page, publication-grade academic document (`paper/main.pdf`, 334\,KB) with zero syntax errors.
 
@@ -26,7 +26,7 @@ The following matrix verifies 100% clause-by-clause compliance with the 10 manda
 
 | Rubric Section | Monograph Mapping | File Path | Line Count | Key Substance & Artifacts |
 |---|---|---|---|---|
-| **Section 1: Title Page** | Formal CvSU Frontmatter | `paper/main.tex` (lines 10--51) | 42 | Republic of the Philippines, Cavite State University, CEIT, Department of Information Technology, Course (DCIT 24), Project Title, Subtitle, Author, Date. |
+| **Section 1: Title Page** | Formal the university Frontmatter | `paper/main.tex` (lines 10--51) | 42 | Republic of the Philippines, Cavite State University, CEIT, Department of Information Technology, Course (DCIT 24), Project Title, Subtitle, Author, Date. |
 | **Section 2: Introduction** | Chapter 1: Introduction | `paper/sections/01-introduction.tex` | 63 | Enterprise restaurant background, 4 core operational challenges, formal problem statement (P1--P4), business rationale, and 10-section report layout overview. |
 | **Section 3: Project Objectives** | Chapter 2: Project Objectives | `paper/sections/02-project-objectives.tex` | 79 | General objective, 8 technical objectives (TO1--TO8), 5 business objectives (BO1--BO5), and an Architectural Objectives Traceability Matrix (Table 2.1). |
 | **Section 4: Scope and Limitations** | Chapter 3: Scope and Limitations | `paper/sections/03-scope-and-limitations.tex` | 119 | Functional boundaries, 5-role bitmask RBAC matrix (Table 3.1), in-scope multi-tenant ERP capabilities, and explicit air-gapped delimitations (e.g., internal deposit ledger vs. live payment gateways). |
@@ -35,7 +35,7 @@ The following matrix verifies 100% clause-by-clause compliance with the 10 manda
 | **Section 7: Database Design** | Chapter 6: Database Design | `paper/sections/06-database-design.tex` | 403 | Complete Data Dictionary for all 18 production tables + 4 ERP inventory tables in LaTeX booktabs format, 1NF through BCNF normalization proofs, indexing strategy, and MySQL vs. SQLite dialect branching. |
 | **Section 8: System Features** | Chapter 7: System Features | `paper/sections/07-system-features.tex` | 244 | Comprehensive walkthrough of multi-tenancy, bitmask RBAC ($\mathcal{O}(1)$ conjunction), 12x8 floor plan coordinate grid, `TableAllocator` concurrency engine (15-min snapping, row locking), booking lifecycle FSM (Figure 7.2), waitlist auto-promotion, kitchen 86-list sync, signed centavo ledgers, and sabotage defense kernel. |
 | **Section 9: Testing and Results** | Chapter 8: Testing and Results | `paper/sections/08-testing-and-results.tex` | 210 | 41 integration tests table (100% pass), 82 security hardening tests (100% pass), formal mathematical proof of double-booking prevention by contradiction, stress benchmarks (>100,000 synthetic slots, 4.2\,ms P99), 15 Red Team penetration probes (100% held), and chaos container failover metrics (18.4\,ms switchover). |
-| **Section 10: Conclusion** | Chapter 9: Conclusion | `paper/sections/09-conclusion.tex` | 76 | Synthesis of achievements against project objectives (Table 9.1), relational integrity evaluation, operational impact, compliance with CvSU DCIT 24 rubric criteria, and 4 future research directions. |
+| **Section 10: Conclusion** | Chapter 9: Conclusion | `paper/sections/09-conclusion.tex` | 76 | Synthesis of achievements against project objectives (Table 9.1), relational integrity evaluation, operational impact, compliance with the university DCIT 24 rubric criteria, and 4 future research directions. |
 
 ---
 

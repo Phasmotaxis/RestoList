@@ -1,98 +1,104 @@
-/* Debug-only diagnostic screen (APP_DEBUG=true). Kept in a file so the CSP can forbid inline styles. */
 :root {
-    --bg-color: #0b0f19;
-    --surface-color: #161e2e;
-    --text-color: #e5e7eb;
-    --text-muted: #9ca3af;
-    --border-color: #2e384d;
-    --danger-color: #ef4444;
-    --danger-bg: #450a0a;
-    --highlight-bg: rgba(239, 68, 68, 0.25);
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --diag-canvas: #11161d;
+  --diag-surface: #1a222c;
+  --diag-border: #2f3c4a;
+  --diag-ink: #f2f5f8;
+  --diag-muted: #b6c2cf;
+  --diag-accent: #ff6b57;
+  --diag-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-mono);
-    margin: 0;
-    padding: 2rem;
-    line-height: 1.5;
+  margin: 0;
+  padding: 2rem 1rem;
+  background: var(--diag-canvas);
+  color: var(--diag-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
 }
+
 .container {
-    max-width: 1100px;
-    margin: 0 auto;
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
 }
-.header {
-    background: var(--danger-bg);
-    border: 1px solid var(--danger-color);
-    border-radius: 6px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-.header h1 {
-    color: var(--danger-color);
-    font-size: 1.25rem;
-    margin: 0 0 0.5rem 0;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-.header .meta {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-}
+
+.header,
 .card {
-    background: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+  background: var(--diag-surface);
+  border: 1px solid var(--diag-border);
+  border-radius: 8px;
+  padding: 1.25rem;
 }
+
+.header {
+  border-left: 4px solid var(--diag-accent);
+}
+
+.header h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.header p {
+  margin: 0.35rem 0;
+}
+
+.meta {
+  color: var(--diag-muted);
+  font-family: var(--diag-mono);
+  font-size: 0.85rem;
+}
+
 .card h2 {
-    font-size: 1rem;
-    margin-top: 0;
-    margin-bottom: 1rem;
-    color: #38bdf8;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
 }
-.code-block {
-    background: #000000;
-    border-radius: 4px;
-    padding: 1rem;
-    overflow-x: auto;
-    font-size: 0.875rem;
+
+.code-block,
+.trace {
+  background: #0b1016;
+  border: 1px solid var(--diag-border);
+  border-radius: 6px;
+  overflow-x: auto;
+  padding: 0.75rem;
+  font-family: var(--diag-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
 }
+
 .code-line {
-    display: flex;
-    padding: 0.125rem 0.5rem;
+  display: block;
+  white-space: pre;
 }
+
 .code-line.target {
-    background-color: var(--highlight-bg);
-    border-left: 4px solid var(--danger-color);
-    font-weight: bold;
+  background: rgba(255, 107, 87, 0.16);
+  outline: 1px solid rgba(255, 107, 87, 0.5);
 }
+
 .line-num {
-    width: 3.5rem;
-    color: var(--text-muted);
-    user-select: none;
-    flex-shrink: 0;
+  display: inline-block;
+  width: 3.5rem;
+  color: var(--diag-muted);
+  user-select: none;
 }
-.line-text {
-    white-space: pre-wrap;
-    word-break: break-all;
+
+.trace {
+  margin: 0;
+  white-space: pre-wrap;
 }
-pre.trace {
-    background: #000000;
-    padding: 1rem;
-    border-radius: 4px;
-    overflow-x: auto;
-    font-size: 0.8125rem;
-    color: #d1d5db;
-}
+
 .suggestion {
-    background: rgba(14, 165, 233, 0.1);
-    border-left: 4px solid #0ea5e9;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    color: #e0f2fe;
+  color: var(--diag-muted);
+}
+
+.suggestion code {
+  color: var(--diag-ink);
+  font-family: var(--diag-mono);
 }

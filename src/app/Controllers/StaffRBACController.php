@@ -8,6 +8,7 @@ require_once __DIR__ . '/../Core/Database.php';
 require_once __DIR__ . '/../Core/Audit.php';
 require_once __DIR__ . '/../Core/Session.php';
 require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
+require_once __DIR__ . '/../Services/VenueAccess.php';
 require_once __DIR__ . '/../Services/FeatureFlagService.php';
 require_once __DIR__ . '/../Services/MailerService.php';
 
@@ -18,6 +19,7 @@ use App\Core\Response;
 use App\Core\Session;
 use App\Core\Validator;
 use App\Middleware\RoleMiddleware;
+use App\Services\VenueAccess;
 use App\Services\FeatureFlagService;
 use App\Services\MailerService;
 
@@ -60,7 +62,7 @@ class StaffRBACController
             $requestedOrgId = $sessionTenantId;
         }
 
-        if ($sessionTenantId !== '' && $requestedOrgId !== '' && $requestedOrgId !== $sessionTenantId) {
+        if ($requestedOrgId !== '' && !VenueAccess::canAccess($requestedOrgId)) {
             http_response_code(403);
             if ($this->isJsonRequest()) {
                 header('Content-Type: application/json');

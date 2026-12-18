@@ -1,94 +1,80 @@
 <?php
+
 declare(strict_types=1);
 
-$title = $title ?? 'Waitlist Portal - Customer Portal';
+use App\Core\Request;
+use App\Core\Session;
+
+$title = $title ?? 'Waitlist';
+$seo = ['title' => 'Waitlist | Panlasang Pinoy'];
 require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/header.php';
 
-use App\Core\Request;
+$isTracking = isset($entry) || isset($payload);
+$payloadData = is_array($payload ?? null) ? $payload : [];
+$entryData = is_array($entry ?? null) ? $entry : [];
+$token = (string) ($payloadData['id'] ?? $entryData['id'] ?? '');
 ?>
-<div class="reference-page">
-<h1 class="visually-hidden">Waitlist</h1>
-<section class="ref-discover">
-    <div class="ref-section-head">
-        <div>
-            <div class="ref-kicker dark">Live waitlist</div>
-            <h2>Remote queue tracking.</h2>
-            <p>Join the queue when every table is booked — we&rsquo;ll hold your spot and show your live position.</p>
-        </div>
-    </div>
-
-    <section class="card">
-        <div class="card-header">
-            <h2>Live Waitlist Queue</h2>
-            <span class="pill-badge status-pill--info">Remote Queue Tracking</span>
-        </div>
-
-        <?php if (isset($entry)): ?>
-            <div class="grid-stats">
-                <div class="stat-card">
-                    <span class="stat-label">Queue Position</span>
-                    <span class="stat-number stat-value-accent">#<?= (int) ($livePos ?? $entry['position']) ?></span>
-                    <span class="pill-badge status-pill--warning">Status: <?= htmlspecialchars(strtoupper((string) $entry['status']), ENT_QUOTES, 'UTF-8') ?></span>
+<div class="page-shell narrow">
+    <?php if ($isTracking): ?>
+        <?php $status = (string) ($payloadData['status'] ?? $entryData['status'] ?? 'waiting'); ?>
+        <div class="panel">
+            <p class="small muted mono">WAITLIST STATUS</p>
+            <h1><?= htmlspecialchars((string) ($payloadData['restaurant_name'] ?? $entryData['restaurant_name'] ?? 'Waitlist entry'), ENT_QUOTES, 'UTF-8') ?></h1>
+            <div class="stat-grid">
+                <div class="stat-tile">
+                    <div class="stat-label">Queue position</div>
+                    <div class="stat-value"><?= (int) ($payloadData['position'] ?? $entryData['position'] ?? 0) ?></div>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-label">Party Size</span>
-                    <span class="stat-number"><?= (int) $entry['party_size'] ?> Guests</span>
-                    <span class="subtitle"><?= htmlspecialchars((string) ($entry['restaurant_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                <div class="stat-tile">
+                    <div class="stat-label">Estimated wait</div>
+                    <div class="stat-value"><?= (int) ($payloadData['estimated_wait_minutes'] ?? $entryData['estimated_wait_minutes'] ?? 0) ?> min</div>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-label">Est. Wait Time</span>
-                    <span class="stat-number stat-value-success"><?= max(5, ((int) ($livePos ?? $entry['position'])) * 15) ?> mins</span>
-                    <span class="subtitle">Joined: <?= htmlspecialchars(eims_format_pht_utc((string) ($entry['join_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></span>
+                <div class="stat-tile">
+                    <div class="stat-label">Party size</div>
+                    <div class="stat-value"><?= (int) ($payloadData['party_size'] ?? $entryData['party_size'] ?? 0) ?></div>
                 </div>
             </div>
-
-            <div class="action-group">
-                <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Other Restaurants</a>
-                <?php if (in_array(strtolower((string) ($entry['status'] ?? '')), ['waiting', 'notified'], true)): ?>
-                <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . urlencode((string) $entry['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form" data-confirm="Leave the waitlist queue?">
-                    <?= \App\Core\Session::csrfField() ?>
-                    <button type="submit" class="btn-danger-outline">Leave Queue</button>
+            <p class="muted">Status: <span class="pill pill-<?= eims_status_class($status) ?>"><?= htmlspecialchars(ucfirst($status), ENT_QUOTES, 'UTF-8') ?></span></p>
+            <p class="small muted">Entry reference <span class="code-chip"><?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?></span></p>
+            <?php if ($status === 'waiting'): ?>
+                <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($token) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-confirm="Leave the waitlist queue?" data-success-message="Removed from waitlist">
+                    <?= Session::csrfField() ?>
+                    <button type="submit" class="btn btn-danger">Leave waitlist</button>
                 </form>
-                <?php endif; ?>
-            </div>
-        <?php else: ?>
-            <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . urlencode((string) ($restaurant['id'] ?? '')) . '/join'), ENT_QUOTES, 'UTF-8') ?>" class="waitlist-form">
-                <?= \App\Core\Session::csrfField() ?>
-                <div class="formgrid">
-                    <div class="formgroup">
-                        <label for="wl-email">Email address</label>
-                        <input type="email" id="wl-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
-                    </div>
-                    <div class="formgroup">
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <?php $venueName = (string) ($restaurant['name'] ?? 'Venue'); $restId = (string) ($restaurant['id'] ?? ''); $zoneList = is_array($zones ?? null) ? $zones : []; ?>
+        <div class="panel">
+            <p class="small muted mono">VIRTUAL QUEUE</p>
+            <h1>Join the waitlist at <?= htmlspecialchars($venueName, ENT_QUOTES, 'UTF-8') ?></h1>
+            <p class="muted">We will hold your spot in line and show your live position. No account needed.</p>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($restId) . '/join'), ENT_QUOTES, 'UTF-8') ?>" data-waitlist-form>
+                <?= Session::csrfField() ?>
+                <div class="field">
+                    <label for="wl-email">Email address</label>
+                    <input id="wl-email" type="email" name="customer_email" required autocomplete="email">
+                </div>
+                <div class="field-row">
+                    <div class="field">
                         <label for="wl-party">Party size</label>
-                        <select id="wl-party" name="party_size" class="form-control">
-                            <?php for ($n = 1; $n <= 20; $n++): ?>
-                                <option value="<?= $n ?>"<?= $n === 2 ? ' selected' : '' ?>><?= $n ?> <?= $n === 1 ? 'guest' : 'guests' ?></option>
-                            <?php endfor; ?>
+                        <input id="wl-party" type="number" name="party_size" min="1" max="20" value="2" required>
+                    </div>
+                    <div class="field">
+                        <label for="wl-zone">Preferred zone</label>
+                        <select id="wl-zone" name="preferred_zone">
+                            <option value="">Any zone</option>
+                            <?php foreach ($zoneList as $zone): ?>
+                                <option value="<?= htmlspecialchars((string) $zone['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $zone['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
-                    <?php if (!empty($zones)): ?>
-                        <div class="formgroup">
-                            <label for="wl-zone">Preferred seating zone (optional)</label>
-                            <select id="wl-zone" name="preferred_zone" class="form-control">
-                                <option value="">Any Zone</option>
-                                <?php foreach ($zones as $zone): ?>
-                                    <option value="<?= htmlspecialchars((string) $zone['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $zone['name'], ENT_QUOTES, 'UTF-8') ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                    <?php endif; ?>
                 </div>
-                <div class="action-group">
-                    <button type="submit" class="btn-primary">Join Waitlist</button>
-                    <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Cancel</a>
-                </div>
+                <div id="waitlist-errors" class="form-error" role="alert" hidden></div>
+                <button type="submit" class="btn btn-block">Join waitlist</button>
             </form>
-        <?php endif; ?>
-    </section>
-</section>
+        </div>
+    <?php endif; ?>
 </div>
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
-?>
+<?php require_once __DIR__ . '/../layouts/footer.php'; ?>

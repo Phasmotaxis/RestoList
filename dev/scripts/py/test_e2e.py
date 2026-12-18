@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import time
+from datetime import date, timedelta
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -136,10 +137,10 @@ def main():
     admin.harvest_csrf(html)
 
     candidates = [
-        ("manager@hirayabistro.ph", "Password123!"),
-        ("admin@cvsu.edu.ph", "Password123!"),
-        ("foh@cvsu.edu.ph", "Password123!"),
-        ("superadmin@cvsu.edu.ph", "Password123!"),
+        ("admin@panlasangpinoy.ph", "DemoPass!2026"),
+        ("ops@panlasangpinoy.ph", "DemoPass!2026"),
+        ("foh@panlasangpinoy.ph", "DemoPass!2026"),
+        ("superadmin@panlasangpinoy.ph", "DemoPass!2026"),
     ]
     logged_in = False
     last_detail = ""
@@ -228,8 +229,8 @@ def main():
         report("FAIL", "guest discover", f"/discover -> {code}")
 
     # --- Step 4: guest booking ----------------------------------------------
-    org = "tenant-hiraya-001"
-    start = "2027-06-15 18:00:00"
+    org = "tenant-ember-001"
+    start = (date.today() + timedelta(days=7)).isoformat() + " 18:00:00"
     code, html, _ = guest.get(f"/bookings/new?restaurant_id={org}")
     if code != 200:
         report("SKIP" if code in (404, 405) else "FAIL", "booking form", f"GET /bookings/new -> {code}")
@@ -245,7 +246,7 @@ def main():
                 "party_size": "2",
                 "start_at_utc": start,
                 "start_at": start,
-                "table_ids": ["tbl-h-02"],
+                "table_ids": ["tbl-ember-rye-5"],
                 "notes": E2E_TAG,
             },
         )
@@ -275,7 +276,7 @@ def main():
             {
                 "customer_email": f"{E2E_TAG}@example.com",
                 "party_size": "3",
-                "preferred_zone": "zone-hiraya-main",
+                "preferred_zone": "zone-ember-rye-1",
             },
         )
         if code in (200, 302, 303):

@@ -8,6 +8,7 @@ require_once __DIR__ . '/../Services/DepositLedgerService.php';
 require_once __DIR__ . '/../Services/LoyaltyLedgerService.php';
 require_once __DIR__ . '/../Services/NotificationService.php';
 require_once __DIR__ . '/../Services/MailerService.php';
+require_once __DIR__ . '/../Services/PlatformSettingsService.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -20,6 +21,7 @@ use App\Services\FeatureFlagService;
 use App\Services\LoyaltyLedgerService;
 use App\Services\MailerService;
 use App\Services\NotificationService;
+use App\Services\PlatformSettingsService;
 use App\Services\TableAllocator;
 
 /**
@@ -118,6 +120,14 @@ class BookingFlowController
         $body = $request->getBody();
         $pdo = Database::getConnection();
 
+        if (PlatformSettingsService::get('maintenance_mode', 0) === 1) {
+            $response->json([
+                'error' => 'maintenance',
+                'message' => 'Online reservations are paused for scheduled maintenance. Please try again shortly.',
+            ], 503);
+            return;
+        }
+
         $orgId = trim((string) ($body['org_id'] ?? $body['restaurant_id'] ?? $request->getParam('restaurant_id') ?? ''));
         $email = trim((string) ($body['customer_email'] ?? $body['email'] ?? ''));
         $rawPartySize = $body['party_size'] ?? 0;
@@ -210,6 +220,12 @@ class BookingFlowController
                 $graceWindow = (clone $now)->sub(new \DateInterval('PT15M'));
                 if ($startTime < $graceWindow) {
                     $errors['start_at_utc'] = 'Cannot book in the past';
+                } else {
+                    $advanceDays = max(1, PlatformSettingsService::get('advance_booking_days', 30));
+                    $maxAdvance = (clone $now)->add(new \DateInterval('P' . $advanceDays . 'D'));
+                    if ($startTime > $maxAdvance) {
+                        $errors['start_at_utc'] = "Bookings can be made up to {$advanceDays} days in advance";
+                    }
                 }
             } catch (\Throwable $e) {
                 $errors['start_at_utc'] = 'Invalid date format';
@@ -305,6 +321,8 @@ class BookingFlowController
         }
 
         // Atomically allocate reservation
+        $autoConfirm = PlatformSettingsService::get('auto_confirm', 0) === 1;
+        $initialStatus = $autoConfirm ? 'confirmed' : 'pending';
         try {
             $reservationId = TableAllocator::allocateReservation(
                 $orgId,
@@ -314,12 +332,13 @@ class BookingFlowController
                 $partySize,
                 $customerId,
                 $combinedNotes,
-                $email
+                $email,
+                $initialStatus
             );
         } catch (\Throwable $e) {
             $response->json([
                 'error' => 'Reservation conflict',
-                'message' => 'Table already booked for the selected time window. Please choose another slot.',
+                'message' => $e->getMessage() ?: 'Table already booked for the selected time window. Please choose another slot.',
             ], 409);
             return;
         }
@@ -348,7 +367,7 @@ class BookingFlowController
             'email',
             $email,
             'Reservation received',
-            "Reservation {$reservationId} for party of {$partySize} on {$phtDisplay} is pending email confirmation."
+            "Reservation {$reservationId} for party of {$partySize} on {$phtDisplay} is {$initialStatus}."
         );
         if ($customerPhone !== '') {
             NotificationService::record(
@@ -408,7 +427,7 @@ class BookingFlowController
             'customer_name' => $customerName,
             'start_at_utc' => $startAt,
             'end_at_utc' => $endAt,
-            'status' => 'pending',
+            'status' => $initialStatus,
             'confirmation_url' => "/bookings/{$reservationId}/confirm",
             'cancellation_url' => "/bookings/{$reservationId}/cancel",
             'view_url' => "/bookings/{$reservationId}",
@@ -456,7 +475,7 @@ class BookingFlowController
             'org_id' => $booking['org_id'],
             'restaurant_name' => $booking['restaurant_name'],
             'party_size' => (int) $booking['party_size'],
-            'customer_email' => $booking['user_email'] ?? '',
+            'customer_email' => $this->resolveBookingEmail($pdo, $booking),
             'start_at_utc' => $booking['start_at'],
             'end_at_utc' => $booking['end_at'],
             'status' => $booking['status'],
@@ -594,6 +613,23 @@ class BookingFlowController
         // contact email bound to this booking.
         if (!$this->verifyBookingEmail($request, $response, $pdo, $booking)) {
             return;
+        }
+
+        $cutoffHours = max(0, PlatformSettingsService::get('cancellation_cutoff_hours', 2));
+        if ($cutoffHours > 0) {
+            $startStmt = $pdo->prepare('SELECT start_at FROM reservations WHERE id = :id');
+            $startStmt->execute([':id' => $token]);
+            $startAt = (string) ($startStmt->fetchColumn() ?: '');
+            if ($startAt !== '') {
+                $deadline = (new \DateTime($startAt, new \DateTimeZone('UTC')))->sub(new \DateInterval('PT' . $cutoffHours . 'H'));
+                if (new \DateTime('now', new \DateTimeZone('UTC')) > $deadline) {
+                    $response->json([
+                        'error' => 'Cancellation window closed',
+                        'message' => "Online cancellation closes {$cutoffHours} hour(s) before the reservation. Please contact the restaurant directly.",
+                    ], 422);
+                    return;
+                }
+            }
         }
 
         try {
@@ -771,6 +807,166 @@ class BookingFlowController
     }
 
     /**
+     * Guest lookup by booking reference + contact email.
+     * Route: POST /bookings/lookup
+     */
+    public function lookup(Request $request, Response $response): void
+    {
+        $body = $request->getBody();
+        $ref = trim((string) ($body['ref'] ?? $body['booking_id'] ?? $body['id'] ?? ''));
+        $email = strtolower(trim((string) ($body['email'] ?? $body['customer_email'] ?? '')));
+        if ($ref === '' || $email === '') {
+            $response->json(['error' => 'Validation failed', 'fields' => [
+                'ref' => $ref === '' ? 'Booking reference is required' : null,
+                'email' => $email === '' ? 'Email address is required' : null,
+            ]], 422);
+            return;
+        }
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare(
+            'SELECT r.*, t.name AS restaurant_name, t.subdomain AS restaurant_slug, u.email AS user_email
+             FROM reservations r INNER JOIN tenants t ON r.org_id = t.id
+             LEFT JOIN users u ON r.customer_id = u.id
+             WHERE r.id = :id LIMIT 1'
+        );
+        $stmt->execute([':id' => $ref]);
+        $booking = $stmt->fetch();
+        if (!$booking) {
+            $response->json(['error' => 'Reservation not found'], 404);
+            return;
+        }
+        $bookingEmail = strtolower(trim($this->resolveBookingEmail($pdo, $booking)));
+        if ($bookingEmail === '' || !hash_equals($bookingEmail, $email)) {
+            $response->json(['error' => 'Forbidden', 'message' => 'Email does not match this booking.'], 403);
+            return;
+        }
+        $response->json($this->formatGuestBooking($pdo, $booking), 200);
+    }
+
+    /**
+     * Guest self-service reschedule with full conflict and capacity re-validation.
+     * Route: POST /bookings/:token/reschedule
+     */
+    public function reschedule(Request $request, Response $response): void
+    {
+        $token = $request->getParam('token') ?? $request->getParam('id');
+        if (!$token) {
+            $response->json(['error' => 'Booking token is required'], 400);
+            return;
+        }
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => $token]);
+        $booking = $stmt->fetch();
+        if (!$booking) {
+            $response->json(['error' => 'Reservation not found'], 404);
+            return;
+        }
+        if (!in_array($booking['status'], ['pending', 'confirmed'], true)) {
+            $response->json(['error' => "Reservation cannot be changed from status '{$booking['status']}'"], 409);
+            return;
+        }
+        if (!$this->verifyBookingEmail($request, $response, $pdo, $booking)) {
+            return;
+        }
+        $body = $request->getBody();
+        $partySize = isset($body['party_size']) ? (int) $body['party_size'] : (int) $booking['party_size'];
+        $dateStr = trim((string) ($body['date'] ?? ''));
+        $timeStr = trim((string) ($body['time'] ?? ''));
+        $startRaw = trim((string) ($body['start_at_utc'] ?? $body['start_at'] ?? ''));
+        if ($dateStr !== '' && preg_match('/^\d{2}:\d{2}$/', $timeStr)) {
+            $startRaw = $dateStr . 'T' . $timeStr;
+        }
+        if ($startRaw === '') {
+            $response->json(['error' => 'Validation failed', 'fields' => ['date' => 'A new date and time is required']], 422);
+            return;
+        }
+        $orgId = (string) $booking['org_id'];
+        $restStmt = $pdo->prepare('SELECT id, name, min_party_size, max_party_size FROM tenants WHERE id = :id AND is_active = 1');
+        $restStmt->execute([':id' => $orgId]);
+        $rest = $restStmt->fetch();
+        if (!$rest) {
+            $response->json(['error' => 'Restaurant is unavailable'], 404);
+            return;
+        }
+        $partyMin = max(1, (int) ($rest['min_party_size'] ?? 1));
+        $partyMax = max($partyMin, (int) ($rest['max_party_size'] ?? 20));
+        if ($partySize < $partyMin || $partySize > $partyMax) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['party_size' => "Party size must be between {$partyMin} and {$partyMax}"]], 422);
+            return;
+        }
+        try {
+            $hasTz = (bool) preg_match('/(Z|[+-]\d{2}:?\d{2})$/i', $startRaw);
+            $startTime = new \DateTime($startRaw, new \DateTimeZone($hasTz ? 'UTC' : 'Asia/Manila'));
+            $startTime->setTimezone(new \DateTimeZone('UTC'));
+            $min = (int) $startTime->format('i');
+            $startTime->setTime((int) $startTime->format('H'), (int) floor($min / 15) * 15, 0);
+            $now = new \DateTime('now', new \DateTimeZone('UTC'));
+            if ($startTime < (clone $now)->sub(new \DateInterval('PT15M'))) {
+                $response->json(['error' => 'Validation failed', 'fields' => ['date' => 'Cannot reschedule into the past']], 422);
+                return;
+            }
+            $advanceDays = max(1, PlatformSettingsService::get('advance_booking_days', 30));
+            if ($startTime > (clone $now)->add(new \DateInterval('P' . $advanceDays . 'D'))) {
+                $response->json(['error' => 'Validation failed', 'fields' => ['date' => "Bookings can be made up to {$advanceDays} days in advance"]], 422);
+                return;
+            }
+        } catch (\Throwable $e) {
+            $response->json(['error' => 'Validation failed', 'fields' => ['date' => 'Invalid date or time']], 422);
+            return;
+        }
+        $endTime = (clone $startTime)->add(new \DateInterval('PT90M'));
+        $startAt = $startTime->format('Y-m-d H:i:s');
+        $endAt = $endTime->format('Y-m-d H:i:s');
+        $tableIds = $body['table_ids'] ?? [];
+        if (!is_array($tableIds) || $tableIds === []) {
+            $tableIds = $this->findAvailableTableIds($orgId, $partySize, $startAt, $endAt, $token);
+        }
+        if (empty($tableIds)) {
+            $response->json(['error' => 'Reservation conflict', 'message' => 'No tables are available for the requested time and party size.'], 409);
+            return;
+        }
+        try {
+            TableAllocator::rescheduleReservation($token, $orgId, array_map('strval', $tableIds), $startAt, $endAt, $partySize);
+        } catch (\Throwable $e) {
+            $response->json(['error' => 'Reservation conflict', 'message' => $e->getMessage()], 409);
+            return;
+        }
+        Audit::log($orgId, null, 'RESCHEDULE', 'reservation', $token, "Guest rescheduled reservation to {$startAt} for party of {$partySize}");
+        $stmt2 = $pdo->prepare(
+            'SELECT r.*, t.name AS restaurant_name, t.subdomain AS restaurant_slug, u.email AS user_email
+             FROM reservations r INNER JOIN tenants t ON r.org_id = t.id LEFT JOIN users u ON r.customer_id = u.id WHERE r.id = :id'
+        );
+        $stmt2->execute([':id' => $token]);
+        $fresh = $stmt2->fetch();
+        $response->json(['message' => 'Reservation updated', 'booking' => $this->formatGuestBooking($pdo, $fresh ?: $booking)], 200);
+    }
+
+    private function formatGuestBooking(\PDO $pdo, array $booking): array
+    {
+        $tableRows = $pdo->prepare('SELECT t.label FROM reservation_tables rt INNER JOIN dining_tables t ON t.id = rt.table_id WHERE rt.reservation_id = ?');
+        $tableRows->execute([$booking['id']]);
+        $tables = array_column($tableRows->fetchAll(), 'label');
+        return [
+            'id' => $booking['id'],
+            'token' => $booking['id'],
+            'org_id' => $booking['org_id'],
+            'restaurant_name' => $booking['restaurant_name'] ?? '',
+            'restaurant_slug' => $booking['restaurant_slug'] ?? '',
+            'party_size' => (int) $booking['party_size'],
+            'customer_email' => $this->resolveBookingEmail($pdo, $booking),
+            'start_at_utc' => $booking['start_at'],
+            'end_at_utc' => $booking['end_at'],
+            'status' => $booking['status'],
+            'notes' => $booking['notes'],
+            'tables' => $tables,
+            'created_at' => $booking['created_at'],
+            'cancellation_url' => "/bookings/{$booking['id']}/cancel",
+            'confirmation_url' => "/bookings/{$booking['id']}/confirm",
+        ];
+    }
+
+    /**
      * Verify the caller knows the guest contact email bound to a reservation.
      *
      * Emits a 422 (missing field) or 403 (mismatch) response and returns false
@@ -865,57 +1061,48 @@ class BookingFlowController
      *
      * @return array<string> List of matched table IDs or empty array if none available.
      */
-    private function findAvailableTableIds(string $orgId, int $partySize, string $startAt, string $endAt): array
+    private function findAvailableTableIds(string $orgId, int $partySize, string $startAt, string $endAt, ?string $excludeReservationId = null): array
     {
         $pdo = Database::getConnection();
+        $hasStatus = Database::columnExists('dining_tables', 'status');
+        $statusClause = $hasStatus ? " AND COALESCE(status, 'available') NOT IN ('occupied','seated','cleaning','turnaround','unavailable','maintenance')" : '';
+        $conflictSql = 'SELECT COUNT(*) as cnt FROM reservation_slots rs INNER JOIN reservation_tables rt ON rs.table_id = rt.table_id AND rt.reservation_id = rs.org_id INNER JOIN reservations r ON r.id = rt.reservation_id WHERE 1=0';
+        $tableConflictSql = 'SELECT COUNT(*) as cnt FROM reservation_slots rs WHERE rs.org_id = :org_id AND rs.table_id = :table_id AND rs.slot_start_utc >= :start AND rs.slot_start_utc < :end';
 
-        // 1. Check for single tables of adequate capacity
-        $stmt = $pdo->prepare('SELECT id, capacity FROM dining_tables WHERE org_id = :org_id AND capacity >= :capacity AND archived_at IS NULL ORDER BY capacity ASC');
+        $stmt = $pdo->prepare("SELECT id, capacity FROM dining_tables WHERE org_id = :org_id AND capacity >= :capacity AND archived_at IS NULL{$statusClause} ORDER BY capacity ASC");
         $stmt->execute([':org_id' => $orgId, ':capacity' => $partySize]);
-        $candidates = $stmt->fetchAll();
-
-        foreach ($candidates as $candidate) {
-            $tableId = $candidate['id'];
-            $conflictStmt = $pdo->prepare('SELECT COUNT(*) as cnt FROM reservation_slots WHERE org_id = :org_id AND table_id = :table_id AND slot_start_utc >= :start AND slot_start_utc < :end');
-            $conflictStmt->execute([
-                ':org_id' => $orgId,
-                ':table_id' => $tableId,
-                ':start' => $startAt,
-                ':end' => $endAt,
-            ]);
-            $conflict = (int) ($conflictStmt->fetch()['cnt'] ?? 0);
-            if ($conflict === 0) {
-                return [$tableId];
+        foreach ($stmt->fetchAll() as $candidate) {
+            if (!$this->tableHasConflict($pdo, $orgId, (string) $candidate['id'], $startAt, $endAt, $excludeReservationId)) {
+                return [(string) $candidate['id']];
             }
         }
 
-        // 2. Check combinable tables if single table not found
-        $combStmt = $pdo->prepare('SELECT id, capacity FROM dining_tables WHERE org_id = :org_id AND is_combinable = 1 AND archived_at IS NULL ORDER BY capacity DESC');
+        $combStmt = $pdo->prepare("SELECT id, capacity FROM dining_tables WHERE org_id = :org_id AND is_combinable = 1 AND archived_at IS NULL{$statusClause} ORDER BY capacity DESC");
         $combStmt->execute([':org_id' => $orgId]);
-        $combCandidates = $combStmt->fetchAll();
-
-        $selectedCombIds = [];
-        $accumulatedCap = 0;
-
-        foreach ($combCandidates as $ct) {
-            $tableId = $ct['id'];
-            $conflictStmt = $pdo->prepare('SELECT COUNT(*) as cnt FROM reservation_slots WHERE org_id = :org_id AND table_id = :table_id AND slot_start_utc >= :start AND slot_start_utc < :end');
-            $conflictStmt->execute([
-                ':org_id' => $orgId,
-                ':table_id' => $tableId,
-                ':start' => $startAt,
-                ':end' => $endAt,
-            ]);
-            $conflict = (int) ($conflictStmt->fetch()['cnt'] ?? 0);
-            if ($conflict === 0) {
-                $selectedCombIds[] = $tableId;
-                $accumulatedCap += (int) $ct['capacity'];
-                if ($accumulatedCap >= $partySize) {
-                    return $selectedCombIds;
+        $selected = [];
+        $accumulated = 0;
+        foreach ($combStmt->fetchAll() as $ct) {
+            if (!$this->tableHasConflict($pdo, $orgId, (string) $ct['id'], $startAt, $endAt, $excludeReservationId)) {
+                $selected[] = (string) $ct['id'];
+                $accumulated += (int) $ct['capacity'];
+                if ($accumulated >= $partySize) {
+                    return $selected;
                 }
             }
         }
-
         return [];
+    }
+
+    private function tableHasConflict(\PDO $pdo, string $orgId, string $tableId, string $startAt, string $endAt, ?string $excludeReservationId): bool
+    {
+        $sql = 'SELECT COUNT(*) as cnt FROM reservation_slots rs INNER JOIN reservation_tables rt ON rt.table_id = rs.table_id INNER JOIN reservations r ON r.id = rt.reservation_id AND r.org_id = rs.org_id WHERE rs.org_id = :org_id AND rs.table_id = :table_id AND rs.slot_start_utc >= :start AND rs.slot_start_utc < :end AND r.status IN (\'pending\',\'confirmed\',\'seated\')';
+        $params = [':org_id' => $orgId, ':table_id' => $tableId, ':start' => $startAt, ':end' => $endAt];
+        if ($excludeReservationId !== null) {
+            $sql .= ' AND r.id <> :exclude_id';
+            $params[':exclude_id'] = $excludeReservationId;
+        }
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        return (int) ($stmt->fetch()['cnt'] ?? 0) > 0;
     }
 }

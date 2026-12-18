@@ -1,155 +1,122 @@
 <?php
+
 declare(strict_types=1);
 
 use App\Core\Request;
 use App\Core\Session;
 
-$title = $title ?? 'Inventory - Admin';
+$isLowStockBoard = ($title ?? '') === 'Low Stock Alerts';
+$title = $title ?? 'Inventory';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$errors = $errors ?? [];
-$ingredients = $ingredients ?? $data ?? [];
-$lowStock = $lowStock ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
-$q = $q ?? (string) ($request->getParam('q') ?? '');
-$sort = $sort ?? (string) ($_GET['sort'] ?? 'name');
-$dir = $dir ?? (string) ($_GET['dir'] ?? 'ASC');
-$nextDir = strtoupper($dir) === 'DESC' ? 'ASC' : 'DESC';
-$basePath = Request::url('/admin/restaurants/' . urlencode($orgId) . '/inventory');
 
-$sortLink = static function (string $key, string $label) use ($basePath, $sort, $dir, $nextDir, $q): string {
-    $arrow = ($sort === $key) ? ($dir === 'DESC' ? ' &#9660;' : ' &#9650;') : '';
-    $qs = http_build_query(['sort' => $key, 'dir' => ($sort === $key ? $nextDir : 'ASC'), 'q' => $q]);
-    return '<a href="' . htmlspecialchars($basePath . '?' . $qs, ENT_QUOTES, 'UTF-8') . '">' . $label . $arrow . '</a>';
-};
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$ingredients = is_array($ingredients ?? null) ? $ingredients : [];
+$lowStock = is_array($lowStock ?? null) ? $lowStock : [];
+$q = (string) ($q ?? '');
+$lowStockOnly = !empty($lowStockOnly) || $isLowStockBoard;
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-            <h1>Inventory Management</h1>
-            <p class="erp-page-sub">Ingredients, stock on hand, and reorder alerts</p>
-        </div>
-    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+        <h1><?= $isLowStockBoard ? 'Low stock alerts' : 'Inventory' ?></h1>
+        <p class="muted"><?= count($ingredients) ?> ingredients · <?= count($lowStock) ?> at or below reorder level.</p>
+    </div>
+    <div class="topbar-actions">
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>">Purchase orders</a>
+        <?php if (!$isLowStockBoard): ?>
+            <button type="button" class="btn" data-drawer-target="ingredient-add">Add ingredient</button>
+        <?php endif; ?>
+    </div>
 </div>
 
-<section class="panel">
-    <h3>Add Ingredient</h3>
-    <form method="POST" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="name" class="form-label">Ingredient Name</label>
-            <input type="text" id="name" name="name" class="form-input" required maxlength="255" placeholder="e.g. San Marzano Tomatoes">
+<?php if (!$isLowStockBoard): ?>
+    <form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>">
+        <div class="field grow">
+            <label for="iq">Search ingredients</label>
+            <input id="iq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
         </div>
-        <div>
-            <label for="unit" class="form-label">Unit</label>
-            <input type="text" id="unit" name="unit" class="form-input" required maxlength="32" placeholder="e.g. kg, L, pcs">
-        </div>
-        <div>
-            <label for="on_hand" class="form-label">On Hand</label>
-            <input type="number" id="on_hand" name="on_hand" class="form-input" min="0" step="0.01" value="0">
-        </div>
-        <div>
-            <label for="reorder_level" class="form-label">Reorder Level</label>
-            <input type="number" id="reorder_level" name="reorder_level" class="form-input" min="0" step="0.01" value="0">
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Create Ingredient</button>
-        </div>
+        <label class="checkbox-row">
+            <input type="checkbox" name="low_stock" value="1"<?= $lowStockOnly ? ' checked' : '' ?> data-auto-submit>
+            <span>Low stock only</span>
+        </label>
+        <button type="submit" class="btn btn-secondary">Filter</button>
     </form>
-</section>
+<?php endif; ?>
 
-<section class="panel">
-    <h3>Filter Ingredients</h3>
-    <form method="GET" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
-        <div>
-            <label for="q" class="form-label">Search</label>
-            <input type="text" id="q" name="q" class="form-input" maxlength="100" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" placeholder="Ingredient name">
-        </div>
-        <div>
-            <label for="low_stock" class="form-label">Low Stock Only</label>
-            <select id="low_stock" name="low_stock" class="form-input">
-                <option value="0">All ingredients</option>
-                <option value="1" <?= ($lowStockOnly ?? false) ? 'selected' : '' ?>>Below reorder level</option>
-            </select>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Apply Filters</button>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <h3>Low Stock Alerts</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
+<?php if ($ingredients === []): ?>
+    <div class="empty-state">No ingredients on record for this view.</div>
+<?php else: ?>
+    <div class="table-wrap">
+        <table class="data">
             <thead>
-                <tr>
-                    <th>Ingredient</th>
-                    <th>On Hand</th>
-                    <th>Reorder Level</th>
-                    <th>Unit</th>
-                </tr>
+                <tr><th>Ingredient</th><th>On hand</th><th>Reorder at</th><th>Status</th><th>Stock movement</th></tr>
             </thead>
             <tbody>
-                <?php if (empty($lowStock)): ?>
-                    <tr><td colspan="4" class="text-center text-muted">No ingredients below reorder level.</td></tr>
-                <?php else: ?>
-                    <?php foreach ($lowStock as $item): ?>
-                        <tr>
-                            <td><strong><?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= htmlspecialchars((string) $item['on_hand'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $item['reorder_level'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $item['unit'], ENT_QUOTES, 'UTF-8') ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                <?php foreach ($ingredients as $ing): ?>
+                    <?php
+                    $iid = (string) $ing['id'];
+                    $onHand = (float) ($ing['on_hand'] ?? 0);
+                    $reorder = (float) ($ing['reorder_level'] ?? 0);
+                    $isLow = $onHand <= $reorder;
+                    $unit = (string) ($ing['unit'] ?? '');
+                    ?>
+                    <tr>
+                        <td><strong><?= htmlspecialchars((string) $ing['name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
+                        <td class="mono"><?= htmlspecialchars(rtrim(rtrim(number_format($onHand, 2, '.', ''), '0'), '.'), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars($unit, ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="mono"><?= htmlspecialchars(rtrim(rtrim(number_format($reorder, 2, '.', ''), '0'), '.'), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><span class="pill pill-<?= $isLow ? 'cancelled' : 'available' ?>"><?= $isLow ? 'Low stock' : 'In stock' ?></span></td>
+                        <td>
+                            <div class="table-actions">
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/inventory/' . rawurlencode($iid) . '/movements'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                    <?= Session::csrfField() ?>
+                                    <label class="sr-only" for="mv-q-<?= htmlspecialchars($iid, ENT_QUOTES, 'UTF-8') ?>">Quantity delta</label>
+                                    <input id="mv-q-<?= htmlspecialchars($iid, ENT_QUOTES, 'UTF-8') ?>" class="input-narrow mono" type="number" name="quantity_delta" step="0.01" placeholder="+/-" required>
+                                    <label class="sr-only" for="mv-r-<?= htmlspecialchars($iid, ENT_QUOTES, 'UTF-8') ?>">Reason</label>
+                                    <input id="mv-r-<?= htmlspecialchars($iid, ENT_QUOTES, 'UTF-8') ?>" class="input-narrow" type="text" name="reason" maxlength="255" placeholder="Reason" required>
+                                    <button type="submit" class="btn btn-sm btn-secondary">Record</button>
+                                </form>
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/inventory/' . rawurlencode($iid) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Archive <?= htmlspecialchars((string) $ing['name'], ENT_QUOTES, 'UTF-8') ?>?" data-confirm-label="Archive" class="inline-form">
+                                    <?= Session::csrfField() ?>
+                                    <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-</section>
+<?php endif; ?>
 
-<section class="panel">
-    <h3>Ingredients</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th><?= $sortLink('name', 'Name') ?></th>
-                    <th><?= $sortLink('unit', 'Unit') ?></th>
-                    <th><?= $sortLink('on_hand', 'On Hand') ?></th>
-                    <th><?= $sortLink('reorder_level', 'Reorder Level') ?></th>
-                    <th>Stock Movement</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (empty($ingredients)): ?>
-                    <tr><td colspan="6" class="text-center text-muted">No ingredients registered yet.</td></tr>
-                <?php else: ?>
-                    <?php foreach ($ingredients as $ing): ?>
-                        <?php $ingId = (string) $ing['id']; ?>
-                        <tr>
-                            <td><strong><?= htmlspecialchars((string) $ing['name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= htmlspecialchars((string) $ing['unit'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $ing['on_hand'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $ing['reorder_level'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td>
-                                <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode($ingId) . '/movements', ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
-                                    <?= Session::csrfField() ?>
-                                    <input type="number" name="quantity_delta" class="form-input" step="0.01" required placeholder="+/- qty" aria-label="Quantity delta">
-                                    <input type="text" name="reason" class="form-input" maxlength="255" placeholder="Reason" aria-label="Movement reason">
-                                    <button type="submit" class="btn-sm">Record</button>
-                                </form>
-                            </td>
-                            <td>
-                                <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode($ingId) . '/delete', ENT_QUOTES, 'UTF-8') ?>" data-confirm="Archive this ingredient?" class="inline-form">
-                                    <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" >Archive</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
-</section>
+<div class="drawer-backdrop" id="ingredient-add" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ing-add-title">
+        <div class="drawer-head">
+            <h2 id="ing-add-title">Add ingredient</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-drawer-close>Close</button>
+        </div>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field">
+                <label for="ing-name">Name</label>
+                <input id="ing-name" type="text" name="name" maxlength="120" required>
+            </div>
+            <div class="field">
+                <label for="ing-unit">Unit</label>
+                <input id="ing-unit" type="text" name="unit" maxlength="24" placeholder="kg, L, pcs" required>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="ing-onhand">On hand</label>
+                    <input id="ing-onhand" type="number" name="on_hand" min="0" step="0.01" value="0">
+                </div>
+                <div class="field">
+                    <label for="ing-reorder">Reorder level</label>
+                    <input id="ing-reorder" type="number" name="reorder_level" min="0" step="0.01" value="0">
+                </div>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-block">Add ingredient</button>
+        </form>
+    </aside>
+</div>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

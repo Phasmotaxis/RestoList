@@ -183,7 +183,7 @@ deposit checkout and visit-based loyalty points ledger.
 #### Wave 0 — Hardening Closure & Spec Lock (`main` worktree)
 1. Inspect `git status` and `docs/dev/ai/audit/dcit24-red-r4.md`. Finish any remaining Green
 R5 fixes if not yet completed:
-- Scrub live `Password123!` and inline `style=` from `docs/specimens/screenshots/
+- Scrub live `DemoPass!2026` and inline `style=` from `docs/specimens/screenshots/
 09_admin_users.html` and harden `dev/scripts/py/screenshot_routes.py`.
 - Default `APP_DEBUG=false` across config, `.env.example`, and Docker Compose.
 - Fix `LoginThrottle.php` so IP failures do not lock out unrelated accounts and locked vs.

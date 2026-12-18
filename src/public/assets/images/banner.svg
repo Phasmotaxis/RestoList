@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
-  <rect width="1280" height="800" fill="#0f172a"/>
-  <rect x="40" y="40" width="1200" height="720" rx="16" fill="none" stroke="#1e3a8a" stroke-width="4"/>
-  <text x="640" y="380" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="44" font-weight="bold" text-anchor="middle">ENTERPRISE INFORMATION MANAGEMENT SYSTEM</text>
-  <text x="640" y="450" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="24" font-weight="500" text-anchor="middle">Cavite State University - DCIT24 Capstone</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Panlasang Pinoy editorial mark"><rect width="1280" height="640" fill="#F8F9FA"/><rect x="72" y="72" width="1136" height="496" rx="24" fill="#FFFFFF" stroke="#E2E5EA" stroke-width="2"/><rect x="112" y="112" width="420" height="416" rx="16" fill="#EEF1F5"/><circle cx="322" cy="320" r="128" fill="#C93B2B"/><rect x="592" y="150" width="460" height="26" rx="4" fill="#0F1419"/><rect x="592" y="206" width="360" height="16" rx="4" fill="#52606D"/><rect x="592" y="246" width="420" height="16" rx="4" fill="#52606D"/><rect x="592" y="318" width="184" height="54" rx="8" fill="#0F1419"/></svg>

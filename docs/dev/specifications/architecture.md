@@ -79,7 +79,7 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
 ### ADR-008: Accessible Modular Design System (Zero Inline CSS & Lyra Theme)
 - **Status**: Accepted
 - **Context**: Mixing inline `style="..."` attributes within PHP views causes CSS specificity leakage, impedes system-wide theme toggling, and fails WCAG AA contrast standards.
-- **Decision**: Refactor 100% of inline styles to modular CSS token architecture (`base.css`, `themes/default.css`, `themes/lyra.css`). Extract high-contrast tokens from `design-tokens/piiiiink.json` with >= 4.5:1 text contrast and accessible focus rings. Implement zero-dep vanilla theme engine persisting selections across page reloads.
+- **Decision**: Refactor 100% of inline styles into semantic CSS custom properties in a single local stylesheet (`eims.css`), meeting >= 4.5:1 text contrast with visible focus rings. Superseded visually by ADR-014.
 - **Consequences**:
   - Positive: Strict WCAG AA compliance, zero visual regressions, instant theme extensibility in under 5 minutes.
   - Negative: Requires strict adherence to semantic CSS utility classes across all new view partials.
@@ -116,10 +116,10 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
 
 ### ADR-012: Multi-Tenant Visual Identity, Dynamic Theming Engine, and Heritage Contrast Compliance
 - **Status**: Accepted
-- **Context**: Multi-tenant restaurant operations demand distinct brand identities for disparate tenant restaurants (`tenant-hiraya-001` Hiraya Bistro and `tenant-katipunan-002` Katipunan Grill) and platform control planes (`lyra`) without leaking styles or violating the Zero Inline Styles and Air-Gapped CSP invariants.
-- **Decision**: Architect a 100% vanilla CSS custom property token system partitioned into modular stylesheets (`base.css`, `app.css`, `themes/lyra.css`, `themes/hiraya.css`, `themes/katipunan.css`, `themes/default.css`). Implement dynamic theme resolution in `layouts/header.php` evaluating user cookie override, authenticated session tenant ID, request URI patterns, and platform defaults. Embed an accessible vanilla JS theme switcher in the global navigation persisting in `localStorage` and `theme` cookie with live in-DOM mutation. Enforce WCAG AAA contrast standards (up to 18.2:1 on Lyra, 15.6:1 on Hiraya, and 16.5:1 on Katipunan).
+- **Context**: Multi-tenant restaurant operations demand distinct brand identities for disparate tenant restaurants (such as Ember & Rye and Miso Modern) and platform control planes without leaking styles or violating the Zero Inline Styles and Air-Gapped CSP invariants.
+- **Decision**: Original per-tenant theme engine decision (historical). Superseded by ADR-014, which replaces the multi-theme files with one clean-room Editorial Daylight stylesheet (`eims.css`) and token set with verified WCAG AA contrast and zero external dependencies.
 - **Consequences**:
-  - Positive: Authentic heritage brand representation, zero visual regressions, instantaneous client-side theme switching, 100% WCAG AAA/AA accessibility, and zero external frontend dependencies.
+  - Positive: Historical record retained; superseded by ADR-014's single clean-room Editorial Daylight system with WCAG AA contrast and zero external frontend dependencies.
   - Negative: View templates must strictly consume semantic CSS classes and variables rather than hardcoded colors.
 
 ### ADR-013: Komodo Production Compose Stack
@@ -129,6 +129,23 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
 - **Consequences**:
   - Positive: Deterministic production topology on the Komodo host, no host MySQL port exposure, persistent SQLite replica storage, and a single compose file for `docker compose -f compose.prod.yaml` parity.
   - Negative: Schema changes after first boot require re-running migrations; the init script tolerates duplicate-column errors via `mysql --force` but is not a substitute for a migration ledger.
+
+### ADR-014: Clean-Room Editorial Daylight Design System & Forensic Taint Purge
+- **Status**: Accepted (supersedes the visual delivery details of ADR-008 and ADR-012)
+- **Context**: The presentation layer carried visual fingerprints, copied assets, and legacy copy from an earlier reference build. The rebuild had to preserve the backend API and schema contract while making the interface structurally and visually independent, air-gapped, accessible, and testable for zero inline styling under strict CSP.
+- **Decision**: Replace the presentation layer with one semantic stylesheet (`src/public/assets/css/eims.css`) and one progressive script (`src/public/assets/js/eims.js`) built on the Editorial Daylight palette (canvas `#F8F9FA`, surface `#FFFFFF`, hairline `#E2E5EA`, ink `#0F1419`, slate `#52606D`, signal vermilion `#C93B2B`), geometric sans stack with tabular monospace numerals for operational data, and local SVG artwork only. The public shell uses a compact single-row top bar with global search and a booking-lookup drawer; discovery uses a sticky filter rail with live slot chips; venue detail uses Overview/Menu, Reserve, and Reviews/Waitlist tabs; guest accounts are optional and self-service is email-verified; staff and superadmin consoles use a top workspace bar and venue switcher with no legacy sidebar or chatbot. All copied rasters and tainted identifiers were purged and replaced by a deterministic clean-room seed (`seed_clean.py`).
+- **Consequences**:
+  - Positive: Zero copied assets, classes, palette tokens, copy, or credentials; WCAG AA contrast, 44px mobile touch targets, keyboard-accessible drawers/tabs, zero horizontal overflow on public, admin, and superadmin routes; strict CSP preserved with no inline styles or event handlers.
+  - Negative: View templates and tests must consume the new semantic component classes and cannot rely on legacy selectors.
+
+### ADR-015: Booking Integrity, Settings Enforcement, RBAC & Export Safety
+- **Status**: Accepted
+- **Context**: Adversarial review exposed gaps between stored platform settings/permissions and runtime enforcement: guest edits could bypass capacity checks, cancelled reservations could leave `reservation_tables` links behind, maintenance mode was not blocking public writes, and CSV exports allowed spreadsheet formula injection.
+- **Decision**: Enforce table capacity, blocking table status, and active-slot overlap inside `TableAllocator` for both create and reschedule paths, and release `reservation_tables` plus slots atomically on guest or staff cancellation/completion. Enforce `advance_booking_days`, `cancellation_cutoff_hours`, `auto_confirm`, and `maintenance_mode` at request time, with maintenance returning HTTP 503 for public booking writes while staff consoles remain reachable. Keep RBAC boundaries server-side for FOH, Kitchen, Operations Admin, and Super Admin, reject role escalation to Super Admin through staff updates, neutralize CSV cells starting with `=`, `+`, `-`, or `@`, and record administrative mutations in immutable audit logs with superadmin-only CSV export.
+- **Consequences**:
+  - Positive: Server-side invariants are authoritative regardless of client state; guest and staff flows produce consistent, auditable outcomes; exports are safe to open in spreadsheets.
+  - Negative: Reschedules that require a different table capacity must either explicitly select a valid table or use automatic allocation, which may return 409 conflict when no table fits.
+
 
 ## 3. Failure Mode Analysis & Defenses
 

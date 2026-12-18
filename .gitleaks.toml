@@ -16,6 +16,7 @@ keywords = ["password", "passwd", "secret", "api_key", "apikey", "access_token",
 
 [allowlist]
 description = "Gate configuration files, runtime storage, stale agent worktrees, and synthetic test fixtures"
+regexTarget = "match"
 paths = [
   '''^storage/''',
   '''^\.claude/''',
@@ -29,7 +30,7 @@ paths = [
   '''^paper/appendix/''',
 ]
 regexes = [
-  '''Password123!''',
+  '''DemoPass!2026''',
   '''RedTeamPass!2026''',
   '''RedR3Pass!2026''',
   '''RedR3Admin!2026''',

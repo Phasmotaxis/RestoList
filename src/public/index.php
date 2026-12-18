@@ -78,6 +78,25 @@ $response = new Response();
 
 // 1. Landing Page (Public)
 $router->get('/', function (Request $req, Response $res): void {
+    $pdo = Database::getConnection();
+    $featuredVenues = [];
+    $guestReviews = [];
+    try {
+        $rows = $pdo->query("SELECT id, name, subdomain, cuisine, location, bio, price_tier, min_party_size, max_party_size FROM tenants WHERE is_active = 1 AND COALESCE(is_listed, 1) = 1 ORDER BY name ASC LIMIT 6")->fetchAll() ?: [];
+        foreach ($rows as $row) {
+            $stat = $pdo->prepare('SELECT COUNT(*) AS cnt, AVG(rating) AS avg_rating FROM reviews WHERE org_id = :id AND approved = 1');
+            $stat->execute([':id' => $row['id']]);
+            $agg = $stat->fetch() ?: [];
+            $row['review_count'] = (int) ($agg['cnt'] ?? 0);
+            $row['average_rating'] = round((float) ($agg['avg_rating'] ?? 0), 1);
+            $featuredVenues[] = $row;
+        }
+        $guestReviews = $pdo->query('SELECT r.rating, r.comment, r.created_at, t.name AS venue_name FROM reviews r INNER JOIN tenants t ON t.id = r.org_id WHERE r.approved = 1 ORDER BY r.created_at DESC LIMIT 4')->fetchAll() ?: [];
+    } catch (\Throwable $e) {
+        $featuredVenues = [];
+        $guestReviews = [];
+    }
+    $maintenanceMode = \App\Services\PlatformLockdown::isMaintenance();
     require_once __DIR__ . '/../app/Views/home.php';
 });
 
@@ -103,6 +122,8 @@ $router->get('/admin/settings', [AdminController::class, 'settings']);
 $router->post('/admin/settings/bio', [AdminController::class, 'updateBio']);
 $router->post('/admin/settings/party-limits', [AdminController::class, 'updatePartyLimits']);
 $router->post('/admin/settings/test-email', [AdminController::class, 'testEmail']);
+$router->post('/admin/settings/platform', [AdminController::class, 'updatePlatformSettings']);
+$router->post('/admin/switch-venue', [AdminController::class, 'switchVenue']);
 
 // 4-7. SuperAdmin Cross-Tenant Subsystem (ROLE_SUPERADMIN only)
 $router->get('/superadmin/dashboard', [SuperAdminController::class, 'dashboard']);
@@ -112,6 +133,9 @@ $router->get('/superadmin/organizations/edit', [SuperAdminController::class, 'ed
 $router->post('/superadmin/organizations/update', [SuperAdminController::class, 'updateOrganization']);
 $router->get('/superadmin/users', [SuperAdminController::class, 'users']);
 $router->get('/superadmin/audit-logs', [SuperAdminController::class, 'auditLogs']);
+$router->get('/superadmin/audit-logs/export', [SuperAdminController::class, 'exportAuditLogs']);
+$router->post('/superadmin/users/update', [SuperAdminController::class, 'updateUser']);
+$router->post('/superadmin/users/delete', [SuperAdminController::class, 'deleteUser']);
 
 // 8-9. Organization Admin Tenant Subsystem (ROLE_ADMIN+)
 $router->get('/admin/dashboard', [AdminController::class, 'dashboard']);
@@ -150,6 +174,10 @@ $router->post('/admin/restaurants/:id/zones/:zone_id/delete', [DiningZonesContro
 
 // Floor Plan & Dining Tables
 $router->get('/admin/tables', [DiningTablesController::class, 'index']);
+$router->post('/admin/tables/:table_id/status', [DiningTablesController::class, 'transition']);
+$router->post('/admin/tables/:table_id/assign', [DiningTablesController::class, 'assign']);
+$router->post('/admin/restaurants/:id/tables/:table_id/status', [DiningTablesController::class, 'transition']);
+$router->post('/admin/restaurants/:id/tables/:table_id/assign', [DiningTablesController::class, 'assign']);
 $router->post('/admin/tables', [DiningTablesController::class, 'store']);
 $router->post('/admin/tables/:table_id/update', [DiningTablesController::class, 'update']);
 $router->post('/admin/tables/:table_id/delete', [DiningTablesController::class, 'delete']);
@@ -164,6 +192,12 @@ $router->post('/admin/restaurants/:id/tables/:table_id/coordinates', [DiningTabl
 
 // Reservations & Booking
 $router->get('/admin/reservations', [ReservationController::class, 'index']);
+$router->get('/admin/reservations/export', [ReservationController::class, 'export']);
+$router->get('/admin/restaurants/:id/reservations/export', [ReservationController::class, 'export']);
+$router->post('/admin/reservations/:res_id/seat', [ReservationController::class, 'seat']);
+$router->post('/admin/reservations/:res_id/complete', [ReservationController::class, 'complete']);
+$router->post('/admin/restaurants/:id/reservations/:res_id/seat', [ReservationController::class, 'seat']);
+$router->post('/admin/restaurants/:id/reservations/:res_id/complete', [ReservationController::class, 'complete']);
 $router->post('/admin/reservations', [ReservationController::class, 'store']);
 $router->get('/admin/restaurants/:id/reservations', [ReservationController::class, 'index']);
 $router->get('/admin/restaurants/:id/reservations/create', [ReservationController::class, 'create']);
@@ -185,11 +219,13 @@ $router->post('/admin/waitlist', [WaitlistController::class, 'add']);
 $router->post('/admin/waitlist/:entry_id/notify', [WaitlistController::class, 'notify']);
 $router->post('/admin/waitlist/:entry_id/remove', [WaitlistController::class, 'remove']);
 $router->post('/admin/waitlist/:entry_id/position', [WaitlistController::class, 'updatePosition']);
+$router->post('/admin/waitlist/:entry_id/promote', [WaitlistController::class, 'promote']);
 $router->get('/admin/restaurants/:id/waitlist', [WaitlistController::class, 'index']);
 $router->post('/admin/restaurants/:id/waitlist', [WaitlistController::class, 'add']);
 $router->post('/admin/restaurants/:id/waitlist/:entry_id/position', [WaitlistController::class, 'updatePosition']);
 $router->post('/admin/restaurants/:id/waitlist/:entry_id/notify', [WaitlistController::class, 'notify']);
 $router->post('/admin/restaurants/:id/waitlist/:entry_id/remove', [WaitlistController::class, 'remove']);
+$router->post('/admin/restaurants/:id/waitlist/:entry_id/promote', [WaitlistController::class, 'promote']);
 
 // Menu & 86-List
 $router->get('/admin/menu', [MenuItemController::class, 'index']);
@@ -197,11 +233,13 @@ $router->post('/admin/menu', [MenuItemController::class, 'store']);
 $router->get('/admin/menu/86', [MenuItemController::class, 'list86']);
 $router->post('/admin/menu/:item_id/toggle-86', [MenuItemController::class, 'toggle86']);
 $router->post('/admin/menu/:item_id/delete', [MenuItemController::class, 'delete']);
+$router->post('/admin/menu/:item_id/update', [MenuItemController::class, 'update']);
 $router->get('/admin/restaurants/:id/menu', [MenuItemController::class, 'index']);
 $router->post('/admin/restaurants/:id/menu', [MenuItemController::class, 'store']);
 $router->get('/admin/restaurants/:id/menu/86', [MenuItemController::class, 'list86']);
 $router->post('/admin/restaurants/:id/menu/:item_id/toggle-86', [MenuItemController::class, 'toggle86']);
 $router->post('/admin/restaurants/:id/menu/:item_id/delete', [MenuItemController::class, 'delete']);
+$router->post('/admin/restaurants/:id/menu/:item_id/update', [MenuItemController::class, 'update']);
 
 // Inventory ERP: Ingredients, Stock Movements & Low-Stock Alerts
 $router->get('/admin/inventory', [InventoryController::class, 'index']);
@@ -248,6 +286,9 @@ $router->get('/admin/restaurants/:id/reviews', [ReviewModerationController::clas
 $router->post('/admin/restaurants/:id/reviews/:review_id/approve', [ReviewModerationController::class, 'approve']);
 $router->post('/admin/restaurants/:id/reviews/:review_id/reject', [ReviewModerationController::class, 'reject']);
 $router->post('/admin/restaurants/:id/reviews/:review_id/reply', [ReviewModerationController::class, 'reply']);
+$router->post('/admin/reviews/:review_id/approve', [ReviewModerationController::class, 'approve']);
+$router->post('/admin/reviews/:review_id/reject', [ReviewModerationController::class, 'reject']);
+$router->post('/admin/reviews/:review_id/reply', [ReviewModerationController::class, 'reply']);
 
 // ========== Userspace 3: Customer Portal Subsystem Routes ==========
 
@@ -271,12 +312,14 @@ $router->get('/menu/:restaurant_id', [MenuSyncController::class, 'getMenu']);
 
 $router->get('/bookings/new', [BookingFlowController::class, 'showForm']);
 $router->post('/bookings', [BookingFlowController::class, 'create']);
+$router->post('/bookings/lookup', [BookingFlowController::class, 'lookup']);
 $router->get('/bookings/:token', [BookingFlowController::class, 'showConfirmation']);
 // GET confirm is read-only (mail-scanner safe): renders the booking view.
 // Only POST mutates pending -> confirmed and is covered by the CSRF gate.
 $router->get('/bookings/:token/confirm', [BookingFlowController::class, 'showConfirmation']);
 $router->post('/bookings/:token/confirm', [BookingFlowController::class, 'confirmEmail']);
 $router->post('/bookings/:token/cancel', [BookingFlowController::class, 'cancel']);
+$router->post('/bookings/:token/reschedule', [BookingFlowController::class, 'reschedule']);
 $router->post('/bookings/:token/checkout', [BookingFlowController::class, 'checkout']);
 
 $router->get('/waitlist/:restaurant_id/join', [WaitlistPortalController::class, 'showForm']);

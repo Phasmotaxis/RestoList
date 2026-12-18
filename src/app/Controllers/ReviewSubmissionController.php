@@ -29,7 +29,9 @@ class ReviewSubmissionController
      */
     private function isJsonRequest(): bool
     {
-        return (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) || (isset($_GET['format']) && $_GET['format'] === 'json');
+        return (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false)
+            || (strpos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false)
+            || (isset($_GET['format']) && $_GET['format'] === 'json');
     }
 
     /**

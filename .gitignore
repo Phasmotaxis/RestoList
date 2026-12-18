@@ -83,9 +83,6 @@ docker-compose.yml
 !docs/getting-started/windows/troubleshooting.md
 !dev/scripts/sh/test-failover-chaos.sh
 !dev/scripts/sh/test-panel-sabotage.sh
-!src/public/assets/css/theme-engine.js
-!src/public/assets/css/themes/
-!src/public/assets/css/themes/**
 
 ################################################################################
 #                                 GITIGNORE.IO                                 #
@@ -372,3 +369,4 @@ docs/specimens/screenshots/html/
 
 # FreeFileSync variant database
 .sync.ffs_db
+.aider*

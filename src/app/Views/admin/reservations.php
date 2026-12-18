@@ -1,181 +1,230 @@
 <?php
+
 declare(strict_types=1);
 
-use App\Core\Session;
 use App\Core\Request;
+use App\Core\Session;
 
-$title = $title ?? 'Reservations - Admin';
+$title = $title ?? 'Reservations';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$reservations = $reservations ?? [];
-$availableTables = $availableTables ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
 
-$currentDate = htmlspecialchars((string)($_GET['date'] ?? ''), ENT_QUOTES, 'UTF-8');
-$currentStatus = htmlspecialchars((string)($_GET['status'] ?? ''), ENT_QUOTES, 'UTF-8');
-$currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
-$currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'start_at'), ENT_QUOTES, 'UTF-8');
-$currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$isEdit = isset($res) && is_array($res);
 ?>
-<div class="erp-page-head">
-    <div>
-            <h1>Reservations &amp; Table Bookings</h1>
-            <p class="erp-page-sub">Real-time booking ledger with atomic 15-minute slot allocation</p>
+<?php if ($isEdit): ?>
+    <?php $resId = (string) ($res['id'] ?? ''); ?>
+    <div class="panel-head">
+        <div>
+            <h1>Edit reservation</h1>
+            <p class="muted">Reference <span class="mono"><?= htmlspecialchars($resId, ENT_QUOTES, 'UTF-8') ?></span> · <span class="pill pill-<?= eims_status_class((string) $res['status']) ?>"><?= htmlspecialchars(ucfirst(str_replace('_', ' ', (string) $res['status'])), ENT_QUOTES, 'UTF-8') ?></span></p>
         </div>
-    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
-</div>
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>">Back to queue</a>
+    </div>
+    <div class="panel">
+        <dl class="kv">
+            <dt>When (PHT)</dt><dd class="mono"><?= htmlspecialchars(eims_format_pht_utc((string) ($res['start_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></dd>
+            <dt>Tables</dt><dd><?= htmlspecialchars((string) ($res['table_labels'] ?? 'Unassigned'), ENT_QUOTES, 'UTF-8') ?></dd>
+            <dt>Guest email</dt><dd><?= htmlspecialchars((string) (($res['guest_email'] ?? '') ?: ($res['customer_email'] ?? '')), ENT_QUOTES, 'UTF-8') ?></dd>
+        </dl>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/reservations/' . rawurlencode($resId) . '/update'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field-row">
+                <div class="field">
+                    <label for="res-party">Party size</label>
+                    <input id="res-party" type="number" name="party_size" min="1" max="20" value="<?= (int) ($res['party_size'] ?? 1) ?>" required>
+                </div>
+                <div class="field">
+                    <label for="res-status">Status</label>
+                    <select id="res-status" name="status">
+                        <?php $curStatus = (string) ($res['status'] ?? 'pending'); ?>
+                        <?php foreach (['pending', 'confirmed', 'seated', 'cancelled'] as $st): ?>
+                            <option value="<?= $st ?>"<?= $curStatus === $st ? ' selected' : '' ?>><?= htmlspecialchars(ucfirst($st), ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="res-notes">Notes</label>
+                <textarea id="res-notes" name="notes" maxlength="2000"><?= htmlspecialchars((string) ($res['notes'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn">Save reservation</button>
+        </form>
+    </div>
+<?php else: ?>
+    <?php
+    $reservations = is_array($reservations ?? null) ? $reservations : [];
+    $availableTables = is_array($availableTables ?? null) ? $availableTables : [];
+    $date = (string) ($date ?? '');
+    $status = (string) ($status ?? '');
+    $q = (string) ($q ?? '');
+    $page = (int) ($page ?? 1);
+    $pages = (int) ($pages ?? 0);
+    $total = (int) ($total ?? count($reservations));
+    $pagerQuery = is_array($pagerQuery ?? null) ? $pagerQuery : [];
+    $exportQuery = http_build_query(array_filter(['date' => $date, 'status' => $status]));
+    $statuses = ['pending', 'confirmed', 'seated', 'completed', 'cancelled', 'no_show'];
+    ?>
+    <div class="panel-head">
+        <div>
+            <h1>Reservations</h1>
+            <p class="muted"><?= $total ?> records in view. Transition bookings inline; every status change is audited.</p>
+        </div>
+        <div class="topbar-actions">
+            <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/reservations/export') . ($exportQuery !== '' ? '?' . $exportQuery : ''), ENT_QUOTES, 'UTF-8') ?>">Export CSV</a>
+            <button type="button" class="btn" data-drawer-target="reservation-new">New reservation</button>
+        </div>
+    </div>
 
-<section class="panel">
-    <h3>New Walk-in / Reservation</h3>
-    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="party_size" class="form-label">Party Size (Guests)</label>
-            <input type="number" id="party_size" name="party_size" class="form-input" required min="1" max="20" value="2">
+    <form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>">
+        <div class="field grow">
+            <label for="rq">Search reference, email, notes</label>
+            <input id="rq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
         </div>
-        <div>
-            <label for="table_id" class="form-label">Assigned Table</label>
-            <select id="table_id" name="table_id" class="form-input" required>
-                <?php if (empty($availableTables)): ?>
-                    <option value="">-- No tables configured --</option>
-                <?php else: ?>
-                    <?php foreach ($availableTables as $tbl): ?>
-                        <option value="<?= htmlspecialchars((string)$tbl['id'], ENT_QUOTES, 'UTF-8') ?>">
-                            <?= htmlspecialchars((string)$tbl['label'], ENT_QUOTES, 'UTF-8') ?> (<?= (int)$tbl['capacity'] ?>p) - <?= htmlspecialchars((string)($tbl['zone_name'] ?? 'General'), ENT_QUOTES, 'UTF-8') ?>
-                        </option>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+        <div class="field">
+            <label for="rdate">Date (UTC)</label>
+            <input id="rdate" type="date" name="date" value="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8') ?>">
+        </div>
+        <div class="field">
+            <label for="rstatus">Status</label>
+            <select id="rstatus" name="status" data-auto-submit>
+                <option value="">All statuses</option>
+                <?php foreach ($statuses as $st): ?>
+                    <option value="<?= $st ?>"<?= $status === $st ? ' selected' : '' ?>><?= htmlspecialchars(ucfirst(str_replace('_', ' ', $st)), ENT_QUOTES, 'UTF-8') ?></option>
+                <?php endforeach; ?>
             </select>
         </div>
-        <div>
-            <label for="start_at_utc" class="form-label">Start Time (UTC)</label>
-            <input type="datetime-local" id="start_at_utc" name="start_at_utc" class="form-input" required value="<?= date('Y-m-d\TH:i') ?>">
-        </div>
-        <div>
-            <label for="notes" class="form-label">Special Notes / Requests</label>
-            <input type="text" id="notes" name="notes" class="form-input" placeholder="e.g. Window seat, anniversary, high chair">
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Confirm Booking</button>
-        </div>
+        <button type="submit" class="btn btn-secondary">Filter</button>
     </form>
-</section>
 
-<section class="panel">
-    <h3>Filter & Search Booking Ledger</h3>
-    <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
-        <div>
-            <label for="filter_q" class="form-label">Search Keyword / Notes</label>
-            <input type="text" id="filter_q" name="q" value="<?= $currentQ ?>" class="form-input" placeholder="Search notes...">
-        </div>
-        <div>
-            <label for="filter_date" class="form-label">Date (YYYY-MM-DD)</label>
-            <input type="date" id="filter_date" name="date" value="<?= $currentDate ?>" class="form-input">
-        </div>
-        <div>
-            <label for="filter_status" class="form-label">Status Filter</label>
-            <select id="filter_status" name="status" class="form-input">
-                <option value="">All Statuses</option>
-                <option value="confirmed" <?= $currentStatus === 'confirmed' ? 'selected' : '' ?>>Confirmed</option>
-                <option value="seated" <?= $currentStatus === 'seated' ? 'selected' : '' ?>>Seated</option>
-                <option value="completed" <?= $currentStatus === 'completed' ? 'selected' : '' ?>>Completed</option>
-                <option value="cancelled" <?= $currentStatus === 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
-                <option value="no_show" <?= $currentStatus === 'no_show' ? 'selected' : '' ?>>No-Show</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_sort" class="form-label">Sort By</label>
-            <select id="filter_sort" name="sort" class="form-input">
-                <option value="start_at" <?= $currentSort === 'start_at' ? 'selected' : '' ?>>Start Time</option>
-                <option value="party_size" <?= $currentSort === 'party_size' ? 'selected' : '' ?>>Party Size</option>
-                <option value="created_at" <?= $currentSort === 'created_at' ? 'selected' : '' ?>>Date Created</option>
-                <option value="status" <?= $currentSort === 'status' ? 'selected' : '' ?>>Status</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_dir" class="form-label">Sort Direction</label>
-            <select id="filter_dir" name="dir" class="form-input">
-                <option value="ASC" <?= $currentDir === 'ASC' ? 'selected' : '' ?>>Ascending &uarr;</option>
-                <option value="DESC" <?= $currentDir === 'DESC' ? 'selected' : '' ?>>Descending &darr;</option>
-            </select>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Apply Filters</button>
-            <a href="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset</a>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <h3>Booking Ledger Roster</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th>Start Time</th>
-                    <th>Tables</th>
-                    <th>Party</th>
-                    <th>Status</th>
-                    <th>Notes</th>
-                    <th>Lifecycle Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (empty($reservations)): ?>
+    <?php if ($reservations === []): ?>
+        <div class="empty-state">No reservations match this view.</div>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table class="data">
+                <thead>
                     <tr>
-                        <td colspan="6" class="text-center text-muted">No reservations scheduled for this filter criteria.</td>
+                        <th>Reference</th>
+                        <th>When (PHT)</th>
+                        <th>Party</th>
+                        <th>Guest</th>
+                        <th>Tables</th>
+                        <th>Status</th>
+                        <th>Actions</th>
                     </tr>
-                <?php else: ?>
-                    <?php foreach ($reservations as $res): ?>
+                </thead>
+                <tbody>
+                    <?php foreach ($reservations as $row): ?>
+                        <?php
+                        $rId = (string) $row['id'];
+                        $rState = (string) ($row['status'] ?? 'pending');
+                        $email = (string) (($row['guest_email'] ?? '') ?: ($row['customer_email'] ?? ''));
+                        $terminal = in_array($rState, ['completed', 'cancelled', 'no_show'], true);
+                        $base = '/admin/reservations/' . rawurlencode($rId);
+                        ?>
                         <tr>
-                            <td><?= htmlspecialchars((string)$res['start_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><strong><?= htmlspecialchars((string)($res['table_labels'] ?? 'TBD'), ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= (int)$res['party_size'] ?> guests</td>
+                            <td class="mono small"><?= htmlspecialchars($rId, ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($row['start_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="mono"><?= (int) ($row['party_size'] ?? 0) ?></td>
+                            <td class="small"><?= htmlspecialchars($email !== '' ? $email : 'Guest', ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="small"><?= htmlspecialchars((string) ($row['table_labels'] ?? 'Unassigned'), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><span class="pill pill-<?= eims_status_class($rState) ?>"><?= htmlspecialchars(ucfirst(str_replace('_', ' ', $rState)), ENT_QUOTES, 'UTF-8') ?></span></td>
                             <td>
-                                <?php
-                                $resStatus = (string)$res['status'];
-                                $resPillClass = match ($resStatus) {
-                                    'confirmed' => 'status-pill--info',
-                                    'seated' => 'status-pill--warning',
-                                    'completed' => 'status-pill--success',
-                                    'cancelled', 'no_show' => 'status-pill--error',
-                                    default => 'status-pill--accent',
-                                };
-                                ?>
-                                <span class="pill-badge <?= $resPillClass ?>"><?= htmlspecialchars(str_replace('_', ' ', $resStatus), ENT_QUOTES, 'UTF-8') ?></span>
-                            </td>
-                            <td><?= htmlspecialchars((string)($res['notes'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td>
-                                <?php if (in_array($res['status'], ['pending', 'confirmed'], true)): ?>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/confirm'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
-                                        <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-sm"><?= $res['status'] === 'pending' ? 'Confirm' : 'Seat Guests' ?></button>
-                                    </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/no-show'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Mark this reservation as No-Show?" class="inline-form">
-                                        <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
-                                    </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Cancel this reservation and release tables?" class="inline-form">
-                                        <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
-                                    </form>
-                                <?php elseif ($res['status'] === 'seated'): ?>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/checkout'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
-                                        <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-sm">Checkout &amp; Settle</button>
-                                    </form>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/reservations/' . urlencode((string)$res['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Cancel this reservation?" class="inline-form">
-                                        <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
-                                    </form>
-                                <?php else: ?>
-                                    <span class="text-muted">Settled</span>
-                                <?php endif; ?>
+                                <div class="table-actions">
+                                    <?php if ($rState === 'pending'): ?>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/confirm'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form">
+                                            <?= Session::csrfField() ?>
+                                            <button type="submit" class="btn btn-sm">Confirm</button>
+                                        </form>
+                                    <?php elseif ($rState === 'confirmed'): ?>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/seat'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form">
+                                            <?= Session::csrfField() ?>
+                                            <button type="submit" class="btn btn-sm">Seat</button>
+                                        </form>
+                                    <?php elseif ($rState === 'seated'): ?>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/complete'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form" data-confirm="Complete this visit, release the tables, and settle the bill?" data-confirm-label="Complete">
+                                            <?= Session::csrfField() ?>
+                                            <button type="submit" class="btn btn-sm">Complete</button>
+                                        </form>
+                                    <?php endif; ?>
+                                    <?php if (!$terminal): ?>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form" data-confirm="Cancel this reservation and release its tables?" data-confirm-label="Cancel booking">
+                                            <?= Session::csrfField() ?>
+                                            <button type="submit" class="btn btn-sm btn-secondary">Cancel</button>
+                                        </form>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/no-show'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form" data-confirm="Mark this guest as a no-show and release the tables?" data-confirm-label="Mark no-show">
+                                            <?= Session::csrfField() ?>
+                                            <button type="submit" class="btn btn-sm btn-ghost">No-show</button>
+                                        </form>
+                                    <?php endif; ?>
+                                    <a class="btn btn-sm btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/reservations/' . rawurlencode($rId) . '/edit'), ENT_QUOTES, 'UTF-8') ?>">Edit</a>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
+        <?php if ($pages > 1): ?>
+            <nav class="pagination" aria-label="Pagination">
+                <?php for ($p = 1; $p <= $pages; $p++): ?>
+                    <?php $qs = http_build_query(array_merge($pagerQuery, ['page' => $p])); ?>
+                    <a href="<?= htmlspecialchars(Request::url('/admin/reservations') . '?' . $qs, ENT_QUOTES, 'UTF-8') ?>"<?= $p === $page ? ' class="current"' : '' ?>><?= $p ?></a>
+                <?php endfor; ?>
+            </nav>
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <div class="drawer-backdrop" id="reservation-new" hidden>
+        <aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="res-new-title">
+            <div class="drawer-head">
+                <h2 id="res-new-title">New reservation</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-drawer-close>Close</button>
+            </div>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>">
+                <?= Session::csrfField() ?>
+                <div class="field">
+                    <label for="nr-email">Guest email</label>
+                    <input id="nr-email" type="email" name="customer_email" required>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="nr-date">Date</label>
+                        <input id="nr-date" type="date" name="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="nr-time">Time (PHT)</label>
+                        <input id="nr-time" type="time" name="time" step="900" value="19:00" required>
+                    </div>
+                    <div class="field">
+                        <label for="nr-party">Party size</label>
+                        <input id="nr-party" type="number" name="party_size" min="1" max="20" value="2" required>
+                    </div>
+                </div>
+                <fieldset class="field">
+                    <legend class="small">Tables</legend>
+                    <div class="table-selector">
+                        <?php foreach ($availableTables as $tbl): ?>
+                            <?php $tid = (string) $tbl['id']; ?>
+                            <div class="table-option">
+                                <input type="checkbox" name="table_ids[]" id="nt-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">
+                                <label for="nt-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">
+                                    <span class="mono"><?= htmlspecialchars((string) $tbl['label'], ENT_QUOTES, 'UTF-8') ?></span> · seats <?= (int) $tbl['capacity'] ?>
+                                    <br><span class="small muted"><?= htmlspecialchars((string) ($tbl['zone_name'] ?? 'Dining room'), ENT_QUOTES, 'UTF-8') ?></span>
+                                </label>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </fieldset>
+                <div class="field">
+                    <label for="nr-notes">Notes</label>
+                    <textarea id="nr-notes" name="notes" maxlength="2000"></textarea>
+                </div>
+                <div class="form-error" role="alert" hidden></div>
+                <button type="submit" class="btn btn-block">Create reservation</button>
+            </form>
+        </aside>
     </div>
-</section>
+<?php endif; ?>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

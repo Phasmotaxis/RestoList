@@ -1,124 +1,139 @@
 <?php
 
 declare(strict_types=1);
+
+use App\Core\Request;
 use App\Core\Session;
 
-$title = $title ?? 'Staff & Role-Based Access Control - Admin';
+$title = $title ?? 'Staff';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$staff = $staff ?? [];
-$pendingInvites = $pendingInvites ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
-$staffFlashErrors = $staffFlashErrors ?? null;
-$staffFlashNotice = $staffFlashNotice ?? null;
-$page = $page ?? 0;
-$totalPages = $totalPages ?? 0;
-$totalCount = $totalCount ?? 0;
-$pageSize = $pageSize ?? 50;
-$pagerQuery = $pagerQuery ?? [];
-$inviteErrors = is_array($staffFlashErrors) ? $staffFlashErrors : [];
+
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$staff = is_array($staff ?? null) ? $staff : [];
+$pendingInvites = is_array($pendingInvites ?? null) ? $pendingInvites : [];
+$staffFlashErrors = is_array($staffFlashErrors ?? null) ? $staffFlashErrors : [];
+$staffFlashNotice = (string) ($staffFlashNotice ?? '');
+$page = (int) ($page ?? 0);
+$totalPages = (int) ($totalPages ?? 0);
+$totalCount = (int) ($totalCount ?? count($staff));
+$roleOptions = [2 => 'Manager / Admin', 4 => 'User', 8 => 'Front of House', 16 => 'Kitchen'];
+$backUrl = '/admin/restaurants/' . rawurlencode($orgId) . '/staff';
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-            <h1>Staff Roster &amp; Permissions (RBAC)</h1>
-            <p class="erp-page-sub">Assign operational roles: Manager, Front of House, and Kitchen</p>
-        </div>
-    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+        <h1>Staff</h1>
+        <p class="muted"><?= $totalCount ?> accounts in this venue. Roles control what each teammate can reach in the console.</p>
+    </div>
+    <button type="button" class="btn" data-drawer-target="staff-invite">Invite staff</button>
 </div>
 
-<section class="panel">
-    <h3>Invite New Staff Member</h3>
-    <?php if ($staffFlashNotice): ?>
-        <div class="alert-success" role="status"><?= htmlspecialchars((string) $staffFlashNotice, ENT_QUOTES, 'UTF-8') ?></div>
-    <?php endif; ?>
-    <?php if (isset($inviteErrors['_form'])): ?>
-        <div class="alert-error" role="alert"><?= htmlspecialchars((string) $inviteErrors['_form'], ENT_QUOTES, 'UTF-8') ?></div>
-    <?php endif; ?>
-    <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8') ?>/staff/invite" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="email" class="form-label">Staff Email Address</label>
-            <input type="email" id="email" name="email" class="form-input" required placeholder="colleague@restaurant.com">
-            <?php if (isset($inviteErrors['email'])): ?><p class="field-error"><?= htmlspecialchars((string) $inviteErrors['email'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="role_mask" class="form-label">Staff Role Assignment</label>
-            <select id="role_mask" name="role_mask" class="form-input" required>
-                <option value="8">Front of House (Host / Server)</option>
-                <option value="16">Kitchen Staff</option>
-                <option value="2">Manager (Admin)</option>
-                <option value="4">General Staff (User)</option>
-            </select>
-            <?php if (isset($inviteErrors['role_mask'])): ?><p class="field-error"><?= htmlspecialchars((string) $inviteErrors['role_mask'], ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Dispatch Staff Invite</button>
-        </div>
-    </form>
-</section>
+<?php if ($staffFlashNotice !== ''): ?>
+    <div class="alert alert-success" role="status"><?= htmlspecialchars($staffFlashNotice, ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
+<?php if ($staffFlashErrors !== []): ?>
+    <div class="alert alert-error" role="alert"><?= htmlspecialchars(implode(' ', $staffFlashErrors), ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
 
-<section class="panel">
-    <h3>Active Staff Members</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
+<?php if ($staff === []): ?>
+    <div class="empty-state">No staff accounts yet. Send an invite to get started.</div>
+<?php else: ?>
+    <div class="table-wrap">
+        <table class="data">
             <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Assigned Role</th>
-                    <th>Actions</th>
-                </tr>
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Added (PHT)</th><th>Actions</th></tr>
             </thead>
             <tbody>
-                <?php if (empty($staff)): ?>
+                <?php foreach ($staff as $member): ?>
+                    <?php
+                    $uid = (string) $member['id'];
+                    $fullName = trim((string) ($member['first_name'] ?? '') . ' ' . (string) ($member['last_name'] ?? ''));
+                    $currentMask = (int) ($member['role_mask'] ?? 0);
+                    ?>
                     <tr>
-                        <td colspan="4" class="text-center text-muted">No staff members enrolled yet.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($staff as $member): ?>
-                        <tr>
-                            <td><strong><?= htmlspecialchars(trim((string)$member['first_name'] . ' ' . (string)$member['last_name']), ENT_QUOTES, 'UTF-8') ?: 'Unnamed' ?></strong></td>
-                            <td><?= htmlspecialchars((string)$member['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><span class="pill-badge status-pill--accent"><?= htmlspecialchars((string)($member['role_label'] ?? 'User'), ENT_QUOTES, 'UTF-8') ?></span></td>
-                            <td>
-                                <form method="POST" action="/admin/restaurants/<?= htmlspecialchars($orgId, ENT_QUOTES, 'UTF-8')?>/staff/<?= htmlspecialchars((string)$member['id'], ENT_QUOTES, 'UTF-8') ?>/revoke" class="inline-form" data-confirm="Revoke access for this staff member?">
+                        <td><?= htmlspecialchars($fullName !== '' ? $fullName : 'Team member', ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="small"><?= htmlspecialchars((string) $member['email'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <span class="pill pill-neutral"><?= htmlspecialchars((string) ($member['role_label'] ?? 'Custom Role'), ENT_QUOTES, 'UTF-8') ?></span>
+                        </td>
+                        <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($member['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <div class="table-actions">
+                                <form method="POST" action="<?= htmlspecialchars(Request::url($backUrl . '/' . rawurlencode($uid) . '/role'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" >Revoke</button>
+                                    <label class="sr-only" for="role-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">Role</label>
+                                    <select id="role-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>" name="role_mask">
+                                        <?php foreach ($roleOptions as $mask => $label): ?>
+                                            <option value="<?= $mask ?>"<?= $currentMask === $mask ? ' selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-secondary">Update role</button>
                                 </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
-    <?php require __DIR__ . '/../partials/pagination.php'; ?>
-</section>
-
-<section class="panel">
-    <h3>Pending Staff Invites</h3>
-    <?php if (empty($pendingInvites)): ?>
-        <p class="erp-page-sub">No pending invites.</p>
-    <?php else: ?>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th>Email</th>
-                    <th>Sent</th>
-                    <th>Expires</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($pendingInvites as $invite): ?>
-                    <tr>
-                        <td><?= htmlspecialchars((string) $invite['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars((string) $invite['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars((string) $invite['expires_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                                <form method="POST" action="<?= htmlspecialchars(Request::url($backUrl . '/' . rawurlencode($uid) . '/revoke'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Revoke console access for <?= htmlspecialchars((string) $member['email'], ENT_QUOTES, 'UTF-8') ?>?" data-confirm-label="Revoke" class="inline-form">
+                                    <?= Session::csrfField() ?>
+                                    <button type="submit" class="btn btn-sm btn-ghost">Revoke</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </div>
+    <?php if ($totalPages > 1): ?>
+        <nav class="pagination" aria-label="Pagination">
+            <?php for ($p = 0; $p < $totalPages; $p++): ?>
+                <a href="<?= htmlspecialchars(Request::url('/admin/staff') . '?page=' . $p, ENT_QUOTES, 'UTF-8') ?>"<?= $p === $page ? ' class="current"' : '' ?>><?= $p + 1 ?></a>
+            <?php endfor; ?>
+        </nav>
+    <?php endif; ?>
+<?php endif; ?>
+
+<section class="panel">
+    <h2>Pending invites</h2>
+    <?php if ($pendingInvites === []): ?>
+        <p class="muted small">No open invites.</p>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Email</th><th>Sent (PHT)</th><th>Expires (PHT)</th></tr></thead>
+                <tbody>
+                    <?php foreach ($pendingInvites as $invite): ?>
+                        <tr>
+                            <td class="small"><?= htmlspecialchars((string) $invite['email'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($invite['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($invite['expires_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
     <?php endif; ?>
 </section>
+
+<div class="drawer-backdrop" id="staff-invite" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="staff-invite-title">
+        <div class="drawer-head">
+            <h2 id="staff-invite-title">Invite staff member</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-drawer-close>Close</button>
+        </div>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/staff/invite'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field">
+                <label for="si-email">Email</label>
+                <input id="si-email" type="email" name="email" required>
+            </div>
+            <div class="field">
+                <label for="si-role">Role</label>
+                <select id="si-role" name="role_mask">
+                    <?php foreach ($roleOptions as $mask => $label): ?>
+                        <option value="<?= $mask ?>"<?= $mask === 8 ? ' selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-block">Send invite</button>
+        </form>
+    </aside>
+</div>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

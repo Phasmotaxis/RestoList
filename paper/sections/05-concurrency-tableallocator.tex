@@ -116,7 +116,7 @@ six buckets $\times$ two tables $= 12$ rows inserted into \cid{reservation\_slot
     \node[ent, text width=3.4cm, below=of lock] (check) {3.~Overlap check on\\active reservations};
     \node[ent, text width=3.4cm, below=of check] (slots) {4.~Layer 2: insert slot rows\\(UNIQUE arbitrates)};
     \node[ent, text width=3.4cm, below=of slots] (write) {5.~Insert reservation +\\junction rows};
-    \node[ent, text width=3.0cm, below=of write, fill=cvsuGreen!10, draw=cvsuGreen] (commit) {COMMIT};
+    \node[ent, text width=3.0cm, below=of write, fill=brandGreen!10, draw=brandGreen] (commit) {COMMIT};
     \node[ent, text width=3.0cm, right=2.2cm of check, draw=dangerRed] (fail) {ROLLBACK + throw};
     \draw[flow] (begin) -- (sort);
     \draw[flow] (sort) -- (lock);

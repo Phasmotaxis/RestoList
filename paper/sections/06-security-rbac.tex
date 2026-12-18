@@ -88,7 +88,7 @@ Each failure writes two rows (one per scope); a successful login clears only the
     \node[ent, text width=2.8cm, right=of start] (csrf) {CSRF verify\\(\cid{hash\_equals})};
     \node[ent, text width=2.8cm, right=of csrf] (thr) {Throttle check\\IP $\le$10, email $\le$5 / 15min};
     \node[ent, text width=2.8cm, right=of thr] (ver) {User lookup +\\\cid{password\_verify} (or DUMMY\_HASH)};
-    \node[ent, text width=2.6cm, right=of ver, fill=cvsuGreen!10, draw=cvsuGreen] (ok) {Regenerate session,\\set context, audit, redirect};
+    \node[ent, text width=2.6cm, right=of ver, fill=brandGreen!10, draw=brandGreen] (ok) {Regenerate session,\\set context, audit, redirect};
     \node[ent, draw=dangerRed, text width=2.6cm, below=0.9cm of thr] (no) {Record failure(s),\\401/429 uniform};
     \draw[flow] (start) -- (csrf);
     \draw[flow] (csrf) -- (thr);
@@ -199,7 +199,7 @@ Every authentication event (login success/failure context, logout) and every adm
 \begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=0.7cm, every node/.style={font=\scriptsize}]
     \node[ent, text width=2.8cm, fill=accentBlue!8, draw=accentBlue] (l1) {\textbf{Layer 1: Edge}\\CSP, XFO, nosniff,\\Referrer-Policy};
-    \node[ent, text width=2.8cm, below=of l1, fill=cvsuGreen!8, draw=cvsuGreen] (l2) {\textbf{Layer 2: Session}\\HttpOnly, SameSite=Strict,\\Secure, regenerate-on-login};
+    \node[ent, text width=2.8cm, below=of l1, fill=brandGreen!8, draw=brandGreen] (l2) {\textbf{Layer 2: Session}\\HttpOnly, SameSite=Strict,\\Secure, regenerate-on-login};
     \node[ent, text width=2.8cm, below=of l2, fill=accentViolet!8, draw=accentViolet] (l3) {\textbf{Layer 3: Middleware}\\Auth gate, bitmask RBAC,\\CSRF verify, throttle};
     \node[ent, text width=2.8cm, below=of l3, fill=warningAmber!10, draw=warningAmber] (l4) {\textbf{Layer 4: Data}\\Prepared statements,\\org\_id scoping, UNIQUE};
     \node[ent, text width=2.8cm, below=of l4, fill=dangerRed!8, draw=dangerRed] (l5) {\textbf{Layer 5: Kernel}\\ErrorHandler shield,\\audit trail, uniform errors};

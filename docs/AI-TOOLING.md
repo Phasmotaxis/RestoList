@@ -145,7 +145,7 @@ devin -p "add a /healthz route that returns JSON"   # single prompt, prints answ
 
 **Golden prompts that work well here** (the agent has the docs, so be specific about the *what*, not the *where*):
 - `"Add a new admin page for editing restaurant business hours. Follow the existing admin module pattern."`
-- `"I want to change the Hiraya Bistro theme colors. Update the theme files and check the theming guide."`
+- `"I want to change the venue accent tokens. Update eims.css and check the theming guide."`
 - `"Write an integration test for the waitlist auto-backfill in dev/tests/."`
 
 **Cloud mode (optional, heavier tasks):** `devin --cloud` runs the task on a Devin VM instead of your machine — good for long-running work that shouldn't tie up your laptop. Requires the same account. `devin --cloud -r` resumes a past session.
@@ -234,7 +234,7 @@ Your agent reads `AGENTS.md` automatically, but know these yourself so you can c
 - Zero external frameworks — vanilla PHP 8.3, semantic HTML/CSS only
 - **No inline `style="..."`** anywhere; CSS custom properties only
 - All SQL via `App\Core\Database::executeQuery()` with bound params; always filter `org_id`/`tenant_id`
-- POST forms need `Session::csrfField()`; JS uses `eimsFetch()`
+- POST forms need `Session::csrfField()`; JS uses `window.EIMS.apiFetch()`
 - Git: explicit paths only (`git add src/app/Views/foo.php`), conventional commits (`feat(scope): ...`), never push to `main`, never `git add .`
 - Verification: `php -l` + `just test` must exit 0 before claiming done
 - **No real names/legal emails** in code/docs (DPA 2012) — handle only

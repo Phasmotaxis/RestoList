@@ -28,31 +28,24 @@ for svg in $(find "${ASSETS_DIR}" -name "*.svg"); do
 done
 echo "[PASS] All SVGs maintain valid viewBox coordinates."
 
-# 3. Verify Raster and WebP Asset Pairs
-echo "[STEP 3/4] Verifying raster images and WebP variants..."
-for png in "${IMG_DIR}/banner.png" "${IMG_DIR}/icons/logo.png"; do
-    if [ ! -f "${png}" ]; then
-        echo "[FAIL] Required image asset missing: ${png}"
+# 3. Verify Primary Vector Assets
+echo "[STEP 3/4] Verifying primary brand and cover vector assets..."
+for svg in "${IMG_DIR}/banner.svg" "${IMG_DIR}/logo.svg" "${IMG_DIR}/covers/ember.svg"; do
+    if [ ! -f "${svg}" ]; then
+        echo "[FAIL] Required image asset missing: ${svg}"
         exit 1
     fi
-    webp="${png%.png}.webp"
-    if [ ! -f "${webp}" ]; then
-        echo "[FAIL] Missing optimized WebP variant for: ${png}"
-        exit 1
-    fi
-    echo "  [OK] Found paired PNG and WebP: ${png}"
+    echo "  [OK] Found ${svg}"
 done
-echo "[PASS] All primary raster assets possess optimized WebP counterparts."
+echo "[PASS] All primary vector assets present."
 
-# 4. Verify CSS Custom Properties and High-Contrast Accessibility
-# The stylesheet split is: base.css + app.css + erp-lyraphasma.css (tokens/components)
-# and themes/default.css (theme palette incl. prefers-color-scheme: dark).
+# 4. Verify CSS Custom Properties
 echo "[STEP 4/4] Verifying CSS architecture in live stylesheets..."
-if ! grep -q ":root" "${ASSETS_DIR}/css/app.css" || ! grep -q "prefers-color-scheme: dark" "${ASSETS_DIR}/css/themes/default.css"; then
-    echo "[FAIL] Live stylesheets missing root custom properties or dark mode definitions."
+if ! grep -q ":root" "${ASSETS_DIR}/css/eims.css"; then
+    echo "[FAIL] Live stylesheet missing root custom properties."
     exit 1
 fi
-echo "[PASS] Semantic CSS3 custom properties with dark mode verified."
+echo "[PASS] Semantic CSS3 custom properties verified."
 
 echo "[SUCCESS] Asset optimization and offline integrity gates passed."
 exit 0

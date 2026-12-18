@@ -1,227 +1,212 @@
 <?php
+
 declare(strict_types=1);
 
-use App\Core\Session;
 use App\Core\Request;
+use App\Core\Session;
 
-$title = $title ?? 'Dining Tables & Floor Plan - Admin';
+$title = $title ?? 'Floor board';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$tables = $tables ?? [];
-$zones = $zones ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
 
-$currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
-$currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'code'), ENT_QUOTES, 'UTF-8');
-$currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
-
-// Live occupancy rollup for the status summary strip
-$statusCounts = ['available' => 0, 'reserved' => 0, 'occupied' => 0, 'cleaning' => 0, 'blocked' => 0];
-foreach ($tables as $t) {
-    $st = (string) ($t['occupancy_status'] ?? 'available');
-    if (isset($statusCounts[$st])) {
-        $statusCounts[$st]++;
-    } else {
-        $statusCounts['available']++;
-    }
-}
-$statusTotal = count($tables);
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$zones = is_array($zones ?? null) ? $zones : [];
+$isFormMode = isset($table) && is_array($table);
+$mask = (int) (Session::get('role_mask') ?? 0);
+$canManageTables = ($mask & 1) === 1 || ($mask & 2) === 2;
 ?>
-<div class="erp-page-head">
-    <div>
-        <h1>Dining Tables &amp; Floor Plan</h1>
-        <p class="erp-page-sub">Table allocation, layout grid, and live occupancy status across <?= $statusTotal ?> table<?= $statusTotal === 1 ? '' : 's' ?>.</p>
-    </div>
-    <div class="erp-page-actions">
-        <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a>
-    </div>
-</div>
-
-<div class="live-table-grid" aria-label="Live table status overview">
-    <div class="live-table-card lt-available">
-        <span class="lt-label">Available</span>
-        <span class="lt-num"><?= (int) $statusCounts['available'] ?></span>
-        <span class="lt-hint">Ready to seat</span>
-    </div>
-    <div class="live-table-card lt-reserved">
-        <span class="lt-label">Reserved</span>
-        <span class="lt-num"><?= (int) $statusCounts['reserved'] ?></span>
-        <span class="lt-hint">Booked, awaiting guests</span>
-    </div>
-    <div class="live-table-card lt-occupied">
-        <span class="lt-label">Occupied</span>
-        <span class="lt-num"><?= (int) $statusCounts['occupied'] ?></span>
-        <span class="lt-hint">Guests seated now</span>
-    </div>
-    <div class="live-table-card lt-cleaning">
-        <span class="lt-label">Cleaning / Blocked</span>
-        <span class="lt-num"><?= (int) ($statusCounts['cleaning'] + $statusCounts['blocked']) ?></span>
-        <span class="lt-hint">Out of service</span>
-    </div>
-</div>
-
-<div class="table-status-summary" aria-label="Table status counters">
-    <span class="status-counter count-available"><span class="counter-num"><?= (int) $statusCounts['available'] ?></span> Available</span>
-    <span class="status-counter count-reserved"><span class="counter-num"><?= (int) $statusCounts['reserved'] ?></span> Reserved</span>
-    <span class="status-counter count-occupied"><span class="counter-num"><?= (int) $statusCounts['occupied'] ?></span> Occupied</span>
-    <span class="status-counter count-cleaning"><span class="counter-num"><?= (int) $statusCounts['cleaning'] ?></span> Cleaning</span>
-    <span class="status-counter count-blocked"><span class="counter-num"><?= (int) $statusCounts['blocked'] ?></span> Blocked</span>
-</div>
-
-<section class="panel">
+<?php if ($isFormMode): ?>
+    <?php
+    $tableId = (string) ($table['id'] ?? '');
+    $isEdit = $tableId !== '';
+    $action = $isEdit
+        ? '/admin/tables/' . rawurlencode($tableId) . '/update'
+        : '/admin/tables';
+    ?>
     <div class="panel-head">
-        <h3>Live Floor Plan Grid</h3>
-        <span class="pill-badge status-pill--info">12 &times; 8 Grid</span>
+        <div>
+            <h1><?= $isEdit ? 'Edit table' : 'New table' ?></h1>
+            <p class="muted">Table layout, seating capacity, and zone placement.</p>
+        </div>
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>">Back to floor board</a>
     </div>
-    <div class="floor-plan-legend">
-        <span class="legend-item"><span class="legend-badge status-available"></span> Available</span>
-        <span class="legend-item"><span class="legend-badge status-reserved"></span> Reserved</span>
-        <span class="legend-item"><span class="legend-badge status-occupied"></span> Occupied</span>
-        <span class="legend-item"><span class="legend-badge status-cleaning"></span> Cleaning</span>
-        <span class="legend-item"><span class="legend-badge status-blocked"></span> Blocked</span>
-    </div>
-    <div class="floor-plan-grid">
-        <?php foreach ($tables as $t):
-            $colClass = 'gc-' . min(12, max(1, (int)($t['x_coord'] ?? 0) + 1));
-            $rowClass = 'gr-' . min(8, max(1, (int)($t['y_coord'] ?? 0) + 1));
-            $statusClass = $t['status_class'] ?? 'status-available';
-        ?>
-            <div class="floor-plan-table <?= $colClass ?> <?= $rowClass ?> <?= $statusClass ?>">
-                <div class="table-label"><?= htmlspecialchars((string)$t['label'], ENT_QUOTES, 'UTF-8') ?></div>
-                <div class="table-meta"><?= (int)$t['capacity'] ?>p <?= !empty($t['is_combinable']) ? '🔗' : '' ?></div>
+    <div class="panel">
+        <form method="POST" action="<?= htmlspecialchars(Request::url($action), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field-row">
+                <div class="field">
+                    <label for="tbl-label">Label</label>
+                    <input id="tbl-label" type="text" name="label" maxlength="64" value="<?= htmlspecialchars((string) ($table['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+                </div>
+                <div class="field">
+                    <label for="tbl-cap">Seats</label>
+                    <input id="tbl-cap" type="number" name="capacity" min="1" max="20" value="<?= (int) ($table['capacity'] ?? 4) ?>" required>
+                </div>
+                <div class="field">
+                    <label for="tbl-zone">Zone</label>
+                    <select id="tbl-zone" name="zone_id">
+                        <option value="">Unassigned</option>
+                        <?php foreach ($zones as $z): ?>
+                            <option value="<?= htmlspecialchars((string) $z['id'], ENT_QUOTES, 'UTF-8') ?>"<?= (string) ($table['zone_id'] ?? '') === (string) $z['id'] ? ' selected' : '' ?>><?= htmlspecialchars((string) $z['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
             </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="tbl-x">Grid column (0-11)</label>
+                    <input id="tbl-x" type="number" name="x_coord" min="0" max="11" value="<?= (int) ($table['x_coord'] ?? 0) ?>">
+                </div>
+                <div class="field">
+                    <label for="tbl-y">Grid row (0-7)</label>
+                    <input id="tbl-y" type="number" name="y_coord" min="0" max="7" value="<?= (int) ($table['y_coord'] ?? 0) ?>">
+                </div>
+            </div>
+            <label class="checkbox-row">
+                <input type="hidden" name="is_combinable" value="0">
+                <input type="checkbox" name="is_combinable" value="1"<?= !empty($table['is_combinable']) ? ' checked' : '' ?>>
+                <span>Combinable with adjacent tables</span>
+            </label>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn"><?= $isEdit ? 'Save table' : 'Create table' ?></button>
+        </form>
+    </div>
+<?php else: ?>
+    <?php
+    $tables = is_array($tables ?? null) ? $tables : [];
+    $floorReservations = is_array($floorReservations ?? null) ? $floorReservations : [];
+    $q = (string) ($q ?? '');
+    $grouped = [];
+    foreach ($tables as $t) {
+        $zn = (string) (($t['zone_name'] ?? '') ?: 'Dining room');
+        $grouped[$zn][] = $t;
+    }
+    ksort($grouped);
+    $legend = [
+        'available' => 'Available', 'reserved' => 'Reserved', 'occupied' => 'Occupied',
+        'cleaning' => 'Cleaning', 'unavailable' => 'Out of service',
+    ];
+    ?>
+    <div class="panel-head">
+        <div>
+            <h1>Floor board</h1>
+            <p class="muted"><?= count($tables) ?> tables across <?= count($grouped) ?> zones. Status transitions write immediately to the database.</p>
+        </div>
+        <div class="topbar-actions">
+            <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>">Manage zones</a>
+            <?php if ($canManageTables): ?>
+                <a class="btn" href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/tables/create'), ENT_QUOTES, 'UTF-8') ?>">New table</a>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>">
+        <div class="field grow">
+            <label for="tq">Filter by table or zone</label>
+            <input id="tq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
+        </div>
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+
+    <div class="slot-chips" aria-label="Status legend">
+        <?php foreach ($legend as $key => $label): ?>
+            <span class="pill pill-<?= eims_status_class($key) ?>"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></span>
         <?php endforeach; ?>
     </div>
-</section>
 
-<section class="panel">
-    <div class="panel-head">
-        <h3>Add New Dining Table</h3>
-    </div>
-    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/tables'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="label" class="form-label">Table Label / Number</label>
-            <input type="text" id="label" name="label" class="form-input" required maxlength="64" placeholder="e.g. T-1, Patio-4">
-        </div>
-        <div>
-            <label for="capacity" class="form-label">Seat Capacity</label>
-            <input type="number" id="capacity" name="capacity" class="form-input" required min="1" max="20" value="4">
-        </div>
-        <div>
-            <label for="zone_id" class="form-label">Dining Zone</label>
-            <select id="zone_id" name="zone_id" class="form-input">
-                <option value="">-- Unassigned --</option>
-                <?php foreach ($zones as $z): ?>
-                    <option value="<?= htmlspecialchars((string)$z['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string)$z['name'], ENT_QUOTES, 'UTF-8') ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div>
-            <label for="is_combinable" class="form-label">Combinable Table?</label>
-            <select id="is_combinable" name="is_combinable" class="form-input">
-                <option value="0">Standalone</option>
-                <option value="1">Combinable (Can merge for large parties)</option>
-            </select>
-        </div>
-        <div>
-            <label for="x_coord" class="form-label">Grid Column (0–11)</label>
-            <input type="number" id="x_coord" name="x_coord" class="form-input" min="0" max="11" value="0">
-        </div>
-        <div>
-            <label for="y_coord" class="form-label">Grid Row (0–7)</label>
-            <input type="number" id="y_coord" name="y_coord" class="form-input" min="0" max="7" value="0">
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Add Table</button>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <div class="panel-head">
-        <h3>Filter &amp; Search Tables</h3>
-    </div>
-    <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
-        <div>
-            <label for="filter_q" class="form-label">Search Table Label / Zone</label>
-            <input type="text" id="filter_q" name="q" value="<?= $currentQ ?>" class="form-input" placeholder="Search tables...">
-        </div>
-        <div>
-            <label for="filter_sort" class="form-label">Sort By</label>
-            <select id="filter_sort" name="sort" class="form-input">
-                <option value="code" <?= $currentSort === 'code' ? 'selected' : '' ?>>Table Label</option>
-                <option value="capacity" <?= $currentSort === 'capacity' ? 'selected' : '' ?>>Capacity</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_dir" class="form-label">Sort Direction</label>
-            <select id="filter_dir" name="dir" class="form-input">
-                <option value="ASC" <?= $currentDir === 'ASC' ? 'selected' : '' ?>>Ascending &uarr;</option>
-                <option value="DESC" <?= $currentDir === 'DESC' ? 'selected' : '' ?>>Descending &darr;</option>
-            </select>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Apply Filters</button>
-            <a href="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset</a>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <div class="panel-head">
-        <h3>Table Roster</h3>
-        <span class="pill-badge status-pill--accent"><?= $statusTotal ?> total</span>
-    </div>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th>Table Label</th>
-                    <th>Zone</th>
-                    <th>Capacity</th>
-                    <th>Combinable</th>
-                    <th>Grid Pos</th>
-                    <th>Current Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (empty($tables)): ?>
-                    <tr>
-                        <td colspan="7" class="text-center text-muted">No tables registered yet.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($tables as $table): ?>
-                        <tr>
-                            <td><strong><?= htmlspecialchars((string)$table['label'], ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= htmlspecialchars((string)($table['zone_name'] ?? 'Unassigned'), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= (int)$table['capacity'] ?> seats</td>
-                            <td><?= !empty($table['is_combinable']) ? 'Yes' : 'No' ?></td>
-                            <td>(<?= (int)$table['x_coord'] ?>, <?= (int)$table['y_coord'] ?>)</td>
-                            <td>
-                                <?php
-                                $tableStatusClass = (string)($table['status_class'] ?? 'status-available');
-                                $tablePillClass = match ($tableStatusClass) {
-                                    'status-reserved' => 'status-pill--warning',
-                                    'status-occupied' => 'status-pill--error',
-                                    'status-blocked' => 'status-pill--info',
-                                    'status-cleaning' => 'status-pill--accent',
-                                    default => 'status-pill--success',
-                                };
-                                ?>
-                                <span class="pill-badge <?= $tablePillClass ?>"><?= htmlspecialchars((string)($table['occupancy_status'] ?? 'available'), ENT_QUOTES, 'UTF-8') ?></span>
-                            </td>
-                            <td>
-                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/tables/' . urlencode((string)$table['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form" data-confirm="Archive this table?">
+    <?php if ($grouped === []): ?>
+        <div class="empty-state">No tables configured for this venue yet.</div>
+    <?php else: ?>
+        <?php foreach ($grouped as $zoneName => $rows): ?>
+            <section class="zone-section">
+                <h2 class="menu-category-title"><?= htmlspecialchars($zoneName, ENT_QUOTES, 'UTF-8') ?></h2>
+                <div class="zone-grid">
+                    <?php foreach ($rows as $t): ?>
+                        <?php
+                        $tid = (string) $t['id'];
+                        $status = strtolower((string) ($t['status'] ?? 'available'));
+                        $active = is_array($t['active_reservation'] ?? null) ? $t['active_reservation'] : null;
+                        $actionUrl = '/admin/tables/' . rawurlencode($tid) . '/status';
+                        ?>
+                        <article class="floor-card status-<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>">
+                            <div class="floor-card-head">
+                                <strong class="mono"><?= htmlspecialchars((string) $t['label'], ENT_QUOTES, 'UTF-8') ?></strong>
+                                <span class="pill pill-<?= eims_status_class($status) ?>"><?= htmlspecialchars(ucfirst($status), ENT_QUOTES, 'UTF-8') ?></span>
+                            </div>
+                            <div class="floor-meta small">
+                                <span>Seats <span class="mono"><?= (int) $t['capacity'] ?></span></span>
+                                <?php if (!empty($t['is_combinable'])): ?><span>· Combinable</span><?php endif; ?>
+                                <?php if (!empty($t['occupied_seconds'])): ?><span>· <span class="mono"><?= (int) floor(((int) $t['occupied_seconds']) / 60) ?>m</span> in state</span><?php endif; ?>
+                            </div>
+                            <?php if ($active !== null): ?>
+                                <div class="recessed small">
+                                    <strong class="mono"><?= htmlspecialchars((string) $active['id'], ENT_QUOTES, 'UTF-8') ?></strong>
+                                    · party <?= (int) $active['party_size'] ?>
+                                    <?php if ((string) ($active['guest_email'] ?? '') !== ''): ?>
+                                        <br><?= htmlspecialchars((string) $active['guest_email'], ENT_QUOTES, 'UTF-8') ?>
+                                    <?php endif; ?>
+                                    <br><?= htmlspecialchars(eims_format_pht_utc((string) ($active['start_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?>
+                                </div>
+                            <?php endif; ?>
+                            <div class="floor-actions">
+                                <?php if ($status !== 'available'): ?>
+                                    <button type="button" class="btn btn-sm" data-table-action data-url="<?= htmlspecialchars(Request::url($actionUrl), ENT_QUOTES, 'UTF-8') ?>" data-status="available">Mark available</button>
+                                <?php endif; ?>
+                                <?php if ($status !== 'occupied'): ?>
+                                    <button type="button" class="btn btn-sm btn-secondary" data-table-action data-url="<?= htmlspecialchars(Request::url($actionUrl), ENT_QUOTES, 'UTF-8') ?>" data-status="occupied">Seat walk-in</button>
+                                <?php endif; ?>
+                                <?php if ($status !== 'cleaning'): ?>
+                                    <button type="button" class="btn btn-sm btn-secondary" data-table-action data-url="<?= htmlspecialchars(Request::url($actionUrl), ENT_QUOTES, 'UTF-8') ?>" data-status="cleaning">Cleaning</button>
+                                <?php endif; ?>
+                                <?php if ($status !== 'reserved'): ?>
+                                    <button type="button" class="btn btn-sm btn-ghost" data-table-action data-url="<?= htmlspecialchars(Request::url($actionUrl), ENT_QUOTES, 'UTF-8') ?>" data-status="reserved">Reserved</button>
+                                <?php endif; ?>
+                            </div>
+                            <details class="inline-details small">
+                                <summary>Assign guest or edit</summary>
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/tables/' . rawurlencode($tid) . '/assign'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form">
                                     <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm">Delete</button>
+                                    <div class="field">
+                                        <label for="assign-res-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">Link existing reservation</label>
+                                        <select id="assign-res-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" name="reservation_id">
+                                            <option value="">Walk-in below</option>
+                                            <?php foreach ($floorReservations as $fr): ?>
+                                                <option value="<?= htmlspecialchars((string) $fr['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $fr['id'], ENT_QUOTES, 'UTF-8') ?> · party <?= (int) $fr['party_size'] ?> · <?= htmlspecialchars((string) ($fr['guest_email'] ?? 'Guest'), ENT_QUOTES, 'UTF-8') ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                    <div class="field-row">
+                                        <div class="field">
+                                            <label for="assign-party-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">Walk-in party</label>
+                                            <input id="assign-party-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" type="number" name="party_size" min="1" max="<?= (int) $t['capacity'] ?>" value="2">
+                                        </div>
+                                        <div class="field">
+                                            <label for="assign-name-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">Guest name</label>
+                                            <input id="assign-name-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" type="text" name="guest_name" maxlength="120">
+                                        </div>
+                                    </div>
+                                    <div class="field">
+                                        <label for="assign-email-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">Guest email</label>
+                                        <input id="assign-email-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" type="email" name="guest_email">
+                                    </div>
+                                    <div class="form-error" role="alert" hidden></div>
+                                    <button type="submit" class="btn btn-sm btn-block">Assign</button>
                                 </form>
-                            </td>
-                        </tr>
+                                <?php if ($canManageTables): ?>
+                                <div class="table-actions">
+                                    <a class="btn btn-sm btn-ghost" href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/tables/' . rawurlencode($tid) . '/edit'), ENT_QUOTES, 'UTF-8') ?>">Edit table</a>
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/tables/' . rawurlencode($tid) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-confirm="Archive table <?= htmlspecialchars((string) $t['label'], ENT_QUOTES, 'UTF-8') ?>?" data-confirm-label="Archive" class="inline-form">
+                                        <?= Session::csrfField() ?>
+                                        <button type="submit" class="btn btn-sm btn-ghost">Archive</button>
+                                    </form>
+                                </div>
+                                <?php endif; ?>
+                            </details>
+                        </article>
                     <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
-</section>
+                </div>
+            </section>
+        <?php endforeach; ?>
+    <?php endif; ?>
+<?php endif; ?>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

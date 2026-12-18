@@ -93,14 +93,14 @@ class Validator
     /**
      * Validate subdomain identifier: lowercase alphanumeric and hyphens, 1-64 characters.
      *
-     * Subdomains are tenant identifiers (e.g. 'cvsu-main', 'restaurant-a'). Must follow DNS rules:
+     * Subdomains are tenant identifiers (e.g. 'kusina-ni-mang-tasyo', 'restaurant-a'). Must follow DNS rules:
      * start and end with alphanumeric, hyphens allowed in middle, no consecutive hyphens or underscores.
      *
      * @param string $value Subdomain input.
      *
      * @return ?string Null if valid; error message string if invalid.
      *
-     * @example Validator::subdomain('cvsu-main') returns null
+     * @example Validator::subdomain('kusina-ni-mang-tasyo') returns null
      * @example Validator::subdomain('') returns 'Subdomain is required.'
      * @example Validator::subdomain('Invalid_Name') returns 'Subdomain may contain only...'
      */

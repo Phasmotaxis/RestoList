@@ -187,7 +187,7 @@ $forbidden = [
     'assert' => '/(?<![\w>:$])assert\s*\(/',
     'create_function' => '/(?<![\w>:$])create_function\s*\(/',
     'system' => '/(?<![\w>:$])system\s*\(/',
-    'exec' => '/(?<![\w>:$])exec\s*\(/',
+    'exec' => '/(?<![\w>:$])(?<!function )exec\s*\(/',
     'shell_exec' => '/(?<![\w>:$])shell_exec\s*\(/',
     'passthru' => '/(?<![\w>:$])passthru\s*\(/',
     'unserialize' => '/(?<![\w>:$])unserialize\s*\(/',
@@ -314,11 +314,11 @@ check('User does NOT satisfy SuperAdmin permission', !RoleMiddleware::checkPermi
 // Insert users across two tenants: tenant-a and tenant-b
 Database::executeQuery("INSERT OR IGNORE INTO tenants (id, name, subdomain, is_active) VALUES ('tenant-a', 'Tenant A', 'tenant-a', 1), ('tenant-b', 'Tenant B', 'tenant-b', 1)");
 Database::executeQuery("INSERT OR REPLACE INTO users (id, tenant_id, email, password_hash, first_name, last_name, role_mask) VALUES
-    ('usr-admin-a', 'tenant-a', 'admin-a@cvsu.test', 'h', 'Admin', 'A', 2),
-    ('usr-user-a',  'tenant-a', 'user-a@cvsu.test',  'h', 'User',  'A', 4),
-    ('usr-admin-b', 'tenant-b', 'admin-b@cvsu.test', 'h', 'Admin', 'B', 2),
-    ('usr-user-b',  'tenant-b', 'user-b@cvsu.test',  'h', 'User',  'B', 4),
-    ('usr-super-1', 'tenant-a', 'super@cvsu.test',   'h', 'Super', 'X', 1)
+    ('usr-admin-a', 'tenant-a', 'admin-a@example.test', 'h', 'Admin', 'A', 2),
+    ('usr-user-a',  'tenant-a', 'user-a@example.test',  'h', 'User',  'A', 4),
+    ('usr-admin-b', 'tenant-b', 'admin-b@example.test', 'h', 'Admin', 'B', 2),
+    ('usr-user-b',  'tenant-b', 'user-b@example.test',  'h', 'User',  'B', 4),
+    ('usr-super-1', 'tenant-a', 'super@example.test',   'h', 'Super', 'X', 1)
 ");
 
 // Use reflection to test AdminController::findManageableUser under different tenant sessions

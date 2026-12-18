@@ -86,7 +86,7 @@ from most to least authoritative:
         college, department, course, term) and feature metadata are injected
         without recompilation.
   \item \textbf{Hardcoded defaults}: if no YAML candidate resolves,
-        \cid{Config::load()} returns the built-in CvSU academic deployment
+        \cid{Config::load()} returns the built-in platform deployment
         dictionary, so the application still boots on a bare checkout.
 \end{enumerate}
 
@@ -113,10 +113,9 @@ team member ever hand-runs SQL:
         primary is absent.
   \item \cid{just seed} replays every \cid{*.sql} file under the seeds
         directory in sorted order against whichever driver is active,
-        producing the realistic multi-tenant fixture: the Hiraya Bistro and
-        Katipunan Grill genesis organizations, six featured-partner
-        storefront tenants (KOKOKS, Dos Tres, KripyPapi, Kape \& Pandesal,
-        On D Wings, Samgyup sa Farm Fresca Indang), dining zones, tables,
+        producing the clean-room multi-tenant fixture: eight original venue
+        organizations (Ember \& Rye, Miso Modern, Casa Verde Kitchen, Tide \& Tamarind,
+        Ocho Coffee Lab, Saffron Courtyard, Nori \& Ash, Banawe Noodle Bar), dining zones, tables,
         menu items, and six role-masked evaluation accounts.
 \end{itemize}
 
@@ -147,12 +146,12 @@ Chapter~\ref{chap:governance_audit}).
 \toprule
 \textbf{Role} & \textbf{Account} & \textbf{Tenant Scope} & \textbf{Demonstrable Capability} \\
 \midrule
-SuperAdmin & \cid{superadmin@cvsu.edu.ph} & CvSU Main Commissary (global) & Cross-tenant provisioning, per-organization feature flags, global append-only audit ledger, session revocation \\
-Admin & \cid{manager@hirayabistro.ph} & Hiraya Bistro & Floor-plan zones and tables, reservations, waitlist, menu 86-list, staff RBAC, analytics \\
-Staff & \cid{user@cvsu.edu.ph} & CvSU Main & Self-service shift view, profile management, personal-data export \\
-FrontOfHouse & \cid{foh@cvsu.edu.ph} & Hiraya Bistro & Interactive 12$\times$8 floor grid, table status, reservation intake \\
-Kitchen & \cid{kitchen@cvsu.edu.ph} & Hiraya Bistro & Recipe bill-of-materials, ingredient stock, 86-list toggling \\
-Customer & \cid{customer@cvsu.edu.ph} & Portal (tenant-agnostic) & Discovery, real-time slot booking, waitlist join, deposit and loyalty ledgers \\
+SuperAdmin & \cid{superadmin@panlasangpinoy.ph} & Platform-wide (Ember \& Rye base) & Cross-tenant provisioning, per-organization feature flags, global append-only audit ledger, session revocation \\
+Admin & \cid{admin@panlasangpinoy.ph} & Ember \& Rye & Floor-plan zones and tables, reservations, waitlist, menu 86-list, staff RBAC, analytics \\
+Ops Admin & \cid{ops@panlasangpinoy.ph} & Miso Modern & Second-venue manager, multi-venue switcher \\
+FrontOfHouse & \cid{foh@panlasangpinoy.ph} & Ember \& Rye & Interactive 12$\times$8 floor grid, table status, reservation intake \\
+Kitchen & \cid{kitchen@panlasangpinoy.ph} & Ember \& Rye & Recipe bill-of-materials, ingredient stock, 86-list toggling \\
+Diner & \cid{diner1@example.com} & Portal (tenant-agnostic) & Discovery, real-time slot booking, waitlist join, deposit and loyalty ledgers \\
 \bottomrule
 \end{tabularx}
 \end{table}

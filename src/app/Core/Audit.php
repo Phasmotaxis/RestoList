@@ -20,7 +20,7 @@ class Audit
      * action context. Captures actor user ID from session, actor IP from REMOTE_ADDR,
      * and free-form details JSON string for post-action snapshots or error messages.
      *
-     * @param string $tenantId Multi-tenant scope identifier (restaurant, cafeteria, commissary).
+     * @param string $tenantId Multi-tenant scope identifier (restaurant, cafeteria, or canteen).
      * @param string $action Action verb (CREATE, UPDATE, DELETE, LOGIN_FAIL, EXPORT, etc.).
      * @param string $entity Entity type (users, inventory_items, purchase_orders, shifts, etc.).
      * @param string $entityId Primary key of affected entity instance (UUID or ID string).
@@ -43,6 +43,17 @@ class Audit
         $id = 'log-' . bin2hex(random_bytes(8));
         $uid = $userId ?? Session::get('user_id');
         $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+        if ($tenantId === null || $tenantId === '') {
+            $tenantId = (string) (Session::get('tenant_id') ?? '');
+            if ($tenantId === '') {
+                try {
+                    $first = Database::executeQuery('SELECT id FROM tenants ORDER BY created_at ASC LIMIT 1')->fetch();
+                    $tenantId = (string) ($first['id'] ?? '');
+                } catch (\Throwable $e) {
+                    $tenantId = '';
+                }
+            }
+        }
 
         try {
             Database::executeQuery(

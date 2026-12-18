@@ -63,11 +63,11 @@ Programmatic comparison of \cid{dcit24\_resto\_erp.sql} against the numbered mig
 
 \section{Representative Seed Rows}
 \label{sec:dd_seed}
-The genesis dataset embedded at the foot of \cid{dcit24\_resto\_erp.sql} populates two contrasting tenants (Hiraya Bistro and Katipunan Grill), while the numbered seed scripts under \cid{src/database/seeds/} add six role-masked evaluation accounts and a featured-partner directory of six public storefront tenants (KOKOKS, Dos Tres, KripyPapi, Kape \& Pandesal, On D Wings, and Samgyup sa Farm Fresca Indang) so that every feature flag, ledger, SEO surface, and concurrency path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces one representative row per major relation, verbatim from the dump.
+The clean-room deterministic seeder (\\cid{dev/scripts/py/seed_clean.py}) populates eight original venue tenants (Ember \& Rye, Miso Modern, Casa Verde Kitchen, Tide \& Tamarind, Ocho Coffee Lab, Saffron Courtyard, Nori \& Ash, and Banawe Noodle Bar) with dining zones, tables, menus, staff accounts, reservations, reviews, and waitlist entries so that every application path can be exercised without manual data entry. Table~\ref{tab:dd_seed_rows} reproduces representative rows drawn from the seeded dataset.
 
 \begin{table}[htbp]
 \centering
-\caption{Representative Seed Rows (Verbatim from \texttt{dcit24\_resto\_erp.sql})}
+\caption{Representative Seed Rows (Clean-Room Dataset)}
 \label{tab:dd_seed_rows}
 \scriptsize
 \begin{tabularx}{\textwidth}{p{2.7cm}X}
@@ -76,31 +76,20 @@ The genesis dataset embedded at the foot of \cid{dcit24\_resto\_erp.sql} populat
 \midrule
 \cid{roles} & \cid{(4, 'FrontOfHouse', 8, 'Host and server managing reservations and tables')} \\
 \cid{permissions} & \cid{(5, 'RESERVATION\_MANAGE', 16, 'Full access to floor plan, tables, and reservations')} \\
-\cid{tenants} & \cid{('tenant-hiraya-001', 'Hiraya Bistro \& Farm-to-Table', 'hiraya-bistro', 1)} \\
-\cid{org\_feature\_flags} & \cid{('ff-hiraya-001', 'tenant-hiraya-001', 'enable\_floor\_plan', 1)}; Katipunan disables \cid{enable\_inventory\_erp} and \cid{enable\_deposits} to exercise flag gating \\
-\cid{users} & \cid{('usr-hiraya-kitchen', 'tenant-hiraya-001', 'kitchen@cvsu.edu.ph', '<bcrypt>', 'Chef Marco', 'Cruz', 16)} --- role\_mask~16 = Kitchen bit \\
-\cid{login\_attempts} & \cid{(1, 'ip', '192.168.1.105', 1763648530)} --- throttle-window evidence rows \\
-\cid{org\_invites} & \cid{('inv-001', 'tenant-hiraya-001', 'sommelier@hirayabistro.ph', 8, 'tok\_inv\_...', '2026-12-01 00:00:00', ...)} \\
-\cid{dining\_zones} & \cid{('zone-hiraya-patio', 'tenant-hiraya-001', 'Garden Patio', 24)} \\
-\cid{dining\_tables} & \cid{('tbl-h-09', 'tenant-hiraya-001', 'zone-hiraya-private', 'VIP-1', 12, 1, 7, 0)} --- 12\,guest non-combinable VIP table at grid (1,7) \\
-\cid{ingredients} & \cid{('ing-h-001', 'tenant-hiraya-001', 'Pork Belly (Liempo)', 'kg', 45.50, 15.00)} \\
-\cid{menu\_items} & \cid{('menu-h-001', 'tenant-hiraya-001', 'Sinigang na Baboy sa Sampalok', ..., 38000, 1, 'Pork, Gluten-Free', 'None')} --- PHP~380.00 as \cid{38000} centavos \\
-\cid{menu\_item\_recipes} & \cid{('rec-001', 'menu-h-001', 'ing-h-001', 0.35)} --- BOM: 0.35\,kg pork per serving \\
-\cid{purchase\_orders} & \cid{('po-h-002', 'tenant-hiraya-001', 'ing-h-002', 30.00, 'pending', '2026-11-22 09:00:00', NULL)} \\
-\cid{stock\_movements} & \cid{('mov-h-002', 'tenant-hiraya-001', 'ing-h-001', -4.50, 'Daily kitchen consumption batch 2026-11-20', ...)} --- signed quantity delta \\
-\cid{reservations} & \cid{('res-demo-001', 'tenant-hiraya-001', 'usr-customer-001', 4, '2026-11-25 18:00:00', '2026-11-25 19:30:00', 'confirmed', 'Window seating requested; birthday dinner')} \\
-\cid{reservation\_tables} & \cid{('res-demo-001', 'tbl-h-01')} --- many-to-many allocation junction \\
-\cid{reservation\_slots} & \cid{('tenant-hiraya-001', 'tbl-h-01', '2026-11-25 18:00:00')} through \cid{19:15:00} --- six 15-minute slots for a 90-minute booking \\
-\cid{waitlist\_entries} & \cid{('wl-demo-001', 'tenant-hiraya-001', 'usr-customer-001', 4, 'zone-hiraya-main', 1, 'waiting')} \\
-\cid{deposit\_ledger} & \cid{('dep-001', 'tenant-hiraya-001', 'usr-customer-001', 100000, 'hold', 'Deposit hold for VIP reservation res-demo-001')} --- PHP~1{,}000.00 hold \\
-\cid{loyalty\_ledger} & \cid{('loy-001', 'tenant-hiraya-001', 'usr-customer-001', 150, 'Points earned for dining reservation res-demo-001')} \\
-\cid{reviews} & \cid{('rev-001', 'tenant-hiraya-001', 'res-demo-001', 'usr-customer-001', 5, 'Exquisite Sinigang broth...', 1, 'Thank you Ana! ...', '2026-11-26 10:00:00')} --- pre-moderated 5-star review with owner reply \\
-\cid{audit\_logs} & \cid{('log-init-002', 'tenant-hiraya-001', 'usr-hiraya-admin', 'TENANT\_PROVISION', 'tenants', 'tenant-hiraya-001', ...)} \\
+\cid{tenants} & \cid{('tenant-ember-001', 'Ember \& Rye', 'ember-rye', 1)} \\
+\cid{users} & \cid{('usr-admin-001', 'tenant-ember-001', 'admin@panlasangpinoy.ph', '<bcrypt>', 'Morgan', 'Vale', 2)} \\
+\cid{dining\_zones} & \cid{('zone-ember-rye-1', 'tenant-ember-001', 'Dining Room', 14)} \\
+\cid{dining\_tables} & \cid{('tbl-ember-rye-1', 'tenant-ember-001', 'zone-ember-rye-1', 'D1', 2, 0, 0, 1)} \\
+\cid{ingredients} & \cid{('ing-banawe-noodle-bar-1', 'tenant-banawe-008', 'Sea salt (banawe-noodle-bar)', 'kg', 18.00, 4.00)} \\
+\cid{menu\_items} & \cid{('menu-ember-rye-1', 'tenant-ember-001', 'Charred Ribeye', ..., 185000, 1)} --- PHP~1{,}850.00 as \cid{185000} centavos \\
+\cid{reviews} & \cid{('rev-ember-rye-1', 'tenant-ember-001', 5, ..., 1)} --- moderated 5-star guest review \\
+\cid{reservation\_slots} & \cid{('tenant-ember-001', 'tbl-ember-rye-1', '2026-12-19 10:00:00')} --- 15-minute slot bucket \\
+\cid{waitlist\_entries} & \cid{('wl-ember-rye-1', 'tenant-ember-001', 2, ..., 1, 'waiting')} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Three design properties of this dataset merit emphasis. First, the \cid{reservation\_slots} rows demonstrate the 15-minute discretization invariant concretely: a 18:00--19:30 booking occupies exactly six contiguous slot rows, and the composite uniqueness of \cid{(org\_id, table\_id, slot\_start\_utc)} is what makes double-booking structurally impossible. Second, the \cid{deposit\_ledger} and \cid{loyalty\_ledger} seeds contain only append-only journal entries --- there is no ``balance'' column anywhere in the schema, because balances are always derived by summation. Third, Katipunan Grill's disabled \cid{enable\_inventory\_erp} and \cid{enable\_deposits} flags provide the negative test fixture for every feature-gated route in Chapter~8.
+Three design properties of this dataset merit emphasis. First, the \cid{reservation\_slots} rows embody the 15-minute discretization invariant: a booking occupies contiguous slot rows, and the composite uniqueness of \cid{(org\_id, table\_id, slot\_start\_utc)} makes double-booking structurally impossible. Second, ledger relations contain only append-only journal entries --- there is no ``balance'' column anywhere in the schema, because balances are always derived by summation. Third, platform settings rows (\cid{advance\_booking\_days}, \cid{cancellation\_cutoff\_hours}, \cid{auto\_confirm}, \cid{maintenance\_mode}) are enforced at runtime and provide negative fixtures for policy-gated routes.
 
 \section{Centavo and Integer Accounting Notes}
 \label{sec:dd_money}

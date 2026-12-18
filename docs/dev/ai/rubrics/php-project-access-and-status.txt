@@ -16,7 +16,7 @@ There are currently two terminals attached to that exact main worktree, includin
 off mid-task:
 1.​ term_d26e3d23-2eae-42d6-a184-442888442adf (Dcit24 green R5 fixes, dispatch
 ctx_e39430db272e): Was working uncommitted on main to patch the 5 Red Team R4 items
-(scrubbing Password123! / _csrf tokens from docs/specimens, setting APP_DEBUG=false by default,
+(scrubbing DemoPass!2026 / _csrf tokens from docs/specimens, setting APP_DEBUG=false by default,
 fixing LoginThrottle.php per-email locking + response parity, and updating test-panel-sabotage.sh). It's
 currently idle at the ❯ prompt after hitting an upstream HTTP 400 error on kiro/claude-haiku-5.5.
 2.​ term_2b3b314e-5f01-4b66-a07f-a3f0b0f690d2 (Dcit24-green-r4.md partial rows): Also sitting on
@@ -715,7 +715,7 @@ and visit-based loyalty points ledger.​
 #### Wave 0 — Hardening Closure & Spec Lock (`main` worktree)​
 1. Inspect `git status` and `docs/dev/ai/audit/dcit24-red-r4.md`. Finish any remaining Green R5 fixes if not
 yet completed:​
-- Scrub live `Password123!` and inline `style=` from `docs/specimens/screenshots/09_admin_users.html`
+- Scrub live `DemoPass!2026` and inline `style=` from `docs/specimens/screenshots/09_admin_users.html`
 and harden `dev/scripts/py/screenshot_routes.py`.​
 - Default `APP_DEBUG=false` across config, `.env.example`, and Docker Compose.​
 - Fix `LoginThrottle.php` so IP failures do not lock out unrelated accounts and locked vs. unlocked emails

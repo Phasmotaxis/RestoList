@@ -1,75 +1,82 @@
 <?php
+
 declare(strict_types=1);
 
-$title = $title ?? 'Reservation Confirmed - Customer Portal';
+use App\Core\Request;
+use App\Core\Session;
+
+$title = $title ?? 'Booking confirmation';
+$seo = ['title' => 'Booking details | Panlasang Pinoy'];
 require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/header.php';
 
-use App\Core\Request;
+$b = is_array($responseData ?? null) ? $responseData : [];
+$reference = (string) ($b['id'] ?? $b['token'] ?? '');
+$status = (string) ($b['status'] ?? 'pending');
 ?>
-<div class="reference-page">
-<h1 class="visually-hidden">Booking Confirmation</h1>
-<section class="ref-discover">
-    <div class="ref-section-head">
-        <div>
-            <div class="ref-kicker dark">Reservation request received</div>
-            <h2>You&rsquo;re one step closer to a great meal.</h2>
-            <p>Your booking request has been recorded. Keep your booking reference and email to look up or cancel your reservation.</p>
+<div class="page-shell narrow">
+    <div class="panel">
+        <p class="small muted mono">RESERVATION DETAILS</p>
+        <h1><?= htmlspecialchars((string) ($b['restaurant_name'] ?? 'Your reservation'), ENT_QUOTES, 'UTF-8') ?></h1>
+        <div class="panel-head">
+            <span class="pill pill-<?= eims_status_class($status) ?>"><?= htmlspecialchars(ucfirst($status), ENT_QUOTES, 'UTF-8') ?></span>
+            <span class="code-chip" data-copy="<?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?></span>
         </div>
+        <dl class="kv">
+            <dt>Reference</dt><dd class="mono"><?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?></dd>
+            <dt>Date and time (PHT)</dt><dd class="mono"><?= htmlspecialchars(eims_format_pht_utc((string) ($b['start_at_utc'] ?? '')), ENT_QUOTES, 'UTF-8') ?></dd>
+            <dt>Party size</dt><dd class="mono"><?= (int) ($b['party_size'] ?? 0) ?> guests</dd>
+            <dt>Email</dt><dd><?= htmlspecialchars((string) ($b['customer_email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></dd>
+            <?php if (!empty($b['notes'])): ?>
+                <dt>Notes</dt><dd><?= htmlspecialchars((string) $b['notes'], ENT_QUOTES, 'UTF-8') ?></dd>
+            <?php endif; ?>
+        </dl>
+        <?php if ($status === 'pending'): ?>
+            <div class="alert alert-info">This reservation is pending venue confirmation. Keep the reference above to look it up, change plans, or cancel.</div>
+        <?php endif; ?>
+        <p class="small muted">Save your reference code. To reschedule or cancel, verify your booking email below.</p>
     </div>
 
-    <section class="card">
-        <div class="card-header">
-            <h2><?= htmlspecialchars($responseData['restaurant_name'] ?? 'Restaurant', ENT_QUOTES, 'UTF-8') ?></h2>
-            <span class="pill-badge status-pill--success"><?= htmlspecialchars(strtoupper($responseData['status'] ?? 'PENDING'), ENT_QUOTES, 'UTF-8') ?></span>
-        </div>
-
-        <div class="grid-stats">
-            <div class="stat-card">
-                <span class="stat-label">Party Size</span>
-                <span class="stat-number"><?= (int) ($responseData['party_size'] ?? 1) ?> Guests</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Date &amp; Time</span>
-                <span class="stat-number"><?= htmlspecialchars(eims_format_pht_utc((string) ($responseData['start_at_utc'] ?? '')), ENT_QUOTES, 'UTF-8') ?></span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Booking Reference</span>
-                <code class="stat-number booking-ref"><?= htmlspecialchars($responseData['id'] ?? '', ENT_QUOTES, 'UTF-8') ?></code>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Email</span>
-                <span class="stat-number"><?= htmlspecialchars($responseData['customer_email'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
-            </div>
-        </div>
-
-        <?php if (!empty($responseData['notes'])): ?>
-            <p><strong>Notes / Requests:</strong> <?= htmlspecialchars($responseData['notes'], ENT_QUOTES, 'UTF-8') ?></p>
-        <?php endif; ?>
-
-        <?php if (in_array(strtolower((string) ($responseData['status'] ?? '')), ['pending', 'confirmed'], true)): ?>
-            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . urlencode((string) $responseData['id']) . '/confirm'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
-                <?= \App\Core\Session::csrfField() ?>
-                <button type="submit" class="btn secondary">Confirm via email link</button>
-            </form>
-        <?php endif; ?>
-
-        <div class="action-group">
-            <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Browse Restaurants</a>
-            <?php if (in_array(strtolower((string) ($responseData['status'] ?? '')), ['pending', 'confirmed'], true)): ?>
-            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . urlencode($responseData['id']) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" class="cancel-form" data-confirm="Are you sure you want to cancel this reservation?">
-                <?= \App\Core\Session::csrfField() ?>
-                <div class="formgroup">
-                    <label for="cancel-email">Email used for this booking</label>
-                    <input type="email" id="cancel-email" name="email" required class="form-control" autocomplete="email" placeholder="guest@example.com" value="<?= htmlspecialchars((string) ($responseData['customer_email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+    <?php if (in_array($status, ['pending', 'confirmed'], true)): ?>
+    <div class="card-grid">
+        <div class="panel">
+            <h2>Reschedule</h2>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . rawurlencode($reference) . '/reschedule'), ENT_QUOTES, 'UTF-8') ?>" data-reschedule-form data-token="<?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?>" data-success-message="Reservation updated">
+                <?= Session::csrfField() ?>
+                <div class="field">
+                    <label for="rs-email">Booking email</label>
+                    <input id="rs-email" type="email" name="email" required autocomplete="email">
                 </div>
-                <button type="submit" class="btn-danger-outline">Cancel Reservation</button>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="rs-date">New date</label>
+                        <input id="rs-date" type="date" name="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="rs-time">New time (PHT)</label>
+                        <input id="rs-time" type="time" name="time" step="900" required>
+                    </div>
+                    <div class="field">
+                        <label for="rs-party">Party size</label>
+                        <input id="rs-party" type="number" name="party_size" min="1" max="20" value="<?= (int) ($b['party_size'] ?? 2) ?>" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-block">Update reservation</button>
             </form>
-            <?php endif; ?>
         </div>
-    </section>
-</section>
+        <div class="panel">
+            <h2>Cancel reservation</h2>
+            <p class="small muted">Cancelling releases your table immediately. The online window closes before the booking time as configured by the venue.</p>
+            <form method="POST" action="<?= htmlspecialchars(Request::url('/bookings/' . rawurlencode($reference) . '/cancel'), ENT_QUOTES, 'UTF-8') ?>" data-cancel-booking-form data-token="<?= htmlspecialchars($reference, ENT_QUOTES, 'UTF-8') ?>" data-confirm="Cancel this reservation and release the table?" data-success-message="Reservation cancelled">
+                <?= Session::csrfField() ?>
+                <div class="field">
+                    <label for="cx-email">Booking email</label>
+                    <input id="cx-email" type="email" name="email" required autocomplete="email">
+                </div>
+                <button type="submit" class="btn btn-danger btn-block">Cancel reservation</button>
+            </form>
+        </div>
+    </div>
+    <?php endif; ?>
 </div>
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
-?>
+<?php require_once __DIR__ . '/../layouts/footer.php'; ?>

@@ -16,7 +16,7 @@ import uuid
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-DEFAULT_BCRYPT_HASH = "$2y$10$pBfdqS2Ky8Tzq6dvOQPEdeDVr2xWzXvldmf5kAR6upGYHZ3V/CHra"  # Password123!
+DEFAULT_BCRYPT_HASH = "$2y$10$pBfdqS2Ky8Tzq6dvOQPEdeDVr2xWzXvldmf5kAR6upGYHZ3V/CHra"  # demo seed hash
 
 
 class MysqlRunner:
@@ -118,7 +118,7 @@ def generate_stress_data(num_tenants: int, num_users: int, num_logs: int, batch_
             u_id = f"usr-{uuid.uuid4().hex[:12]}"
             user_ids.append(u_id)
             tenant_id = tenant_ids[i % len(tenant_ids)]
-            email = f"user.{run_id}.{i:06d}@{tenant_id}.cvsu.edu.ph"
+            email = f"user.{run_id}.{i:06d}@{tenant_id}.seed.example.com"
             fname = f"First{i % 1000}"
             lname = f"Last{i:06d}"
             role_mask = 2 if (i % 20 == 0) else 4

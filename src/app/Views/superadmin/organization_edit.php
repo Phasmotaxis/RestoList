@@ -1,55 +1,81 @@
 <?php
 
 declare(strict_types=1);
+
+use App\Core\Request;
 use App\Core\Session;
 
-$title = 'Edit Organization - SuperAdmin';
+$title = $title ?? 'Edit venue';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$errors = $errors ?? [];
-$e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
-$v = static fn (string $field): string => htmlspecialchars((string) ($tenant[$field] ?? ''), ENT_QUOTES, 'UTF-8');
+
+$t = is_array($tenant ?? null) ? $tenant : [];
+$tid = (string) ($t['id'] ?? '');
 ?>
-<div class="erp-page-head">
-    <div><h1>Edit Tenant Organization</h1>
-    <p class="erp-page-sub">Subdomain is fixed after provisioning. Changes are recorded in the audit log.</p></div>
-    <div class="erp-page-actions">
-        <a href="/superadmin/organizations" class="btn-secondary">&larr; Back to Organizations</a>
+<div class="panel-head">
+    <div>
+        <h1>Edit venue</h1>
+        <p class="muted"><?= htmlspecialchars((string) ($t['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?> · <span class="mono"><?= htmlspecialchars((string) ($t['subdomain'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span></p>
     </div>
+    <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>">Back to venues</a>
 </div>
 
-<section class="panel">
-    <div class="panel-head">
-        <h3>Organization Details</h3>
-        <span class="pill-badge status-pill--accent"><?= $v('subdomain') ?></span>
-    </div>
-    <form method="POST" action="/superadmin/organizations/update" class="form-grid-org" novalidate>
+<div class="panel">
+    <form method="POST" action="<?= htmlspecialchars(Request::url('/superadmin/organizations/update'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>">
         <?= Session::csrfField() ?>
-        <input type="hidden" name="id" value="<?= $v('id') ?>">
-        <div>
-            <label for="name" class="form-label">Organization Name</label>
-            <input type="text" id="name" name="name" class="form-input" required maxlength="255" value="<?= $v('name') ?>" aria-describedby="name_error">
-            <?php if (isset($errors['name'])): ?><p id="name_error" class="field-error"><?= $e('name') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="subdomain" class="form-label">Subdomain Slug</label>
-            <input type="text" id="subdomain" class="form-input" value="<?= $v('subdomain') ?>" disabled>
-            <input type="hidden" name="subdomain" value="<?= $v('subdomain') ?>">
-        </div>
-        <div class="setting-row">
-            <div>
-                <span class="setting-name" id="is_active_label">Organization is active</span>
-                <span class="setting-desc">Controls whether this tenant can operate on the platform.</span>
+        <input type="hidden" name="id" value="<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">
+        <div class="field-row">
+            <div class="field">
+                <label for="oe-name">Name</label>
+                <input id="oe-name" type="text" name="name" maxlength="255" value="<?= htmlspecialchars((string) ($t['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
             </div>
-            <label class="setting-toggle">
-                <input type="checkbox" id="is_active" name="is_active" value="1" <?= !empty($tenant['is_active']) ? 'checked' : '' ?> aria-labelledby="is_active_label">
-                <span class="toggle-track" aria-hidden="true"></span>
-            </label>
+            <div class="field">
+                <label for="oe-sub">Subdomain</label>
+                <input id="oe-sub" type="text" name="subdomain" maxlength="64" pattern="[a-z0-9-]+" value="<?= htmlspecialchars((string) ($t['subdomain'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+            </div>
         </div>
-        <div>
-            <button type="submit" class="btn-primary">Save Changes</button>
+        <div class="field-row">
+            <div class="field">
+                <label for="oe-cuisine">Cuisine</label>
+                <input id="oe-cuisine" type="text" name="cuisine" maxlength="120" value="<?= htmlspecialchars((string) ($t['cuisine'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            </div>
+            <div class="field">
+                <label for="oe-location">Location</label>
+                <input id="oe-location" type="text" name="location" maxlength="160" value="<?= htmlspecialchars((string) ($t['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            </div>
+            <div class="field">
+                <label for="oe-tier">Price tier (1-4)</label>
+                <input id="oe-tier" type="number" name="price_tier" min="1" max="4" value="<?= (int) ($t['price_tier'] ?? 2) ?>">
+            </div>
         </div>
+        <div class="field-row">
+            <div class="field">
+                <label for="oe-phone">Phone</label>
+                <input id="oe-phone" type="text" name="phone" maxlength="40" value="<?= htmlspecialchars((string) ($t['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            </div>
+            <div class="field">
+                <label for="oe-hours">Operating hours</label>
+                <input id="oe-hours" type="text" name="operating_hours" maxlength="120" value="<?= htmlspecialchars((string) ($t['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            </div>
+            <div class="field">
+                <label for="oe-parking">Parking</label>
+                <input id="oe-parking" type="text" name="parking" maxlength="120" value="<?= htmlspecialchars((string) ($t['parking'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            </div>
+        </div>
+        <div class="field">
+            <label for="oe-bio">Description</label>
+            <textarea id="oe-bio" name="bio" maxlength="280"><?= htmlspecialchars((string) ($t['bio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+        </div>
+        <label class="checkbox-row">
+            <input type="checkbox" name="is_active" value="1"<?= !empty($t['is_active']) ? ' checked' : '' ?>>
+            <span>Active (accepts bookings)</span>
+        </label>
+        <label class="checkbox-row">
+            <input type="checkbox" name="is_listed" value="1"<?= !empty($t['is_listed']) ? ' checked' : '' ?>>
+            <span>Listed in the public directory</span>
+        </label>
+        <div class="form-error" role="alert" hidden></div>
+        <button type="submit" class="btn">Save venue</button>
     </form>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/erp-footer.php';
-?>
+</div>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

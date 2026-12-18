@@ -27,7 +27,7 @@ The system is organized into four cooperating layers, shown in \cref{fig:arch_la
     \textbf{Edge Layer}\\[1pt]
     \cid{index.php} --- security headers, route registry, dispatcher};
 
-    \node[layer, fill=cvsuGreen!8, below=0.55cm of edge] (mw) {
+    \node[layer, fill=brandGreen!8, below=0.55cm of edge] (mw) {
     \textbf{Middleware Layer}\\[1pt]
     \cid{AuthMiddleware} \,$\cdot$\, \cid{RoleMiddleware} \,$\cdot$\, \cid{CsrfMiddleware}};
 
@@ -120,7 +120,7 @@ The failover logic is a two-state machine with a one-way transition per process 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[node distance=2.6cm, every node/.style={font=\small}]
     \node[entroot, text width=3cm] (init) {Cold start};
-    \node[ent, text width=3.2cm, right=of init, fill=cvsuGreen!10, draw=cvsuGreen] (mysql) {MySQL primary\\(\cid{DB\_FALLBACK\_ACTIVE=false})};
+    \node[ent, text width=3.2cm, right=of init, fill=brandGreen!10, draw=brandGreen] (mysql) {MySQL primary\\(\cid{DB\_FALLBACK\_ACTIVE=false})};
     \node[ent, text width=3.2cm, right=of mysql, fill=warningAmber!12, draw=warningAmber] (sqlite) {SQLite3 fallback\\(\cid{DB\_FALLBACK\_ACTIVE=true})};
     \node[ent, draw=dangerRed, text width=3cm, below=of mysql] (err) {\cid{PDOException}\\on connect};
     \draw[flow] (init) -- node[lbl, above]{\cid{DB\_CONNECTION=mysql}} (mysql);
@@ -194,7 +194,7 @@ EIMS deploys as a standard PHP 8.3 application behind any PSR-7-compatible or bu
 \begin{tikzpicture}[node distance=1.0cm and 1.4cm, every node/.style={font=\scriptsize}]
     \node[ent, text width=2.4cm] (client) {Browser /\\Client};
     \node[entroot, text width=3.0cm, right=of client] (php) {PHP 8.3\\\cid{index.php}};
-    \node[ent, text width=2.6cm, above right=1.0cm and 1.2cm of php, draw=cvsuGreen] (mysql) {MySQL 8.0\\(primary)};
+    \node[ent, text width=2.6cm, above right=1.0cm and 1.2cm of php, draw=brandGreen] (mysql) {MySQL 8.0\\(primary)};
     \node[ent, text width=2.6cm, below right=1.0cm and 1.2cm of php, draw=warningAmber] (lite) {SQLite3 file\\(fallback)};
     \node[ent, text width=2.4cm, right=1.4cm of php] (disk) {\cid{storage/}\\assets \& sessions};
     \draw[flow] (client) -- (php);

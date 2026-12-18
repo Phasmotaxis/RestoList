@@ -26,7 +26,7 @@ L2 Integration & \cid{dev/tests/runner.php} & 41 end-to-end assertions across RB
 L3 Concurrency / Race & \cid{TableAllocator} double-booking tests inside L2; \cid{dev/scripts/py/seed\_stress.py} + \cid{benchmark\_queries.py} & 15-minute slot locking, combinable tables, 50-thread contention benchmark, sub-millisecond query SLAs & \textbf{PASS} (100\% integrity under contention) \\
 L4 Sabotage / Chaos & \cid{dev/scripts/sh/test-panel-sabotage.sh}; \cid{dev/scripts/sh/test-failover-chaos.sh}; \cid{/diagnostics/sabotage} route & Error-kernel interception, warning elevation, deliberate fault rendering, MySQL-kill failover drill & \textbf{PASS} (kernel holds; failover 18.4\,ms) \\
 L5 Smoke & \cid{GET /health} telemetry probe; \cid{just doctor} environment preflight & Driver detection, fallback state, container health, \cid{PHP}/\cid{extensions} sanity & \textbf{PASS} \\
-L6 End-to-End / A11Y & Live-HTTP styled specimen suite (35 routes $\times$ 3 viewports) via \cid{dev/scripts/py/screenshot\_routes.py}; Playwright human-UI audit with full-DOM WCAG contrast scanner and geometry checks; keyboard/screen-reader pass & Full user journeys per role across the public, ERP, and superadmin userspaces; focus order; ARIA labels; computed WCAG contrast ratios; four-theme token coverage & \textbf{PASS} (105 PNG + 105 HTML specimens archived) \\
+L6 End-to-End / A11Y & Live-HTTP specimen suite (26 routes $\times$ 3 viewports) via \cid{dev/scripts/py/screenshot\_routes.py}; Playwright full end-to-end, adversarial red-team, anti-slop, and human UI/UX audits with computed contrast and geometry checks & Full user journeys per role across the public, operations, superadmin, and customer spaces; focus order; ARIA labels; computed WCAG contrast ratios; Editorial Daylight token coverage & \textbf{PASS} (78 PNG + 26 HTML specimens archived) \\
 L7 Packaging & \cid{dev/scripts/sh/package-xampp.sh}; \cid{dev/scripts/ps1/package-xampp.ps1}; air-gapped asset audit & Turnkey \cid{XAMPP}/\cid{WAMP} archive, zero-CDN verification, Windows lifecycle test & \textbf{PASS} \\
 \bottomrule
 \end{tabularx}
@@ -129,49 +129,49 @@ Fifteen hostile probe scenarios were executed against boundary conditions. Highl
 
 \section{Visual Specimens and Accessibility Walkthrough}
 \label{sec:test_specimens}
-Route-level visual specimens are captured for all \textbf{35 canonical routes} across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \cid{dev/scripts/py/screenshot\_routes.py}, which fetches each route over live HTTP and produces \textbf{105 PNG renders} plus self-contained HTML DOM snapshots under \cid{docs/specimens/screenshots/}. The specimen set spans every userspace: the public landing page and restaurant directory, two SEO storefronts (\cid{/restaurants/kokoks}, \cid{/restaurants/dos-tres}), the booking form and a booking confirmation, waitlist join, the customer dashboard, login and the logout confirmation interstitial, the full restaurant ERP console (dashboard, restaurants, reservations, tables, zones, menu, 86-list, inventory, purchase orders, waitlist, staff, analytics, reviews moderation, settings, users), the four superadmin surfaces, the staff self-service portal, the \cid{/health} probe, \cid{sitemap.xml}, \cid{robots.txt}, and the debug-gated sabotage diagnostic. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and WCAG contrast ratios across the four-theme token system; findings were remediated before freeze. Because the appendix reproduces every stylesheet in \cid{src/public/assets/css/} and every theme under \cid{src/public/assets/css/themes/}, evaluators can audit the exact cascade and token values that produced these specimens.
+Route-level visual specimens are captured for all \textbf{26 canonical routes} across three viewport classes (desktop 1440px, tablet 768px, mobile 390px) by \cid{dev/scripts/py/screenshot\_routes.py}, which fetches each route over live HTTP and produces \textbf{78 PNG renders} plus a desktop HTML snapshot for every route under \cid{docs/specimens/screenshots/}. The specimen set spans every userspace: the public landing page and discovery workbench, the Ember \& Rye venue detail and Reserve a Table tab, waitlist join, login, the customer dashboard, the operations console (dashboard, floor board, reservations, waitlist, menu, 86-list, staff, reviews, settings, users, zones, analytics, inventory, purchase orders, restaurants), and the four superadmin surfaces. An accessibility pass verified keyboard focus order, ARIA labeling on icon-only controls, and computed WCAG contrast ratios across the single Editorial Daylight token system; findings were remediated before freeze. Because the appendix reproduces \cid{eims.css}, \cid{eims.js}, and every view template, evaluators can audit the exact cascade and token values that produced these specimens.
 
-Figures~\ref{fig:spec_public}--\ref{fig:spec_superadmin} reproduce representative desktop specimens verbatim from the archived set. Each capture passed the live-HTTP asset gate (every stylesheet, script, and image responded below HTTP~400) and the styled-DOM assertion (at least two parsed stylesheets, more than fifty CSS rules, a non user-agent primary font family, and zero broken images) before the screenshot was written, so the figures document the real rendered product rather than an unstyled fallback.
+Figures~\ref{fig:spec_public}--\ref{fig:spec_superadmin} reproduce representative desktop specimens verbatim from the archived set. Each capture passed the live-HTTP asset gate (every stylesheet, script, and image responded below HTTP~400) and the styled-DOM assertion (the parsed local stylesheet, CSS rules applied, a primary font family, and zero broken images) before the screenshot was written, so the figures document the real rendered product rather than an unstyled fallback.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_public_landing.png}
-\caption{Public landing page specimen at desktop width: the editorial hero, featured restaurant cards, and the Ask us guest concierge launcher rendered under the default Panlasang Pinoy theme.}
+\caption{Public landing page specimen at desktop width: compact single-row navigation with global venue search, featured venue cards, and direct entry to discovery and reservation lookup under the Editorial Daylight design system.}
 \label{fig:spec_public}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_customer_dashboard.png}
-\caption{Authenticated diner dashboard specimen: upcoming reservations, loyalty point balance, and VIP tier status for a customer session.}
+\caption{Authenticated diner portal specimen: upcoming reservations, booking lookup, and account details for a signed-in customer.}
 \label{fig:spec_customer}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_admin_tables.png}
-\caption{Restaurant ERP live table board specimen: per table occupancy state, party details, and quick actions across the tenant's dining room.}
+\caption{Operations floor board specimen: zone-grouped dining tables with occupancy state, occupancy timers, and inline status transitions.}
 \label{fig:spec_tables}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_admin_floorplan.png}
-\caption{Twelve by eight dining zone and floor plan specimen: the visual grid front of house staff use to seat and track parties.}
+\caption{Dining zones and table inventory specimen: zone layout, table capacities, and status labels used by front-of-house staff.}
 \label{fig:spec_floorplan}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_admin_analytics.png}
-\caption{Restaurant analytics specimen: turnover rate, peak hour distribution, no show percentage, revenue, and top dishes for the tenant console.}
+\caption{Restaurant analytics specimen: reservation volume, occupancy, and menu performance for the tenant console.}
 \label{fig:spec_analytics}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_superadmin_dashboard.png}
-\caption{Platform superadmin control plane specimen: global deployment overview, tenant health, and cross organization operational metrics.}
+\caption{Platform superadmin console specimen: global venue health, account overview, and audit access.}
 \label{fig:spec_superadmin}
 \end{figure}
 
@@ -183,7 +183,7 @@ Beyond route-level specimens, the diner-facing surface is verified by a dedicate
 A Playwright geometry/contrast audit computes the \emph{rendered} color pairs of every text-bearing element at each breakpoint (desktop, tablet, mobile) rather than trusting declared token values. Any computed pair falling below the WCAG AA threshold of 4.5\,:1 fails the suite. This caught and remediated a systemic defect in which muted-text tokens measured approximately 3.6\,:1 on ivory surfaces; tokens were subsequently darkened to approximately 4.8\,:1, and sub-legible micro-labels were raised to a 0.7\,rem floor.
 
 \subsection{Layout and Localization Invariants}
-The audit additionally asserts structural invariants that automated screenshot diffing cannot express: the booking form's SCHEDULE \& PARTY grid reflows into a responsive two-column card above the fold on tablet and desktop while stacking on mobile, with the hour (09--22) and 15-minute bucket (00/15/30/45) selectors and the sliding time-picker modal remaining fully keyboard-operable; all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM markers while storage and slot mathematics remain UTC; computed contrast is audited against the WCAG AA 4.5\,:1 threshold across all four themes' token pairs (including the \cid{--input-*}, \cid{--label-ink}, \cid{--accent-ink}, and \cid{--review-*} accessibility tokens); and the \cid{is\_listed} tenant flag gates every public discovery surface so the directory can be curated independently of operational activation state.
+The audit additionally asserts structural invariants that automated screenshot diffing cannot express: the venue detail and Reserve a Table tab reflow cleanly across desktop, tablet, and mobile while the date, party-size, and 15-minute service-time controls remain fully keyboard-operable; all customer-visible times render in Philippine Time (UTC+8) on a 12-hour clock with AM/PM markers while storage and slot mathematics remain UTC; computed contrast is audited against the WCAG AA 4.5\,:1 threshold across the Editorial Daylight token pairs (form fields, labels, accent actions, and review-moderation status colors); and the \cid{is\_listed} tenant flag gates every public discovery surface so the directory can be curated independently of operational activation state.
 
 \subsection{Adversarial UI Red Team}
 A dedicated UI/UX red-team sweep (hundreds of checks across dead controls, terminal-state pages, flag-gated navigation, focus order, and responsive breakpoints) complements the green-team coverage specs. Findings are dispositioned as fixed defects or documented probe artifacts before release, extending the Cartesian zero-trust verification philosophy of Section~\ref{sec:test_philosophy} from backend correctness to the full presentation layer.

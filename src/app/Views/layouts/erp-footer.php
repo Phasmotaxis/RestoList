@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-/**
- * ERP Shell Footer — closes the app-shell grid opened by erp-header.php.
- */
+use App\Core\Request;
 ?>
-            </main>
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span>Panlasang Pinoy Console</span>
+        <div class="footer-links">
+            <a href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Public directory</a>
+            <a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>">Operations dashboard</a>
         </div>
     </div>
-    <footer class="erp-footer">
-        <span class="footer-brand">PanlasangPinoy.</span>
-        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
-    </footer>
-    <script defer src="/assets/js/erp-confirm.js"></script>
+</footer>
 </body>
 </html>

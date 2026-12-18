@@ -2,54 +2,39 @@
 
 declare(strict_types=1);
 
-use App\Core\Session;
+use App\Core\Request;
 
-$title = 'SuperAdmin Console - EIMS';
+$title = $title ?? 'Platform overview';
 require_once __DIR__ . '/../layouts/erp-header.php';
+$tenantsCount = (int) ($tenantsCount ?? 0);
+$adminsCount = (int) ($adminsCount ?? 0);
+$usersCount = (int) ($usersCount ?? 0);
+$logsCount = (int) ($logsCount ?? 0);
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-        <h1>Global Deployment Control Plane</h1>
-        <p class="erp-page-sub">Complete visibility across all tenant organizations, organization admins, and active users. Provision tenants, audit cross-organization activity, and manage the global user directory from this console.</p>
+        <h1>Platform overview</h1>
+        <p class="muted">Cross-venue health, administrator accounts, and immutable audit activity.</p>
+    </div>
+    <div class="topbar-actions">
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>">Manage venues</a>
+        <a class="btn" href="<?= htmlspecialchars(Request::url('/superadmin/audit-logs'), ENT_QUOTES, 'UTF-8') ?>">Open audit log</a>
     </div>
 </div>
-
-<div class="stats">
-    <div class="stat">
-        <span class="stat-label">Tenant Organizations</span>
-        <span class="stat-number"><?= (int) ($tenantsCount ?? 0) ?></span>
-        <span class="stat-desc">Active enterprise tenants</span>
-    </div>
-    <div class="stat">
-        <span class="stat-label">Organization Admins</span>
-        <span class="stat-number stat-value-accent"><?= (int) ($adminsCount ?? 0) ?></span>
-        <span class="stat-desc">Scoped tenant administrators</span>
-    </div>
-    <div class="stat">
-        <span class="stat-label">Total Users</span>
-        <span class="stat-number"><?= (int) ($usersCount ?? 0) ?></span>
-        <span class="stat-desc">Global user accounts across tenants</span>
-    </div>
-    <div class="stat">
-        <span class="stat-label">Audit Records</span>
-        <span class="stat-number stat-value-muted"><?= (int) ($logsCount ?? 0) ?></span>
-        <span class="stat-desc">Total captured system actions</span>
-    </div>
+<div class="stat-grid">
+    <div class="stat-card"><span class="stat-label">Venues</span><span class="stat-value mono"><?= $tenantsCount ?></span></div>
+    <div class="stat-card"><span class="stat-label">Admins</span><span class="stat-value mono"><?= $adminsCount ?></span></div>
+    <div class="stat-card"><span class="stat-label">All accounts</span><span class="stat-value mono"><?= $usersCount ?></span></div>
+    <div class="stat-card"><span class="stat-label">Audit entries</span><span class="stat-value mono"><?= $logsCount ?></span></div>
 </div>
-
-<section class="panel">
-    <div class="panel-head">
-        <h3>SuperAdmin Operations</h3>
-        <span class="pill-badge status-pill--warning">Privileged Access</span>
-    </div>
-    <ul class="specimen-action-list">
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Organizations &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">All Users Directory &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/superadmin/audit-logs'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Global Security Logs &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
-        <li><form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-inline-form"><?= Session::csrfField() ?><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
-    </ul>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/erp-footer.php';
-?>
+<div class="card-grid">
+    <a class="panel card-link" href="<?= htmlspecialchars(Request::url('/superadmin/organizations'), ENT_QUOTES, 'UTF-8') ?>">
+        <h2>Venue directory</h2>
+        <p class="muted">Create venues, edit public profiles, pause listings, and set cuisine, location, and price tier.</p>
+    </a>
+    <a class="panel card-link" href="<?= htmlspecialchars(Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>">
+        <h2>Administrators</h2>
+        <p class="muted">Assign roles and venue membership for operations administrators and platform accounts.</p>
+    </a>
+</div>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

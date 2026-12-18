@@ -1,99 +1,117 @@
 <?php
 
 declare(strict_types=1);
-$title = 'Global User Directory - SuperAdmin';
+
+use App\Core\Request;
+use App\Core\Session;
+
+$title = $title ?? 'Administrators';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
+
+$users = is_array($users ?? null) ? $users : [];
+$tenants = is_array($tenants ?? null) ? $tenants : [];
+$totalCount = (int) ($totalCount ?? count($users));
+$totalPages = (int) ($totalPages ?? 0);
+$page = (int) ($page ?? 0);
+$pagerQuery = is_array($pagerQuery ?? null) ? $pagerQuery : [];
+$q = (string) ($pagerQuery['q'] ?? '');
+$roleFilter = (string) ($pagerQuery['role'] ?? '');
+$roleLabels = [1 => 'Super Admin', 2 => 'Manager / Admin', 4 => 'User', 8 => 'Front of House', 16 => 'Kitchen', 32 => 'Customer'];
+$roleOptions = [1 => 'Super Admin', 2 => 'Manager / Admin', 4 => 'User', 8 => 'Front of House', 16 => 'Kitchen', 32 => 'Customer'];
+$selfId = (string) (Session::get('user_id') ?? '');
 ?>
-<div class="erp-page-head">
-    <div><h1>Global User Directory</h1>
-    <p class="erp-page-sub">Cross-tenant visibility across all organization administrators and users</p></div>
-    <div class="erp-page-actions">
-        <a href="/superadmin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a>
+<div class="panel-head">
+    <div>
+        <h1>Accounts</h1>
+        <p class="muted"><?= $totalCount ?> platform accounts. Super Admins control venue access across the platform.</p>
     </div>
 </div>
 
-<section class="panel">
-    <div class="panel-head">
-        <h3>Search &amp; Filter</h3>
-        <span class="pill-badge status-pill--info">Directory Tools</span>
+<form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>">
+    <div class="field grow">
+        <label for="suq">Search name or email</label>
+        <input id="suq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
     </div>
-    <form method="GET" action="/superadmin/users" class="form-grid-admin" role="search">
-        <div>
-            <label for="q" class="form-label">Search email or name</label>
-            <input type="search" id="q" name="q" class="form-input" maxlength="100" value="<?= htmlspecialchars($list['q'], ENT_QUOTES, 'UTF-8') ?>">
-        </div>
-        <div>
-            <label for="role" class="form-label">Role</label>
-            <select id="role" name="role" class="form-input">
-                <option value="" <?= $list['role'] === '' ? 'selected' : '' ?>>All roles</option>
-                <option value="superadmin" <?= $list['role'] === 'superadmin' ? 'selected' : '' ?>>SuperAdmin</option>
-                <option value="admin" <?= $list['role'] === 'admin' ? 'selected' : '' ?>>Admin</option>
-                <option value="user" <?= $list['role'] === 'user' ? 'selected' : '' ?>>User</option>
-            </select>
-        </div>
-        <div>
-            <label for="sort" class="form-label">Sort by</label>
-            <select id="sort" name="sort" class="form-input">
-                <?php foreach ($sortLabels as $key => $label): ?>
-                    <option value="<?= $key ?>" <?= $list['sort'] === $key ? 'selected' : '' ?>><?= $label ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div>
-            <label for="dir" class="form-label">Direction</label>
-            <select id="dir" name="dir" class="form-input">
-                <option value="ASC" <?= $list['dir'] === 'ASC' ? 'selected' : '' ?>>Ascending</option>
-                <option value="DESC" <?= $list['dir'] === 'DESC' ? 'selected' : '' ?>>Descending</option>
-            </select>
-        </div>
-        <div>
-            <button type="submit" class="btn-primary">Apply</button>
-        </div>
-    </form>
-</section>
+    <div class="field">
+        <label for="su-role">Role</label>
+        <select id="su-role" name="role" data-auto-submit>
+            <option value="">All roles</option>
+            <?php foreach ($roleOptions as $val => $label): ?>
+                <option value="<?= htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8') ?>"<?= $roleFilter === (string) $val ? ' selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
 
-<section class="panel">
-    <?php if (empty($users)): ?>
-        <div class="empty-state">No users match the current search or filter.</div>
-    <?php else: ?>
-    <div class="panel-head">
-        <h3>Accounts</h3>
-        <span class="pill-badge status-pill--accent"><?= count($users) ?> shown</span>
-    </div>
-    <div class="tablewrap">
-        <table class="erp-table">
+<?php if ($users === []): ?>
+    <div class="empty-state">No accounts match this view.</div>
+<?php else: ?>
+    <div class="table-wrap">
+        <table class="data">
             <thead>
-                <tr>
-                    <th>User ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Tenant Organization</th>
-                    <th>Role</th>
-                    <th>Created</th>
-                </tr>
+                <tr><th>Account</th><th>Venue</th><th>Role &amp; venue assignment</th><th>Actions</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($users as $u): ?>
                     <?php
+                    $uid = (string) $u['id'];
                     $mask = (int) ($u['role_mask'] ?? 4);
-                    $roleLabel = ($mask & 1) ? 'SuperAdmin' : (($mask & 2) ? 'Admin' : 'User');
-                    $rolePill = ($mask & 1) ? 'status-pill--accent' : (($mask & 2) ? 'status-pill--info' : 'status-pill--success');
+                    $tenantId = (string) ($u['tenant_id'] ?? '');
+                    $isSelf = $uid === $selfId;
                     ?>
                     <tr>
-                        <td><code><?= htmlspecialchars($u['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
-                        <td class="text-bold"><?= htmlspecialchars($u['first_name'] . ' ' . $u['last_name'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><span class="pill-badge status-pill--info"><?= htmlspecialchars($u['tenant_name'] ?? 'N/A', ENT_QUOTES, 'UTF-8') ?></span></td>
-                        <td><span class="pill-badge <?= $rolePill ?>"><?= $roleLabel ?> (<?= $mask ?>)</span></td>
-                        <td><?= htmlspecialchars($u['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <strong><?= htmlspecialchars(trim((string) ($u['first_name'] ?? '') . ' ' . (string) ($u['last_name'] ?? '')), ENT_QUOTES, 'UTF-8') ?></strong>
+                            <br><span class="small muted"><?= htmlspecialchars((string) $u['email'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </td>
+                        <td class="small"><?= htmlspecialchars((string) (($u['tenant_name'] ?? '') ?: 'Platform-wide'), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <form method="POST" action="<?= htmlspecialchars(Request::url('/superadmin/users/update'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                                <?= Session::csrfField() ?>
+                                <input type="hidden" name="id" value="<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">
+                                <label class="sr-only" for="sur-role-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">Role</label>
+                                <select id="sur-role-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>" name="role_mask">
+                                    <?php foreach ($roleOptions as $val => $label): ?>
+                                        <option value="<?= (int) $val ?>"<?= $mask === (int) $val ? ' selected' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <label class="sr-only" for="sur-tenant-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">Venue</label>
+                                <select id="sur-tenant-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>" name="tenant_id">
+                                    <option value="">Platform-wide</option>
+                                    <?php foreach ($tenants as $tn): ?>
+                                        <option value="<?= htmlspecialchars((string) $tn['id'], ENT_QUOTES, 'UTF-8') ?>"<?= $tenantId === (string) $tn['id'] ? ' selected' : '' ?>><?= htmlspecialchars((string) $tn['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <label class="sr-only" for="sur-pass-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">New password</label>
+                                <input id="sur-pass-<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>" class="input-narrow" type="password" name="password" minlength="8" placeholder="New password" autocomplete="new-password">
+                                <button type="submit" class="btn btn-sm btn-secondary">Save</button>
+                            </form>
+                        </td>
+                        <td>
+                            <?php if (!$isSelf): ?>
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/superadmin/users/delete'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/superadmin/users'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Delete account <?= htmlspecialchars((string) $u['email'], ENT_QUOTES, 'UTF-8') ?>?" data-confirm-label="Delete" class="inline-form">
+                                    <?= Session::csrfField() ?>
+                                    <input type="hidden" name="id" value="<?= htmlspecialchars($uid, ENT_QUOTES, 'UTF-8') ?>">
+                                    <button type="submit" class="btn btn-sm btn-ghost">Delete</button>
+                                </form>
+                            <?php else: ?>
+                                <span class="small muted">Current session</span>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-    <?php require __DIR__ . '/../partials/pagination.php'; ?>
+    <?php if ($totalPages > 1): ?>
+        <nav class="pagination" aria-label="Pagination">
+            <?php for ($p = 0; $p < $totalPages; $p++): ?>
+                <?php $qs = http_build_query(array_merge($pagerQuery, ['page' => $p])); ?>
+                <a href="<?= htmlspecialchars(Request::url('/superadmin/users') . '?' . $qs, ENT_QUOTES, 'UTF-8') ?>"<?= $p === $page ? ' class="current"' : '' ?>><?= $p + 1 ?></a>
+            <?php endfor; ?>
+        </nav>
     <?php endif; ?>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/erp-footer.php';
-?>
+<?php endif; ?>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

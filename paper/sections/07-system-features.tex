@@ -8,7 +8,7 @@ The Enterprise Information Management System (EIMS) provides native multi-tenanc
 \subsection{Subdomain Dispatch Architecture}
 Tenant identification is executed deterministically during early request bootstrapping within the Front Controller (\cid{src/public/index.php}):
 \begin{enumerate}
-    \item The incoming HTTP \cid{Host} header (e.g., \cid{hiraya-bistro.domain.local}) is inspected, and the leading subdomain slug is extracted.
+    \item The incoming HTTP \cid{Host} header (e.g., \cid{ember-rye.domain.local}) is inspected, and the leading subdomain slug is extracted.
     \item The system queries the \cid{tenants} table:
     \begin{lstlisting}[language=SQLANSI]
     SELECT id, name, is_active FROM tenants WHERE subdomain = :subdomain LIMIT 1;
@@ -81,8 +81,8 @@ Restaurant dining room layouts are modeled as an interactive 12x8 two-dimensiona
         \node[left, font=\tiny\color{slateGray}] at (0, \y+0.5) {\y};
 
     % Draw Dining Zones
-    \draw[fill=cvsuGreen, opacity=0.1, rounded corners] (0.2,4.2) rectangle (5.8,7.8);
-    \node[above right, font=\scriptsize\bfseries\color{cvsuGreen}] at (0.3,7.3) {Zone: Main Hall};
+    \draw[fill=brandGreen, opacity=0.1, rounded corners] (0.2,4.2) rectangle (5.8,7.8);
+    \node[above right, font=\scriptsize\bfseries\color{brandGreen}] at (0.3,7.3) {Zone: Main Hall};
 
     \draw[fill=accentBlue, opacity=0.1, rounded corners] (6.2,4.2) rectangle (11.8,7.8);
     \node[above right, font=\scriptsize\bfseries\color{accentBlue}] at (6.3,7.3) {Zone: Al Fresco Patio};
@@ -102,7 +102,7 @@ Restaurant dining room layouts are modeled as an interactive 12x8 two-dimensiona
     \node[font=\tiny] at (4,5.6) {Cap: 4 (Seated)};
 
     % Table 3: Reserved (Gold/Yellow)
-    \draw[fill=cvsuGold!20, draw=cvsuGold, thick, rounded corners] (7.2,5.2) rectangle (8.8,6.8);
+    \draw[fill=brandGold!20, draw=brandGold, thick, rounded corners] (7.2,5.2) rectangle (8.8,6.8);
     \node[font=\scriptsize\bfseries] at (8,6.2) {T-03};
     \node[font=\tiny] at (8,5.6) {Cap: 2 (Resvd)};
 
@@ -194,18 +194,18 @@ EIMS manages reservation lifecycles through a deterministic Finite State Machine
 
 The booking workflow operates as follows:
 \begin{enumerate}
-    \item \textbf{Patron Slot Selection:} Diners specify party size, date, and preferred dining time through the SCHEDULE \& PARTY booking grid --- a 2\,$\times$\,2 layout pairing the date and party-size fields with an hour selector spanning 09:00--22:00 and a 15-minute bucket selector (00/15/30/45), backed by a sliding time-picker modal for fine-grained choice. All times are entered and displayed in Philippine Time (PHT, UTC+8); the controller accepts either the canonical \cid{start\_at} instant or the split \cid{date}/\cid{hour}/\cid{minute} fields, converts to UTC, snaps to the 15-minute lattice, and queries for unreserved tables whose capacity satisfies party size.
+    \item \textbf{Patron Slot Selection:} Diners specify party size, date, and preferred dining time in the venue's Reserve a Table tab, where the date and party-size controls pair with a 15-minute-discretized service time selector (09:00--22:00; :00, :15, :30, :45) and live available-table chips. All times are entered and displayed in Philippine Time (PHT, UTC+8); the controller accepts either the canonical \cid{start\_at} instant or the split \cid{date}/\cid{hour}/\cid{minute} fields, converts to UTC, snaps to the 15-minute lattice, and validates capacity and overlap through \cid{TableAllocator}.
     \item \textbf{Deposit Hold Acquisition:} If booking deposits are enabled, a temporary hold is placed on customer funds in \cid{deposit\_ledger}, and the reservation is persisted with status \cid{'confirmed'}.
     \item \textbf{FOH Reception and Check-In:} When guests arrive, front-of-house staff mark the reservation as \cid{'seated'}, transitioning the table's visual color on the 12x8 floor plan.
     \item \textbf{Checkout and Slot Release:} Upon dining completion, the reservation transitions to \cid{'completed'}, releasing slot locks in \cid{reservation\_slots}, settling the deposit capture, and accruing customer loyalty reward points.
 \end{enumerate}
 
-Figure~\ref{fig:storefront_booking} renders the canonical diner surface end to end: the \cid{/restaurants/kokoks} storefront combines the digital menu, verified reviews, and the SCHEDULE \& PARTY reservation card whose hour and 15-minute bucket selectors drive the sliding time-picker modal. The capture is a live styled specimen produced by the same pipeline described in \S\ref{sec:test_specimens}.
+Figure~\ref{fig:storefront_booking} renders the canonical diner surface end to end: the \cid{/restaurants/ember-rye} venue detail combines the tabbed Overview \& Menu catalogue, Reserve a Table booking panel, and Reviews \& Waitlist surface. The capture is a live styled specimen produced by the same pipeline described in \S\ref{sec:test_specimens}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_storefront_booking.png}
-\caption{Canonical restaurant storefront at \texttt{/restaurants/kokoks}: hero, digital menu, verified review section, and the SCHEDULE \& PARTY booking card with hour and quarter-hour selectors feeding the sliding time-picker modal.}
+\caption{Canonical venue detail at \texttt{/restaurants/ember-rye}: tabbed Overview \& Menu catalogue, Reserve a Table booking panel with 15-minute service-time selectors, and Reviews \& Waitlist surface.}
 \label{fig:storefront_booking}
 \end{figure}
 
@@ -258,7 +258,7 @@ To guarantee uninterrupted service resilience and transparent failure recovery:
 The public diner surface is engineered to be discoverable by external search engines without weakening any security or privacy invariant. A small set of cooperating mechanisms forms the SEO pillar.
 
 \subsection{Semantic Slug Routing vs.\ Surrogate Keys}
-Public restaurant pages resolve at human-readable semantic URLs of the form \cid{/restaurants/\{slug\}}, where the slug is the tenant's curated \cid{subdomain} handle (lowercased, hyphenated, e.g., \cid{kokoks}, \cid{dos-tres}). Surrogate integer identifiers remain the canonical reference for API payloads, ERP screens, and foreign keys; slug resolution is a presentation-layer alias evaluated at route dispatch, not a schema change. This separation preserves referential integrity while giving crawlers and diners meaningful URLs.
+Public restaurant pages resolve at human-readable semantic URLs of the form \cid{/restaurants/\{slug\}}, where the slug is the tenant's curated \cid{subdomain} handle (lowercased, hyphenated, e.g., \cid{ember-rye}, \cid{miso-modern}). Surrogate integer identifiers remain the canonical reference for API payloads, ERP screens, and foreign keys; slug resolution is a presentation-layer alias evaluated at route dispatch, not a schema change. This separation preserves referential integrity while giving crawlers and diners meaningful URLs.
 
 \subsection{Canonical URL Normalization and Legacy Redirects}
 Every indexable public surface emits a self-referencing \texttt{<link rel="canonical">} element. The canonical public address for a restaurant is its semantic slug URL \cid{/restaurants/\{slug\}}; the legacy surrogate-key routes \cid{/discover/\{id\}} and \cid{/discover/\{slug\}} answer with an HTTP~301 permanent redirect to the canonical slug form for HTML clients, while JSON API consumers retain the legacy contract. Parameterized or filtered variants collapse onto a single canonical address per entity, preventing index dilution and duplicate-content penalties. Canonicalization is computed server-side from the resolved route, so it holds even when query strings, trailing slashes, or sort parameters vary. HEAD requests are routed identically to GET inside \cid{Router::resolve()} --- headers and status are emitted without a body --- keeping crawler and uptime-probe semantics correct.
@@ -291,6 +291,6 @@ Delivery is decoupled from request success by design: controllers call \cid{Noti
 \label{sec:feat_reviews}
 Diners submit reviews either bound to a reservation or as standalone entries carrying a 1--5 star rating and free-text comment. Every submission enters the moderation queue as pending --- nothing publishes without staff review --- and a deterministic spam heuristic (URL/promotional-pattern matching) flags suspicious content in the audit trail for reviewer attention. The queue at \cid{/admin/reviews} (and the per-restaurant variant) lets staff approve, reject, or attach a public \cid{restaurant\_response} with a \cid{response\_at} timestamp; approved content renders aggregate ratings into the storefront's Schema.org markup, closing the loop between operational truth and search-visible reputation.
 
-\section{Four-Theme Design System and Accessibility Tokens}
+\section{Editorial Daylight Design System and Accessibility Tokens}
 \label{sec:feat_themes}
-The presentation layer ships four switchable themes selected by a \cid{data-theme} attribute on the document root: the warm default storefront theme (the Panlasang Pinoy forest-and-cream palette), \cid{hiraya}, \cid{katipunan}, and the dark \cid{lyra} platform skin. Tenant storefronts may pin a theme while staff consoles honor the user's cookie preference. All themes resolve through the same CSS custom-property token contract --- including the accessibility-critical pairs \cid{--input-bg}/\cid{--input-ink}/\cid{--input-border}, \cid{--label-ink}, \cid{--accent-ink}, and the \cid{--review-*} moderation-state colors --- so a theme swap can never reintroduce an inline style or a sub-contrast pairing. This token discipline is what allows the automated WCAG contrast scanner of \cref{sec:test_human_ui} to audit computed pairs rather than declared values.
+The presentation layer uses one clean-room stylesheet (\cid{eims.css}) built on Editorial Daylight tokens: \cid{\#F8F9FA} canvas, \cid{\#FFFFFF} surfaces, \cid{\#E2E5EA} hairlines, \cid{\#0F1419} ink, \cid{\#52606D} slate, and Signal Vermilion \cid{\#C93B2B} accents. Status pairs (teal available, indigo reserved, amber occupied, slate cleaning, crimson cancelled) always render alongside text labels. Typography combines a local geometric sans stack with tabular monospace numerals for codes, prices, timestamps, capacities, and KPIs. All components consume the same CSS custom-property contract with zero inline styles and strict CSP compliance, and the automated WCAG contrast scanner of \cref{sec:test_human_ui} audits computed pairs at every breakpoint.

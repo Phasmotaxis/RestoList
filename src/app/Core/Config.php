@@ -60,7 +60,7 @@ class Config
      *
      * Searches for main.yaml in multiple candidate paths (relative to project root and
      * common Docker mount points). If found, parses and caches; otherwise returns hardcoded
-     * EIMS system defaults for academic institution setup (CvSU Main Campus).
+     * EIMS system defaults for the Panlasang Pinoy platform.
      *
      * @param ?string $customPath Optional custom file path to load (takes precedence over candidates).
      *
@@ -87,7 +87,7 @@ class Config
             }
         }
 
-        // Fallback: hardcoded EIMS system defaults for CvSU academic deployment.
+        // Fallback: hardcoded EIMS system defaults for the Panlasang Pinoy deployment.
         self::$data = [
             'system' => [
                 'name' => 'Enterprise Information Management System',
@@ -100,12 +100,12 @@ class Config
                 'course' => 'DCIT 24 - Information Management',
                 'academic_term' => '1st Semester, Academic Year 2026-2027',
                 'submission_date' => 'December 18, 2026',
-                'author' => 'Phasmotaxis Team',
+                'author' => 'Panlasang Pinoy Team',
                 'domain' => 'panlasang-pinoy.lyra-on.top',
                 'site_url' => 'https://panlasang-pinoy.lyra-on.top',
                 'description' => 'Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants.',
-                'banner_image' => '/assets/images/banner.png',
-                'logo_image' => '/assets/images/icons/logo.png',
+                'banner_image' => '/assets/images/banner.svg',
+                'logo_image' => '/assets/images/logo.svg',
             ],
         ];
 

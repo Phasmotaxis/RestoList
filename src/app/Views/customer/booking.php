@@ -1,52 +1,55 @@
 <?php
+
 declare(strict_types=1);
 
-$title = $title ?? 'Reserve a Table - Customer Portal';
+use App\Core\Request;
 
-$bookingRestaurantId = (string) ($_GET['restaurant_id'] ?? $restaurant['id'] ?? '');
-$bookingRestaurantName = (string) ($restaurant['name'] ?? '');
-
+$title = $title ?? 'Table availability';
 require_once __DIR__ . '/../partials/restaurant_helpers.php';
-
-$bookingCover = '';
-$bookingBio = '';
-if (is_array($restaurant) && $restaurant !== []) {
-    $bookingCover = eims_restaurant_cover($restaurant);
-    $bookingBio = trim((string) ($restaurant['bio'] ?? ''));
-}
-$bookingHeroText = $bookingBio !== ''
-    ? $bookingBio
-    : 'Real-time table reservation with instant atomic confirmation. Times are shown in Philippine time and snapped to 15-minute intervals.';
-
 require_once __DIR__ . '/../layouts/header.php';
-?>
-<div class="reference-page">
-<h1 class="visually-hidden"><?= $bookingRestaurantName !== '' ? htmlspecialchars($bookingRestaurantName, ENT_QUOTES, 'UTF-8') : 'Reserve a Table' ?></h1>
-<section class="ref-discover">
-    <?php if ($bookingCover !== ''): ?>
-    <div class="booking-hero">
-        <img class="booking-hero-bg" src="<?= htmlspecialchars($bookingCover, ENT_QUOTES, 'UTF-8') ?>" alt="">
-        <div class="booking-hero-overlay">
-            <div class="ref-kicker">Reserve</div>
-            <h2>Reserve <?= htmlspecialchars($bookingRestaurantName, ENT_QUOTES, 'UTF-8') ?></h2>
-            <p><?= htmlspecialchars($bookingHeroText, ENT_QUOTES, 'UTF-8') ?></p>
-        </div>
-    </div>
-    <?php else: ?>
-    <div class="ref-section-head">
-        <div>
-            <div class="ref-kicker dark">Reserve</div>
-            <h2>Reserve a Table</h2>
-            <p>Real-time table reservation with instant atomic confirmation. Times are shown in Philippine time and snapped to 15-minute intervals.</p>
-        </div>
-    </div>
-    <?php endif; ?>
 
-    <section class="card">
-        <?php require __DIR__ . '/../partials/booking_form.php'; ?>
-    </section>
-</section>
-</div>
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
+$slotList = is_array($slots ?? null) ? $slots : [];
+$venueName = (string) ($restaurant['name'] ?? $restaurant_name ?? 'Venue');
+$slug = trim((string) ($restaurant['subdomain'] ?? ''));
+$venueId = (string) ($orgId ?? $restaurant_id ?? $restaurant['id'] ?? '');
+$dateLabel = (string) ($date ?? '');
+$partyLabel = (int) ($partySize ?? $party_size ?? 2);
+$bookBase = $slug !== '' ? '/restaurants/' . rawurlencode($slug) : '/restaurants';
 ?>
+<div class="page-shell">
+    <div class="panel-head">
+        <div>
+            <h1>Availability for <?= htmlspecialchars($venueName, ENT_QUOTES, 'UTF-8') ?></h1>
+            <p class="muted"><?= htmlspecialchars($dateLabel, ENT_QUOTES, 'UTF-8') ?> · party of <?= $partyLabel ?></p>
+        </div>
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url($bookBase), ENT_QUOTES, 'UTF-8') ?>">Back to venue</a>
+    </div>
+    <div class="panel">
+        <?php if ($slotList === []): ?>
+            <div class="empty-state">No time slots are published for this date.</div>
+        <?php else: ?>
+            <div class="table-wrap">
+                <table class="data">
+                    <thead><tr><th>Time (PHT)</th><th>Availability</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <?php foreach ($slotList as $slot): ?>
+                            <tr>
+                                <td class="mono"><?= htmlspecialchars((string) ($slot['label'] ?? $slot['time_pht'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                                <td>
+                                    <span class="pill pill-<?= !empty($slot['available']) ? 'available' : 'unavailable' ?>"><?= !empty($slot['available']) ? 'Open' : 'Full' ?></span>
+                                    <span class="small muted"><?= htmlspecialchars((string) ($slot['message'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                                </td>
+                                <td>
+                                    <?php if (!empty($slot['available'])): ?>
+                                        <a class="btn btn-sm" href="<?= htmlspecialchars(Request::url($bookBase), ENT_QUOTES, 'UTF-8') ?>?date=<?= htmlspecialchars(rawurlencode($dateLabel), ENT_QUOTES, 'UTF-8') ?>&amp;time=<?= htmlspecialchars(rawurlencode((string) ($slot['time_pht'] ?? '')), ENT_QUOTES, 'UTF-8') ?>&amp;party_size=<?= $partyLabel ?>#reserve-panel">Reserve</a>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>
+<?php require_once __DIR__ . '/../layouts/footer.php'; ?>

@@ -12,7 +12,7 @@
 
 ### A1. Change the landing page (`/`)
 1. `src/app/Views/home.php` — all content lives here.
-2. Styling: `src/public/assets/css/app.css` (cards/grids) or `base.css` (primitives). **No inline `style=` — ever.**
+2. Styling: `src/public/assets/css/eims.css` (single Editorial Daylight design system). **No inline `style=` — ever.**
 3. To change the headline/site metadata instead: `dev/values/constants/main.yaml` → `system.*` (read by `Config.php`).
 
 ### A2. Change the login page
@@ -40,13 +40,12 @@
 1. UI: `src/app/Views/customer/waitlist.php`.
 2. Logic: `WaitlistPortalController.php` (join/track/cancel). Staff side is `WaitlistController.php` + `admin/waitlist.php`.
 
-### A7. Change colors, fonts, or the overall theme
-1. **Global tokens** (colors, spacing, fonts): `src/public/assets/css/base.css` — `:root` custom properties.
-2. **Component styles**: `app.css`, `style.css`.
-3. **Per-tenant themes**: `src/public/assets/css/themes/{lyra,hiraya,katipunan,default}.css` — these only override tokens; add new tokens in `base.css` first.
-4. **Theme switching logic** (which theme shows when): `src/app/Views/layouts/header.php` (resolution cascade) + `src/public/assets/css/theme-engine.js` (client switcher; `VALID_THEMES` array must include any new slug).
-5. Theme docs: `docs/dev/theming-guide.md`. Theme names/metadata: `dev/values/constants/main.yaml`.
-6. Checklist for a NEW theme: create `themes/<slug>.css` → add slug to `VALID_THEMES` in `theme-engine.js` → add resolution branch in `layouts/header.php` → document in `theming-guide.md`.
+### A7. Change colors, fonts, or spacing
+1. **Global tokens** (canvas, ink, accent, status pairs, spacing, fonts): `src/public/assets/css/eims.css` — `:root` custom properties.
+2. **Component styles**: also `src/public/assets/css/eims.css` (sections are grouped by layout, surface, form, and table primitives).
+3. **Debug error page**: `src/public/assets/css/diagnostic.css` (only loaded by the debug diagnostic kernel).
+4. Design docs: `docs/DESIGN.md` and `docs/dev/theming-guide.md`.
+5. Keep contrast at 4.5:1 or better and pair every status color with a text label.
 
 ### A8. Change the navigation bar / header on every page
 1. `src/app/Views/layouts/header.php` — role-aware nav links live here (`$isSuperAdmin`, `$isAdmin`, `$isFoh`, `$isKitchen`, `$isCustomer`, `$isStandardUser` booleans drive which links render).
@@ -54,8 +53,8 @@
 3. Footer: `src/app/Views/layouts/footer.php`.
 
 ### A9. Add client-side JavaScript behavior
-1. `src/public/assets/js/app.js` — the ONLY JS file loaded (by `layouts/footer.php`). Vanilla JS only; no build step, no npm.
-2. For AJAX: **always** use `window.eimsFetch(url, options)` — it injects the `X-CSRF-Token` header. Raw `fetch` on POST will 403.
+1. `src/public/assets/js/eims.js` — the ONLY application JS file loaded (by `layouts/footer.php`). Vanilla JS only; no build step, no npm.
+2. For AJAX: **always** use `window.EIMS.apiFetch(url, options)` — it injects the `X-CSRF-Token` header. Raw `fetch` on POST will 403.
 
 ### A10. Change an admin/staff page (any `/admin/*` screen)
 1. UI file: `src/app/Views/admin/<module>.php` (see CODE-MAP §3.6 for which file maps to which module).
@@ -95,7 +94,7 @@
 ### B3. Add a POST form endpoint safely (CSRF checklist)
 1. Route: `$router->post(...)` in `index.php`.
 2. Form in the view MUST contain `<?= \App\Core\Session::csrfField() ?>`.
-3. For JS-driven POSTs: use `eimsFetch()` (auto-sends `X-CSRF-Token`).
+3. For JS-driven POSTs: use `window.EIMS.apiFetch()` (auto-sends `X-CSRF-Token`).
 4. `CsrfMiddleware::handle()` already runs globally before dispatch — you don't wire it per-route.
 
 ### B4. Add/change middleware behavior
@@ -190,7 +189,7 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 |---|---|
 | Site name, domain, description, banner/logo paths, university/department strings | `dev/values/constants/main.yaml` (`system.*`) — consumed by `Config.php`; hardcoded fallback lives in `Config::load()` |
 | Logo/banner image files | `src/public/assets/images/` (keep `.png`+`.svg`+`.webp` trio) |
-| Theme display names/metadata | `dev/values/constants/main.yaml` theme section + `docs/dev/theming-guide.md` |
+| Design tokens and typography | `src/public/assets/css/eims.css` + `docs/dev/theming-guide.md` + `docs/DESIGN.md` |
 | LaTeX paper content | `paper/` — build `just paper` |
 | Demo script for panel | `docs/DEMO-RUNBOOK.md` |
 
@@ -211,7 +210,7 @@ Remember: services are **static-method, DB-direct** classes. Keep them driver-ag
 ## I. Common Mistakes Cheat-Sheet (things that WILL break)
 
 1. **New controller class "not found"** → the autoloader (`src/app/autoload.php`) is required once per entry point — check your script/entry point actually `require`s it before assuming a class-path problem.
-2. **POST returns 403** → missing `Session::csrfField()` in the form, or JS used raw `fetch` instead of `eimsFetch`.
+2. **POST returns 403** → missing `Session::csrfField()` in the form, or JS used raw `fetch` instead of `window.EIMS.apiFetch`.
 3. **Page looks unstyled under XAMPP** → hardcoded `/assets/...` or `href="/..."`; use `Request::url()`.
 4. **Data leaks across restaurants** → query missing `org_id`/`tenant_id` filter.
 5. **MySQL-only SQL breaks SQLite fallback** → no `ENUM`, no backticks-only syntax, no `ON DUPLICATE KEY` without SQLite equivalent.

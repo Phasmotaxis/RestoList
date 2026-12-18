@@ -8,36 +8,12 @@ use App\Core\Database;
 use Exception;
 
 /**
- * Table Reservation Allocator: Atomic multi-table booking with double-booking prevention.
- *
- * Implements two-layer reservation locking strategy:
- * - Layer 1: Transactional row-level locks (FOR UPDATE on MySQL, BEGIN IMMEDIATE on SQLite3).
- * - Layer 2: 15-minute discretized slot bucketing with UNIQUE constraint to prevent overlaps.
- *
- * Supports restaurant floor plan management: reserve single or multi-table seating,
- * check slot availability, and cancel reservations atomically.
+ * Atomic table allocation, release, and reschedule service.
  */
 class TableAllocator
 {
-    /**
-     * Atomically allocate reservation across one or more dining tables.
-     *
-     * Uses two-layer locking: row-level SELECT FOR UPDATE, then UNIQUE constraint on
-     * 15-minute slot buckets. Transaction rolls back on any conflict or overlap detection.
-     * All tables locked in deterministic (sorted) order to prevent deadlock.
-     *
-     * @param string $orgId Tenant/location identifier.
-     * @param array $tableIds List of dining table IDs to reserve (must not be empty).
-     * @param string $startAt Reservation start time (ISO 8601 UTC, e.g. '2026-11-20 18:00:00').
-     * @param string $endAt Reservation end time (ISO 8601 UTC).
-     * @param int $partySize Number of guests.
-     * @param ?string $customerId Customer primary key (optional, nullable for walk-ins).
-     * @param ?string $notes Reservation notes/special requests (optional).
-     *
-     * @return string Generated reservation ID.
-     *
-     * @throws Exception If tableIds empty, double-booking detected, or transaction fails.
-     */
+    private const BLOCKING_STATUSES = ['occupied', 'seated', 'cleaning', 'turnaround', 'unavailable', 'maintenance'];
+
     public static function allocateReservation(
         string $orgId,
         array $tableIds,
@@ -46,18 +22,28 @@ class TableAllocator
         int $partySize,
         ?string $customerId = null,
         ?string $notes = null,
-        ?string $customerEmail = null
+        ?string $customerEmail = null,
+        ?string $initialStatus = null
     ): string {
         if (empty($tableIds)) {
             throw new Exception('At least one table must be specified');
         }
+        if ($partySize < 1) {
+            throw new Exception('Party size must be positive');
+        }
 
-        // Snap reservation window to discrete 15-minute UTC boundaries:
-        // start floors down to :00/:15/:30/:45, end ceils up (aligned ends kept).
         $startTime = self::snapBoundary(new \DateTime($startAt, new \DateTimeZone('UTC')), false);
         $endTime = self::snapBoundary(new \DateTime($endAt, new \DateTimeZone('UTC')), true);
+        if ($endTime <= $startTime) {
+            throw new Exception('Reservation end must be after start');
+        }
         $startAt = $startTime->format('Y-m-d H:i:s');
         $endAt = $endTime->format('Y-m-d H:i:s');
+
+        $status = $initialStatus;
+        if ($status === null) {
+            $status = PlatformSettingsService::get('auto_confirm', 0) === 1 ? 'confirmed' : 'pending';
+        }
 
         $pdo = Database::getConnection();
         $reservationId = bin2hex(random_bytes(18));
@@ -68,54 +54,14 @@ class TableAllocator
                 $pdo->beginTransaction();
             }
 
-            // Layer 1: Lock all candidate tables in deterministic order (prevent deadlock).
-            $tableIdsSorted = $tableIds;
+            $tableIdsSorted = array_values(array_unique(array_map('strval', $tableIds)));
             sort($tableIdsSorted);
-            $placeholders = implode(',', array_fill(0, count($tableIdsSorted), '?'));
+            $tables = self::loadAndLockTables($pdo, $orgId, $tableIdsSorted);
+            self::validateTables($tables, $tableIdsSorted, $partySize);
 
-            if (Database::getDriverName() === 'sqlite') {
-                // SQLite: BEGIN IMMEDIATE handles locking implicitly.
-            } else {
-                // MySQL: SELECT FOR UPDATE acquires row-level locks on target tables.
-                $lockQuery = "SELECT id FROM dining_tables WHERE org_id = ? AND id IN ({$placeholders}) FOR UPDATE";
-                $lockStmt = $pdo->prepare($lockQuery);
-                $lockParams = array_merge([$orgId], $tableIdsSorted);
-                $lockStmt->execute($lockParams);
-            }
+            self::assertNoOverlap($pdo, $orgId, $tableIdsSorted, $startAt, $endAt, null);
+            self::insertSlots($pdo, $orgId, $tableIdsSorted, $startTime, $endTime);
 
-            // Verify: No overlapping active reservations on these tables (status pending/confirmed/seated).
-            foreach ($tableIds as $tableId) {
-                $overlapStmt = $pdo->prepare(
-                    'SELECT COUNT(*) as cnt FROM reservations r INNER JOIN reservation_tables rt ON r.id = rt.reservation_id WHERE rt.table_id = ? AND r.org_id = ? AND r.status IN (\'pending\', \'confirmed\', \'seated\') AND r.start_at < ? AND r.end_at > ?'
-                );
-                $overlapStmt->execute([$tableId, $orgId, $endAt, $startAt]);
-                $row = $overlapStmt->fetch();
-                if ((int) ($row['cnt'] ?? 0) > 0) {
-                    throw new Exception("Double-booking detected on table {$tableId}");
-                }
-            }
-
-            // Layer 2: Discretize time window into 15-minute buckets and lock via UNIQUE constraint.
-            $slots = self::getSlotBuckets($startTime, $endTime);
-
-            $slotStmt = $pdo->prepare(
-                'INSERT INTO reservation_slots (org_id, table_id, slot_start_utc) VALUES (?, ?, ?)'
-            );
-
-            foreach ($tableIds as $tableId) {
-                foreach ($slots as $slot) {
-                    try {
-                        $slotStmt->execute([$orgId, $tableId, $slot]);
-                    } catch (\PDOException $e) {
-                        if (strpos($e->getMessage(), 'UNIQUE') !== false) {
-                            throw new Exception("Slot conflict on table {$tableId}");
-                        }
-                        throw $e;
-                    }
-                }
-            }
-
-            // Create reservation master record with explicit bound UTC timestamps.
             $nowUtc = gmdate('Y-m-d H:i:s');
             $resStmt = $pdo->prepare(
                 'INSERT INTO reservations (id, org_id, customer_id, customer_email, party_size, start_at, end_at, status, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
@@ -124,21 +70,18 @@ class TableAllocator
                 $reservationId,
                 $orgId,
                 $customerId,
-                $customerEmail !== null ? strtolower(trim($customerEmail)) : null,
+                $customerEmail !== null && $customerEmail !== '' ? strtolower(trim($customerEmail)) : null,
                 $partySize,
                 $startAt,
                 $endAt,
-                'pending',
+                $status,
                 $notes,
                 $nowUtc,
                 $nowUtc
             ]);
 
-            // Link tables to reservation (many-to-many).
-            $linkStmt = $pdo->prepare(
-                'INSERT INTO reservation_tables (reservation_id, table_id) VALUES (?, ?)'
-            );
-            foreach ($tableIds as $tableId) {
+            $linkStmt = $pdo->prepare('INSERT INTO reservation_tables (reservation_id, table_id) VALUES (?, ?)');
+            foreach ($tableIdsSorted as $tableId) {
                 $linkStmt->execute([$reservationId, $tableId]);
             }
 
@@ -146,7 +89,7 @@ class TableAllocator
                 $pdo->commit();
             }
             return $reservationId;
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             if ($ownsTransaction && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
@@ -154,101 +97,107 @@ class TableAllocator
         }
     }
 
-    /**
-     * Get available 15-minute slots for table in time window.
-     *
-     * Returns list of unoccupied slot start times (ISO 8601 UTC) within the requested window.
-     * Useful for availability calendars in booking UI.
-     *
-     * @param string $orgId Tenant/location identifier.
-     * @param string $tableId Dining table ID.
-     * @param string $startAt Window start time (ISO 8601 UTC).
-     * @param string $endAt Window end time (ISO 8601 UTC).
-     *
-     * @return array List of available slot_start_utc timestamps (ISO 8601 format).
-     */
-    public static function getAvailableSlots(
+    public static function rescheduleReservation(
+        string $reservationId,
         string $orgId,
-        string $tableId,
+        array $tableIds,
         string $startAt,
-        string $endAt
-    ): array {
+        string $endAt,
+        int $partySize
+    ): void {
+        if (empty($tableIds)) {
+            throw new Exception('At least one table must be specified');
+        }
+        if ($partySize < 1) {
+            throw new Exception('Party size must be positive');
+        }
+
+        $startTime = self::snapBoundary(new \DateTime($startAt, new \DateTimeZone('UTC')), false);
+        $endTime = self::snapBoundary(new \DateTime($endAt, new \DateTimeZone('UTC')), true);
+        if ($endTime <= $startTime) {
+            throw new Exception('Reservation end must be after start');
+        }
+        $startAt = $startTime->format('Y-m-d H:i:s');
+        $endAt = $endTime->format('Y-m-d H:i:s');
+
+        $pdo = Database::getConnection();
+        $ownsTransaction = !$pdo->inTransaction();
+
+        try {
+            if ($ownsTransaction) {
+                $pdo->beginTransaction();
+            }
+
+            $current = $pdo->prepare('SELECT id, org_id, status FROM reservations WHERE id = ? AND org_id = ?');
+            $current->execute([$reservationId, $orgId]);
+            $row = $current->fetch();
+            if (!$row) {
+                throw new Exception('Reservation not found');
+            }
+            if (!in_array($row['status'], ['pending', 'confirmed'], true)) {
+                throw new Exception('Reservation cannot be modified from its current status');
+            }
+
+            $oldTablesStmt = $pdo->prepare('SELECT table_id FROM reservation_tables WHERE reservation_id = ?');
+            $oldTablesStmt->execute([$reservationId]);
+            $oldTableIds = array_map('strval', array_column($oldTablesStmt->fetchAll(), 'table_id'));
+
+            self::deleteReservationSlots($pdo, $reservationId);
+            $pdo->prepare('DELETE FROM reservation_tables WHERE reservation_id = ?')->execute([$reservationId]);
+            self::resetTables($pdo, $oldTableIds, $reservationId);
+
+            $tableIdsSorted = array_values(array_unique(array_map('strval', $tableIds)));
+            sort($tableIdsSorted);
+            $tables = self::loadAndLockTables($pdo, $orgId, $tableIdsSorted);
+            self::validateTables($tables, $tableIdsSorted, $partySize);
+            self::assertNoOverlap($pdo, $orgId, $tableIdsSorted, $startAt, $endAt, $reservationId);
+            self::insertSlots($pdo, $orgId, $tableIdsSorted, $startTime, $endTime);
+
+            $pdo->prepare('UPDATE reservations SET party_size = ?, start_at = ?, end_at = ?, updated_at = ? WHERE id = ? AND org_id = ?')
+                ->execute([$partySize, $startAt, $endAt, gmdate('Y-m-d H:i:s'), $reservationId, $orgId]);
+            $linkStmt = $pdo->prepare('INSERT INTO reservation_tables (reservation_id, table_id) VALUES (?, ?)');
+            foreach ($tableIdsSorted as $tableId) {
+                $linkStmt->execute([$reservationId, $tableId]);
+            }
+
+            if ($ownsTransaction) {
+                $pdo->commit();
+            }
+        } catch (\Throwable $e) {
+            if ($ownsTransaction && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
+
+    public static function getAvailableSlots(string $orgId, string $tableId, string $startAt, string $endAt): array
+    {
         $startTime = self::snapBoundary(new \DateTime($startAt, new \DateTimeZone('UTC')), false);
         $endTime = self::snapBoundary(new \DateTime($endAt, new \DateTimeZone('UTC')), true);
         $slots = self::getSlotBuckets($startTime, $endTime);
-
         $pdo = Database::getConnection();
         $placeholders = implode(',', array_fill(0, count($slots), '?'));
-
         $stmt = $pdo->prepare(
             "SELECT slot_start_utc FROM reservation_slots WHERE org_id = ? AND table_id = ? AND slot_start_utc IN ({$placeholders})"
         );
-
-        $params = array_merge([$orgId, $tableId], $slots);
-        $stmt->execute($params);
-
-        $occupiedSlots = [];
-        while ($row = $stmt->fetch()) {
-            $occupiedSlots[] = $row['slot_start_utc'];
-        }
-
-        return array_diff($slots, $occupiedSlots);
+        $stmt->execute(array_merge([$orgId, $tableId], $slots));
+        $occupiedSlots = array_map(static fn ($r) => $r['slot_start_utc'], $stmt->fetchAll());
+        return array_values(array_diff($slots, $occupiedSlots));
     }
 
-    /**
-     * Cancel reservation atomically and free all booked slots.
-     *
-     * Sets reservation status to 'cancelled' and deletes associated slot bucket entries.
-     * Transaction ensures consistency: if slot deletion fails, entire operation rolls back.
-     *
-     * @param string $reservationId Reservation primary key.
-     *
-     * @return void
-     *
-     * @throws Exception If transaction fails or reservation not found.
-     */
     public static function cancelReservation(string $reservationId): void
     {
-        $pdo = Database::getConnection();
-        $ownsTransaction = !$pdo->inTransaction();
-
-        try {
-            if ($ownsTransaction) {
-                $pdo->beginTransaction();
-            }
-
-            // Mark reservation as cancelled with explicit UTC timestamp.
-            $nowUtc = gmdate('Y-m-d H:i:s');
-            $pdo->prepare('UPDATE reservations SET status = ?, updated_at = ? WHERE id = ?')
-                ->execute(['cancelled', $nowUtc, $reservationId]);
-
-            self::deleteReservationSlots($pdo, $reservationId);
-
-            if ($ownsTransaction) {
-                $pdo->commit();
-            }
-        } catch (Exception $e) {
-            if ($ownsTransaction && $pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            throw $e;
-        }
+        self::terminateReservation($reservationId, 'cancelled');
     }
 
-    /**
-     * Complete reservation atomically and free all booked slots.
-     *
-     * Sets reservation status to 'completed' and deletes associated slot bucket entries.
-     * Transaction ensures consistency: if slot deletion fails, entire operation rolls back.
-     *
-     * @param string $reservationId Reservation primary key.
-     *
-     * @return void
-     *
-     * @throws Exception If transaction fails or reservation not found.
-     */
     public static function completeReservation(string $reservationId): void
     {
+        self::terminateReservation($reservationId, 'completed');
+    }
+
+    private static function terminateReservation(string $reservationId, string $status): void
+    {
         $pdo = Database::getConnection();
         $ownsTransaction = !$pdo->inTransaction();
 
@@ -257,17 +206,21 @@ class TableAllocator
                 $pdo->beginTransaction();
             }
 
-            // Mark reservation as completed with explicit UTC timestamp.
-            $nowUtc = gmdate('Y-m-d H:i:s');
+            $tableStmt = $pdo->prepare('SELECT table_id FROM reservation_tables WHERE reservation_id = ?');
+            $tableStmt->execute([$reservationId]);
+            $tableIds = array_map('strval', array_column($tableStmt->fetchAll(), 'table_id'));
+
             $pdo->prepare('UPDATE reservations SET status = ?, updated_at = ? WHERE id = ?')
-                ->execute(['completed', $nowUtc, $reservationId]);
+                ->execute([$status, gmdate('Y-m-d H:i:s'), $reservationId]);
 
             self::deleteReservationSlots($pdo, $reservationId);
+            $pdo->prepare('DELETE FROM reservation_tables WHERE reservation_id = ?')->execute([$reservationId]);
+            self::resetTables($pdo, $tableIds, $reservationId);
 
             if ($ownsTransaction) {
                 $pdo->commit();
             }
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             if ($ownsTransaction && $pdo->inTransaction()) {
                 $pdo->rollBack();
             }
@@ -275,26 +228,142 @@ class TableAllocator
         }
     }
 
-    /**
-     * Snap a UTC DateTime to the 15-minute discretization boundary.
-     *
-     * Start times floor down to the nearest :00/:15/:30/:45 mark; end times ceil up
-     * to the next boundary (an already-aligned timestamp is kept unchanged).
-     *
-     * @param \DateTime $time Time to snap (interpreted in its own timezone; callers pass UTC).
-     * @param bool $ceilUp True to round up (window end), false to round down (window start).
-     *
-     * @return \DateTime Snapped time.
-     */
+    public static function tableIdsForReservation(string $reservationId): array
+    {
+        $rows = Database::executeQuery(
+            'SELECT table_id FROM reservation_tables WHERE reservation_id = :id',
+            ['id' => $reservationId]
+        )->fetchAll();
+        return array_map('strval', array_column($rows, 'table_id'));
+    }
+
+    private static function loadAndLockTables(\PDO $pdo, string $orgId, array $tableIds): array
+    {
+        $placeholders = implode(',', array_fill(0, count($tableIds), '?'));
+        $hasStatus = Database::columnExists('dining_tables', 'status');
+        $statusCol = $hasStatus ? 'status' : "'available' AS status";
+        $sql = "SELECT id, capacity, is_combinable, archived_at, {$statusCol} FROM dining_tables WHERE org_id = ? AND id IN ({$placeholders})";
+        if (Database::getDriverName() !== 'sqlite') {
+            $sql .= ' FOR UPDATE';
+        }
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(array_merge([$orgId], $tableIds));
+        $rows = $stmt->fetchAll();
+        $byId = [];
+        foreach ($rows as $row) {
+            $byId[(string) $row['id']] = $row;
+        }
+        return $byId;
+    }
+
+    private static function validateTables(array $tablesById, array $tableIds, int $partySize): void
+    {
+        foreach ($tableIds as $tableId) {
+            if (!isset($tablesById[$tableId])) {
+                throw new Exception('One or more selected tables do not exist for this restaurant');
+            }
+            $table = $tablesById[$tableId];
+            if (!empty($table['archived_at'])) {
+                throw new Exception('Selected table is archived');
+            }
+            $status = strtolower((string) ($table['status'] ?? 'available'));
+            if (in_array($status, self::BLOCKING_STATUSES, true)) {
+                throw new Exception("Table {$tableId} is currently {$status}");
+            }
+        }
+
+        if (count($tableIds) === 1) {
+            $only = $tablesById[$tableIds[0]];
+            if ((int) $only['capacity'] < $partySize) {
+                throw new Exception('Selected table capacity is smaller than party size');
+            }
+            return;
+        }
+
+        $totalCapacity = 0;
+        foreach ($tableIds as $tableId) {
+            $table = $tablesById[$tableId];
+            if ((int) ($table['is_combinable'] ?? 0) !== 1) {
+                throw new Exception('Multiple tables must be combinable');
+            }
+            $totalCapacity += (int) $table['capacity'];
+        }
+        if ($totalCapacity < $partySize) {
+            throw new Exception('Combined table capacity is smaller than party size');
+        }
+    }
+
+    private static function assertNoOverlap(\PDO $pdo, string $orgId, array $tableIds, string $startAt, string $endAt, ?string $excludeReservationId): void
+    {
+        foreach ($tableIds as $tableId) {
+            $sql = 'SELECT COUNT(*) as cnt FROM reservations r INNER JOIN reservation_tables rt ON r.id = rt.reservation_id WHERE rt.table_id = ? AND r.org_id = ? AND r.status IN (\'pending\', \'confirmed\', \'seated\') AND r.start_at < ? AND r.end_at > ?';
+            $params = [$tableId, $orgId, $endAt, $startAt];
+            if ($excludeReservationId !== null) {
+                $sql .= ' AND r.id <> ?';
+                $params[] = $excludeReservationId;
+            }
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            if ((int) ($stmt->fetch()['cnt'] ?? 0) > 0) {
+                throw new Exception("Double-booking detected on table {$tableId}");
+            }
+        }
+    }
+
+    private static function insertSlots(\PDO $pdo, string $orgId, array $tableIds, \DateTime $startTime, \DateTime $endTime): void
+    {
+        $slots = self::getSlotBuckets($startTime, $endTime);
+        $slotStmt = $pdo->prepare('INSERT INTO reservation_slots (org_id, table_id, slot_start_utc) VALUES (?, ?, ?)');
+        foreach ($tableIds as $tableId) {
+            foreach ($slots as $slot) {
+                try {
+                    $slotStmt->execute([$orgId, $tableId, $slot]);
+                } catch (\PDOException $e) {
+                    if (strpos($e->getMessage(), 'UNIQUE') !== false || strpos($e->getMessage(), 'Duplicate') !== false) {
+                        throw new Exception("Slot conflict on table {$tableId}");
+                    }
+                    throw $e;
+                }
+            }
+        }
+    }
+
+    private static function resetTables(\PDO $pdo, array $tableIds, string $reservationId): void
+    {
+        if ($tableIds === []) {
+            return;
+        }
+        $hasStatus = Database::columnExists('dining_tables', 'status');
+        if (!$hasStatus) {
+            return;
+        }
+        $hasCurrent = Database::columnExists('dining_tables', 'current_reservation_id');
+        $hasChanged = Database::columnExists('dining_tables', 'status_changed_at');
+        $placeholders = implode(',', array_fill(0, count($tableIds), '?'));
+        $sets = ["status = CASE WHEN status IN ('occupied', 'seated') OR " . ($hasCurrent ? 'current_reservation_id = ?' : '0 = 1') . " THEN 'available' ELSE status END"];
+        $params = [];
+        if ($hasCurrent) {
+            $params[] = $reservationId;
+        }
+        if ($hasCurrent) {
+            $sets[] = 'current_reservation_id = CASE WHEN current_reservation_id = ? THEN NULL ELSE current_reservation_id END';
+            $params[] = $reservationId;
+        }
+        if ($hasChanged) {
+            $sets[] = 'status_changed_at = CASE WHEN status = \'cleaning\' THEN status_changed_at ELSE CURRENT_TIMESTAMP END';
+        }
+        $sql = "UPDATE dining_tables SET " . implode(', ', $sets) . " WHERE id IN ({$placeholders})";
+        $pdo->prepare($sql)->execute(array_merge($params, $tableIds));
+    }
+
     private static function snapBoundary(\DateTime $time, bool $ceilUp): \DateTime
     {
-        $slotSeconds = 900; // 15 minutes
+        $slotSeconds = 900;
         $ts = $time->getTimestamp();
         $remainder = $ts % $slotSeconds;
         if ($remainder < 0) {
             $remainder += $slotSeconds;
         }
-
         if ($ceilUp) {
             if ($remainder !== 0) {
                 $ts += $slotSeconds - $remainder;
@@ -302,25 +371,11 @@ class TableAllocator
         } else {
             $ts -= $remainder;
         }
-
         $snapped = clone $time;
         $snapped->setTimestamp($ts);
         return $snapped;
     }
 
-    /**
-     * Delete the 15-minute slot buckets owned by a reservation.
-     *
-     * Two-step portable delete: MySQL rejects DELETE ... WHERE ... IN (SELECT ...)
-     * against the same target table (error 1093), so slot tuples are selected first
-     * and then deleted by literal key tuples. The reservation time window is applied
-     * so slots belonging to other reservations on the same table are preserved.
-     *
-     * @param \PDO $pdo Active connection inside the caller's transaction.
-     * @param string $reservationId Reservation primary key.
-     *
-     * @return void
-     */
     private static function deleteReservationSlots(\PDO $pdo, string $reservationId): void
     {
         $slotStmt = $pdo->prepare(
@@ -332,11 +387,9 @@ class TableAllocator
         );
         $slotStmt->execute([$reservationId]);
         $tuples = $slotStmt->fetchAll();
-
         if (empty($tuples)) {
             return;
         }
-
         $placeholders = implode(',', array_fill(0, count($tuples), '(?,?,?)'));
         $flat = [];
         foreach ($tuples as $tuple) {
@@ -344,35 +397,18 @@ class TableAllocator
             $flat[] = $tuple['table_id'];
             $flat[] = $tuple['slot_start_utc'];
         }
-
-        $pdo->prepare(
-            "DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN ({$placeholders})"
-        )->execute($flat);
+        $pdo->prepare("DELETE FROM reservation_slots WHERE (org_id, table_id, slot_start_utc) IN ({$placeholders})")->execute($flat);
     }
 
-    /**
-     * Generate 15-minute discretized slot buckets covering time window.
-     *
-     * Divides reservation time window into 15-minute intervals starting from $start.
-     * Example: 18:00-19:15 becomes [18:00, 18:15, 18:30, 18:45, 19:00].
-     * Used for fine-grained double-booking prevention.
-     *
-     * @param \DateTime $start Start time (UTC).
-     * @param \DateTime $end End time (UTC).
-     *
-     * @return array<int, string> List of slot_start_utc timestamps (ISO 8601 format).
-     */
     private static function getSlotBuckets(\DateTime $start, \DateTime $end): array
     {
         $slots = [];
         $current = clone $start;
         $interval = new \DateInterval('PT15M');
-
         while ($current < $end) {
             $slots[] = $current->format('Y-m-d H:i:s');
             $current->add($interval);
         }
-
         return $slots;
     }
 }

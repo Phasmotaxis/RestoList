@@ -17,7 +17,7 @@ Three user spaces:
 2. **Restaurant ERP** (`/admin/*`) — floor plan, tables, reservations, waitlist, menu/86-list, inventory, POs, staff RBAC, analytics, review moderation.
 3. **Customer portal** (`/discover`, `/bookings`, `/waitlist`, `/reviews`, `/deposits`, `/loyalty`, `/concierge`) — public discovery, booking, reviews, ledgers.
 
-Eval logins (all `Password123!`): `superadmin@cvsu.edu.ph`, `manager@hirayabistro.ph`, `foh@cvsu.edu.ph`, `kitchen@cvsu.edu.ph`, `user@cvsu.edu.ph`, `customer@cvsu.edu.ph`.
+Eval logins (all `DemoPass!2026`): `superadmin@panlasangpinoy.ph`, `admin@panlasangpinoy.ph`, `ops@panlasangpinoy.ph`, `foh@panlasangpinoy.ph`, `kitchen@panlasangpinoy.ph`, `diner1@example.com`.
 
 ## 2. How a Request Flows (memorize this)
 
@@ -43,12 +43,12 @@ Browser → Nginx (:8080) → src/public/index.php
 | Area | Path | Role |
 |---|---|---|
 | Entry point + routes | `src/public/index.php` | Front controller, route table, security headers |
-| Web assets | `src/public/assets/` | `css/base.css` (design tokens), `app.css`, `erp-panlasang.css` (ERP shell), `diagnostic.css`, `themes/{lyra,hiraya,katipunan,default}.css`, `theme-engine.js`, `js/app.js` (`window.eimsFetch` CSRF wrapper — use it for ALL fetch POSTs) |
+| Web assets | `src/public/assets/` | `css/eims.css` (single Editorial Daylight design system), `css/diagnostic.css` (debug error kernel), `js/eims.js` (`window.EIMS.apiFetch` CSRF wrapper — use it for ALL fetch POSTs), `images/` (original SVG logo, banner, venue covers) |
 | Framework core | `src/app/Core/` | `Config` (YAML-ish reader), `Database` (MySQL primary + SQLite write-through replica/failover, `executeQuery()` is THE query API, `getReplicaStats()` for mirror health), `SafePDO` (mirrors writes to replica), `ErrorHandler`, `Request`, `Response`, `Router`, `Session` (CSRF + fixation defense), `Validator`, `ListQuery`, `Audit` (append-only log), `LoginThrottle` |
 | Guards | `src/app/Middleware/` | `CsrfMiddleware` (global), `AuthMiddleware`, `RoleMiddleware` (bitmask RBAC: SUPERADMIN=1, ADMIN=2, USER=4, FRONTOFHOUSE=8, KITCHEN=16, CUSTOMER=32 — never renumber) |
 | Controllers | `src/app/Controllers/` (27 files) | One per feature area; signature `(Request $r, Response $res, array $params = [])`; each `require`s its view(s) |
 | Business logic | `src/app/Services/` (8 files) | `TableAllocator` (atomic 15-min slot booking, double-booking proof), `DepositLedgerService`, `LoyaltyLedgerService`, `StockLedgerService` (all append-only, integer centavos/points), `FeatureFlagService` (per-tenant module toggles), `NotificationService` (booking-intent logging), `MailerService` (Gmail SMTP STARTTLS/SSL + log fallback), `CustomerAccessService` (diner ledger authz: session membership or booking-token bound to guest email) |
-| Views | `src/app/Views/` | `layouts/header.php` (nav + theme resolution on EVERY page), `partials/{header,pagination,booking_form,restaurant_helpers}.php`, `home.php`, `auth/login.php`, `dashboards/{admin,superadmin,user}.php`, `admin/*` (13 pages), `superadmin/*` (4), `customer/*` (5), `errors/{403,404,500}.php` |
+| Views | `src/app/Views/` | `partials/header.php` + `layouts/{header,footer,auth-header,auth-footer,erp-header,erp-footer}.php`, `partials/{pagination,booking_form,restaurant_helpers}.php`, `home.php`, `auth/login.php`, `dashboards/{admin,superadmin,user}.php`, `admin/*`, `superadmin/*`, `customer/*`, `errors/error_page.php` |
 | Database | `src/database/` | `dcit24_resto_erp.sql` (master ~22-table schema; DDL above the `REALISTIC SEED DATASET` marker), `migrations/001–011`, `seeds/*.sql`, `bootstrap_superadmin.php` |
 | Tooling/tests | `dev/` | `scripts/{sh,py,php}/` (doctor, ensure-docker, chaos/sabotage/smoke/static tests, migrate.py, screenshot/e2e/stress/benchmark, check_links), `tests/` **single canonical test tree** (the old root `tests/` mirror was deleted), `e2e/pw/` consolidated Playwright specs |
 | Automation | `justfile` | ALL commands go through `just` (`just --list`). Never run docker/php test commands raw. |
@@ -64,7 +64,7 @@ Browser → Nginx (:8080) → src/public/index.php
 5. Concurrency: reservations snap to 15-minute slots; uniqueness enforced by `reservation_slots (org_id, table_id, slot_start_utc)` via `TableAllocator`. Never write booking SQL directly.
 6. Money/points are integers (centavos / points_delta) in append-only ledgers — never floats, never UPDATE balances.
 7. Pessimistic UI: never hide/update DOM before the server confirms (HTTP 2xx/redirect).
-8. CSRF: POST forms need `Session::csrfField()`; JS fetches need `eimsFetch()`.
+8. CSRF: POST forms need `Session::csrfField()`; JS fetches need `window.EIMS.apiFetch()`.
 8a. Booking lifecycle: `GET /bookings/:token/confirm` only renders a confirm interstitial — state changes require POST. `POST /bookings/:token/cancel` and `POST /bookings/:token/checkout` require guest-email re-verification; `POST /loyalty/earn` requires a verified completed booking, idempotent per reservation.
 9. Git: stage explicit paths only (`git add path/to/file`), conventional commits (`feat(scope): ...`), never push to `main`, never `git add .`/`git commit -a`.
 10. **DPA 2012 pseudonymity**: never write real names/legal emails anywhere — attribution uses the handle Lyra Phasma (@lyraphasma / whinee) only.
@@ -76,11 +76,11 @@ Browser → Nginx (:8080) → src/public/index.php
 
 Full recipes in [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md). TL;DR:
 
-- **Landing page** → `src/app/Views/home.php` + `app.css`/`base.css`
+- **Landing page** → `src/app/Views/home.php` + `eims.css`
 - **Login page/logic** → `Views/auth/login.php` + `Controllers/AuthController.php` (+ `Core/LoginThrottle.php`)
 - **Any `/admin/*` page** → matching `Views/admin/*.php` + its `Controllers/*Controller.php` (the `require_once .../Views/...` line inside the controller tells you the exact view)
 - **Public discover/booking/waitlist** → `Views/customer/*.php` + `Controllers/{Discovery,BookingFlow,WaitlistPortal,SlotAvailability,MenuSync,ReviewSubmission,DepositPortal,LoyaltyPortal,Concierge}Controller.php`
-- **Colors/theme/tenant branding** → `assets/css/base.css` tokens → `themes/*.css` → `theme-engine.js` + `layouts/header.php` resolution → `dev/values/constants/main.yaml`
+- **Colors/typography/spacing** → `assets/css/eims.css` `:root` tokens → `dev/values/constants/main.yaml` (`system.*`)
 - **Add a route** → `src/public/index.php` `$router->get/post(...)`; new `App\` classes autoload — no `require_once`/`use` needed
 - **Add a table/column** → new `src/database/migrations/010_*.sql` (ANSI, dual-driver) + update `dcit24_resto_erp.sql` DDL section → `just migrate`
 - **Business rules** (slots, deposits, points, stock, flags) → `src/app/Services/*.php`
@@ -118,7 +118,7 @@ Stack up for manual checking: `just doctor` → `just setup` → `just up` → h
 ## 8. Anti-Patterns (things agents/humans commonly get wrong here)
 
 - ❌ Assuming Composer/autoloading exists — it doesn't; `src/app/autoload.php` is a hand-rolled PSR-4 autoloader required once per entry point, and every entry point must `require` it.
-- ❌ `fetch()` for POSTs — use `window.eimsFetch` (CSRF header).
+- ❌ `fetch()` for POSTs — use `window.EIMS.apiFetch` (CSRF header).
 - ❌ Hardcoding `/path` URLs in views — use `Request::url()` (XAMPP subfolder support).
 - ❌ Looking for a root `tests/` tree — it was deleted; `dev/tests/` is the single test tree the justfile recipes run.
 - ❌ Direct booking SQL — go through `TableAllocator` or you reintroduce double-booking races.

@@ -112,7 +112,7 @@ check(Validator::email(str_repeat('a', 250) . '@b.co') !== null, 'Validator::ema
 check(Validator::password('Short1!') !== null, 'Validator::password rejects <12 chars');
 check(Validator::password(str_repeat('a', 73)) !== null, 'Validator::password rejects >72 bytes');
 check(Validator::password('Correct-Horse-Battery') === null, 'Validator::password accepts 12-72 chars');
-check(Validator::subdomain('cvsu-main') === null, 'Validator::subdomain accepts valid slug');
+check(Validator::subdomain('kusina-ni-mang-tasyo') === null, 'Validator::subdomain accepts valid slug');
 check(Validator::subdomain('Bad_Name') !== null, 'Validator::subdomain rejects underscore');
 check(Validator::subdomain('-lead') !== null, 'Validator::subdomain rejects leading hyphen');
 check(Validator::name('', 'Tenant') === 'Tenant is required.', 'Validator::name rejects empty');

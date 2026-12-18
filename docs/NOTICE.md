@@ -8,7 +8,7 @@
 ---
 
 ## 1. Clean-Room Implementation Statement
-This codebase has been constructed from first principles as a clean-room implementation for academic evaluation in Information Management at Cavite State University (CvSU).
+This codebase has been constructed from first principles as a clean-room implementation for academic evaluation in Information Management at Cavite State University.
 - All CSS stylesheets, layouts, color systems, and typographic hierarchies are authored without external CSS frameworks (such as Bootstrap, Tailwind CSS, or Bulma).
 - All PHP routing, middleware pipelines, error handlers, and database abstraction layers are authored without external micro-frameworks (such as Laravel, Slim, or Symfony).
 - All visual design conventions adhere strictly to WCAG AA color contrast specifications and clean typographic hierarchy.

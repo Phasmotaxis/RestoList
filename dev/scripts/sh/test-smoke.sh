@@ -61,7 +61,7 @@ CODE=$(http_code "${BASE_URL}/login" "${TMP_BODY}")
 echo "[CHECK] Login POST with bad credentials (must be 4xx, never 500)"
 # Extract CSRF token if the form exposes one; send bad credentials regardless.
 CSRF=$(grep -o 'name="_csrf" value="[^"]*"' "${TMP_BODY}" | head -1 | sed 's/.*value="//;s/"//')
-LOGIN_BODY="username=nosuchuser%40example.com&password=WrongPassword123!"
+LOGIN_BODY="username=nosuchuser%40example.com&password=NotThePassword!"
 [ -n "${CSRF}" ] && LOGIN_BODY="_csrf=${CSRF}&${LOGIN_BODY}"
 CODE=$(curl -s -o "${TMP_BODY}" -w '%{http_code}' --max-time 10 \
     -X POST "${BASE_URL}/login" \

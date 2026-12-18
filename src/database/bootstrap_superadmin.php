@@ -44,8 +44,8 @@ if ($error !== null) {
     exit(2);
 }
 
-// Exit 3: Bootstrap tenant (cvsu-main-001) not found (schema/seed not run).
-$tenantId = 'tenant-cvsu-main-001';
+// Exit 3: Bootstrap tenant (kusina-ni-mang-tasyo-001) not found (schema/seed not run).
+$tenantId = 'tenant-kusina-001';
 $tenant = Database::executeQuery('SELECT id FROM tenants WHERE id = :id', ['id' => $tenantId])->fetch();
 if ($tenant === false) {
     fwrite(STDERR, "Tenant {$tenantId} is missing. Run the schema and seed first.\n");

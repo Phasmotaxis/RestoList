@@ -58,10 +58,10 @@ class SlotAvailabilityController
         $orgId = $restaurant['id'];
 
         // Extract and sanitize query parameters
-        $date = trim((string) ($request->getParam('date') ?? date('Y-m-d')));
+        $date = trim((string) ($request->getParam('date') ?? (new \DateTime('now', new \DateTimeZone('Asia/Manila')))->format('Y-m-d')));
         $dateParts = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m) ? $m : null;
         if ($dateParts === null || !checkdate((int) $dateParts[2], (int) $dateParts[3], (int) $dateParts[1])) {
-            $date = date('Y-m-d');
+            $date = (new \DateTime('now', new \DateTimeZone('Asia/Manila')))->format('Y-m-d');
         }
 
         $partyMin = 1;
@@ -78,7 +78,7 @@ class SlotAvailabilityController
         $partySize = max($partyMin, min($partyMax, (int) ($request->getParam('party_size') ?? 2)));
 
         // Retrieve active tables for this restaurant
-        $tableStmt = $pdo->prepare('SELECT id, capacity, is_combinable FROM dining_tables WHERE org_id = :org_id AND archived_at IS NULL ORDER BY capacity ASC');
+        $tableStmt = $pdo->prepare("SELECT id, capacity, is_combinable FROM dining_tables WHERE org_id = :org_id AND archived_at IS NULL AND COALESCE(status, 'available') NOT IN ('occupied','seated','cleaning','turnaround','unavailable','maintenance') ORDER BY capacity ASC");
         $tableStmt->execute([':org_id' => $orgId]);
         $allTables = $tableStmt->fetchAll();
 

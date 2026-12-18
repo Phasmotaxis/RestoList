@@ -1,62 +1,53 @@
 # EIMS Playwright E2E — Shared Agent Context
 
+- **Repository hub**: [README.md](../../README.md)
 
-> **Repository hub:** [README.md](../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../README.md#1-documentation-map)).
-Read this fully before writing any test. Your own task prompt defines your scope.
+Read this fully before writing or running any test.
 
 ## Target
 
-- **BASE_URL**: `http://localhost:8080` (live Docker stack `eims_web`/`eims_app`/`eims_db`, MySQL on :3306).
-- The `eims_app` container **bind-mounts `./src` live** — the code under test is the current `main` working tree (Phasmotaxis UI overhaul, merged).
-- Health probe: `GET /health` → `{"status":"healthy","driver":"mysql"}`.
+- **BASE_URL**: `http://localhost:8080` (local Docker stack `eims_web`/`eims_app`/`eims_db`, MySQL primary + SQLite fallback).
+- Health probe: `GET /health` → `{"status":"healthy","driver":"mysql"}` (driver may report sqlite in fallback).
+- Remote production: `https://panlasangpinoy.ph` (same seeded dataset; verify read-only when testing remote).
 
-## Playwright environment (already provisioned — do NOT reinstall)
+## Playwright environment
 
-- Python venv: `/tmp/eims-pw-venv/bin/python` (has `playwright` installed; chromium-1255 browser cached in `~/.cache/ms-playwright`).
-- Run scripts with: `/tmp/eims-pw-venv/bin/python dev/e2e/pw/<your_script>.py`
-- Use **sync API**: `from playwright.sync_api import sync_playwright`. Launch `p.chromium.launch()` (headless default fine).
-- If the browser is missing, run `/tmp/eims-pw-venv/bin/python -m playwright install chromium` ONCE.
+- Python venv: `/tmp/eims-pw-venv/bin/python` (Playwright + Chromium).
+- Run: `/tmp/eims-pw-venv/bin/python dev/e2e/pw/<script>.py`
+- If the browser is missing: `/tmp/eims-pw-venv/bin/python -m playwright install chromium` once.
+- Sync API: `from playwright.sync_api import sync_playwright`.
 
-## Credentials (seeded, password `Password123!` for all)
+## Seeded Accounts (password `DemoPass!2026` for all)
 
-| Role      | Email                        | Lands on          |
-|-----------|------------------------------|-------------------|
-| SuperAdmin| `superadmin@cvsu.edu.ph`     | `/superadmin/dashboard` |
-| Admin     | `admin@cvsu.edu.ph`          | `/admin/dashboard`     |
-| Customer  | `user@cvsu.edu.ph`           | `/user/dashboard`      |
+| Role | Email | Lands on |
+|---|---|---|
+| SuperAdmin | `superadmin@panlasangpinoy.ph` | `/superadmin/dashboard` |
+| Admin | `admin@panlasangpinoy.ph` | `/admin/dashboard` |
+| Ops Admin | `ops@panlasangpinoy.ph` | `/admin/dashboard` |
+| FrontOfHouse | `foh@panlasangpinoy.ph` | `/admin/tables` |
+| Kitchen | `kitchen@panlasangpinoy.ph` | `/admin/menu/86` |
+| Diner | `diner1@example.com` | `/customer/dashboard` |
 
-Login form: `POST /login` with fields `email`, `password` (+ `_csrf` hidden input or `csrf-token` meta). The `/login` page has portal tabs (Admin / Super Admin / Customer→`/discover`); role is auto-detected from the account — the tabs are cosmetic navigation, not a role selector.
+Login: `POST /login` fields `email`, `password`, `_csrf`. Role is determined by the account's bitmask; redirect follows role.
 
 ## CSRF
 
-- Every mutating POST requires `_csrf`. In the browser just submit forms / click buttons normally — `app.js` and `Session::csrfField()` handle it.
-- For raw `page.request`/`context.request` calls, harvest the token from `meta[name="csrf-token"]` or any `input[name="_csrf"]` on a prior GET, and reuse the same browser context (cookies).
-- Missing/invalid `_csrf` should yield 403 — that is a RED-TEAM assertion, not a bug.
+Every mutating POST requires `_csrf` (form field or `X-CSRF-Token` header). In the browser, submit through the UI; for API calls use the same browser context/cookies and harvest the token from `meta[name="csrf-token"]` or `input[name="_csrf"]`. Missing/invalid token must yield 403 (red-team assertion).
 
-## Route inventory (from `src/public/index.php`)
+## Seeded Venues
 
-Public/B2C: `GET /`, `/discover`, `/discover/search`, `/discover/:id`, `/discover/:id/menu`, `/discover/:id/availability`, `/discover/:id/reviews`, `POST /discover/:id/reviews`, `/menu/:restaurant_id`, `/reviews`, `POST /reviews`, `/bookings/new`, `POST /bookings`, `/bookings/:token`, `/bookings/:token/confirm`, `POST /bookings/:token/cancel`, `POST /bookings/:token/checkout`, `/waitlist/:restaurant_id/join`, `POST /waitlist/:restaurant_id/join`, `/waitlist/:token/position`, `POST /waitlist/:token/cancel`, `/concierge/recommendations`, `/deposits/balance`, `POST /deposits/hold`, `/loyalty/points`, `POST /loyalty/earn`, `POST /loyalty/redeem`, `/health`, `/login`, `POST /login`, `POST /logout`, `/diagnostics/sabotage` (404 prod / 500 debug).
+Ember & Rye (`ember-rye`, `tenant-ember-001`), Miso Modern (`miso-modern`, `tenant-miso-002`), Casa Verde Kitchen (`casa-verde`, `tenant-casa-003`), Tide & Tamarind (`tide-tamarind`, `tenant-tide-004`), Ocho Coffee Lab (`ocho-coffee-lab`, `tenant-ocho-005`), Saffron Courtyard (`saffron-courtyard`, `tenant-saffron-006`), Nori & Ash (`nori-ash`, `tenant-nori-007`), Banawe Noodle Bar (`banawe-noodle-bar`, `tenant-banawe-008`).
 
-Admin ERP (`/admin/*`, role Admin): dashboard, analytics, inventory(+low-stock, movements), menu(+86 toggle), purchase-orders(+receive), reservations(+create, confirm, checkout, no-show, cancel, update), restaurants(CRUD, per-restaurant analytics/menu/inventory/POs/reservations/reviews/staff/tables/zones/waitlist subroutes), reviews(moderate: approve/reject/reply), staff, tables, users, waitlist, zones.
+## Routes (see `src/public/index.php` for the authoritative table)
 
-SuperAdmin (`/superadmin/*`): dashboard, organizations(+edit, create/update), users, audit-logs.
+- Public: `/`, `/restaurants`, `/restaurants/:slug`, `/discover/:id/availability`, `/discover/:id/menu`, `/discover/:id/reviews`, `/bookings/new`, `POST /bookings`, `POST /bookings/lookup`, `/bookings/:token` (+ confirm/cancel/reschedule/checkout), `/waitlist/:restaurant_id/join`, `/waitlist/:token/position`.
+- Console: `/admin/{dashboard,reservations,tables,zones,waitlist,menu,menu/86,staff,reviews,analytics,inventory,purchase-orders,settings,users,restaurants}`.
+- Super admin: `/superadmin/{dashboard,organizations,users,audit-logs}` and CSV exports.
+- Auth: `/login`, `/logout`, `/verify-email`, `/health`.
 
-Customer (`/user/*`, `/customer/*`): dashboard, export.
+## Rules
 
-## Featured restaurants (seeded, B2C discover)
-
-KOKOKS (Inasal), Dos Tres (Lutong Ulam), KripyPapi (Lechon), Kape & Pandesal, On D Wings (Chicken Wings), Samgyup sa Farm Fresca Indang (Grilled) — all Indang Cavite. Plus legacy tenants (Hiraya Bistro / Katipunan Grill) used by tests.
-
-## Hard rules for every agent
-
-- **DO NOT** kill/restart Docker, `orca`, or any process. DO NOT `git push`, `git commit`, or modify tracked source files. You MAY create new files ONLY under `dev/e2e/pw/` (your own script + `*_report.md`).
-- **Data hygiene**: prefix every created record `e2e-<agent>-<ts>`; prefer far-future dates; clean up best-effort via UI delete/cancel routes at the end. Other agents share this DB — expect and tolerate unrelated rows; NEVER delete rows you didn't create.
-- **DPA-2012 pseudonymity**: never write legal names; use `e2e-*` aliases only.
-- **Report format**: end your script output and `*_report.md` with counts `PASS/FAIL/SKIP` and a table of every check: name, expected, actual, severity (BLOCKER/MAJOR/MINOR/NIT), evidence (screenshot path or DOM snippet).
-- Save failure screenshots to `dev/e2e/pw/shots/<agent>/`.
-- Non-interactive only; no `-i`, no pagers. Bash: quote paths (repo path contains spaces & `+`).
-
-## Known pre-existing gaps (report as KNOWN-GAP, not bugs)
-
-- No assign/clear table-status routes; `updateOrganization` ignores `is_active`; no feature-flag or session-revocation UI views.
-- Portal tabs on `/login` are links, not a functional switcher.
+- Prefer prefixing created records `e2e-<ts>`; use far-future dates; clean up created rows via UI/API where possible.
+- Never delete rows you did not create.
+- Non-interactive commands only; explicit-path git staging; no ticket IDs in code or commits.
+- Report counts `PASS/FAIL/SKIP` and evidence per check.

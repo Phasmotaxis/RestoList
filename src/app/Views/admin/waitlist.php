@@ -1,138 +1,148 @@
 <?php
+
 declare(strict_types=1);
 
-use App\Core\Session;
 use App\Core\Request;
+use App\Core\Session;
 
-$title = $title ?? 'Waitlist & Walk-ins - Admin';
+$title = $title ?? 'Waitlist';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$entries = $entries ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
 
-$currentQ = htmlspecialchars((string)($_GET['q'] ?? ''), ENT_QUOTES, 'UTF-8');
-$currentStatus = htmlspecialchars((string)($_GET['status'] ?? ''), ENT_QUOTES, 'UTF-8');
-$currentSort = htmlspecialchars((string)($_GET['sort'] ?? 'position'), ENT_QUOTES, 'UTF-8');
-$currentDir = htmlspecialchars((string)($_GET['dir'] ?? 'ASC'), ENT_QUOTES, 'UTF-8');
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$entries = is_array($entries ?? null) ? $entries : [];
+$zones = is_array($zones ?? null) ? $zones : [];
+$q = (string) ($q ?? '');
+$status = (string) ($status ?? '');
+$today = (new DateTimeImmutable('now', eims_tz_pht()))->format('Y-m-d');
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-            <h1>Waitlist &amp; Walk-in Queue</h1>
-            <p class="erp-page-sub">Live queue management with automatic backfill on table release</p>
-        </div>
-    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+        <h1>Waitlist</h1>
+        <p class="muted"><?= count($entries) ?> active entries. Entries older than 24 hours expire automatically.</p>
+    </div>
+    <button type="button" class="btn" data-drawer-target="waitlist-add">Add party</button>
 </div>
 
-<section class="panel">
-    <h3>Add Party to Waitlist</h3>
-    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="party_size" class="form-label">Party Size</label>
-            <input type="number" id="party_size" name="party_size" class="form-input" required min="1" max="20" value="2">
-        </div>
-        <div>
-            <label for="preferred_zone" class="form-label">Zone Preference</label>
-            <input type="text" id="preferred_zone" name="preferred_zone" class="form-input" placeholder="Any / Outdoor / Main">
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Add to Waitlist</button>
-        </div>
-    </form>
-</section>
+<form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>">
+    <div class="field grow">
+        <label for="wq">Search zone</label>
+        <input id="wq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
+    </div>
+    <div class="field">
+        <label for="wstatus">Status</label>
+        <select id="wstatus" name="status" data-auto-submit>
+            <option value="">Active queue</option>
+            <?php foreach (['waiting', 'notified', 'cancelled', 'seated', 'expired'] as $st): ?>
+                <option value="<?= $st ?>"<?= $status === $st ? ' selected' : '' ?>><?= htmlspecialchars(ucfirst($st), ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
 
-<section class="panel">
-    <h3>Filter & Search Waitlist Queue</h3>
-    <form method="GET" action="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
-        <div>
-            <label for="filter_q" class="form-label">Search Zone / Note</label>
-            <input type="text" id="filter_q" name="q" value="<?= $currentQ ?>" class="form-input" placeholder="Search preference...">
-        </div>
-        <div>
-            <label for="filter_status" class="form-label">Status Filter</label>
-            <select id="filter_status" name="status" class="form-input">
-                <option value="">Active (Waiting &amp; Notified)</option>
-                <option value="waiting" <?= $currentStatus === 'waiting' ? 'selected' : '' ?>>Waiting Only</option>
-                <option value="notified" <?= $currentStatus === 'notified' ? 'selected' : '' ?>>Notified Only</option>
-                <option value="cancelled" <?= $currentStatus === 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_sort" class="form-label">Sort By</label>
-            <select id="filter_sort" name="sort" class="form-input">
-                <option value="position" <?= $currentSort === 'position' ? 'selected' : '' ?>>Queue Position</option>
-                <option value="party_size" <?= $currentSort === 'party_size' ? 'selected' : '' ?>>Party Size</option>
-                <option value="created_at" <?= $currentSort === 'created_at' ? 'selected' : '' ?>>Time Joined</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_dir" class="form-label">Sort Direction</label>
-            <select id="filter_dir" name="dir" class="form-input">
-                <option value="ASC" <?= $currentDir === 'ASC' ? 'selected' : '' ?>>Ascending &uarr;</option>
-                <option value="DESC" <?= $currentDir === 'DESC' ? 'selected' : '' ?>>Descending &darr;</option>
-            </select>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Apply Filters</button>
-            <a href="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset</a>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <h3>Active Queue</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
+<?php if ($entries === []): ?>
+    <div class="empty-state">The queue is empty for this view.</div>
+<?php else: ?>
+    <div class="table-wrap">
+        <table class="data">
             <thead>
                 <tr>
-                    <th>Position</th>
-                    <th>Party Size</th>
-                    <th>Joined At</th>
-                    <th>Preferred Zone</th>
+                    <th>Pos</th>
+                    <th>Party</th>
+                    <th>Preferred zone</th>
+                    <th>Joined (PHT)</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-                <?php if (empty($entries)): ?>
+                <?php foreach ($entries as $entry): ?>
+                    <?php
+                    $eid = (string) $entry['id'];
+                    $estate = (string) ($entry['status'] ?? 'waiting');
+                    $zoneLabel = (string) (($entry['zone_name'] ?? '') ?: ($entry['preferred_zone'] ?? 'No preference'));
+                    $base = '/admin/waitlist/' . rawurlencode($eid);
+                    $activeEntry = in_array($estate, ['waiting', 'notified'], true);
+                    ?>
                     <tr>
-                        <td colspan="6" class="text-center text-muted">No parties currently in waitlist.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($entries as $entry): ?>
-                        <tr>
-                            <td><strong>#<?= (int)$entry['position'] ?></strong></td>
-                            <td><?= (int)$entry['party_size'] ?> guests</td>
-                            <td><?= htmlspecialchars(substr((string)$entry['join_at'], 11, 5), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string)($entry['zone_name'] ?? $entry['preferred_zone'] ?? 'Any'), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td>
-                                <?php
-                                $wlStatus = (string)$entry['status'];
-                                $wlPillClass = match ($wlStatus) {
-                                    'waiting' => 'status-pill--info',
-                                    'notified' => 'status-pill--warning',
-                                    'cancelled' => 'status-pill--error',
-                                    default => 'status-pill--accent',
-                                };
-                                ?>
-                                <span class="pill-badge <?= $wlPillClass ?>"><?= htmlspecialchars($wlStatus, ENT_QUOTES, 'UTF-8') ?></span>
-                            </td>
-                            <td>
-                                <?php if ($entry['status'] === 'waiting'): ?>
-                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/waitlist/' . urlencode((string)$entry['id']) . '/notify'), ENT_QUOTES, 'UTF-8') ?>" class="inline-form">
+                        <td class="mono">#<?= (int) ($entry['position'] ?? 0) ?></td>
+                        <td class="mono"><?= (int) ($entry['party_size'] ?? 0) ?></td>
+                        <td class="small"><?= htmlspecialchars($zoneLabel !== '' ? $zoneLabel : 'No preference', ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($entry['join_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><span class="pill pill-<?= eims_status_class($estate) ?>"><?= htmlspecialchars(ucfirst($estate), ENT_QUOTES, 'UTF-8') ?></span></td>
+                        <td>
+                            <div class="table-actions">
+                                <?php if ($activeEntry): ?>
+                                    <?php if ($estate === 'waiting'): ?>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/notify'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form">
+                                            <?= Session::csrfField() ?>
+                                            <button type="submit" class="btn btn-sm btn-secondary">Notify</button>
+                                        </form>
+                                    <?php endif; ?>
+                                    <details class="inline-details">
+                                        <summary class="btn btn-sm">Promote</summary>
+                                        <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/promote'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form">
+                                            <?= Session::csrfField() ?>
+                                            <div class="field-row">
+                                                <div class="field">
+                                                    <label for="pd-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>">Date</label>
+                                                    <input id="pd-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>" type="date" name="date" value="<?= htmlspecialchars($today, ENT_QUOTES, 'UTF-8') ?>" required>
+                                                </div>
+                                                <div class="field">
+                                                    <label for="pt-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>">Time (PHT)</label>
+                                                    <input id="pt-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>" type="time" name="time" step="900" value="19:00" required>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-sm">Confirm table</button>
+                                        </form>
+                                    </details>
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/position'), ENT_QUOTES, 'UTF-8') ?>" data-async-form class="inline-form">
                                         <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-sm">Notify</button>
+                                        <label class="sr-only" for="pp-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>">Position</label>
+                                        <input id="pp-<?= htmlspecialchars($eid, ENT_QUOTES, 'UTF-8') ?>" class="input-narrow mono" type="number" name="position" min="1" value="<?= (int) ($entry['position'] ?? 1) ?>">
+                                        <button type="submit" class="btn btn-sm btn-ghost">Set pos</button>
                                     </form>
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url($base . '/remove'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-confirm="Remove this party from the waitlist?" data-confirm-label="Remove" class="inline-form">
+                                        <?= Session::csrfField() ?>
+                                        <button type="submit" class="btn btn-sm btn-ghost">Remove</button>
+                                    </form>
+                                <?php else: ?>
+                                    <span class="small muted">Closed</span>
                                 <?php endif; ?>
-                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/waitlist/' . urlencode((string)$entry['id']) . '/remove'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Remove party from waitlist?" class="inline-form">
-                                    <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" >Remove</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-</section>
+<?php endif; ?>
+
+<div class="drawer-backdrop" id="waitlist-add" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="wl-add-title">
+        <div class="drawer-head">
+            <h2 id="wl-add-title">Add party to waitlist</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-drawer-close>Close</button>
+        </div>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field">
+                <label for="wl-party">Party size</label>
+                <input id="wl-party" type="number" name="party_size" min="1" max="20" value="2" required>
+            </div>
+            <div class="field">
+                <label for="wl-zone">Preferred zone</label>
+                <select id="wl-zone" name="preferred_zone">
+                    <option value="">No preference</option>
+                    <?php foreach ($zones as $z): ?>
+                        <option value="<?= htmlspecialchars((string) $z['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $z['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-block">Add to queue</button>
+        </form>
+    </aside>
+</div>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

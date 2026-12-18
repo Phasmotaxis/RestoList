@@ -9,28 +9,11 @@ system:
   course: "DCIT 24 - Information Management"
   academic_term: "1st Semester, Academic Year 2026-2027"
   submission_date: "December 18, 2026"
-  author: "Phasmotaxis Team"
+  author: "Panlasang Pinoy Team"
   domain: "panlasang-pinoy.lyra-on.top"
   site_url: "https://panlasang-pinoy.lyra-on.top"
   description: "Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants."
-  banner_image: "/assets/images/banner.png"
-  logo_image: "/assets/images/icons/logo.png"
-themes:
-  lyra:
-    name: "Lyra (Platform Neon)"
-    slug: "lyra"
-    wcag_compliance: "AAA"
-  hiraya:
-    name: "Hiraya Bistro (Filipiniana)"
-    slug: "hiraya"
-    wcag_compliance: "AAA"
-  katipunan:
-    name: "Katipunan Grill (Rustic Smokehouse)"
-    slug: "katipunan"
-    wcag_compliance: "AAA"
-  default:
-    name: "Default Neutral"
-    slug: "default"
-    wcag_compliance: "AA"
+  banner_image: "/assets/images/banner.svg"
+  logo_image: "/assets/images/logo.svg"
 security:
   trusted_proxies: "127.0.0.1,10.0.0.1"

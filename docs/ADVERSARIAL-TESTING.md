@@ -19,7 +19,7 @@ markdown report and screenshots under `dev/e2e/pw/shots/` (gitignored).
 
 | Wave | Agents | Checks | Focus |
 |------|--------|--------|-------|
-| 1 — Broad sweep | G1 B2C storefront, G2 auth/RBAC, G3 admin ERP, G4 superadmin, R1 security, R2 booking abuse, R3 UI/UX dead-controls | ~640 | First full-surface pass after the Phasmotaxis UI overhaul |
+| 1 — Broad sweep | G1 B2C storefront, G2 auth/RBAC, G3 admin ERP, G4 superadmin, R1 security, R2 booking abuse, R3 UI/UX dead-controls | ~640 | First full-surface pass after the clean-room UI rebuild |
 | 2 — Deep verification | GT1 fix regression, GT2 untouched-surface coverage, RT1 fix re-attack, RT2 injection, RT3 state-machine/ledgers | ~760 | Prove wave-1 fixes hold; attack input handling, state machines, and ledger integrity |
 
 Rules every agent followed (see `dev/e2e/CONTEXT.md`): test data prefixed

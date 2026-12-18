@@ -1,132 +1,108 @@
 <?php
+
 declare(strict_types=1);
 
 use App\Core\Request;
 use App\Core\Session;
 
-$title = $title ?? 'Purchase Orders - Admin';
+$title = $title ?? 'Purchase orders';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$orders = $orders ?? $data ?? [];
-$ingredients = $ingredients ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
-$q = $q ?? (string) ($request->getParam('q') ?? '');
-$status = $status ?? (string) ($request->getParam('status') ?? '');
-$sort = $sort ?? (string) ($_GET['sort'] ?? 'created_at');
-$dir = $dir ?? (string) ($_GET['dir'] ?? 'DESC');
-$nextDir = strtoupper($dir) === 'DESC' ? 'ASC' : 'DESC';
-$basePath = Request::url('/admin/restaurants/' . urlencode($orgId) . '/purchase-orders');
 
-$sortLink = static function (string $key, string $label) use ($basePath, $sort, $dir, $nextDir, $q, $status): string {
-    $arrow = ($sort === $key) ? ($dir === 'DESC' ? ' &#9660;' : ' &#9650;') : '';
-    $qs = http_build_query(['sort' => $key, 'dir' => ($sort === $key ? $nextDir : 'ASC'), 'q' => $q, 'status' => $status]);
-    return '<a href="' . htmlspecialchars($basePath . '?' . $qs, ENT_QUOTES, 'UTF-8') . '">' . $label . $arrow . '</a>';
-};
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$orders = is_array($orders ?? null) ? $orders : [];
+$ingredients = is_array($ingredients ?? null) ? $ingredients : [];
+$q = (string) ($q ?? '');
+$status = (string) ($status ?? '');
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-            <h1>Purchase Orders</h1>
-            <p class="erp-page-sub">Supplier orders and ingredient receiving for inventory</p>
-        </div>
-    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
+        <h1>Purchase orders</h1>
+        <p class="muted">Order restock against ingredients; receiving a PO posts the stock movement immediately.</p>
+    </div>
+    <div class="topbar-actions">
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>">Inventory</a>
+        <button type="button" class="btn" data-drawer-target="po-add">New purchase order</button>
+    </div>
 </div>
 
-<section class="panel">
-    <h3>Create Purchase Order</h3>
-    <form method="POST" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="ingredient_id" class="form-label">Ingredient</label>
-            <select id="ingredient_id" name="ingredient_id" class="form-input" required>
-                <option value="">Select ingredient</option>
-                <?php foreach ($ingredients as $ing): ?>
-                    <option value="<?= htmlspecialchars((string) $ing['id'], ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars((string) $ing['name'] . ' (' . $ing['unit'] . ')', ENT_QUOTES, 'UTF-8') ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div>
-            <label for="quantity" class="form-label">Quantity</label>
-            <input type="number" id="quantity" name="quantity" class="form-input" min="0.01" step="0.01" required placeholder="e.g. 25">
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Create Purchase Order</button>
-        </div>
-    </form>
-</section>
+<form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>">
+    <div class="field grow">
+        <label for="poq">Search ingredient</label>
+        <input id="poq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
+    </div>
+    <div class="field">
+        <label for="postatus">Status</label>
+        <select id="postatus" name="status" data-auto-submit>
+            <option value="">All statuses</option>
+            <?php foreach (['pending', 'received', 'cancelled'] as $st): ?>
+                <option value="<?= $st ?>"<?= $status === $st ? ' selected' : '' ?>><?= htmlspecialchars(ucfirst($st), ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
 
-<section class="panel">
-    <h3>Filter Orders</h3>
-    <form method="GET" action="<?= htmlspecialchars($basePath, ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin">
-        <div>
-            <label for="q" class="form-label">Search</label>
-            <input type="text" id="q" name="q" class="form-input" maxlength="100" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" placeholder="Ingredient name">
-        </div>
-        <div>
-            <label for="status" class="form-label">Status</label>
-            <select id="status" name="status" class="form-input">
-                <option value="">All statuses</option>
-                <option value="pending" <?= $status === 'pending' ? 'selected' : '' ?>>Pending</option>
-                <option value="received" <?= $status === 'received' ? 'selected' : '' ?>>Received</option>
-                <option value="cancelled" <?= $status === 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
-            </select>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Apply Filters</button>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <h3>Purchase Orders</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th><?= $sortLink('created_at', 'Created') ?></th>
-                    <th><?= $sortLink('ingredient', 'Ingredient') ?></th>
-                    <th><?= $sortLink('quantity', 'Quantity') ?></th>
-                    <th><?= $sortLink('status', 'Status') ?></th>
-                    <th>Received At</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+<?php if ($orders === []): ?>
+    <div class="empty-state">No purchase orders match this view.</div>
+<?php else: ?>
+    <div class="table-wrap">
+        <table class="data">
+            <thead><tr><th>Ingredient</th><th>Quantity</th><th>Status</th><th>Created (PHT)</th><th>Received (PHT)</th><th>Actions</th></tr></thead>
             <tbody>
-                <?php if (empty($orders)): ?>
-                    <tr><td colspan="6" class="text-center text-muted">No purchase orders yet.</td></tr>
-                <?php else: ?>
-                    <?php foreach ($orders as $po): ?>
-                        <tr>
-                            <td><?= htmlspecialchars(substr((string) $po['created_at'], 0, 16), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><strong><?= htmlspecialchars((string) $po['ingredient_name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= htmlspecialchars((string) $po['quantity'], ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars((string) ($po['ingredient_unit'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td>
-                                <?php
-                                $poStatus = (string) $po['status'];
-                                $poPillClass = match ($poStatus) {
-                                    'received' => 'status-pill--success',
-                                    'cancelled' => 'status-pill--error',
-                                    default => 'status-pill--warning',
-                                };
-                                ?>
-                                <span class="pill-badge <?= $poPillClass ?>"><?= htmlspecialchars(ucfirst($poStatus), ENT_QUOTES, 'UTF-8') ?></span>
-                            </td>
-                            <td><?= htmlspecialchars((string) ($po['received_at'] ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
-                            <td>
-                                <?php if ($po['status'] === 'pending'): ?>
-                                    <form method="POST" action="<?= htmlspecialchars($basePath . '/' . urlencode((string) $po['id']) . '/receive', ENT_QUOTES, 'UTF-8') ?>" data-confirm="Receive this order and add stock?" class="inline-form">
-                                        <?= Session::csrfField() ?>
-                                        <button type="submit" class="btn-sm" >Receive</button>
-                                    </form>
-                                <?php else: ?>
-                                    <span class="text-muted">—</span>
-                                <?php endif; ?>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                <?php foreach ($orders as $po): ?>
+                    <?php
+                    $pid = (string) $po['id'];
+                    $pst = (string) ($po['status'] ?? 'pending');
+                    $pillClass = $pst === 'received' ? 'approved' : ($pst === 'cancelled' ? 'cancelled' : 'pending');
+                    ?>
+                    <tr>
+                        <td><?= htmlspecialchars((string) ($po['ingredient_name'] ?? 'Ingredient'), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="mono"><?= htmlspecialchars(rtrim(rtrim(number_format((float) ($po['quantity'] ?? 0), 2, '.', ''), '0'), '.'), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars((string) ($po['ingredient_unit'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><span class="pill pill-<?= $pillClass ?>"><?= htmlspecialchars(ucfirst($pst), ENT_QUOTES, 'UTF-8') ?></span></td>
+                        <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($po['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($po['received_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <?php if ($pst === 'pending'): ?>
+                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/purchase-orders/' . rawurlencode($pid) . '/receive'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Receive this order and add stock?" data-confirm-label="Receive" class="inline-form">
+                                    <?= Session::csrfField() ?>
+                                    <button type="submit" class="btn btn-sm">Receive</button>
+                                </form>
+                            <?php else: ?>
+                                <span class="small muted">Closed</span>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-</section>
+<?php endif; ?>
+
+<div class="drawer-backdrop" id="po-add" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="po-add-title">
+        <div class="drawer-head">
+            <h2 id="po-add-title">New purchase order</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-drawer-close>Close</button>
+        </div>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field">
+                <label for="po-ing">Ingredient</label>
+                <select id="po-ing" name="ingredient_id" required>
+                    <option value="">Choose ingredient</option>
+                    <?php foreach ($ingredients as $ing): ?>
+                        <option value="<?= htmlspecialchars((string) $ing['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $ing['name'], ENT_QUOTES, 'UTF-8') ?> (<?= htmlspecialchars((string) $ing['unit'], ENT_QUOTES, 'UTF-8') ?>)</option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="field">
+                <label for="po-qty">Quantity</label>
+                <input id="po-qty" type="number" name="quantity" min="0.01" step="0.01" max="100000" required>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-block">Create order</button>
+        </form>
+    </aside>
+</div>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

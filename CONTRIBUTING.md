@@ -2,7 +2,7 @@
 
 
 > **Repository hub:** [README.md](README.md) — the true north for navigating this codebase and its documentation ([full documentation map](README.md#1-documentation-map)).
-Thank you for contributing to the Enterprise Information Management System (EIMS) for Cavite State University (CvSU) DCIT 24 Information Management!
+Thank you for contributing to the Enterprise Information Management System (EIMS) for the DCIT 24 Information Management capstone!
 
 This repository adheres to strict engineering rigor, clean-room standards, and high-assurance architectural invariants. This guide outlines the standards and workflows required for all contributions.
 

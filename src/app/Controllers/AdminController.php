@@ -13,6 +13,8 @@ use App\Core\Session;
 use App\Core\Validator;
 use App\Middleware\RoleMiddleware;
 use App\Services\MailerService;
+use App\Services\PlatformSettingsService;
+use App\Services\VenueAccess;
 use PDOException;
 
 /**
@@ -45,7 +47,9 @@ class AdminController
      */
     private function isJsonRequest(): bool
     {
-        return (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) || isset($_GET['format']) && $_GET['format'] === 'json';
+        return (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false)
+            || (strpos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false)
+            || (isset($_GET['format']) && $_GET['format'] === 'json');
     }
 
     /**
@@ -62,7 +66,7 @@ class AdminController
      */
     public function dashboard(Request $request, Response $response): void
     {
-        RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE, RoleMiddleware::ROLE_KITCHEN]);
         $tenantId = Session::get('tenant_id');
 
         $tenant = Database::executeQuery('SELECT * FROM tenants WHERE id = :id', ['id' => $tenantId])->fetch();
@@ -108,13 +112,14 @@ class AdminController
         Session::verifyCsrf();
         $tenantId = Session::get('tenant_id');
 
+        $body = $request->getBody();
         $old = [
-            'email' => trim((string) ($_POST['email'] ?? '')),
-            'first_name' => trim((string) ($_POST['first_name'] ?? '')),
-            'last_name' => trim((string) ($_POST['last_name'] ?? '')),
-            'role_mask' => (string) ($_POST['role_mask'] ?? RoleMiddleware::ROLE_USER),
+            'email' => trim((string) ($body['email'] ?? '')),
+            'first_name' => trim((string) ($body['first_name'] ?? '')),
+            'last_name' => trim((string) ($body['last_name'] ?? '')),
+            'role_mask' => (string) ($body['role_mask'] ?? RoleMiddleware::ROLE_USER),
         ];
-        $password = (string) ($_POST['password'] ?? '');
+        $password = (string) ($body['password'] ?? '');
         $roleMask = (int) $old['role_mask'];
 
         $errors = array_filter([
@@ -177,19 +182,20 @@ class AdminController
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         Session::verifyCsrf();
         $tenantId = (string) Session::get('tenant_id');
+        $body = $request->getBody();
 
-        $current = $this->findManageableUser((string) ($_POST['id'] ?? ''));
+        $current = $this->findManageableUser((string) ($body['id'] ?? ''));
         if ($current === null) {
             $this->renderNotFound($response);
             return;
         }
 
         $submitted = [
-            'first_name' => trim((string) ($_POST['first_name'] ?? '')),
-            'last_name' => trim((string) ($_POST['last_name'] ?? '')),
-            'role_mask' => (int) ($_POST['role_mask'] ?? 0),
+            'first_name' => trim((string) ($body['first_name'] ?? '')),
+            'last_name' => trim((string) ($body['last_name'] ?? '')),
+            'role_mask' => (int) ($body['role_mask'] ?? 0),
         ];
-        $password = (string) ($_POST['password'] ?? '');
+        $password = (string) ($body['password'] ?? '');
 
         $errors = array_filter([
             'first_name' => Validator::name($submitted['first_name'], 'First name'),
@@ -241,8 +247,9 @@ class AdminController
         RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
         Session::verifyCsrf();
         $tenantId = (string) Session::get('tenant_id');
+        $body = $request->getBody();
 
-        $current = $this->findManageableUser((string) ($_POST['id'] ?? ''));
+        $current = $this->findManageableUser((string) ($body['id'] ?? ''));
         if ($current === null) {
             $this->renderNotFound($response);
             return;
@@ -251,7 +258,7 @@ class AdminController
         $errors = [];
         if ((string) $current['id'] === (string) Session::get('user_id')) {
             $errors['_form'] = 'You cannot delete your own account.';
-        } elseif (($_POST['confirm'] ?? '') !== '1') {
+        } elseif ((string) ($body['confirm'] ?? '') !== '1') {
             $errors['confirm'] = 'Tick the confirmation box to delete this user.';
         }
         if ($errors !== []) {
@@ -289,6 +296,9 @@ class AdminController
 
     private function roleError(array $current, int $role): ?string
     {
+        if ($role === (int) $current['role_mask'] && $role !== 0) {
+            return null;
+        }
         if (!in_array($role, self::ASSIGNABLE_ROLES, true)) {
             return 'Choose a valid role.';
         }
@@ -373,6 +383,14 @@ class AdminController
             $stmt->execute([':id' => $orgId]);
             $tenant = $stmt->fetch() ?: null;
         }
+        $platformSettings = PlatformSettingsService::all();
+        $platformFlash = Session::get('platform_flash');
+        Session::remove('platform_flash');
+        $venues = VenueAccess::venuesForUser(
+            (string) Session::get('user_id', ''),
+            (int) Session::get('role_mask', 0),
+            $tenantId = (string) (Session::get('tenant_id') ?? '')
+        );
 
         require_once __DIR__ . '/../Views/admin/settings.php';
     }
@@ -533,6 +551,62 @@ class AdminController
         );
 
         $response->redirect('/admin/settings');
+    }
+
+    /**
+     * Update platform booking policy settings. Route: POST /admin/settings/platform
+     */
+    public function updatePlatformSettings(Request $request, Response $response): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::handle(RoleMiddleware::ROLE_ADMIN);
+        $body = $request->getBody();
+        $input = [];
+        if (isset($body['advance_booking_days'])) {
+            $days = (int) $body['advance_booking_days'];
+            if ($days < 1 || $days > 365) {
+                Session::set('platform_flash', ['ok' => false, 'message' => 'Advance booking window must be 1-365 days.']);
+                $response->redirect('/admin/settings');
+                return;
+            }
+            $input['advance_booking_days'] = (string) $days;
+        }
+        if (isset($body['cancellation_cutoff_hours'])) {
+            $hours = (int) $body['cancellation_cutoff_hours'];
+            if ($hours < 0 || $hours > 168) {
+                Session::set('platform_flash', ['ok' => false, 'message' => 'Cancellation cutoff must be 0-168 hours.']);
+                $response->redirect('/admin/settings');
+                return;
+            }
+            $input['cancellation_cutoff_hours'] = (string) $hours;
+        }
+        $input['auto_confirm'] = !empty($body['auto_confirm']) && (string) $body['auto_confirm'] !== '0' ? '1' : '0';
+        $input['maintenance_mode'] = !empty($body['maintenance_mode']) && (string) $body['maintenance_mode'] !== '0' ? '1' : '0';
+        PlatformSettingsService::update($input);
+        Audit::log((string) (Session::get('tenant_id') ?? ''), (string) Session::get('user_id', ''), 'UPDATE_PLATFORM_SETTINGS', 'settings', 'platform', json_encode($input));
+        Session::set('platform_flash', ['ok' => true, 'message' => 'Platform booking settings saved.']);
+        $response->redirect('/admin/settings');
+    }
+
+    /**
+     * Switch active venue for a multi-venue administrator. Route: POST /admin/switch-venue
+     */
+    public function switchVenue(Request $request, Response $response): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE, RoleMiddleware::ROLE_KITCHEN]);
+        $orgId = trim((string) $request->getParam('org_id', ''));
+        if ($orgId === '' || !VenueAccess::switchTo($orgId)) {
+            http_response_code(403);
+            $response->json(['error' => 'Venue access denied'], 403);
+            return;
+        }
+        Audit::log($orgId, (string) Session::get('user_id', ''), 'SWITCH_VENUE', 'tenants', $orgId, 'Switched active venue');
+        $back = (string) ($request->getParam('redirect', '/admin/dashboard'));
+        if (!str_starts_with($back, '/') || str_starts_with($back, '//')) {
+            $back = '/admin/dashboard';
+        }
+        $response->redirect($back);
     }
 
     private function renderNotFound(Response $response): void

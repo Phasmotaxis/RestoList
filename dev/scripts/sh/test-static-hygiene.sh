@@ -37,7 +37,7 @@ while IFS= read -r -d '' f; do
         php -l "$f" 2>&1 | head -3 || true
         LINT_BAD=$((LINT_BAD + 1))
     fi
-done < <(find src tests -name '*.php' -print0 2>/dev/null | sort -z)
+done < <(find src dev/tests -name '*.php' -print0 2>/dev/null | sort -z)
 if [ "$LINT_BAD" -eq 0 ]; then
     pass "All PHP files in src/ and tests/ pass php -l."
 else
@@ -76,18 +76,20 @@ else
     fail "$STYLE_HITS inline style attribute(s) found (ADR-004 zero-inline-style invariant)."
 fi
 
-# --- Gate 4: legacy brand residue --------------------------------------------
-echo "[GATE 4/8] Legacy brand residue scan (zero tolerance)..."
-LEGACY_BRAND='dict'"24"
-BRAND_HITS=0
+# --- Gate 4: zero inline event handlers --------------------------------------
+echo "[GATE 4/8] Zero inline event handler attributes in Views and public assets..."
+EVENT_HITS=0
 while IFS= read -r line; do
-    echo "  [BRAND-RESIDUE] $line"
-    BRAND_HITS=$((BRAND_HITS + 1))
-done < <(git grep -in "$LEGACY_BRAND" 2>/dev/null | grep -v 'test-static-hygiene\.sh' || true)
-if [ "$BRAND_HITS" -eq 0 ]; then
-    pass "Zero legacy brand residue (DCIT24 rebrand complete)."
+    if printf '%s' "$line" | grep -qE '^[^:]+:[0-9]+:[[:space:]]*(//|/\*|\*|<!--|#)'; then
+        continue
+    fi
+    echo "  [INLINE-EVENT] $line"
+    EVENT_HITS=$((EVENT_HITS + 1))
+done < <(grep -rnEi --include='*.php' --include='*.html' --include='*.js' '(^|[[:space:]])(onclick|onsubmit|onchange|oninput|onload|onerror|onmouseover|onfocus|onblur)[[:space:]]*=' src/app/Views src/public 2>/dev/null || true)
+if [ "$EVENT_HITS" -eq 0 ]; then
+    pass "Zero inline event handler attributes in src/app/Views and src/public."
 else
-    fail "$BRAND_HITS legacy brand reference(s) remain (DCIT24 rebrand incomplete)."
+    fail "$EVENT_HITS inline event handler attribute(s) found (CSP zero-inline-event invariant)."
 fi
 
 # --- Gate 5: dangerous function calls -----------------------------------------
@@ -137,27 +139,27 @@ else
 fi
 
 # --- Gate 7: PII email allowlist --------------------------------------------------
-echo "[GATE 7/8] Personal email scan (allowlist: cvsu.edu.ph role accounts, example.*, users.noreply.github.com, fixture domains)..."
+echo "[GATE 7/8] Personal email scan (allowlist: panlasangpinoy.ph role accounts, example.*, users.noreply.github.com, fixture domains)..."
 PII_HITS=0
 while IFS= read -r email; do
     # Synthetic fixture addresses used by seeds and adversarial/e2e tests.
     # Exact-match only — fixture domains are never allowlisted wholesale.
     case "${email}" in
-        a@b.co|admin@kokoks.ph|attacker@evil.example|x@x.com|-dep@x.com|-inv@x.com|-loy@x.com|-nocsrf@x.com)
+        a@b.co|attacker@evil.example|x@x.com|-dep@x.com|-inv@x.com|-loy@x.com|-nocsrf@x.com)
             continue
             ;;
     esac
     domain="${email##*@}"
     domain_lc="$(printf '%s' "${domain}" | tr '[:upper:]' '[:lower:]')"
     case "${domain_lc}" in
-        cvsu.edu.ph|*.cvsu.edu.ph|example.com|example.org|example.net|example.edu|users.noreply.github.com|test.edu|test.com|hirayabistro.ph|katipunangrill.ph|restaurant.com|eims-cvsu.edu.ph|attacker.local|*.test|localhost)
+        panlasangpinoy.ph|example.com|example.org|example.net|example.edu|users.noreply.github.com|test.edu|test.com|attacker.local|*.test|localhost)
             ;; # allowlisted
         *)
             echo "  [PII-EMAIL] ${email}"
             PII_HITS=$((PII_HITS + 1))
             ;;
     esac
-done < <(git grep -ohE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':(exclude).gitleaks.toml' ':(exclude)*.pdf' 2>/dev/null | sort -u || true)
+done < <(git grep -ohE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . ':(exclude).gitleaks.toml' ':(exclude)*.pdf' ':(exclude)*.png' ':(exclude)*.jpg' ':(exclude)*.jpeg' ':(exclude)*.webp' 2>/dev/null | sort -u || true)
 if [ "$PII_HITS" -eq 0 ]; then
     pass "No personal emails outside the allowlist."
 else

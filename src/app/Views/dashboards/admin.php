@@ -2,97 +2,67 @@
 
 declare(strict_types=1);
 
+use App\Core\Request;
 use App\Core\Session;
 
-$title = 'Tenant Administration - EIMS';
+$title = $title ?? 'Operations dashboard';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
+$tenant = is_array($tenant ?? null) ? $tenant : [];
+$recentLogs = is_array($recentLogs ?? null) ? $recentLogs : [];
+$orgId = (string) (Session::get('tenant_id') ?? '');
+$quickLinks = [
+    ['/admin/tables', 'Floor board', 'Live table states and guest assignment'],
+    ['/admin/reservations', 'Reservations', 'Queue, seat, complete, cancel, export'],
+    ['/admin/waitlist', 'Waitlist', 'Queue positions and promotion'],
+    ['/admin/menu', 'Menu', 'Items, categories, and 86 board'],
+    ['/admin/reviews', 'Reviews', 'Moderation and management responses'],
+    ['/admin/analytics', 'Analytics', 'Coverage, peak hours, and retention'],
+    ['/admin/inventory', 'Inventory', 'Ingredients and stock movements'],
+    ['/admin/settings', 'Settings', 'Booking policy and venue profile'],
+];
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-        <h1>Tenant Administration: <?= htmlspecialchars($tenant['name'] ?? 'Organization', ENT_QUOTES, 'UTF-8') ?></h1>
-        <p class="erp-page-sub">Subdomain: <code><?= htmlspecialchars($tenant['subdomain'] ?? 'default', ENT_QUOTES, 'UTF-8') ?></code> &middot; Manage this organization's restaurant ERP modules, staff access, reservations, and audit activity from one workspace.</p>
+        <h1><?= htmlspecialchars((string) ($tenant['name'] ?? 'Operations'), ENT_QUOTES, 'UTF-8') ?></h1>
+        <p class="muted">Subdomain <span class="mono"><?= htmlspecialchars((string) ($tenant['subdomain'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span> · <?= !empty($tenant['is_active']) ? 'Active venue' : 'Suspended' ?></p>
+    </div>
+    <div class="topbar-actions">
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/restaurants/' . rawurlencode((string) ($tenant['subdomain'] ?? ''))), ENT_QUOTES, 'UTF-8') ?>">Open public venue page</a>
     </div>
 </div>
-
-<div class="stats stats-compact">
-    <div class="stat">
-        <span class="stat-label">Scoped Users</span>
-        <span class="stat-number"><?= (int) ($userCount ?? 0) ?></span>
-        <span class="stat-desc">Users within this organization</span>
-    </div>
-    <div class="stat">
-        <span class="stat-label">Organization Status</span>
-        <span class="stat-number">
-            <?php if (!empty($tenant['is_active'])): ?>
-                <span class="pill-badge status-pill--success">Active</span>
-            <?php else: ?>
-                <span class="pill-badge status-pill--error">Suspended</span>
-            <?php endif; ?>
-        </span>
-        <span class="stat-desc">Tenant operational status</span>
-    </div>
+<div class="stat-grid">
+    <div class="stat-card"><span class="stat-label">Scoped users</span><span class="stat-value mono"><?= (int) ($userCount ?? 0) ?></span></div>
+    <div class="stat-card"><span class="stat-label">Venue status</span><span class="stat-value"><?php if (!empty($tenant['is_active'])): ?><span class="pill pill-available">Active</span><?php else: ?><span class="pill pill-cancelled">Suspended</span><?php endif; ?></span></div>
 </div>
-
-<section class="panel">
-    <div class="panel-head">
-        <h3>Restaurant ERP Operations &amp; Modules</h3>
-        <span class="pill-badge status-pill--info">Module Hub</span>
-    </div>
-    <ul class="specimen-action-list">
-        <?php if ($erpFloorPlanEnabled ?? true): ?>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Tables &amp; Floor Plan &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Dining Zones Management &rarr;</a></li>
-        <?php endif; ?>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reservations'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Reservation Bookings &amp; Covers &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/waitlist'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Live Walk-in Waitlist Queue &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/menu'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Menu Catalog &amp; 86-List Toggle &rarr;</a></li>
-        <?php if ($erpInventoryEnabled ?? true): ?>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/inventory'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Inventory &amp; Stock Alerts &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/purchase-orders'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Purchase Orders &rarr;</a></li>
-        <?php endif; ?>
-        <?php if ($erpFloorPlanEnabled ?? true): ?>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/staff'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Staff Access &amp; RBAC Assignments &rarr;</a></li>
-        <?php endif; ?>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/analytics'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Business Analytics &amp; Revenue Reports &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Customer Review Moderation &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Manage Tenant Users &amp; Accounts &rarr;</a></li>
-        <li><a href="<?= htmlspecialchars(\App\Core\Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-link-primary">Public Restaurant Marketplace &rarr;</a></li>
-        <li><form method="POST" action="<?= htmlspecialchars(\App\Core\Request::url('/logout'), ENT_QUOTES, 'UTF-8') ?>" class="specimen-inline-form"><?= Session::csrfField() ?><button type="submit" class="specimen-button-danger">Logout &rarr;</button></form></li>
-    </ul>
-</section>
-
-<section class="panel">
-    <div class="panel-head">
-        <h3>Recent Tenant Audit Activity</h3>
-        <span class="pill-badge status-pill--accent">Live Feed</span>
-    </div>
-    <?php if (empty($recentLogs)): ?>
-        <p class="erp-page-sub">No recent audit logs for this organization.</p>
+<div class="card-grid">
+    <?php foreach ($quickLinks as [$path, $label, $desc]): ?>
+        <a class="panel card-link" href="<?= htmlspecialchars(Request::url($path), ENT_QUOTES, 'UTF-8') ?>">
+            <h2><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></h2>
+            <p class="muted"><?= htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') ?></p>
+        </a>
+    <?php endforeach; ?>
+</div>
+<div class="panel">
+    <h2>Recent audit activity</h2>
+    <?php if ($recentLogs === []): ?>
+        <div class="empty-state">No activity recorded for this venue yet.</div>
     <?php else: ?>
-        <div class="tablewrap">
-            <table class="erp-table">
-                <thead>
-                    <tr>
-                        <th>Action</th>
-                        <th>Entity</th>
-                        <th>Details</th>
-                        <th>Timestamp</th>
-                    </tr>
-                </thead>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>When (PHT)</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
                 <tbody>
                     <?php foreach ($recentLogs as $log): ?>
                         <tr>
-                            <td><code><?= htmlspecialchars($log['action'], ENT_QUOTES, 'UTF-8') ?></code></td>
-                            <td><?= htmlspecialchars($log['entity'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars($log['details'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars($log['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="mono"><?= htmlspecialchars(eims_format_pht_utc((string) ($log['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><span class="pill pill-neutral"><?= htmlspecialchars((string) ($log['action'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td><?= htmlspecialchars((string) ($log['entity'] ?? '') . ' ' . (string) ($log['entity_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($log['details'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     <?php endif; ?>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/erp-footer.php';
-?>
+</div>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

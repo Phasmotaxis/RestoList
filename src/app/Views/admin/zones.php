@@ -1,77 +1,93 @@
 <?php
+
 declare(strict_types=1);
 
-use App\Core\Session;
 use App\Core\Request;
+use App\Core\Session;
 
-$title = $title ?? 'Dining Zones - Admin';
+$title = $title ?? 'Dining zones';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$errors = $errors ?? [];
-$zones = $zones ?? [];
-$orgId = $orgId ?? (string) Session::get('tenant_id');
+
+$orgId = (string) ($orgId ?? Session::get('tenant_id') ?? '');
+$isFormMode = isset($zone) && is_array($zone);
+$mask = (int) (Session::get('role_mask') ?? 0);
+$canManageZones = ($mask & 1) === 1 || ($mask & 2) === 2;
 ?>
-<div class="erp-page-head">
-    <div>
-            <h1>Dining Zones Management</h1>
-            <p class="erp-page-sub">Configure restaurant floor zones and capacities</p>
-        </div>
-    <div class="erp-page-actions"><a href="<?= htmlspecialchars(Request::url('/admin/dashboard'), ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">&larr; Back to Dashboard</a></div>
-</div>
-
-<section class="panel">
-    <h3>Add New Dining Zone</h3>
-    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/zones'), ENT_QUOTES, 'UTF-8') ?>" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
+<?php if ($isFormMode): ?>
+    <?php
+    $zoneId = (string) ($zone['id'] ?? '');
+    $isEdit = $zoneId !== '';
+    $action = $isEdit ? '/admin/zones/' . rawurlencode($zoneId) . '/update' : '/admin/zones';
+    ?>
+    <div class="panel-head">
         <div>
-            <label for="name" class="form-label">Zone Name</label>
-            <input type="text" id="name" name="name" class="form-input" required maxlength="128" placeholder="e.g. Main Dining, Patio, Bar" aria-describedby="name_error">
+            <h1><?= $isEdit ? 'Edit zone' : 'New zone' ?></h1>
+            <p class="muted">Zones group tables on the floor board and drive waitlist preferences.</p>
         </div>
+        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>">Back to zones</a>
+    </div>
+    <div class="panel">
+        <form method="POST" action="<?= htmlspecialchars(Request::url($action), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field-row">
+                <div class="field">
+                    <label for="z-name">Zone name</label>
+                    <input id="z-name" type="text" name="name" maxlength="128" value="<?= htmlspecialchars((string) ($zone['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+                </div>
+                <div class="field">
+                    <label for="z-cap">Nominal capacity</label>
+                    <input id="z-cap" type="number" name="capacity" min="0" max="500" value="<?= (int) ($zone['capacity'] ?? 0) ?>">
+                </div>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn"><?= $isEdit ? 'Save zone' : 'Create zone' ?></button>
+        </form>
+    </div>
+<?php else: ?>
+    <?php $zones = is_array($zones ?? null) ? $zones : []; ?>
+    <div class="panel-head">
         <div>
-            <label for="capacity" class="form-label">Target Capacity</label>
-            <input type="number" id="capacity" name="capacity" class="form-input" min="0" value="0" placeholder="e.g. 50">
+            <h1>Dining zones</h1>
+            <p class="muted"><?= count($zones) ?> zones configured.</p>
         </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Create Zone</button>
+        <div class="topbar-actions">
+            <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/tables'), ENT_QUOTES, 'UTF-8') ?>">Floor board</a>
+            <?php if ($canManageZones): ?>
+                <a class="btn" href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/zones/create'), ENT_QUOTES, 'UTF-8') ?>">New zone</a>
+            <?php endif; ?>
         </div>
-    </form>
-</section>
-
-<section class="panel">
-    <h3>Existing Dining Zones</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th>Zone Name</th>
-                    <th>Tables Count</th>
-                    <th>Total Capacity</th>
-                    <th>Created</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (empty($zones)): ?>
-                    <tr>
-                        <td colspan="5" class="text-center text-muted">No dining zones registered yet.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($zones as $zone): ?>
+    </div>
+    <?php if ($zones === []): ?>
+        <div class="empty-state">No dining zones yet. Create one to organize tables.</div>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Zone</th><th>Tables</th><th>Total seats</th><th>Nominal capacity</th><?php if ($canManageZones): ?><th>Actions</th><?php endif; ?></tr></thead>
+                <tbody>
+                    <?php foreach ($zones as $z): ?>
+                        <?php $zid = (string) $z['id']; ?>
                         <tr>
-                            <td><strong><?= htmlspecialchars((string)$zone['name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
-                            <td><?= (int)($zone['table_count'] ?? 0) ?></td>
-                            <td><?= (int)($zone['total_capacity'] ?? $zone['capacity']) ?> seats</td>
-                            <td><?= htmlspecialchars(substr((string)$zone['created_at'], 0, 10), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><strong><?= htmlspecialchars((string) $z['name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
+                            <td class="mono"><?= (int) ($z['table_count'] ?? 0) ?></td>
+                            <td class="mono"><?= (int) ($z['total_capacity'] ?? 0) ?></td>
+                            <td class="mono"><?= (int) ($z['capacity'] ?? 0) ?></td>
+                            <?php if ($canManageZones): ?>
                             <td>
-                                <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/restaurants/' . urlencode($orgId) . '/zones/' . urlencode((string)$zone['id']) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Archive this zone?" class="inline-form">
-                                    <?= Session::csrfField() ?>
-                                    <button type="submit" class="btn-danger-sm" >Delete</button>
-                                </form>
+                                <div class="table-actions">
+                                    <a class="btn btn-sm btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/restaurants/' . rawurlencode($orgId) . '/zones/' . rawurlencode($zid) . '/edit'), ENT_QUOTES, 'UTF-8') ?>">Edit</a>
+                                    <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/zones/' . rawurlencode($zid) . '/delete'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-redirect="<?= htmlspecialchars(Request::url('/admin/zones'), ENT_QUOTES, 'UTF-8') ?>" data-confirm="Delete zone <?= htmlspecialchars((string) $z['name'], ENT_QUOTES, 'UTF-8') ?>?" data-confirm-label="Delete" class="inline-form">
+                                        <?= Session::csrfField() ?>
+                                        <button type="submit" class="btn btn-sm btn-ghost">Delete</button>
+                                    </form>
+                                </div>
                             </td>
+                            <?php endif; ?>
                         </tr>
                     <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
-</section>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+<?php endif; ?>
 <?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>

@@ -126,6 +126,14 @@ class AuthController
                 Session::regenerate();
                 Session::set('user_id', $user['id']);
                 Session::set('tenant_id', $user['tenant_id']);
+                Session::set('org_id', $user['tenant_id']);
+                $tenantRow = [];
+                try {
+                    $tenantRow = Database::executeQuery('SELECT name FROM tenants WHERE id = :id', ['id' => $user['tenant_id']])->fetch() ?: [];
+                } catch (\Throwable $e) {
+                    $tenantRow = [];
+                }
+                Session::set('tenant_name', (string) ($tenantRow['name'] ?? ''));
                 Session::set('email', $user['email']);
                 Session::set('first_name', $user['first_name']);
                 Session::set('last_name', $user['last_name']);

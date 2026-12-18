@@ -1,294 +1,114 @@
-# EIMS Code Map — Where Every File Lives and What It Does
+# Code Map
 
+- **Root Navigation**: [README](../README.md)
 
-> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
-> **Purpose**: This is the single source of truth for "which file do I open?" Every file in this repository is listed below with its purpose, its role in the request lifecycle, and what depends on it. If you only read one document before touching code, read this one — then jump to [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md) for task-specific recipes.
->
-> **Golden rule for agents and humans alike**: never edit a file you haven't located in this map first. The map mirrors the real tree; if reality and this file disagree, reality wins — fix this file.
+Annotated inventory of runtime files. Request lifecycle: `src/public/index.php` → `App\Core\Router` → middleware (`CsrfMiddleware`, `AuthMiddleware`, `RoleMiddleware`) → Controller → Service/Core → View partials/layouts.
 
----
+## Entry & Assets
 
-## 1. The 30-Second Mental Model
-
-EIMS is a **vanilla PHP 8.3 web app with no framework**. There is no `composer.json`, no routing library, no template engine. Everything is wired by hand in exactly one place:
-
-```
-Browser ──► Nginx (:8080) ──► src/public/index.php  ──► App\Core\Router ──► Controller ──► View (.php template)
-                                        │
-                                        ├── Middleware (CSRF, Auth, Role) run BEFORE dispatch
-                                        ├── App\Core\Database ──► MySQL 8.0 ──(fail)─► SQLite3 fallback
-                                        └── App\Core\ErrorHandler catches EVERYTHING else
-```
-
-**Request lifecycle, in order** (`src/public/index.php`):
-
-1. `ErrorHandler::register()` — global safety net for crashes.
-2. Security headers emitted (CSP, X-Frame-Options, nosniff, Referrer-Policy).
-3. `src/app/autoload.php` registers a PSR-4-style autoloader for the whole `App\` namespace (there is no Composer — this one file replaces the old ~70 manual `require_once` lines).
-4. Routes are registered on `App\Core\Router` via `$router->get(...)` / `$router->post(...)`.
-5. `CsrfMiddleware::handle()` runs — rejects non-safe methods without a valid token.
-6. `$router->resolve($request, $response)` matches the path (exact match first, then `:param` patterns) and calls the controller.
-7. The controller validates input, checks permissions via `RoleMiddleware`, queries `Database::executeQuery()`, writes an `Audit` entry, then `require`s a View file which echoes HTML inside `layouts/header.php` … `layouts/footer.php`.
-
-**If you remember nothing else**:
-- New URL? → add a `$router->get/post` line in `src/public/index.php`.
-- New page look? → edit a file in `src/app/Views/` + CSS in `src/public/assets/css/`.
-- New data? → SQL in `src/database/` + query in the controller via `Database::executeQuery()`.
-- New business rule (booking, stock, points)? → `src/app/Services/`.
-
----
-
-## 2. Repository Root
-
-| Path | What it is | Edit when… |
-|---|---|---|
-| `src/public/index.php` | **THE front controller.** Security headers, one autoload require, the entire route table (~90 routes), `/health` and `/diagnostics/sabotage` endpoints, CSRF gate, dispatch. | You want a new URL, a new route, or to change what loads at boot. **This is the backend routing file.** |
-| `.htaccess` (root) + `src/public/.htaccess` | Apache rewrite rules so the app works under XAMPP subfolders and `public/` docroot. | Apache/XAMPP deployments break or routes 404 under a subdirectory. |
-| `justfile` | All build/test/deploy commands (`just up`, `just test`, `just lint`, `just paper`…). **Never run docker/test commands directly — use `just`.** | You need a new automation recipe. See [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md) §9. |
-| `.env` / `.env.example` | Environment variables: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_CONNECTION`, `APP_DEBUG`, `DB_SQLITE_PATH`. `.env` is gitignored — never commit it. | Changing DB credentials or toggling debug/fallback behavior. |
-| `docker-compose.yaml` | Local stack: `app` (Nginx+PHP-FPM), `db` (MySQL 8.0). | Changing ports, images, or service wiring. |
-| `docker/nginx/conf.d/`, `docker/php/conf.d/` | Nginx vhost and PHP-FPM config baked into the image. | Tuning server behavior. |
-| `pyproject.toml` | Python tooling deps for `dev/scripts/py/*` (migrations, screenshots, benchmarks). | Adding a Python dev dependency. |
-| `.gitleaks.toml` | Secret-scanning allowlist config. | CI flags a false positive. |
-| `AGENTS.md` / `CLAUDE.md` | **Agent instruction files.** Every AI agent that opens this repo reads these. They encode the non-negotiable rules (strict_types, no inline styles, explicit-path git staging, no legal names — DPA 2012). | Updating team rules. Keep them truthful. |
-| `README.md` | Project landing page + documentation hub index. | Adding a new major doc — link it here. |
-| `CONTRIBUTING.md` | Contributor quick rules (points at the onboarding guide). | Rarely. |
-| `CODEBASE-STATE-REPORT.md` | Point-in-time audit snapshot of the codebase state. | Regenerated by audits, not hand-edited. |
-| `LICENSE`, `docs/LICENSE.md`, `docs/NOTICE.md` | MIT license + clean-room attribution notice. | Legal review only. |
-
----
-
-## 3. `src/` — Application Source
-
-### 3.1 `src/public/` — Web Root (the ONLY directory served by the web server)
-
-| Path | What it is | Edit when… |
-|---|---|---|
-| `src/public/index.php` | Entry point described above. | **Backend routing lives here.** |
-| `src/public/.htaccess` | Apache rules for direct `public/` access under XAMPP. | Apache alias issues. |
-| `src/public/assets/css/base.css` (712 lines) | **Design system foundation**: CSS custom properties (colors, spacing, typography), reset, layout primitives, buttons, cards, tables, forms, badges. Every theme inherits from this. | Changing global look, adding a new component class, design tokens. |
-| `src/public/assets/css/app.css` (241 lines) | Page-level component styles: floor-plan grid, reservation cards, dashboards, admin panels. | Styling a specific feature area. |
-| `src/public/assets/css/style.css` (93 lines) | Legacy/general styles layered after base. | Small global tweaks. |
-| `src/public/assets/css/diagnostic.css` (98 lines) | Styles for the error/debug diagnostic screen ONLY. | Touch only if restyling `/diagnostics/sabotage`. |
-| `src/public/assets/css/themes/default.css` | Neutral clean-room theme (fallback). | Base theme values. |
-| `src/public/assets/css/themes/lyra.css` | "Lyra" platform theme (purple/pink neon). | Platform-branded look. |
-| `src/public/assets/css/themes/hiraya.css` | "Hiraya Bistro" tenant theme (Filipiniana heritage). | Hiraya Bistro tenant branding. |
-| `src/public/assets/css/themes/katipunan.css` | "Katipunan Grill" tenant theme (rustic smokehouse). | Katipunan Grill tenant branding. |
-| `src/public/assets/css/theme-engine.js` | Client-side theme switcher: sets `data-theme` on `<html>`, persists to `localStorage` + `theme` cookie, wires the header theme buttons. | Adding a new theme slug or changing persistence. |
-| `src/public/assets/js/app.js` | The ONLY JS file. Defines `window.eimsFetch()` — a fetch wrapper that auto-attaches the `X-CSRF-Token` header from the `csrf-token` meta tag on POST/PUT/PATCH/DELETE. | Any client-side behavior. **All AJAX must use `eimsFetch`, not raw `fetch`** (CSRF). |
-| `src/public/assets/images/` | `banner.{png,svg,webp}`, `icons/logo.{png,svg,webp}`. Referenced by `Config` (`system.banner_image`, `system.logo_image`). | Swapping brand imagery — update `dev/values/constants/main.yaml` paths too. |
-
-### 3.2 `src/app/Core/` — The Framework (hand-rolled, no dependencies)
-
-| File | Class | What it does | Edit when… |
-|---|---|---|---|
-| `Config.php` | `App\Core\Config` | Zero-dependency YAML-ish config reader. `Config::get('system.name')` reads `dev/values/constants/main.yaml`; falls back to hardcoded CvSU defaults. | Changing site name, domain, banner/logo paths, or academic metadata shown in `<head>`. |
-| `Database.php` | `App\Core\Database` | **The database.** `Database::getConnection()` returns a `PDO` — MySQL primary, auto-falls-back to SQLite (`storage/fallback.sqlite` or `DB_SQLITE_PATH`) on any `PDOException`. `Database::executeQuery($sql, $params)` is THE way every controller queries. `isFallbackActive()`, `getDriverName()`, `resetConnection()` for tests/health. | Changing DB credentials/env names, fallback path, or bootstrap schema. **All SQL in the app flows through here.** |
-| `SafePDO.php` | `SafePDO`, `SafePDOStatement` | PDO subclass that transparently fixes duplicate named placeholders (`:id` used twice) for native prepares. | Only if you hit weird parameter-binding bugs — leave alone otherwise. |
-| `ErrorHandler.php` | `App\Core\ErrorHandler` | Global `set_error_handler`/`set_exception_handler`/shutdown trap. Renders the diagnostic screen; shows full trace ONLY when `APP_DEBUG === 'true'`, else a generic 500. Logs everything to `error_log` with a request id. | Changing error pages or debug exposure rules. **Never disable this.** |
-| `Request.php` | `App\Core\Request` | Wraps `$_SERVER`/`$_GET`/`$_POST`. `getPath()` strips the XAMPP base dir; `getBody()` sanitizes input (`FILTER_SANITIZE_SPECIAL_CHARS`) and parses JSON bodies; `getParam($key)` merges route params + body + globals; `Request::url('/path')` builds base-path-aware URLs — **always use `url()` in views, never hardcode `/`**. | Changing input sanitization, URL generation, or base-path handling. |
-| `Response.php` | `App\Core\Response` | `setStatusCode()`, `redirect($url)` (auto-prepends base path, exits), `json($data, $code)` (pretty JSON + exit). `setTestingMode(true)` stops exit/header side effects for tests. | Response helpers. |
-| `Router.php` | `App\Core\Router` | Route registry + dispatcher. `get/post/put/patch/delete($path, $callback)`; `resolve()` does exact match, then `:param` regex patterns (sorted deepest-first). Unknown path → `errors/404.php` with status 404. | Only if you need new HTTP verbs or different param syntax. |
-| `Session.php` | `App\Core\Session` | Session lifecycle: `start()` (hardened cookie params, HttpOnly), `get/set/remove/destroy`, `regenerate()` on login (fixation defense), `csrfToken()`, `csrfField()` (hidden input HTML), `verifyCsrf()` (accepts `_csrf` POST field OR `X-CSRF-Token` header, `hash_equals`). | Auth/session security behavior. |
-| `Validator.php` | `App\Core\Validator` | Static validators returning `?string` error (null = valid): `email()`, `name()`, `password()` (entropy rules), `subdomain()`, `isUniqueViolation()` (MySQL/SQLite duplicate-key detection). | Adding/changing input rules. |
-| `ListQuery.php` | `App\Core\ListQuery` | Parses `?search=&sort=&dir=&role=` GET params for admin list pages; enforces sort-column allowlists and max search length. | List-page filtering behavior. |
-| `Audit.php` | `App\Core\Audit` | `Audit::log($tenantId, $userId, $action, $entity, $entityId, $details)` — append-only row into `audit_logs`. Call after every mutating action. | Audit event schema/format. |
-| `LoginThrottle.php` | `App\Core\LoginThrottle` | Brute-force defense: max 5 failures/email and 10/IP per 15-min window; identical responses for both block reasons (anti-enumeration); `resolveClientIp()` handles proxies. | Login rate-limit thresholds. |
-
-### 3.3 `src/app/Middleware/` — Request Guards
-
-These are **static classes called manually inside controllers** (not an onion middleware pipeline — `CsrfMiddleware` is the only one wired globally in `index.php`).
-
-| File | What it does | Edit when… |
-|---|---|---|
-| `CsrfMiddleware.php` | `handle()` runs in `index.php` before dispatch: verifies CSRF token on POST/PUT/PATCH/DELETE; 403 + audit log on failure. Safe methods (GET/HEAD) pass through. | CSRF policy changes. **Do not weaken.** |
-| `AuthMiddleware.php` | `handle()` — `Session::start()` + require `user_id` in session; redirects to `/login` otherwise. Called at the top of protected controller methods. | Login redirect behavior. |
-| `RoleMiddleware.php` | Bitmask RBAC constants: `ROLE_SUPERADMIN=1`, `ROLE_ADMIN=2`, `ROLE_USER=4`, `ROLE_FRONTOFHOUSE=8`, `ROLE_KITCHEN=16`, `ROLE_CUSTOMER=32`. `checkPermission($userMask,$requiredMask)` (SuperAdmin bypasses all), `checkAnyPermission()`, `handle($mask)` (403 on fail), `hasAnyRole()`. | Adding a role or changing permission semantics. **Bit values are persisted in `users.role_mask` — never renumber.** |
-
-### 3.4 `src/app/Controllers/` — HTTP Handlers (27 files)
-
-Convention: every public method signature is `(Request $request, Response $response, array $params = [])`. Methods typically: `AuthMiddleware::handle()` → `RoleMiddleware` check → validate → `Database::executeQuery()` → `Audit::log()` → `require View`. JSON endpoints detect `Accept: application/json` or `?format=json` via a private `isJsonRequest()`.
-
-| Controller | Routes it serves | View(s) it renders | One-line purpose |
-|---|---|---|---|
-| `AuthController.php` | `GET/POST /login`, `POST /logout` | `auth/login.php` | Login/logout; dummy-hash timing-attack defense; role-based redirect after login. |
-| `SuperAdminController.php` | `/superadmin/*` (7 routes) | `dashboards/superadmin.php`, `superadmin/*` | Cross-tenant god-mode: org CRUD, all-users list, audit log browser. SuperAdmin only. |
-| `AdminController.php` | `/admin/dashboard`, `/admin/users*` | `dashboards/admin.php`, `admin/users.php`, `admin/user_edit.php` | Tenant admin: org user CRUD (cannot create SuperAdmin — anti-escalation). |
-| `UserController.php` | `/user/dashboard`, `/user/export` | `dashboards/user.php` | Staff self-service dashboard + RA 10173 CSV data export. |
-| `RestaurantController.php` | `/admin/restaurants*` | `superadmin/organizations.php` (reuses!) | Restaurant/org provisioning within a tenant. |
-| `DiningZonesController.php` | `/admin/zones*`, `/admin/restaurants/:id/zones*` | `admin/zones.php` | Dining room/zone CRUD for the floor plan. |
-| `DiningTablesController.php` | `/admin/tables*`, `.../tables/:id/coordinates` | `admin/tables.php` | Table CRUD, capacity, `coord_x/coord_y` floor-plan positioning. |
-| `ReservationController.php` | `/admin/reservations*`, `/admin/restaurants/:id/reservations*` | `admin/reservations.php` | Staff-side booking lifecycle: create/confirm/cancel/checkout/no-show; uses `TableAllocator`. |
-| `WaitlistController.php` | `/admin/waitlist*` | `admin/waitlist.php` | Walk-in queue management, position updates, `autoBackfill()` static called when tables free up. |
-| `MenuItemController.php` | `/admin/menu*`, `.../menu/86`, `toggle-86` | `admin/menu_86.php` | Menu CRUD + the 86-list (sold-out) toggle. |
-| `InventoryController.php` | `/admin/inventory*`, `low-stock`, `movements` | `admin/inventory.php` | Ingredients CRUD + stock movement recording; feature-flag `enable_inventory_erp`. |
-| `PurchaseOrderController.php` | `/admin/purchase-orders*`, `.../receive` | `admin/purchase_orders.php` | Supplier POs; receiving posts stock via `StockLedgerService`. |
-| `StaffRBACController.php` | `/admin/staff*` | `admin/staff.php` | Invite staff, assign roles, revoke access. FOH/Kitchen cannot provision. |
-| `AnalyticsController.php` | `/admin/analytics*`, turnover/peak-hours/no-show/top-items/revenue | `admin/analytics.php` | Reporting endpoints; JSON when `?format=json`. |
-| `ReviewModerationController.php` | `/admin/reviews*`, approve/reject/reply | `admin/reviews.php` | Moderate customer reviews. |
-| `DiscoveryController.php` | `/discover`, `/discover/search`, `/discover/:id` | `customer/discover.php`, `customer/restaurant.php` | Public restaurant browsing/search (cuisine, dietary tags, city). |
-| `SlotAvailabilityController.php` | `/discover/:id/availability` | (JSON; also renders `customer/booking.php` in one path) | Privacy-safe slot counts ("2 tables for 4") — never exposes table IDs/coords. |
-| `BookingFlowController.php` | `/bookings/new`, `POST /bookings`, `/bookings/:token*` | `customer/booking.php`, `customer/booking_confirmation.php` | Customer reservation lifecycle: tokenized booking, email-confirm link (GET renders a confirm interstitial; only POST mutates state), cancel + self-checkout — both require guest-email re-verification (deposit + loyalty). |
-| `MenuSyncController.php` | `/menu/:restaurant_id`, `/discover/:id/menu` | (JSON menu data) | Live menu feed honoring the 86-list; formats centavos → currency. |
-| `WaitlistPortalController.php` | `/waitlist/:restaurant_id/join`, `/waitlist/:token/*` | `customer/waitlist.php` | Customer self-service waitlist join + live position tracking. |
-| `ReviewSubmissionController.php` | `/reviews`, `/discover/:id/reviews` | (JSON/forms) | Diner review submit; anti-spam heuristic auto-flags reviews containing links. |
-| `DepositPortalController.php` | `/deposits/balance`, `/deposits/hold` | (JSON) | Feature-gated (`enable_deposits`) customer deposit ledger ops. |
-| `LoyaltyPortalController.php` | `/loyalty/points`, `/loyalty/redeem`, `/loyalty/earn` | (JSON) | Feature-gated (`enable_loyalty`) points balance/redeem/earn. `/loyalty/earn` requires a verified completed booking, idempotent per reservation. |
-| `ConciergeController.php` | `/concierge/recommendations` | (JSON) | Deterministic rule-based dining recommendations (scoring: dietary +40, off-peak +30, availability +20, rating +10). |
-| `CustomerController.php` | `/customer`, `/customer/dashboard` | `customer/discover.php`, `customer/dashboard.php` | Slim customer-portal entry points: `index()` (discovery landing) and `dashboard()` (session-aware diner dashboard composing portal views). Former dead delegate methods removed. |
-
-### 3.5 `src/app/Services/` — Business Logic (8 files)
-
-| File | Class | What it does | Edit when… |
-|---|---|---|---|
-| `TableAllocator.php` | `App\Services\TableAllocator` | **The concurrency crown jewel.** `allocateReservation()` — two-layer locking (`SELECT … FOR UPDATE` on MySQL / `BEGIN IMMEDIATE` on SQLite), 15-minute slot bucketing, `UNIQUE(org_id, table_id, slot_start_utc)` prevents double-booking, deadlock-safe sorted lock order. Also `getAvailableSlots()`, `cancelReservation()`, `completeReservation()` (releases slot buckets on checkout). | Any change to booking/slot logic. **Read `docs/dev/specifications/architecture.md` ADR-010 first.** |
-| `FeatureFlagService.php` | `App\Services\FeatureFlagService` | Per-tenant module toggles (`floor_plan`, `inventory_erp`, `deposits`, `loyalty`) from `org_feature_flags`; 5-min in-memory cache; `isEnabled()`, `getAllFlags()`, `toggle()`, `flushAll()`. | Adding a feature flag or changing gating. |
-| `DepositLedgerService.php` | `App\Services\DepositLedgerService` | Append-only deposit ledger in integer **centavos** (no floats): `holdDeposit`, `forfeitDeposit`, `refundDeposit`, `recordRefund`, `applyDeposit`, `getBalance`, `getLedger`. Enforces non-negative balances. | Deposit/billing money logic. |
-| **`LoyaltyLedgerService.php`** | `App\Services\LoyaltyLedgerService` | Append-only loyalty points: `earnPoints`, `redeemPoints` (atomic, prevents double-spend races), `getBalance` via `SUM(points_delta)`, `getLedger`. | Loyalty points logic. |
-| `StockLedgerService.php` | `App\Services\StockLedgerService` | Append-only `stock_movements` + updates `ingredients.on_hand`: `recordMovement($orgId,$ingredientId,$delta,$reason)` — reasons: `receipt`, `adjustment`, `waste`, `sample`, `menu_use`; `getOnHand`, `getMovementHistory`, `getLowStockIngredients`. | Inventory/stock logic. |
-| `NotificationService.php` | `App\Services\NotificationService` | `record()` writes notification intent into `notification_logs` — booking-side intent logging; failures are swallowed so notifications never break bookings. | When a real gateway is added. |
-| `MailerService.php` | `App\Services\MailerService` | Dependency-free SMTP client (fsockopen, STARTTLS/SSL, AUTH LOGIN) with `MAIL_DRIVER=log` fallback; renders `mail/templates/transactional.html` (outside `src/` so served pages keep zero inline `style=` under CSP); every send persists to `notification_logs`. | SMTP/transport or email-template changes. |
-| `CustomerAccessService.php` | `App\Services\CustomerAccessService` | Authorization guard for diner-private ledgers: `sessionCustomerId()` (session user ∈ org) and `hasValidBookingToken()` (booking manage token bound to guest email). Gates deposit/loyalty self-service endpoints. | Customer portal authz / ledger access rules. |
-
-`mail/templates/transactional.html` — shared HTML email layout with `{{HEADING}}`/`{{BODY}}`/`{{CTA}}` tokens; stripped to semantic HTML with no inline `style=` attributes (email-client inline CSS was removed in the hardening wave).
-
-### 3.6 `src/app/Views/` — HTML Templates (plain PHP + `require`)
-
-Views are **not** auto-escaped by a framework — every dynamic value MUST be wrapped in `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`. Forms POST to routes; every POST form needs `<?= \App\Core\Session::csrfField() ?>`. URLs must go through `\App\Core\Request::url('/path')`.
-
-| Path | Purpose | Edit when… |
-|---|---|---|
-| `layouts/header.php` | Top of EVERY page: starts session, computes role booleans, **resolves active theme** (cookie → session tenant → URI → default), renders `<head>` + nav bar with role-aware links + theme switcher. | Changing global nav, theme resolution logic, or anything on every page. |
-| `layouts/footer.php` | `</main>`, footer, loads `app.js`. | Rarely. |
-| `partials/header.php` | `<head>` meta/OG tags fed by `Config::get('system.*')`; emits the `csrf-token` meta tag that `eimsFetch` reads. | SEO/meta or CSRF meta changes. |
-| `partials/pagination.php` | Shared 50-per-page pager used by `/admin/users`, `/admin/staff`, `/superadmin/users`, `/superadmin/audit-logs`. | Any paginated roster. |
-| `partials/booking_form.php` | Shared booking-form partial (party size, date, 15-min time, table select, CSRF). | Booking form fields/UX. |
-| `partials/restaurant_helpers.php` | Shared restaurant display helpers (covers, meta, availability badges). | Storefront card/detail rendering. |
-| `home.php` | Public landing page (`/`). | Landing page content. |
-| `auth/login.php` | Login form (email, password, CSRF field). | Login page look/fields. |
-| `dashboards/admin.php` | Restaurant-admin dashboard cards linking to the 8 ERP modules. | Admin dashboard. |
-| `dashboards/superadmin.php` | SuperAdmin dashboard. | SuperAdmin dashboard. |
-| `dashboards/user.php` | Staff self-service dashboard + export link. | Staff dashboard. |
-| `admin/users.php`, `admin/user_edit.php` | Tenant user list + edit forms. | User management UI. |
-| `admin/zones.php` | Floor-plan zone manager. | Zones UI. |
-| `admin/tables.php` | Table/floor-plan grid manager (12×8 coords). | Floor plan UI. |
-| `admin/reservations.php` | Reservation roster + lifecycle actions. | Reservations UI. |
-| `admin/waitlist.php` | Waitlist queue UI. | Waitlist UI. |
-| `admin/menu_86.php` | Menu items + 86-list toggle UI. | Menu UI. |
-| `admin/inventory.php` | Ingredients + movements UI. | Inventory UI. |
-| `admin/purchase_orders.php` | PO list/create/receive UI. | PO UI. |
-| `admin/staff.php` | Staff invite/role/revoke UI. | Staff RBAC UI. |
-| `admin/analytics.php` | Charts/tables for turnover, peak hours, revenue. | Analytics UI. |
-| `admin/reviews.php` | Review moderation queue. | Moderation UI. |
-| `superadmin/organizations.php`, `organization_edit.php`, `users.php`, `audit_logs.php` | SuperAdmin tenant/user/audit UIs. | SuperAdmin UIs. |
-| `customer/discover.php` | Public restaurant discovery grid + search. | Discovery UI. |
-| `customer/restaurant.php` | Single-restaurant public page (info, menu teaser, booking CTA). | Restaurant detail UI. |
-| `customer/booking.php` | Booking form (party size, date, slot picker). | Booking form UI. |
-| `customer/booking_confirmation.php` | Post-booking confirmation + cancel link. | Confirmation UI. |
-| `customer/waitlist.php` | Waitlist join form + live position tracker. | Waitlist portal UI. |
-| `errors/403.php`, `404.php`, `500.php` | Error pages. `500.php` is rendered by `ErrorHandler` in production mode. | Error page copy. |
-
----
-
-## 4. `src/database/` — Schema & Seeds
-
-| Path | What it is | Edit when… |
-|---|---|---|
-| `dcit24_resto_erp.sql` | **The master schema**: all ~22 tables across 5 domains + seed data (DML split from DDL by a marker comment `-- ==== REALISTIC SEED DATASET`). SQLite fallback executes only the DDL half. MySQL gets the whole file via `just seed`. | **Any schema change.** Keep MySQL+SQLite compatible (ANSI SQL). See migrations below for incremental changes. |
-| `migrations/001…011*.sql` | Numbered incremental migrations (tenants → roles → users → audit → flags → zones → reservations → menu ledger → notifications → `is_listed` curation → guest email + email verification). `dev/scripts/py/migrate.py` applies them in order. | Adding a new table/column — create the next numbered `NNN_*.sql`, don't edit shipped migrations. |
-| `seeds/init_seed.sql` | Baseline seed data. | Baseline data changes. |
-| `seeds/002_eval_users.sql` | The 6 demo/eval accounts (all `Password123!`) + Hiraya Bistro/Katipunan Grill tenants. Applied in sorted order by `migrate.py --seed`. | Adding demo users/tenants. |
-| `seeds/003_featured_partners.sql` | Six featured Filipino partner restaurants (KOKOKS, Dos Tres, KripyPapi, Kape & Pandesal, On D Wings, Samgyup sa Farm Fresca Indang) as tenants with zones, tables, menus, reviews. | Changing the showcase seed set. |
-| `bootstrap_superadmin.php` | CLI script to create the first SuperAdmin with an operator-supplied password. | First-deploy provisioning. |
-| `eims.db` | A checked-in SQLite database file (dev convenience). | Usually regenerated, not hand-edited. |
-
-`database` at repo root is a **symlink → `src/database`**; `public` → `src/public`. Same for docs references.
-
----
-
-## 5. `dev/` — Tooling, Tests, Config Values
-
-| Path | What it is | Edit when… |
-|---|---|---|
-| `dev/scripts/sh/doctor.sh` | `just doctor` — 18-point environment audit (Docker, ports, PHP, Python, LaTeX, browsers). | Environment checks. |
-| `dev/scripts/sh/ensure-docker.sh` | Docker daemon auto-escalation used by nearly every justfile recipe (`--check-only`, `--check-ports`). | Docker pre-flight behavior. |
-| `dev/scripts/sh/test-failover-chaos.sh` | `just test-chaos` — kills MySQL mid-run, verifies SQLite failover. | Chaos harness. |
-| `dev/scripts/sh/test-panel-sabotage.sh` | `just test-sabotage` — sabotage/resilience verification. | Sabotage suite. |
-| `dev/scripts/sh/test-smoke.sh` | `just test-smoke` — HTTP smoke against running stack (skips cleanly if down). | Smoke checks. |
-| `dev/scripts/sh/test-static-hygiene.sh` | `just test-static` — gates: `php -l`, `strict_types`, zero inline styles, rebrand residue, dangerous functions. | Hygiene rules. |
-| `dev/scripts/sh/package-xampp.sh` | `just package` — builds `dist/dcit24-resto-erp-xampp.zip` for XAMPP deployment. | Release packaging. |
-| `dev/scripts/sh/optimize-assets.sh` | `just optimize-assets` — asset integrity/air-gap validation. | Asset checks. |
-| `dev/scripts/sh/check-latex.sh` | `just paper` pre-flight for XeLaTeX toolchain. | LaTeX checks. |
-| `dev/scripts/sh/pre-cache.sh` | `just pre-cache` — export Docker images for air-gapped install. | Offline deployment. |
-| `dev/scripts/py/migrate.py` | `just migrate` / `just seed` — applies `src/database/migrations/*.sql` + `seeds/*.sql` to MySQL, with automatic SQLite fallback. | Migration runner logic. |
-| `dev/scripts/py/test_e2e.py` | `just test-e2e` — full user-journey test against running stack. | E2E scenarios. |
-| `dev/scripts/py/screenshot_routes.py` | `just screenshot` — captures all routes to `docs/specimens/screenshots/` + a11y assertions (needs Chromium/Playwright). | Screenshot/a11y suite. |
-| `dev/scripts/py/seed_stress.py` | `just seed-stress` — 100k+ record stress seeder. | Load testing. |
-| `dev/e2e/pw/` | Consolidated Playwright E2E specs (`test_human_ui_ux.py`, `test_redteam_adversarial.py`, `test_anti_slop.py`) plus reports; the earlier `w3_*` wave artifacts were culled. See `docs/ADVERSARIAL-TESTING.md`. | E2E coverage and QA artifacts. |
-| `dev/scripts/py/benchmark_queries.py` | `just benchmark-db` — query latency benchmark (requires MySQL container). | DB benchmarking. |
-| `dev/scripts/py/check_links.py` | `just check-links` — verifies markdown links aren't broken. | Link checker. |
-| `dev/scripts/php/test-hardening.php` | `just test-hardening` — security suite (injection, XSS, CSP, auth edge cases). | Security tests. |
-| `dev/tests/runner.php` | `just test-integration` — consolidated integration suite (RBAC, CSRF, ledgers, checkout, failover). Boots `src/app/autoload.php` once — no per-test `require` lists. |
-| `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php` | Test suites (`just test-unit`, `just test-concurrency`). | Test assets. **`dev/tests/` is the ONLY test tree** — the old root `tests/` mirror was removed. |
-| `dev/values/constants/main.yaml` | **Runtime config source** read by `Config.php` (site name, domain, theme metadata). | Branding/config changes that must reach the app. |
-| `dev/values/config/*.yaml`, `dev/values/{dependencies,dependents}/`, `dev/templates/` | Helm-chart-style values/templates kept for documentation parity (jsonnet/mustache/mako). Not loaded at runtime. | Rarely; treat as reference artifacts. |
-
----
-
-## 6. Class Loading — `src/app/autoload.php`
-
-Every entry point (`src/public/index.php`, `dev/tests/runner.php`, `dev/tests/unit/run_unit.php`, `dev/tests/test_concurrency.php`) requires `app/autoload.php` **once**. It registers a PSR-4-style autoloader mapping `App\<Subdir>\<Class>` → `app/<Subdir>/<Class>.php`.
-
-**Rule: never add `require_once` lines for `App\` classes.** Create the file in the right directory and the autoloader finds it. Views (`app/Views/*.php`) are templates, not classes — controllers still `require` them by path. The old root `tests/` mirror directory was deleted; `dev/tests/` is the single test tree.
-
----
-
-## 7. `paper/` — Academic Monograph (XeLaTeX)
-
-| Path | What it is |
+| Path | Purpose |
 |---|---|
-| `paper/main.tex` + `sections/`, `appendix/`, `figures/`, `fonts/`, `specs/` | The multi-hundred-page defense monograph (main body + live-inclusion annotated-source appendix; `appendix/00_index.tex` is the sole appendix file). Build with `just paper` (XeLaTeX via latexmk; never pdfLaTeX). |
+| `src/public/index.php` | Front controller: autoloader, CSP headers, route table, dispatch |
+| `src/public/.htaccess` | Apache rewrite to `index.php` |
+| `src/public/assets/css/eims.css` | Design tokens and all component styles |
+| `src/public/assets/js/eims.js` | Pessimistic async forms/actions, drawers, tabs, modals, live slots, lookup |
+| `src/public/assets/images/{logo.svg,banner.svg}` | Brand SVG artwork |
+| `src/public/assets/images/covers/*.svg` | Eight venue cover SVGs mapped by slug in `eims_restaurant_cover()` |
 
-## 8. `docs/` — Documentation Hub
+## Core (`src/app/Core`)
 
-| Path | What it is |
+| File | Role |
 |---|---|
-| `docs/CODE-MAP.md` | **This file.** |
-| `docs/MODIFICATION-GUIDES.md` | Task recipes: "I want to change X → edit Y". |
-| `docs/AI-TOOLING.md` | Orca + Devin CLI guide for AI coding agents. |
-| `docs/GETTING-STARTED.md` + `docs/getting-started/` | Install runbooks per-OS. |
-| `docs/DEMO-RUNBOOK.md` | Panel-demo script. |
-| `docs/SPECIFICATION.md` | Locked product spec (what the system must do). |
-| `docs/dev/specifications/architecture.md` | **WHY**: ADRs (dual-driver DB, CSP, slot discretization, theming…). Read before changing architecture. |
-| `docs/dev/specifications/contracts/` | **WHAT IS**: `database.contract.md`, `rbac.contract.md`. |
-| `docs/dev/ai/tasks.md` | Active task ledger. `docs/dev/ai/condom/` = layer-2 task contracts (gitignored). |
-| `docs/dev/theming-guide.md` | How the theme engine works. |
-| `docs/dev/tooling.md` | Diagnostics/auto-escalation internals. |
-| `docs/CHANGELOG.md` | **WHEN**: Keep-a-Changelog release history. Update on every merge. |
-| `docs/specimens/screenshots/` | Auto-generated route screenshots from `just screenshot`. |
+| `Database.php` | MySQL 8.0 primary + SQLite3 fallback; dual-driver queries; replica mirroring |
+| `SafePDO.php` | Hardened PDO wrapper |
+| `Router.php` | Route registration and parameter matching |
+| `Request.php` | Method, path, query, JSON/form body, route params, URL helper |
+| `Response.php` | HTML/JSON/redirect/CSV responses |
+| `Session.php` | Session access and CSRF field helper |
+| `Validator.php` | Field validation and error collection |
+| `Audit.php` | Append-only audit log writer |
+| `LoginThrottle.php` | Login attempt throttling |
+| `ErrorHandler.php` | Exception kernel and error pages |
+| `Config.php` | Env/config reader |
+| `ListQuery.php` | Query string pagination/filter helper |
 
----
+## Middleware (`src/app/Middleware`)
 
-## 9. Request Flow Cheat-Sheet (trace any feature end-to-end)
+| File | Role |
+|---|---|
+| `CsrfMiddleware.php` | CSRF verification (`_csrf` field or `X-CSRF-Token`) |
+| `AuthMiddleware.php` | Session authentication guard |
+| `RoleMiddleware.php` | Bitmask RBAC (SuperAdmin 1, Admin 2, User 4, FOH 8, Kitchen 16, Customer 32) |
 
-Example: **"Customer books a table"**
+## Services (`src/app/Services`)
 
-1. `GET /discover` → `index.php` route → `DiscoveryController::index` → `Views/customer/discover.php`.
-2. `GET /discover/:id/availability` → `SlotAvailabilityController::getSlots` → JSON slot counts (uses `TableAllocator::getAvailableSlots` → `reservation_slots` table).
-3. `GET /bookings/new` → `BookingFlowController::showForm` → `Views/customer/booking.php`.
-4. `POST /bookings` → `CsrfMiddleware` OK → `BookingFlowController::create` → `Validator` checks → `TableAllocator::allocateReservation` (atomic, 15-min slots) → `NotificationService::record` (mocked email) → `Views/customer/booking_confirmation.php`.
-5. `GET /bookings/:token/confirm` → `BookingFlowController::confirmEmail` → renders a confirm interstitial; only `POST /bookings/:token/confirm` flips status + audits (GET never mutates). `POST /bookings/:token/cancel` and `POST /bookings/:token/checkout` additionally require guest-email re-verification.
+| File | Role |
+|---|---|
+| `TableAllocator.php` | 15-minute slot snapping, capacity/overlap checks, driver-aware locking, atomic release |
+| `PlatformSettingsService.php` | Reads/enforces `advance_booking_days`, `cancellation_cutoff_hours`, `auto_confirm`, `maintenance_mode` |
+| `PlatformLockdown.php` | Maintenance-mode guard for public booking writes |
+| `VenueAccess.php` | Resolves accessible venues for the authenticated staff user |
+| `StockLedgerService.php` | Append-only inventory movements and low-stock evaluation |
+| `DepositLedgerService.php` | Deposit hold/balance ledger |
+| `LoyaltyLedgerService.php` | Loyalty points ledger |
+| `MailerService.php` | Mail dispatch / outbox |
+| `NotificationService.php` | In-app notifications |
+| `FeatureFlagService.php` | Per-venue feature flags |
+| `CustomerAccessService.php` | Customer profile access helpers |
 
-Example: **"Admin marks table dirty"**
+## Controllers (`src/app/Controllers`)
 
-1. `POST /admin/tables/:table_id/update` → `CsrfMiddleware` → `DiningTablesController::update` → `AuthMiddleware` + `RoleMiddleware` (Admin/FOH masks) → `Database::executeQuery("UPDATE dining_tables … WHERE org_id = :org_id")` → `Audit::log` → `Response::redirect` back to `/admin/tables`. View updates only after the 302 — **pessimistic UI, never optimistic**.
+| Controller | Routes |
+|---|---|
+| `AuthController` | `/login`, `/logout` |
+| `DiscoveryController` | `/restaurants`, `/restaurants/{slug}`, `/discover/search` |
+| `SlotAvailabilityController` | `/discover/{id}/availability` |
+| `BookingFlowController` | `/bookings`, `/bookings/new`, `/bookings/lookup`, `/bookings/{token}` (+ confirm/cancel/reschedule/checkout) |
+| `WaitlistPortalController` | `/waitlist/{restaurant_id}/join`, `/waitlist/{token}/position`, cancel |
+| `ReviewSubmissionController` | `/discover/{id}/reviews`, `/reviews` |
+| `MenuSyncController` | `/discover/{id}/menu`, `/menu/{restaurant_id}` |
+| `ConciergeController` | `/concierge/recommendations`, `/concierge/ask` |
+| `DepositPortalController`, `LoyaltyPortalController` | Deposits and loyalty portals |
+| `CustomerController`, `UserController` | Customer dashboard, `/user/dashboard`, `/user/export` |
+| `AdminController` | `/admin/dashboard`, settings, bio, party limits, test email, platform settings, venue switch, users CRUD |
+| `ReservationController` | `/admin/reservations` queue, create/edit/update, confirm, seat, checkout, complete, cancel, no-show, CSV export |
+| `DiningTablesController` | Floor board, table status transition, guest assignment, table CRUD, coordinates |
+| `DiningZonesController` | Zones list/CRUD |
+| `WaitlistController` | Admin waitlist add/notify/promote/position/remove |
+| `MenuItemController` | Menu CRUD, 86 toggle/list |
+| `InventoryController` | Inventory CRUD, low stock, stock movements |
+| `PurchaseOrderController` | Purchase orders create/receive |
+| `StaffRBACController` | Staff invite, role update, revoke |
+| `AnalyticsController` | Dashboard, turnover, peak hours, no-show rate, top items, revenue |
+| `ReviewModerationController` | Pending reviews, approve/reject/reply |
+| `RestaurantController` | `/admin/restaurants` venue directory CRUD |
+| `SuperAdminController` | `/superadmin/dashboard`, organizations CRUD, users update/delete, audit logs + CSV |
+| `EmailVerificationController` | `/verify-email` |
+| `SeoController` | `/sitemap.xml`, `/robots.txt` |
 
----
+## Views (`src/app/Views`)
 
-## 10. If You're an AI Agent Reading This
+- `layouts/`: `header.php` + `footer.php` (public), `erp-header.php` + `erp-footer.php` (console), `auth-header.php` + `auth-footer.php` (auth).
+- `partials/`: `header.php` (head/CSP meta/CSRF), `restaurant_helpers.php` (cover map, money/time formatting).
+- `home.php`, `customer/{discover,restaurant,booking,booking_confirmation,waitlist,dashboard}.php`
+- `auth/{login,logout_confirm,verify_email}.php`
+- `dashboards/{user,admin,superadmin}.php`
+- `admin/{reservations,tables,zones,waitlist,menu_86,staff,reviews,analytics,inventory,purchase_orders,settings,users,user_edit,restaurants}.php`
+- `superadmin/{organizations,organization_edit,users,audit_logs}.php`
+- `errors/{403,404,500,error_page}.php`
 
-- The repo rules live in `AGENTS.md` and `CLAUDE.md` — read them first; they override everything else.
-- This file (`docs/CODE-MAP.md`) is your filesystem index. Use it to jump straight to the right file instead of exploring blindly.
-- For "how should X work" questions, read `docs/SPECIFICATION.md` (requirements) and `docs/dev/specifications/architecture.md` (ADRs) before writing code.
-- For "what changed recently", read `docs/CHANGELOG.md` top entries.
-- Verification is empirical: run `php -l` on touched files and the relevant `just` recipe; never claim done without exit code 0.
+## Database (`src/database`)
+
+- `migrations/001…014`: tenants, roles/permissions, users, audit logs, feature flags/invites, zones/tables, reservations/slots, menu/ledger, notification/attempts, listing flag, customer email, email verification, venue bio, party bounds, hospitality OS.
+- `master_schema.sql`: full schema reference.
+- Clean-room seeder: `dev/scripts/py/seed_clean.py`.
+
+## Tests & Scripts
+
+- `dev/tests/runner.php` — integration suite runner.
+- `dev/tests/unit/run_unit.php` — pure unit checks.
+- `dev/scripts/php/test-hardening.php` — security/hardening checks.
+- `dev/scripts/sh/test-static-hygiene.sh` — static CSS/HTML/PII/CDN gates.
+- `dev/scripts/sh/test-smoke.sh` — route smoke sweep.
+- `dev/e2e/pw/` — Playwright E2E suites (`test_e2e_full.py`, `test_anti_slop.py`, `test_human_ui_ux.py`, `test_redteam_adversarial.py`).
+- `dev/scripts/py/screenshot_routes.py` — multi-viewport Playwright specimen capture and a11y checks.

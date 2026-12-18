@@ -1,17 +1,7 @@
 <?php
-$title = '403 Forbidden - EIMS';
-require_once __DIR__ . '/../layouts/header.php';
-?>
-<section class="card card-error">
-    <div class="card-header">
-        <h1 class="error-title">403 Forbidden</h1>
-        <span class="pill-badge status-pill--error">Access Denied</span>
-    </div>
-    <p>You do not have the required permissions to access this resource.</p>
-    <div class="action-group">
-        <a href="<?= htmlspecialchars(\App\Core\Request::url('/'), ENT_QUOTES, 'UTF-8') ?>" class="btn-primary">Return Home</a>
-    </div>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
-?>
+
+declare(strict_types=1);
+$pageCode = '403';
+$pageHeading = 'You do not have access to this area';
+$pageMessage = 'Your account does not hold the permissions required for this console action.';
+require __DIR__ . '/error_page.php';

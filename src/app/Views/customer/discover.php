@@ -1,206 +1,170 @@
 <?php
+
 declare(strict_types=1);
-
-$title = $title ?? 'Restaurant Discovery - Customer Portal';
-
-require_once __DIR__ . '/../partials/restaurant_helpers.php';
-require_once __DIR__ . '/../layouts/header.php';
 
 use App\Core\Request;
 
-$discoverUrl = Request::url('/restaurants');
-$currentQ = (string) ($_GET['q'] ?? '');
-$currentCuisine = (string) ($_GET['cuisine'] ?? '');
+$title = $title ?? 'Venue Directory';
+$seo = $seo ?? ['title' => 'Find a table tonight | Panlasang Pinoy'];
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
+require_once __DIR__ . '/../layouts/header.php';
 
-// Dietary filter accepts a comma-separated list (multi-select modal submits
-// one hidden `dietary` field; direct ?dietary=a,b URLs work the same way).
-$dietaryRaw = $_GET['dietary'] ?? '';
-if (is_array($dietaryRaw)) { $dietaryRaw = implode(',', array_map('strval', $dietaryRaw)); }
-$currentDietaryList = array_values(array_unique(array_filter(
-    array_map('trim', explode(',', (string) $dietaryRaw)),
-    static fn(string $v): bool => $v !== ''
-)));
-$currentDietary = implode(',', $currentDietaryList);
-
-$dietaryOptions = [
-    'vegan' => 'Vegan',
-    'vegetarian' => 'Vegetarian',
-    'gluten-free' => 'Gluten-Free',
-    'halal' => 'Halal',
-];
-$dietaryDisplay = $currentDietaryList === []
-    ? 'Any Dietary'
-    : implode(', ', array_map(static fn(string $v): string => $dietaryOptions[$v] ?? $v, $currentDietaryList));
-
-$currentDate = (string) ($_GET['date'] ?? '');
-$currentDateValue = $currentDate !== '' ? $currentDate : date('Y-m-d');
-$currentDateDisplay = (new \DateTimeImmutable($currentDateValue . ' 00:00:00'))->format('D, M j, Y');
-$currentParty = (string) ($_GET['party_size'] ?? '');
-
-// Distinct cuisine values present in the current result set drive the chips.
-$cuisineOptions = [];
-foreach ((array) ($data ?? []) as $row) {
-    $c = trim((string) ($row['cuisine'] ?? ''));
-    if ($c !== '' && !in_array($c, $cuisineOptions, true)) {
-        $cuisineOptions[] = $c;
-    }
-}
-sort($cuisineOptions);
-
-$chipQuery = static function (string $cuisine) use ($currentQ, $currentDietary, $currentDate, $currentParty): string {
-    $params = [];
-    if ($currentQ !== '') { $params['q'] = $currentQ; }
-    if ($cuisine !== '') { $params['cuisine'] = $cuisine; }
-    if ($currentDietary !== '') { $params['dietary'] = $currentDietary; }
-    if ($currentDate !== '') { $params['date'] = $currentDate; }
-    if ($currentParty !== '') { $params['party_size'] = $currentParty; }
-    return http_build_query($params);
-};
+$venues = is_array($data ?? null) ? $data : [];
+$cuisineOptions = is_array($cuisineOptions ?? null) ? $cuisineOptions : [];
+$maintenanceMode = (bool) ($maintenanceMode ?? false);
+$today = (new \DateTimeImmutable('now', eims_tz_pht()))->format('Y-m-d');
+$getStr = static fn(string $key, string $default = ''): string => is_scalar($_GET[$key] ?? null) ? trim((string) $_GET[$key]) : $default;
+$q = $getStr('q');
+$cuisine = $getStr('cuisine');
+$price = $getStr('price');
+$date = $getStr('date') ?: $today;
+$time = $getStr('time');
+$party = $getStr('party_size');
+$minCap = $getStr('min_capacity');
+$dietary = $getStr('dietary');
+$page = max(1, (int) ($_GET['page'] ?? 1));
+$totalPages = (int) ($pagination['pages'] ?? ceil(count($venues) / 20));
+$totalCount = (int) ($pagination['total'] ?? count($venues));
+$usedCovers = [];
 ?>
-<div class="reference-page">
-<h1 class="visually-hidden">Discover Filipino Restaurants</h1>
-<section class="ref-discover" id="discover">
-    <div class="ref-section-head">
-        <div>
-            <div class="ref-kicker dark">Lasang Pilipino</div>
-            <h2>Discover Filipino food near you.</h2>
-            <p>Adobo, sinigang, inihaw, kakanin, and more — all bookable online.</p>
-        </div>
-        <div class="ref-filters" role="group" aria-label="Cuisine filters">
-            <a class="ref-filter chip<?= $currentCuisine === '' ? ' active' : '' ?>" href="<?= htmlspecialchars($discoverUrl . ($chipQuery('') !== '' ? '?' . $chipQuery('') : ''), ENT_QUOTES, 'UTF-8') ?>">All</a>
-            <?php foreach ($cuisineOptions as $cuisineOption): ?>
-                <a class="ref-filter chip<?= strcasecmp($currentCuisine, $cuisineOption) === 0 ? ' active' : '' ?>" href="<?= htmlspecialchars($discoverUrl . '?' . $chipQuery($cuisineOption), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($cuisineOption, ENT_QUOTES, 'UTF-8') ?></a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-
-    <section class="card">
-        <form method="GET" action="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="search-form discover-form" id="discover-form">
-            <div class="discover-row discover-row--top">
-                <div class="form-group">
-                    <label for="search-query" class="form-label">Search Venue</label>
-                    <input type="text" id="search-query" name="q" value="<?= htmlspecialchars($currentQ, ENT_QUOTES, 'UTF-8') ?>" placeholder="Search by name or keyword..." class="form-control">
-                </div>
-                <a href="<?= htmlspecialchars($discoverUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn-secondary">Reset Filters</a>
-            </div>
-            <div class="discover-row">
-                <div class="form-group">
-                    <label for="dietary-filter-display" class="form-label">Dietary Preference</label>
-                    <button type="button" id="dietary-filter-display" class="booking-time-display booking-field-trigger" data-dietary-picker-open title="Click to pick dietary preferences"><?= htmlspecialchars($dietaryDisplay, ENT_QUOTES, 'UTF-8') ?></button>
-                    <input type="hidden" id="dietary-filter-value" name="dietary" value="<?= htmlspecialchars($currentDietary, ENT_QUOTES, 'UTF-8') ?>">
-                    <noscript>
-                        <select id="dietary-filter" name="dietary" class="form-control">
-                            <option value="">Any Dietary</option>
-                            <?php foreach ($dietaryOptions as $dv => $dl): ?>
-                                <option value="<?= htmlspecialchars($dv, ENT_QUOTES, 'UTF-8') ?>"<?= in_array($dv, $currentDietaryList, true) ? ' selected' : '' ?>><?= htmlspecialchars($dl, ENT_QUOTES, 'UTF-8') ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </noscript>
-                </div>
-                <div class="form-group">
-                    <label for="date-filter-display" class="form-label">Date</label>
-                    <button type="button" id="date-filter-display" class="booking-time-display booking-field-trigger" data-date-picker-open title="Click to pick a date"><?= htmlspecialchars($currentDateDisplay, ENT_QUOTES, 'UTF-8') ?></button>
-                    <input type="hidden" id="date-filter" name="date" value="<?= htmlspecialchars($currentDateValue, ENT_QUOTES, 'UTF-8') ?>" data-min-date="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>">
-                    <noscript>
-                        <input type="date" id="date-filter-noscript" name="date" value="<?= htmlspecialchars($currentDateValue, ENT_QUOTES, 'UTF-8') ?>" class="form-control">
-                    </noscript>
-                </div>
-                <div class="form-group">
-                    <label for="party-size-filter" class="form-label">Party Size</label>
-                    <input type="number" id="party-size-filter" name="party_size" min="1" max="20" value="<?= htmlspecialchars($currentParty !== '' ? $currentParty : '2', ENT_QUOTES, 'UTF-8') ?>" class="form-control">
-                </div>
-                <button type="submit" class="btn-primary">Search Availability</button>
-            </div>
-        </form>
-    </section>
-
-    <div class="restaurants-list ref-restaurants" id="restaurant-grid">
-        <?php $usedCovers = []; ?>
-        <?php if (empty($data)): ?>
-            <section class="card empty-state">
-                <h3>No restaurants found</h3>
-                <p class="subtitle">Try adjusting your filters or search terms.</p>
-            </section>
-        <?php else: ?>
-            <?php foreach ($data as $restaurant): ?>
-                <?php
-                $rid = (string) $restaurant['id'];
-                $rName = (string) $restaurant['name'];
-                $cover = eims_restaurant_cover($restaurant, $usedCovers);
-                $rSlug = trim((string) ($restaurant['subdomain'] ?? '')) !== '' ? (string) $restaurant['subdomain'] : $rid;
-                $detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
-                $bookUrl = $detailUrl . '#reserve';
-                $waitlistUrl = Request::url('/waitlist/' . urlencode($rid) . '/join');
-                $availUrl = Request::url('/discover/' . urlencode($rid) . '/availability');
-                $tags = is_array($restaurant['dietary_tags'] ?? null) ? $restaurant['dietary_tags'] : [];
-                ?>
-                <article class="restaurant" data-restaurant-id="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>" data-availability-url="<?= htmlspecialchars($availUrl, ENT_QUOTES, 'UTF-8') ?>">
-                    <a class="foodcover" href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>" aria-label="View <?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?>">
-                        <img src="<?= htmlspecialchars($cover, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?> cover" loading="lazy">
-                        <span class="pill"><?= htmlspecialchars((string) ($restaurant['cuisine'] ?? 'Filipino'), ENT_QUOTES, 'UTF-8') ?></span>
-                    </a>
-                    <div class="restaurant-body">
-                        <div class="row">
-                            <h3><a class="link-plain" href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></a></h3>
-                            <b>&#9733; <?= htmlspecialchars(number_format((float) ($restaurant['average_rating'] ?? 0.0), 1), ENT_QUOTES, 'UTF-8') ?></b>
-                        </div>
-                        <div class="muted small">
-                            <?= htmlspecialchars((string) ($restaurant['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                            &middot; <?= htmlspecialchars((string) ($restaurant['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                        </div>
-                        <?php if (!empty($tags)): ?>
-                            <div class="meta tags-group">
-                                <?php foreach (array_slice($tags, 0, 4) as $tag): ?>
-                                    <span class="pill gray"><?= htmlspecialchars((string) $tag, ENT_QUOTES, 'UTF-8') ?></span>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
-                        <div class="row">
-                            <span class="small muted avail-count"><?php if (!empty($restaurant['has_availability'])): ?>Checking live tables&hellip;<?php else: ?>Availability checked on booking<?php endif; ?></span>
-                            <span class="restaurant-actions">
-                                <a class="btn smallbtn green-dark" href="<?= htmlspecialchars($bookUrl, ENT_QUOTES, 'UTF-8') ?>">View &amp; book</a>
-                                <a class="btn smallbtn secondary" href="<?= htmlspecialchars($waitlistUrl, ENT_QUOTES, 'UTF-8') ?>">Waitlist</a>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-            <?php endforeach; ?>
-        <?php endif; ?>
-    </div>
-
-    <?php if (isset($totalPages) && $totalPages > 1): ?>
-        <nav class="pagination-nav" aria-label="Page navigation">
-            <ul class="pagination">
-                <?php for ($p = 1; $p <= $totalPages; $p++): ?>
-                    <li class="page-item <?= ($p === $page) ? 'active' : '' ?>">
-                        <a href="?page=<?= $p ?>&amp;q=<?= urlencode($currentQ) ?>&amp;cuisine=<?= urlencode($currentCuisine) ?>&amp;dietary=<?= urlencode($currentDietary) ?>" class="page-link"><?= $p ?></a>
-                    </li>
-                <?php endfor; ?>
-            </ul>
-        </nav>
+<div class="page-shell">
+    <?php if ($maintenanceMode): ?>
+        <div class="alert alert-warning" role="status">Online reservations are paused for scheduled maintenance. You can still browse venues and menus.</div>
     <?php endif; ?>
-</section>
-
-<?php require_once __DIR__ . '/../partials/date_picker_modal.php'; ?>
-
-<div class="time-picker-modal dietary-picker-modal hidden" data-modal data-dietary-picker-modal role="dialog" aria-modal="true" aria-labelledby="dietary-picker-title">
-    <div class="time-picker-panel dietary-picker-panel">
-        <div class="time-picker-head">
-            <h3 id="dietary-picker-title">Dietary preferences</h3>
-            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close dietary picker">&times;</button>
+    <div class="result-head">
+        <div>
+            <h1>Venue directory</h1>
+            <p class="muted"><?= (int) $totalCount ?> venues match your filters. Prices in Philippine pesos.</p>
         </div>
-        <ul class="dietary-picker-list" role="group" aria-label="Dietary preferences">
-            <?php foreach ($dietaryOptions as $dv => $dl): ?>
-                <li><label class="dietary-picker-item"><input type="checkbox" data-dietary-option="<?= htmlspecialchars($dv, ENT_QUOTES, 'UTF-8') ?>" data-dietary-label="<?= htmlspecialchars($dl, ENT_QUOTES, 'UTF-8') ?>"<?= in_array($dv, $currentDietaryList, true) ? ' checked' : '' ?>><span><?= htmlspecialchars($dl, ENT_QUOTES, 'UTF-8') ?></span></label></li>
-            <?php endforeach; ?>
-        </ul>
-        <div class="time-picker-foot">
-            <button type="button" class="btn-primary btn-sm" data-dietary-done>Done</button>
-        </div>
+        <a class="btn btn-secondary btn-sm" href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">Reset filters</a>
+    </div>
+    <div class="workbench">
+        <aside class="filter-rail" aria-label="Filter venues">
+            <h2>Filter</h2>
+            <form method="GET" action="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">
+                <div class="field">
+                    <label for="f-q">Search</label>
+                    <input id="f-q" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" placeholder="Name, cuisine, city">
+                </div>
+                <div class="field">
+                    <label for="f-cuisine">Cuisine</label>
+                    <select id="f-cuisine" name="cuisine" data-auto-submit>
+                        <option value="">All cuisines</option>
+                        <?php foreach ($cuisineOptions as $opt): ?>
+                            <?php $optStr = is_array($opt) ? (string) ($opt['cuisine'] ?? '') : (string) $opt; ?>
+                            <?php if ($optStr === '') continue; ?>
+                            <option value="<?= htmlspecialchars($optStr, ENT_QUOTES, 'UTF-8') ?>"<?= strcasecmp($cuisine, $optStr) === 0 ? ' selected' : '' ?>><?= htmlspecialchars($optStr, ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="f-price">Price tier</label>
+                    <select id="f-price" name="price" data-auto-submit>
+                        <option value="">Any price</option>
+                        <?php foreach ([1 => '₱', 2 => '₱₱', 3 => '₱₱₱', 4 => '₱₱₱₱'] as $val => $label): ?>
+                            <option value="<?= $val ?>"<?= $price === (string) $val ? ' selected' : '' ?>><?= $label ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="f-date">Date</label>
+                    <input id="f-date" type="date" name="date" value="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8') ?>">
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="f-time">Time (PHT)</label>
+                        <input id="f-time" type="time" name="time" step="900" value="<?= htmlspecialchars($time, ENT_QUOTES, 'UTF-8') ?>">
+                    </div>
+                    <div class="field">
+                        <label for="f-party">Party size</label>
+                        <input id="f-party" type="number" name="party_size" min="1" max="20" value="<?= htmlspecialchars($party, ENT_QUOTES, 'UTF-8') ?>">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="f-cap">Minimum table capacity</label>
+                    <input id="f-cap" type="number" name="min_capacity" min="1" max="20" value="<?= htmlspecialchars($minCap, ENT_QUOTES, 'UTF-8') ?>">
+                </div>
+                <fieldset class="field">
+                    <legend class="small">Dietary</legend>
+                    <?php foreach (['vegan' => 'Vegan', 'vegetarian' => 'Vegetarian', 'gluten-free' => 'Gluten-free'] as $val => $label): ?>
+                        <label class="checkbox-row">
+                            <input type="checkbox" name="dietary" value="<?= $val ?>"<?= $dietary === $val ? ' checked' : '' ?>>
+                            <span><?= $label ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </fieldset>
+                <button type="submit" class="btn btn-block">Apply filters</button>
+            </form>
+        </aside>
+        <section aria-label="Venues">
+            <?php if ($venues === []): ?>
+                <div class="empty-state">
+                    <h2>No venues match those filters</h2>
+                    <p>Try a wider time window, fewer guests, or another neighborhood.</p>
+                </div>
+            <?php else: ?>
+                <div class="card-grid">
+                    <?php foreach ($venues as $venue): ?>
+                        <?php
+                        $cover = (string) ($venue['cover'] ?? eims_restaurant_cover($venue, $usedCovers));
+                        $slug = (string) (($venue['subdomain'] ?? '') !== '' ? $venue['subdomain'] : ($venue['id'] ?? ''));
+                        $detailUrl = Request::url('/restaurants/' . rawurlencode($slug));
+                        $tags = is_array($venue['dietary_tags'] ?? null) ? $venue['dietary_tags'] : [];
+                        ?>
+                        <article class="card venue-card">
+                            <img class="cover" src="<?= htmlspecialchars(Request::url($cover), ENT_QUOTES, 'UTF-8') ?>" alt="">
+                            <div class="venue-card-body">
+                                <div class="venue-meta">
+                                    <span class="pill pill-neutral"><?= htmlspecialchars((string) ($venue['cuisine'] ?? 'Dining'), ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="mono"><?= htmlspecialchars(eims_price_tier($venue), ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span><?= htmlspecialchars((string) ($venue['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                                </div>
+                                <h2><a href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($venue['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a></h2>
+                                <p class="small"><?= htmlspecialchars((string) ($venue['bio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
+                                <div class="venue-meta small">
+                                    <?php if ((float) ($venue['average_rating'] ?? 0) > 0): ?>
+                                        <span class="review-stars" aria-label="<?= htmlspecialchars((string) $venue['average_rating'], ENT_QUOTES, 'UTF-8') ?> out of 5"><?= eims_star_rating((float) $venue['average_rating']) ?></span>
+                                        <span class="mono"><?= htmlspecialchars((string) $venue['average_rating'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span>(<?= (int) ($venue['review_count'] ?? 0) ?>)</span>
+                                    <?php endif; ?>
+                                    <span><?= htmlspecialchars((string) ($venue['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                                </div>
+                                <?php if ($tags !== []): ?>
+                                    <div class="venue-meta small">
+                                        <?php foreach ($tags as $tag): ?>
+                                            <span class="pill pill-available"><?= htmlspecialchars((string) $tag, ENT_QUOTES, 'UTF-8') ?></span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                                <div class="slot-chips" data-live-slots="<?= htmlspecialchars(Request::url('/discover/' . rawurlencode((string) $venue['id']) . '/availability'), ENT_QUOTES, 'UTF-8') ?>" data-date="<?= htmlspecialchars($date, ENT_QUOTES, 'UTF-8') ?>" data-party="<?= htmlspecialchars($party !== '' ? $party : '2', ENT_QUOTES, 'UTF-8') ?>" data-book-base="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"></div>
+                                <div class="card-actions">
+                                    <a class="btn btn-sm" href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>">View tables</a>
+                                    <a class="btn btn-secondary btn-sm" href="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($slug) . '/join'), ENT_QUOTES, 'UTF-8') ?>">Join waitlist</a>
+                                </div>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+                <?php if ($totalPages > 1): ?>
+                    <?php
+                    $qsBase = $_GET;
+                    $linkFor = static function (int $p) use ($qsBase): string {
+                        $qsBase['page'] = $p;
+                        return Request::url('/restaurants') . '?' . http_build_query($qsBase);
+                    };
+                    ?>
+                    <nav class="pagination" aria-label="Pagination">
+                        <?php if ($page > 1): ?>
+                            <a href="<?= htmlspecialchars($linkFor($page - 1), ENT_QUOTES, 'UTF-8') ?>">Previous</a>
+                        <?php endif; ?>
+                        <span class="current mono">Page <?= $page ?> of <?= $totalPages ?></span>
+                        <?php if ($page < $totalPages): ?>
+                            <a href="<?= htmlspecialchars($linkFor($page + 1), ENT_QUOTES, 'UTF-8') ?>">Next</a>
+                        <?php endif; ?>
+                    </nav>
+                <?php endif; ?>
+            <?php endif; ?>
+        </section>
     </div>
 </div>
-</div>
-
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
-?>
+<?php require_once __DIR__ . '/../layouts/footer.php'; ?>

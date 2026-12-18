@@ -288,9 +288,9 @@ class Database
 
         // Check for unified master schema (22 operational tables + seed dataset)
         $masterSchemaCandidates = [
-            __DIR__ . '/../../database/dcit24_resto_erp.sql',
-            dirname(__DIR__, 3) . '/database/dcit24_resto_erp.sql',
-            dirname(__DIR__, 2) . '/database/dcit24_resto_erp.sql',
+            __DIR__ . '/../../database/master_schema.sql',
+            dirname(__DIR__, 3) . '/database/master_schema.sql',
+            dirname(__DIR__, 2) . '/database/master_schema.sql',
         ];
 
         foreach ($masterSchemaCandidates as $schemaPath) {
@@ -320,7 +320,7 @@ class Database
         }
 
         // Fallback baseline schema if master SQL is unreadable
-        // Tenants: Multi-tenant isolation boundary. Each restaurant, cafeteria, or commissary is a tenant.
+        // Tenants: Multi-tenant isolation boundary. Each restaurant, cafeteria, or canteen is a tenant.
         $pdo->exec('CREATE TABLE IF NOT EXISTS tenants (
             id VARCHAR(36) PRIMARY KEY,
             name VARCHAR(255) NOT NULL,
@@ -390,10 +390,9 @@ class Database
             (3, 'DATA_READ', 4, 'Read operational tenant data'),
             (4, 'DATA_WRITE', 8, 'Create and update operational tenant data');");
 
-        // Seed baseline tenants: CvSU main campus and College of Education branches.
+        // Baseline tenant placeholder for isolated test bootstrap.
         $pdo->exec("INSERT OR IGNORE INTO tenants (id, name, subdomain, is_active) VALUES
-            ('tenant-cvsu-main-001', 'Cavite State University Main Campus', 'cvsu-main', 1),
-            ('tenant-cvsu-educ-002', 'CvSU College of Education', 'cvsu-educ', 1);");
+            ('tenant-ember-001', 'Ember & Rye', 'ember-rye', 1);");
 
         // SuperAdmin user creation is deferred to src/database/bootstrap_superadmin.php
         // to allow operator-supplied password at deployment time.

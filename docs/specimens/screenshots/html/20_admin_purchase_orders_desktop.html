@@ -1,199 +1,140 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="hiraya">
-<head>
-    <meta name="apple-mobile-web-app-title" content="Purchase Orders" />
-    <meta name="twitter:title" content="Purchase Orders" />
-    <meta property="og:site_name" content="Panlasang Pinoy" />
-    <meta property="og:title" content="Purchase Orders" />
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Purchase Orders</title>
-
-    <meta name="author" content="Phasmotaxis Team">
-
-    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
-    <meta property="og:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
-
-    <meta name="twitter:site:domain" content="eims-cvsu.lyra-on.top" />
-    <meta name="twitter:url" content="http://localhost:8080/admin/purchase-orders" />
-    <meta property="og:url" content="http://localhost:8080/admin/purchase-orders" />
-    <link rel="canonical" href="http://localhost:8080/admin/purchase-orders" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="http://localhost:8080/assets/images/banner.png" />
-    <meta name="twitter:title" content="Purchase Orders" />
-    <meta name="twitter:description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants." />
-    <meta property="og:image" content="http://localhost:8080/assets/images/banner.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="800" />
-
-    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/logo.png" />
-
-    <meta property="og:type" content="website" />
-
-    
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c" />
-    <meta name="app-url-base" content="/" />
-
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/app.css" />
-    <link rel="stylesheet" href="/assets/css/erp-panlasang.css" />
-    <link rel="stylesheet" href="/assets/css/themes/default.css" />
-    <link rel="stylesheet" href="/assets/css/themes/lyra.css" />
-    <link rel="stylesheet" href="/assets/css/themes/hiraya.css" />
-    <link rel="stylesheet" href="/assets/css/themes/katipunan.css" />
-    <script src="/assets/css/theme-engine.js"></script>
-    <script defer src="/assets/js/app.js"></script>
+    <meta name="description" content="Panlasang Pinoy — The taste of Filipino hospitality. Reservations, floor plans, menus, and ledgers for Filipino restaurants.">
+    <meta name="csrf-token" content="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">
+    <meta name="app-url-base" content="/">
+    <link rel="canonical" href="https://panlasang-pinoy.lyra-on.top">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="stylesheet" href="/assets/css/eims.css">
+    <script defer="" src="/assets/js/eims.js"></script>
 </head>
-<body class="erp-body">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="app-shell">
-        <aside class="sidebar erp-sidebar">
-            <a class="erp-brand" href="/restaurants">PanlasangPinoy<span class="erp-brand-dot">.</span></a>
-            <nav aria-label="ERP Main Menu">
-                                    <div class="side-label">Main Menu</div>
-                    <ul class="side-nav">
-                        <li><a class="side-link" href="/admin/dashboard"><span class="side-ico" aria-hidden="true">⌂</span><span>Dashboard</span></a></li>                                                <li><a class="side-link" href="/admin/tables"><span class="side-ico" aria-hidden="true">◫</span><span>Tables &amp; Floor</span></a></li>                        <li><a class="side-link" href="/admin/zones"><span class="side-ico" aria-hidden="true">▤</span><span>Zones</span></a></li>                                                <li><a class="side-link" href="/admin/reservations"><span class="side-ico" aria-hidden="true">◷</span><span>Reservations</span></a></li>                        <li><a class="side-link" href="/admin/waitlist"><span class="side-ico" aria-hidden="true">☷</span><span>Waitlist</span></a></li>                        <li><a class="side-link" href="/admin/menu"><span class="side-ico" aria-hidden="true">♨</span><span>Menu &amp; 86</span></a></li>                    </ul>
-                                        <div class="side-label">Stock</div>
-                    <ul class="side-nav">
-                        <li><a class="side-link" href="/admin/inventory"><span class="side-ico" aria-hidden="true">⚖</span><span>Inventory</span></a></li>                        <li><a class="side-link active" href="/admin/purchase-orders"><span class="side-ico" aria-hidden="true">⛟</span><span>Purchase Orders</span></a></li>                    </ul>
-                                        <div class="side-label">Manage</div>
-                    <ul class="side-nav">
-                                                <li><a class="side-link" href="/admin/staff"><span class="side-ico" aria-hidden="true">⚿</span><span>Staff RBAC</span></a></li>                                                <li><a class="side-link" href="/admin/analytics"><span class="side-ico" aria-hidden="true">↗</span><span>Analytics</span></a></li>                        <li><a class="side-link" href="/admin/reviews"><span class="side-ico" aria-hidden="true">✎</span><span>Reviews</span></a></li>                        <li><a class="side-link" href="/admin/users"><span class="side-ico" aria-hidden="true">☰</span><span>Users</span></a></li>                        <li><a class="side-link" href="/restaurants"><span class="side-ico" aria-hidden="true">⌂</span><span>Marketplace</span></a></li>                    </ul>
-                            </ul>
-            <div class="side-bottom">
-                <div class="side-user">
-                    <span class="side-user-name">Shiella Hiraya Manager</span>
-                    <span class="side-user-role">Admin</span>
-                </div>
-                <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="console-bar">
+    <div class="topbar-inner">
+        <a class="brand" href="/admin/dashboard">
+            <img src="/assets/images/logo.svg" alt="">
+            <span>Panlasang Pinoy Console</span>
+        </a>
+        <nav class="topbar-nav" aria-label="Workspace">
+                                        <a class="nav-link" href="/admin/dashboard">Dashboard</a>                                        <a class="nav-link" href="/admin/tables">Floor board</a>                <a class="nav-link" href="/admin/reservations">Reservations</a>                <a class="nav-link" href="/admin/waitlist">Waitlist</a>                                        <a class="nav-link" href="/admin/menu">Menu</a>                                        <a class="nav-link" href="/admin/inventory">Inventory</a>                <a class="nav-link" href="/admin/purchase-orders" aria-current="page">Purchase orders</a>                                                    <a class="nav-link" href="/admin/staff">Staff</a>                <a class="nav-link" href="/admin/reviews">Reviews</a>                <a class="nav-link" href="/admin/analytics">Analytics</a>                <a class="nav-link" href="/admin/users">Users</a>                <a class="nav-link" href="/admin/settings">Settings</a>                    </nav>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+                            <form class="venue-switcher" method="POST" action="/admin/switch-venue">
+                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                    <label class="sr-only" for="venue-switcher-select">Active venue</label>
+                    <select id="venue-switcher-select" name="org_id" data-auto-submit="">
+                                                    <option value="tenant-banawe-008">
+                                Banawe Noodle Bar                            </option>
+                                                    <option value="tenant-casa-003">
+                                Casa Verde Kitchen                            </option>
+                                                    <option value="tenant-ember-001" selected="">
+                                Ember &amp; Rye                            </option>
+                                                    <option value="tenant-miso-002">
+                                Miso Modern                            </option>
+                                                    <option value="tenant-nori-007">
+                                Nori &amp; Ash                            </option>
+                                                    <option value="tenant-ocho-005">
+                                Ocho Coffee Lab                            </option>
+                                                    <option value="tenant-saffron-006">
+                                Saffron Courtyard                            </option>
+                                                    <option value="tenant-tide-004">
+                                Tide &amp; Tamarind                            </option>
+                                            </select>
+                    <button type="submit" class="btn btn-sm btn-secondary">Switch</button>
                 </form>
-            </div>
-        </aside>
-        <div class="erp-main">
-            <header class="topbar">
-                <span class="topbar-brand">PanlasangPinoy<span class="erp-brand-dot">.</span> <span aria-hidden="true">·</span> Restaurant ERP</span>
-                <div class="topbar-meta">
-                    <span class="topbar-user"><span class="topbar-avatar" aria-hidden="true">S</span>Shiella Hiraya Manager</span>
-                    <span class="topbar-role">Admin</span>
-                </div>
-            </header>
-            <main class="erp-content" id="main-content">
-<div class="erp-page-head">
-    <div>
-            <h1>Purchase Orders</h1>
-            <p class="erp-page-sub">Supplier orders and ingredient receiving for inventory</p>
+                        <a class="nav-link" href="/restaurants">Public site</a>
+            <form method="POST" action="/logout" class="inline-form">
+                <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                <button type="submit" class="nav-link btn-ghost">Sign out</button>
+            </form>
         </div>
-    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+    </div>
+</header>
+<main class="page-shell" id="main-content">
+<div class="panel-head">
+    <div>
+        <h1>Purchase orders</h1>
+        <p class="muted">Order restock against ingredients; receiving a PO posts the stock movement immediately.</p>
+    </div>
+    <div class="topbar-actions">
+        <a class="btn btn-secondary" href="/admin/inventory">Inventory</a>
+        <button type="button" class="btn" data-drawer-target="po-add">New purchase order</button>
+    </div>
 </div>
 
-<section class="panel">
-    <h3>Create Purchase Order</h3>
-    <form method="POST" action="/admin/restaurants/tenant-hiraya-001/purchase-orders" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">        <div>
-            <label for="ingredient_id" class="form-label">Ingredient</label>
-            <select id="ingredient_id" name="ingredient_id" class="form-input" required>
-                <option value="">Select ingredient</option>
-                                    <option value="ing-h-002">
-                        Beef Shank (Kamto) (kg)                    </option>
-                                    <option value="ing-h-005">
-                        Egg Noodles (kg)                    </option>
-                                    <option value="ing-h-004">
-                        Fresh Tamarind Fruit (kg)                    </option>
-                                    <option value="ing-h-001">
-                        Pork Belly (Liempo) (kg)                    </option>
-                                    <option value="ing-h-003">
-                        Roasted Peanut Butter Paste (kg)                    </option>
-                                    <option value="ing-h-006">
-                        Ube Ice Cream Tub (liter)                    </option>
-                            </select>
-        </div>
-        <div>
-            <label for="quantity" class="form-label">Quantity</label>
-            <input type="number" id="quantity" name="quantity" class="form-input" min="0.01" step="0.01" required placeholder="e.g. 25">
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Create Purchase Order</button>
-        </div>
-    </form>
-</section>
+<form class="filter-bar" method="GET" action="/admin/purchase-orders">
+    <div class="field grow">
+        <label for="poq">Search ingredient</label>
+        <input id="poq" type="search" name="q" value="">
+    </div>
+    <div class="field">
+        <label for="postatus">Status</label>
+        <select id="postatus" name="status" data-auto-submit="">
+            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="received">Received</option>
+                            <option value="cancelled">Cancelled</option>
+                    </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
 
-<section class="panel">
-    <h3>Filter Orders</h3>
-    <form method="GET" action="/admin/restaurants/tenant-hiraya-001/purchase-orders" class="form-grid-admin">
-        <div>
-            <label for="q" class="form-label">Search</label>
-            <input type="text" id="q" name="q" class="form-input" maxlength="100" value="" placeholder="Ingredient name">
-        </div>
-        <div>
-            <label for="status" class="form-label">Status</label>
-            <select id="status" name="status" class="form-input">
-                <option value="">All statuses</option>
-                <option value="pending" >Pending</option>
-                <option value="received" >Received</option>
-                <option value="cancelled" >Cancelled</option>
-            </select>
-        </div>
-        <div class="form-full">
-            <button type="submit" class="btn-primary">Apply Filters</button>
-        </div>
-    </form>
-</section>
-
-<section class="panel">
-    <h3>Purchase Orders</h3>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=created_at&amp;dir=ASC&amp;q=&amp;status=">Created</a></th>
-                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=ingredient&amp;dir=ASC&amp;q=&amp;status=">Ingredient</a></th>
-                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=quantity&amp;dir=ASC&amp;q=&amp;status=">Quantity</a></th>
-                    <th><a href="/admin/restaurants/tenant-hiraya-001/purchase-orders?sort=status&amp;dir=ASC&amp;q=&amp;status=">Status</a></th>
-                    <th>Received At</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+    <div class="table-wrap">
+        <table class="data">
+            <thead><tr><th>Ingredient</th><th>Quantity</th><th>Status</th><th>Created (PHT)</th><th>Received (PHT)</th><th>Actions</th></tr></thead>
             <tbody>
-                                                            <tr>
-                            <td>2026-11-22 09:00</td>
-                            <td><strong>Beef Shank (Kamto)</strong></td>
-                            <td>30.00 kg</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--warning">Pending</span>
-                            </td>
-                            <td>—</td>
-                            <td>
-                                                                    <form method="POST" action="/admin/restaurants/tenant-hiraya-001/purchase-orders/po-h-002/receive" data-confirm="Receive this order and add stock?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                                        <button type="submit" class="btn-sm" >Receive</button>
-                                    </form>
-                                                            </td>
-                        </tr>
-                                            <tr>
-                            <td>2026-11-18 08:00</td>
-                            <td><strong>Pork Belly (Liempo)</strong></td>
-                            <td>50.00 kg</td>
-                            <td>
-                                                                <span class="pill-badge status-pill--success">Received</span>
-                            </td>
-                            <td>2026-11-19 14:00:00</td>
-                            <td>
-                                                                    <span class="text-muted">—</span>
-                                                            </td>
-                        </tr>
-                                                </tbody>
+                                                        <tr>
+                        <td>Sea salt (ember-rye)</td>
+                        <td class="mono">10 kg</td>
+                        <td><span class="pill pill-pending">Pending</span></td>
+                        <td class="mono small">Dec 15, 2026 · 5:00 PM</td>
+                        <td class="mono small"></td>
+                        <td>
+                                                            <form method="POST" action="/admin/purchase-orders/po-ember-rye-1/receive" data-async-form="" data-redirect="/admin/purchase-orders" data-confirm="Receive this order and add stock?" data-confirm-label="Receive" class="inline-form">
+                                    <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">                                    <button type="submit" class="btn btn-sm">Receive</button>
+                                </form>
+                                                    </td>
+                    </tr>
+                            </tbody>
         </table>
     </div>
-</section>
-            </main>
+
+<div class="drawer-backdrop" id="po-add" hidden="">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="po-add-title">
+        <div class="drawer-head">
+            <h2 id="po-add-title">New purchase order</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-drawer-close="">Close</button>
+        </div>
+        <form method="POST" action="/admin/purchase-orders" data-async-form="" data-redirect="/admin/purchase-orders">
+            <input type="hidden" name="_csrf" value="0477e1e81b1e0c1a706c5894834ea05403f2fd589720cdef2d36b359e9196160">            <div class="field">
+                <label for="po-ing">Ingredient</label>
+                <select id="po-ing" name="ingredient_id" required="">
+                    <option value="">Choose ingredient</option>
+                                            <option value="ing-ember-rye-2">Cooking oil (ember-rye) (L)</option>
+                                            <option value="ing-ember-rye-3">House spice blend (ember-rye) (kg)</option>
+                                            <option value="ing-ember-rye-1">Sea salt (ember-rye) (kg)</option>
+                                    </select>
+            </div>
+            <div class="field">
+                <label for="po-qty">Quantity</label>
+                <input id="po-qty" type="number" name="quantity" min="0.01" step="0.01" max="100000" required="">
+            </div>
+            <div class="form-error" role="alert" hidden=""></div>
+            <button type="submit" class="btn btn-block">Create order</button>
+        </form>
+    </aside>
+</div>
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span>Panlasang Pinoy Console</span>
+        <div class="footer-links">
+            <a href="/restaurants">Public directory</a>
+            <a href="/admin/dashboard">Operations dashboard</a>
         </div>
     </div>
-    <footer class="erp-footer">
-        <span class="footer-brand">PanlasangPinoy.</span>
-        <span>&copy; 2026 Phasmotaxis Team &middot; Cavite State University &middot; DCIT24 Information Management</span>
-    </footer>
-    <script defer src="/assets/js/erp-confirm.js"></script>
-</body>
-</html>
+</footer>
+
+
+</body></html>

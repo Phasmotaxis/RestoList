@@ -11,6 +11,7 @@ require_once __DIR__ . '/../Middleware/RoleMiddleware.php';
 require_once __DIR__ . '/../Services/TableAllocator.php';
 require_once __DIR__ . '/../Services/NotificationService.php';
 require_once __DIR__ . '/../Services/MailerService.php';
+require_once __DIR__ . '/../Services/VenueAccess.php';
 
 use App\Core\Audit;
 use App\Core\Database;
@@ -22,6 +23,7 @@ use App\Middleware\RoleMiddleware;
 use App\Services\MailerService;
 use App\Services\NotificationService;
 use App\Services\TableAllocator;
+use App\Services\VenueAccess;
 
 /**
  * Waitlist Controller: Real-time walk-in queue, position management, and backfill.
@@ -60,7 +62,7 @@ class WaitlistController
             $requestedOrgId = $sessionTenantId;
         }
 
-        if ($sessionTenantId !== '' && $requestedOrgId !== '' && $requestedOrgId !== $sessionTenantId) {
+        if ($requestedOrgId !== '' && !VenueAccess::canAccess($requestedOrgId)) {
             http_response_code(403);
             if ($this->isJsonRequest()) {
                 header('Content-Type: application/json');
@@ -84,16 +86,14 @@ class WaitlistController
 
         // Auto-expire entries waiting longer than 24 hours
         try {
+            $cutoff = gmdate('Y-m-d H:i:s', time() - 86400);
             Database::executeQuery(
-                "UPDATE waitlist_entries
-                 SET status = 'expired'
-                 WHERE org_id = :org_id
-                   AND status = 'waiting'
-                   AND join_at < datetime('now', '-24 hours')",
-                ['org_id' => $orgId]
+                "UPDATE waitlist_entries SET status = 'expired'
+                 WHERE org_id = :org_id AND status = 'waiting' AND join_at < :cutoff",
+                ['org_id' => $orgId, 'cutoff' => $cutoff]
             );
         } catch (\Throwable $e) {
-            // Ignore if date function differs in driver
+            // Ignore date format drift on legacy rows.
         }
 
         $q = trim((string) ($request->getParam('q') ?? ''));
@@ -145,6 +145,10 @@ class WaitlistController
             return;
         }
 
+        $zones = Database::executeQuery(
+            'SELECT id, name FROM dining_zones WHERE org_id = :org_id AND archived_at IS NULL ORDER BY name ASC',
+            ['org_id' => $orgId]
+        )->fetchAll() ?: [];
         $title = 'Waitlist & Walk-ins';
         require_once __DIR__ . '/../Views/admin/waitlist.php';
     }
@@ -354,6 +358,105 @@ class WaitlistController
     }
 
     /**
+     * Promote a waitlist entry to a confirmed reservation with explicit date/time.
+     * Route: POST /admin/waitlist/:entry_id/promote
+     */
+    public function promote(Request $request, Response $response, array $params = []): void
+    {
+        Session::verifyCsrf();
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
+        $orgId = $this->getAuthorizedOrgId($request, $params);
+        $entryId = (string) ($params['entry_id'] ?? $request->getParam('entry_id') ?? '');
+        $entry = Database::executeQuery(
+            'SELECT * FROM waitlist_entries WHERE id = :id AND org_id = :org_id',
+            ['id' => $entryId, 'org_id' => $orgId]
+        )->fetch();
+        if (!$entry) {
+            $response->json(['error' => 'Waitlist entry not found'], 404);
+            return;
+        }
+        if (in_array($entry['status'], ['cancelled', 'seated', 'expired'], true)) {
+            $response->json(['error' => 'Waitlist entry is no longer active'], 422);
+            return;
+        }
+        $body = $request->getBody();
+        $date = trim((string) ($body['date'] ?? ''));
+        $time = trim((string) ($body['time'] ?? ''));
+        if ($date !== '' && preg_match('/^\d{2}:\d{2}$/', $time)) {
+            $startTime = new \DateTime($date . 'T' . $time, new \DateTimeZone('Asia/Manila'));
+            $startTime->setTimezone(new \DateTimeZone('UTC'));
+        } else {
+            $startTime = new \DateTime('now', new \DateTimeZone('UTC'));
+        }
+        $min = (int) $startTime->format('i');
+        $startTime->setTime((int) $startTime->format('H'), (int) floor($min / 15) * 15, 0);
+        $endTime = (clone $startTime)->add(new \DateInterval('PT90M'));
+        $startAt = $startTime->format('Y-m-d H:i:s');
+        $endAt = $endTime->format('Y-m-d H:i:s');
+        $partySize = (int) $entry['party_size'];
+
+        $tableIds = $body['table_ids'] ?? [];
+        if (is_string($tableIds)) {
+            $decoded = json_decode($tableIds, true);
+            $tableIds = is_array($decoded) ? $decoded : [];
+        }
+        if (!is_array($tableIds) || $tableIds === []) {
+            $hasStatus = Database::columnExists('dining_tables', 'status');
+            $statusClause = $hasStatus ? " AND COALESCE(status,'available') NOT IN ('occupied','seated','cleaning','turnaround','unavailable','maintenance')" : '';
+            $candidates = Database::getConnection()->prepare(
+                "SELECT id FROM dining_tables WHERE org_id = :org_id AND archived_at IS NULL AND capacity >= :cap{$statusClause} ORDER BY capacity ASC"
+            );
+            $candidates->execute([':org_id' => $orgId, ':cap' => $partySize]);
+            foreach ($candidates->fetchAll() as $cand) {
+                $conflict = Database::executeQuery(
+                    "SELECT COUNT(*) AS cnt FROM reservation_slots WHERE org_id = :org_id AND table_id = :tid AND slot_start_utc >= :start AND slot_start_utc < :end",
+                    ['org_id' => $orgId, 'tid' => $cand['id'], 'start' => $startAt, 'end' => $endAt]
+                )->fetch();
+                if ((int) ($conflict['cnt'] ?? 0) === 0) {
+                    $tableIds = [(string) $cand['id']];
+                    break;
+                }
+            }
+        }
+        if ($tableIds === []) {
+            $response->json(['error' => 'No table available for this party at the selected time'], 409);
+            return;
+        }
+        try {
+            $resId = TableAllocator::allocateReservation(
+                $orgId,
+                array_map('strval', $tableIds),
+                $startAt,
+                $endAt,
+                $partySize,
+                $entry['customer_id'] ?: null,
+                $entry['notes'] ?? 'Promoted from waitlist ' . $entryId,
+                null,
+                'confirmed'
+            );
+        } catch (\Throwable $e) {
+            $response->json(['error' => 'Promotion conflict', 'message' => $e->getMessage()], 409);
+            return;
+        }
+        Database::executeQuery(
+            "UPDATE waitlist_entries SET status = 'seated', promoted_to_reservation_id = :res WHERE id = :id AND org_id = :org_id",
+            ['res' => $resId, 'id' => $entryId, 'org_id' => $orgId]
+        );
+        Audit::record($orgId, 'WAITLIST_PROMOTE', 'waitlist_entries', $entryId, "Promoted to reservation {$resId}");
+        if (!$this->isJsonRequest()) {
+            $response->redirect('/admin/waitlist');
+            return;
+        }
+        $response->json([
+            'id' => $entryId,
+            'reservation_id' => $resId,
+            'status' => 'seated',
+            'start_at_utc' => $startAt,
+            'table_ids' => $tableIds,
+        ], 200);
+    }
+
+    /**
      * Backfill matching waitlist entry when a table is freed by cancellation.
      *
      * @param string $orgId Organization boundary.
@@ -382,9 +485,12 @@ class WaitlistController
             return null;
         }
 
-        // Allocate a new reservation for the freed table(s)
-        $startAt = date('Y-m-d H:i:s');
-        $endAt = date('Y-m-d H:i:s', strtotime('+90 minutes'));
+        // Allocate a new reservation for the freed table(s) aligned to UTC quarter-hour.
+        $start = new \DateTime('now', new \DateTimeZone('UTC'));
+        $min = (int) $start->format('i');
+        $start->setTime((int) $start->format('H'), (int) floor($min / 15) * 15, 0);
+        $startAt = $start->format('Y-m-d H:i:s');
+        $endAt = (clone $start)->add(new \DateInterval('PT90M'))->format('Y-m-d H:i:s');
 
         try {
             $resId = TableAllocator::allocateReservation(
@@ -394,7 +500,9 @@ class WaitlistController
                 $endAt,
                 (int) $candidate['party_size'],
                 $candidate['customer_id'],
-                'Auto-backfilled from waitlist position ' . $candidate['position']
+                'Auto-backfilled from waitlist position ' . $candidate['position'],
+                null,
+                'confirmed'
             );
 
             Database::executeQuery(

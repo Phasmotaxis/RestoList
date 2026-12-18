@@ -1106,8 +1106,8 @@ function setupCustomerPortalTestDb(): \PDO {
 
     // Seed test restaurants
     $pdo->exec("INSERT INTO tenants (id, name, subdomain, is_active) VALUES
-        ('rest-1', 'Bella Italia Trattoria', 'bellaitalia', 1),
-        ('rest-2', 'Bistro Cafe Moderne', 'bistrocafe', 1);");
+        ('rest-1', 'Ember Test Kitchen', 'embertest', 1),
+        ('rest-2', 'Miso Test Kitchen', 'misotest', 1);");
 
     // Enable optional ERP modules for the seeded test tenants.
     $pdo->exec("INSERT OR IGNORE INTO org_feature_flags (id, org_id, flag_name, enabled) VALUES
@@ -1140,7 +1140,7 @@ registerTest(
         $controller = new \App\Controllers\DiscoveryController();
 
         // 1. Test search with format=json
-        $_GET = ['format' => 'json', 'q' => 'Bella'];
+        $_GET = ['format' => 'json', 'q' => 'Ember'];
         $_SERVER['HTTP_ACCEPT'] = 'application/json';
         $request = new \App\Core\Request();
         $response = new \App\Core\Response();
@@ -1151,8 +1151,8 @@ registerTest(
         $data = json_decode($output, true);
 
         assert_equal(is_array($data), 'Discovery response must be valid JSON');
-        assert_equal(count($data['data']) === 1, 'Expected 1 matched restaurant for query Bella');
-        assert_equal($data['data'][0]['name'] === 'Bella Italia Trattoria', 'Unexpected restaurant name in discovery');
+        assert_equal(count($data['data']) === 1, 'Expected 1 matched restaurant for query Ember');
+        assert_equal($data['data'][0]['name'] === 'Ember Test Kitchen', 'Unexpected restaurant name in discovery');
         assert_equal($data['pagination']['total'] === 1, 'Pagination total mismatch');
 
         // 2. Test dietary filtering for vegan
@@ -1797,7 +1797,7 @@ registerTest(
         $now = date('Y-m-d H:i:s');
         $later = date('Y-m-d H:i:s', strtotime('+2 hours'));
         $pdo->prepare('INSERT INTO reservations (id, org_id, party_size, start_at, end_at, status) VALUES (?, ?, ?, ?, ?, ?)')
-            ->execute(['res-sort-1', $orgId, 2, $now, date('Y-m-d H:i:s', strtotime('+1 hour')), 'confirmed']);
+            ->execute(['res-sort-1', $orgId, 2, $now, date('Y-m-d H:i:s', strtotime('+60 minutes')), 'confirmed']);
         $pdo->prepare('INSERT INTO reservations (id, org_id, party_size, start_at, end_at, status) VALUES (?, ?, ?, ?, ?, ?)')
             ->execute(['res-sort-2', $orgId, 8, $later, date('Y-m-d H:i:s', strtotime('+3 hours')), 'confirmed']);
 
@@ -1946,7 +1946,7 @@ registerTest(
 
         // 1. Seed tenant, dining table, and customer user
         $pdo->prepare('INSERT INTO tenants (id, name, subdomain, is_active) VALUES (?, ?, ?, ?)')
-            ->execute([$orgId, 'Trattoria Checkout', 'checkoutrest', 1]);
+            ->execute([$orgId, 'Ember Checkout', 'embercheckout', 1]);
         $pdo->prepare('INSERT INTO users (id, tenant_id, email, password_hash, first_name, last_name, role_mask) VALUES (?, ?, ?, ?, ?, ?, ?)')
             ->execute([$customerId, $orgId, 'diner.checkout@example.com', 'hash', 'Diner', 'Checkout', 4]);
         $pdo->prepare('INSERT INTO dining_tables (id, org_id, zone_id, label, capacity, is_combinable) VALUES (?, ?, ?, ?, ?, ?)')
@@ -1962,8 +1962,8 @@ registerTest(
         assert_equal($initialDepositBal === 3000, 'Initial deposit balance must be 3000 centavos');
 
         // 4. Allocate a reservation with slots
-        $futureStart = gmdate('Y-m-d H:i:s', strtotime('+1 hour'));
-        $futureEnd = gmdate('Y-m-d H:i:s', strtotime('+2.5 hours'));
+        $futureStart = gmdate('Y-m-d H:i:s', strtotime('+60 minutes'));
+        $futureEnd = gmdate('Y-m-d H:i:s', strtotime('+150 minutes'));
         $resId = \App\Services\TableAllocator::allocateReservation(
             $orgId,
             [$tableId],
@@ -2025,8 +2025,8 @@ registerTest(
         $resId2 = \App\Services\TableAllocator::allocateReservation(
             $orgId,
             [$tableId],
-            gmdate('Y-m-d H:i:s', strtotime('+4 hours')),
-            gmdate('Y-m-d H:i:s', strtotime('+5.5 hours')),
+            gmdate('Y-m-d H:i:s', strtotime('+240 minutes')),
+            gmdate('Y-m-d H:i:s', strtotime('+330 minutes')),
             2,
             $customerId
         );

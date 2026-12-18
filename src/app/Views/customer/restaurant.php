@@ -1,175 +1,234 @@
 <?php
+
 declare(strict_types=1);
 
-$title = $title ?? 'Restaurant Details - Customer Portal';
+use App\Core\Request;
+use App\Core\Session;
 
 require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/header.php';
 
-use App\Core\Request;
-
-$rid = (string) ($restaurantData['id'] ?? '');
-$rName = (string) ($restaurantData['name'] ?? 'Restaurant Details');
-$cover = eims_restaurant_cover($restaurantData);
-$rSlug = trim((string) ($restaurantData['subdomain'] ?? '')) !== '' ? (string) $restaurantData['subdomain'] : $rid;
-$detailUrl = Request::url('/restaurants/' . rawurlencode($rSlug));
-$menuUrl = Request::url('/discover/' . urlencode($rid) . '/menu');
-$waitlistUrl = Request::url('/waitlist/' . urlencode($rid) . '/join');
-$menuItems = is_array($restaurantData['menu_preview'] ?? null) ? $restaurantData['menu_preview'] : [];
-$reviews = is_array($restaurantData['reviews'] ?? null) ? $restaurantData['reviews'] : [];
-
-$bookingRestaurantId = $rid;
-$bookingRestaurantName = $rName;
-$bookingPrefill = ['party_size' => 2];
-
-$pricePhp = static function (int $centavos): string {
-    return '₱' . number_format($centavos / 100.0, 2);
-};
+$venue = is_array($restaurantData ?? null) ? $restaurantData : [];
+$cover = $coverPath ?? eims_restaurant_cover($venue);
+$slug = (string) (($venue['subdomain'] ?? '') !== '' ? $venue['subdomain'] : ($venue['id'] ?? ''));
+$venueName = (string) ($venue['name'] ?? $restaurantName ?? 'Venue');
+$maintenance = (bool) ($venue['maintenance_mode'] ?? false);
+$menu = is_array($venue['menu_preview'] ?? null) ? $venue['menu_preview'] : [];
+$tables = is_array($venue['tables'] ?? null) ? $venue['tables'] : [];
+$reviews = is_array($venue['reviews'] ?? null) ? $venue['reviews'] : [];
+$today = (new \DateTimeImmutable('now', eims_tz_pht()))->format('Y-m-d');
+$getStr = static fn(string $key, string $default = ''): string => is_scalar($_GET[$key] ?? null) ? trim((string) $_GET[$key]) : $default;
+$selDate = $getStr('date', $today);
+$selTime = $getStr('time', '19:00');
+$selParty = $getStr('party_size', (string) max(1, (int) ($venue['min_party_size'] ?? 2)));
+$groupedMenu = [];
+foreach ($menu as $item) {
+    $cat = trim((string) ($item['category'] ?? '')) ?: 'Menu';
+    $groupedMenu[$cat][] = $item;
+}
+ksort($groupedMenu);
+$blocking = ['occupied', 'seated', 'cleaning', 'turnaround', 'unavailable', 'maintenance'];
 ?>
-<div class="reference-page">
-<section class="ref-discover">
-    <div class="ref-section-head">
+<div class="page-shell">
+    <?php if ($maintenance): ?>
+        <div class="alert alert-warning" role="status">Online reservations are paused for scheduled maintenance. You can browse the menu and check back shortly.</div>
+    <?php endif; ?>
+    <div class="venue-hero">
         <div>
-            <div class="ref-kicker dark"><?= htmlspecialchars((string) ($restaurantData['cuisine'] ?? 'Filipino'), ENT_QUOTES, 'UTF-8') ?> &middot; <?= htmlspecialchars((string) ($restaurantData['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?></div>
-            <h1><?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?></h1>
-            <p>
-                &#9733; <?= htmlspecialchars(number_format((float) ($restaurantData['average_rating'] ?? 0.0), 1), ENT_QUOTES, 'UTF-8') ?>
-                (<?= (int) ($restaurantData['review_count'] ?? 0) ?> verified reviews)
-                &middot; <?= htmlspecialchars((string) ($restaurantData['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-            </p>
-        </div>
-        <div class="ref-filters">
-            <a class="ref-filter" href="#reserve">Reserve a table &#8599;</a>
-            <a class="ref-filter" href="<?= htmlspecialchars($waitlistUrl, ENT_QUOTES, 'UTF-8') ?>">Join waitlist</a>
-            <a class="ref-filter" href="<?= htmlspecialchars(Request::url('/restaurants'), ENT_QUOTES, 'UTF-8') ?>">&larr; All restaurants</a>
-        </div>
-    </div>
-
-    <div class="restaurant restaurant-hero-card">
-        <div class="foodcover restaurant-hero-cover">
-            <img src="<?= htmlspecialchars($cover, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($rName, ENT_QUOTES, 'UTF-8') ?> cover">
-        </div>
-        <div class="restaurant-body">
-            <div class="meta">
-                <span>&#128222; <?= htmlspecialchars((string) ($restaurantData['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
-                <span>&#128663; <?= htmlspecialchars((string) ($restaurantData['parking'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
-                <span>&#127860; <?= htmlspecialchars((string) ($restaurantData['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+            <div class="venue-meta">
+                <span class="pill pill-neutral"><?= htmlspecialchars((string) ($venue['cuisine'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="mono"><?= htmlspecialchars(eims_price_tier($venue), ENT_QUOTES, 'UTF-8') ?></span>
+                <span><?= htmlspecialchars((string) ($venue['location'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
             </div>
-            <?php $rBio = trim((string) ($restaurantData['bio'] ?? '')); ?>
-            <?php if ($rBio !== ''): ?>
-                <p class="restaurant-bio"><?= htmlspecialchars($rBio, ENT_QUOTES, 'UTF-8') ?></p>
-            <?php endif; ?>
+            <h1><?= htmlspecialchars($venueName, ENT_QUOTES, 'UTF-8') ?></h1>
+            <p><?= htmlspecialchars((string) ($venue['bio'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
+            <dl class="kv">
+                <dt>Hours</dt><dd><?= htmlspecialchars((string) ($venue['operating_hours'] ?? ''), ENT_QUOTES, 'UTF-8') ?></dd>
+                <dt>Phone</dt><dd class="mono"><?= htmlspecialchars((string) ($venue['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?></dd>
+                <dt>Parking</dt><dd><?= htmlspecialchars((string) ($venue['parking'] ?? ''), ENT_QUOTES, 'UTF-8') ?></dd>
+                <dt>Party bounds</dt><dd class="mono"><?= (int) ($venue['min_party_size'] ?? 1) ?>–<?= (int) ($venue['max_party_size'] ?? 20) ?> guests</dd>
+                <dt>Rating</dt>
+                <dd>
+                    <?php if ((float) ($venue['average_rating'] ?? 0) > 0): ?>
+                        <span class="review-stars" aria-label="<?= htmlspecialchars((string) $venue['average_rating'], ENT_QUOTES, 'UTF-8') ?> out of 5"><?= eims_star_rating((float) $venue['average_rating']) ?></span>
+                        <span class="mono"><?= htmlspecialchars((string) $venue['average_rating'], ENT_QUOTES, 'UTF-8') ?> (<?= (int) ($venue['review_count'] ?? 0) ?>)</span>
+                    <?php else: ?>
+                        <span class="muted">New venue</span>
+                    <?php endif; ?>
+                </dd>
+            </dl>
+            <div class="topbar-actions">
+                <a class="btn" href="#reserve-panel" data-tab-open="reserve">Reserve a table</a>
+                <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($slug) . '/join'), ENT_QUOTES, 'UTF-8') ?>">Join waitlist</a>
+            </div>
         </div>
+        <img class="cover" src="<?= htmlspecialchars(Request::url($cover), ENT_QUOTES, 'UTF-8') ?>" alt="">
     </div>
 
-    <section class="card u-mt-15" id="menu">
-        <div class="card-header">
-            <h3>Digital Menu</h3>
-            <span class="pill-badge status-pill--success">Live 86-list sync</span>
+    <div data-tab-group>
+        <div class="tabs" role="tablist" aria-label="Venue sections">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Overview &amp; Menu</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reserve">Reserve a Table</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reviews">Reviews &amp; Waitlist</button>
         </div>
-        <p class="subtitle">Real-time menu synchronized with kitchen inventory. Items marked 86 are sold out right now.</p>
 
-        <div class="digital-menu-list" id="digital-menu-list" data-menu-url="<?= htmlspecialchars($menuUrl, ENT_QUOTES, 'UTF-8') ?>">
-            <?php if (empty($menuItems)): ?>
-                <p class="subtitle">No menu items listed yet.</p>
+        <section class="tab-panel" data-tab-panel="overview" role="tabpanel">
+            <h2>Menu</h2>
+            <?php if ($groupedMenu === []): ?>
+                <div class="empty-state">Menu items are being updated.</div>
             <?php else: ?>
-                <?php foreach ($menuItems as $index => $item): ?>
-                    <article class="digital-menu-item">
-                        <div class="digital-menu-number"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></div>
-                        <div class="digital-menu-copy">
-                            <h4><?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?></h4>
-                            <?php if (!empty($item['description'])): ?>
-                                <p><?= htmlspecialchars((string) $item['description'], ENT_QUOTES, 'UTF-8') ?></p>
-                            <?php endif; ?>
-                            <?php
-                            $dietary = $item['dietary_tags'] ?? '';
-                            $allergens = $item['allergen_tags'] ?? '';
-                            if (is_array($dietary)) { $dietary = implode(', ', $dietary); }
-                            if (is_array($allergens)) { $allergens = implode(', ', $allergens); }
-                            ?>
-                            <?php if ($dietary !== '' || $allergens !== ''): ?>
-                                <span class="menu-availability"><?= htmlspecialchars(trim((string) $dietary . ($allergens !== '' ? ' · contains ' . $allergens : '')), ENT_QUOTES, 'UTF-8') ?></span>
-                            <?php endif; ?>
-                            <span class="menu-availability">&#9679; Available</span>
-                        </div>
-                        <strong class="digital-menu-price"><?= $pricePhp((int) $item['price_centavos']) ?></strong>
-                    </article>
+                <?php foreach ($groupedMenu as $category => $items): ?>
+                    <h3 class="menu-category-title"><?= htmlspecialchars((string) $category, ENT_QUOTES, 'UTF-8') ?></h3>
+                    <div class="menu-grid">
+                        <?php foreach ($items as $item): ?>
+                            <article class="menu-item">
+                                <div class="item-head">
+                                    <h4><?= htmlspecialchars((string) $item['name'], ENT_QUOTES, 'UTF-8') ?></h4>
+                                    <span class="price"><?= htmlspecialchars(eims_format_centavos($item['price_centavos'] ?? 0), ENT_QUOTES, 'UTF-8') ?></span>
+                                </div>
+                                <p class="small muted"><?= htmlspecialchars((string) ($item['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
+                                <div class="venue-meta small">
+                                    <?php foreach (array_filter(array_map('trim', explode(',', (string) ($item['dietary_tags'] ?? '')))) as $tag): ?>
+                                        <span class="pill pill-available"><?= htmlspecialchars($tag, ENT_QUOTES, 'UTF-8') ?></span>
+                                    <?php endforeach; ?>
+                                    <?php if (!empty($item['allergen_tags'])): ?>
+                                        <span class="muted">Allergens: <?= htmlspecialchars((string) $item['allergen_tags'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
                 <?php endforeach; ?>
             <?php endif; ?>
-        </div>
-        <p class="availability-note" id="menu-sync-note" hidden></p>
-    </section>
+        </section>
 
-    <section class="card u-mt-15" id="reserve">
-        <div class="card-header">
-            <h3>Reserve your table</h3>
-            <span class="pill-badge status-pill--accent">Instant confirmation</span>
-        </div>
-        <p class="subtitle">Pick a date and party size — live 15-minute slot availability is checked against the floor plan before you confirm.</p>
-        <?php require __DIR__ . '/../partials/booking_form.php'; ?>
-    </section>
-
-    <section class="card u-mt-15" id="reviews">
-        <div class="card-header">
-            <h3>Guest Reviews</h3>
-            <span class="rating-bar"><?= htmlspecialchars(number_format((float) ($restaurantData['average_rating'] ?? 0.0), 1), ENT_QUOTES, 'UTF-8') ?> &#9733; average</span>
-        </div>
-        <?php if (empty($reviews)): ?>
-            <p class="subtitle">No reviews yet. Be the first to share your dining experience!</p>
-        <?php else: ?>
-            <div class="ref-review-grid">
-                <?php foreach (array_slice($reviews, 0, 6) as $rev): ?>
-                    <article class="ref-review-card">
-                        <div class="ref-review-stars" aria-label="<?= (int) $rev['rating'] ?> out of 5 stars"><?= eims_star_rating((float) $rev['rating']) ?></div>
-                        <p class="ref-review-comment">&ldquo;<?= htmlspecialchars((string) ($rev['comment'] ?? ''), ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
-                        <div class="ref-review-meta">
-                            <strong><?= htmlspecialchars((string) ($rev['first_name'] ?? 'Verified Diner'), ENT_QUOTES, 'UTF-8') ?></strong>
-                            <span><?= htmlspecialchars(eims_format_pht_utc((string) ($rev['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
-                        <?php if (!empty($rev['restaurant_response'])): ?>
-                            <div class="restaurant-response">
-                                <strong>Response from Management:</strong>
-                                <p><?= htmlspecialchars((string) $rev['restaurant_response'], ENT_QUOTES, 'UTF-8') ?></p>
+        <section class="tab-panel" id="reserve-panel" data-tab-panel="reserve" role="tabpanel" hidden>
+            <div class="workbench">
+                <div class="panel">
+                    <div class="panel-head"><h2>Select a table</h2></div>
+                    <p class="small muted">Tables marked unavailable are currently occupied, cleaning, or out of service.</p>
+                    <div class="table-selector" data-table-selector>
+                        <?php foreach ($tables as $tbl): ?>
+                            <?php
+                            $status = strtolower((string) ($tbl['status'] ?? 'available'));
+                            $isFree = !in_array($status, $blocking, true);
+                            $tid = (string) $tbl['id'];
+                            $cap = (int) $tbl['capacity'];
+                            ?>
+                            <div class="table-option">
+                                <input type="radio" name="table_ids[]" id="tbl-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>" data-capacity="<?= $cap ?>" form="booking-form"<?= $isFree ? '' : ' disabled' ?>>
+                                <label for="tbl-<?= htmlspecialchars($tid, ENT_QUOTES, 'UTF-8') ?>">
+                                    <span class="mono"><?= htmlspecialchars((string) $tbl['label'], ENT_QUOTES, 'UTF-8') ?></span> · seats <?= $cap ?>
+                                    <br><span class="small muted"><?= htmlspecialchars((string) ($tbl['zone_name'] ?? 'Dining room'), ENT_QUOTES, 'UTF-8') ?></span>
+                                    <br><span class="pill pill-<?= eims_status_class($status) ?>"><?= htmlspecialchars(ucfirst($status), ENT_QUOTES, 'UTF-8') ?></span>
+                                </label>
                             </div>
-                        <?php endif; ?>
-                    </article>
-                <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="small muted">Optional: leave all tables unselected and we will assign the best fit automatically.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h2>Reservation details</h2></div>
+                    <form id="booking-form" method="POST" action="<?= htmlspecialchars(Request::url('/bookings'), ENT_QUOTES, 'UTF-8') ?>" data-booking-form>
+                        <?= Session::csrfField() ?>
+                        <input type="hidden" name="restaurant_id" value="<?= htmlspecialchars((string) ($venue['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                        <div class="field">
+                            <label for="b-email">Email address</label>
+                            <input id="b-email" type="email" name="customer_email" required autocomplete="email" placeholder="you@example.com">
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="b-name">Guest name</label>
+                                <input id="b-name" type="text" name="customer_name" maxlength="200" autocomplete="name">
+                            </div>
+                            <div class="field">
+                                <label for="b-phone">Phone</label>
+                                <input id="b-phone" type="tel" name="customer_phone" maxlength="50" autocomplete="tel">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="b-party">Party size</label>
+                                <input id="b-party" type="number" name="party_size" min="<?= (int) ($venue['min_party_size'] ?? 1) ?>" max="<?= (int) ($venue['max_party_size'] ?? 20) ?>" value="<?= htmlspecialchars($selParty, ENT_QUOTES, 'UTF-8') ?>" required>
+                            </div>
+                            <div class="field">
+                                <label for="b-date">Date</label>
+                                <input id="b-date" type="date" name="date" value="<?= htmlspecialchars($selDate, ENT_QUOTES, 'UTF-8') ?>" required>
+                            </div>
+                            <div class="field">
+                                <label for="b-time">Time (PHT)</label>
+                                <input id="b-time" type="time" name="time" step="900" value="<?= htmlspecialchars($selTime, ENT_QUOTES, 'UTF-8') ?>" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="b-notes">Notes for the team</label>
+                            <textarea id="b-notes" name="notes" maxlength="2000" placeholder="Allergies, celebration, seating preference"></textarea>
+                        </div>
+                        <div id="booking-errors" class="form-error" role="alert" hidden></div>
+                        <button type="submit" class="btn btn-block"<?= $maintenance ? ' disabled' : '' ?>>Request reservation</button>
+                    </form>
+                </div>
             </div>
-        <?php endif; ?>
+        </section>
 
-        <hr>
-
-        <div class="review-form-card">
-            <h4>Write a review</h4>
-            <form method="POST" action="<?= htmlspecialchars(Request::url('/reviews'), ENT_QUOTES, 'UTF-8') ?>" class="review-form">
-                <?= \App\Core\Session::csrfField() ?>
-                <input type="hidden" name="org_id" value="<?= htmlspecialchars($rid, ENT_QUOTES, 'UTF-8') ?>">
-                <div class="formgrid">
-                    <div class="formgroup">
-                        <label for="rev-email">Your email (required)</label>
-                        <input type="email" id="rev-email" name="customer_email" required class="form-control" placeholder="guest@example.com">
-                    </div>
-                    <div class="formgroup">
-                        <label for="rev-rating">Rating</label>
-                        <select id="rev-rating" name="rating" required class="form-control">
-                            <option value="5">5 - Exceptional</option>
-                            <option value="4">4 - Very Good</option>
-                            <option value="3">3 - Satisfactory</option>
-                            <option value="2">2 - Fair</option>
-                            <option value="1">1 - Poor</option>
-                        </select>
+        <section class="tab-panel" id="reviews" data-tab-panel="reviews" role="tabpanel" hidden>
+            <div class="workbench">
+                <div>
+                    <h2>Guest reviews</h2>
+                    <?php if ($reviews === []): ?>
+                        <div class="empty-state">No published reviews yet.</div>
+                    <?php else: ?>
+                        <div class="card-grid">
+                            <?php foreach ($reviews as $rev): ?>
+                                <article class="review-card">
+                                    <div class="review-stars" aria-label="<?= (int) $rev['rating'] ?> out of 5 stars"><?= eims_star_rating((float) $rev['rating']) ?></div>
+                                    <p><?= htmlspecialchars((string) $rev['comment'], ENT_QUOTES, 'UTF-8') ?></p>
+                                    <?php if (!empty($rev['restaurant_response'])): ?>
+                                        <div class="response-box"><strong>Venue reply:</strong> <?= htmlspecialchars((string) $rev['restaurant_response'], ENT_QUOTES, 'UTF-8') ?></div>
+                                    <?php endif; ?>
+                                    <footer class="small muted">
+                                        <?= htmlspecialchars(trim((string) (($rev['first_name'] ?? '') . ' ' . ($rev['last_name'] ?? ''))) ?: 'Guest', ENT_QUOTES, 'UTF-8') ?>
+                                        · <time class="mono"><?= htmlspecialchars(eims_format_pht_utc((string) ($rev['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></time>
+                                    </footer>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                    <div class="panel">
+                        <h3>Waitlist</h3>
+                        <p class="small muted">Fully booked at your preferred hour? Join the virtual queue and track your spot live.</p>
+                        <a class="btn btn-secondary" href="<?= htmlspecialchars(Request::url('/waitlist/' . rawurlencode($slug) . '/join'), ENT_QUOTES, 'UTF-8') ?>">Join waitlist</a>
                     </div>
                 </div>
-                <div class="formgroup formgroup--full">
-                    <label for="rev-comment">Review comments (minimum 10 characters)</label>
-                    <textarea id="rev-comment" name="comment" required minlength="10" rows="3" class="form-control" placeholder="Share your dining experience..."></textarea>
+                <div class="panel">
+                    <h2>Write a review</h2>
+                    <form method="POST" action="<?= htmlspecialchars(Request::url('/discover/' . rawurlencode((string) ($venue['id'] ?? '')) . '/reviews'), ENT_QUOTES, 'UTF-8') ?>" data-async-form data-success-message="Review submitted for moderation">
+                        <?= Session::csrfField() ?>
+                        <div class="field">
+                            <label for="rev-rating">Rating</label>
+                            <select id="rev-rating" name="rating" required>
+                                <?php for ($i = 5; $i >= 1; $i--): ?>
+                                    <option value="<?= $i ?>"><?= str_repeat('★', $i) ?> (<?= $i ?>)</option>
+                                <?php endfor; ?>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="rev-email">Email address</label>
+                            <input id="rev-email" type="email" name="customer_email" required autocomplete="email">
+                        </div>
+                        <div class="field">
+                            <label for="rev-reservation">Reservation reference (optional)</label>
+                            <input id="rev-reservation" type="text" name="reservation_id">
+                        </div>
+                        <div class="field">
+                            <label for="rev-comment">Your review</label>
+                            <textarea id="rev-comment" name="comment" minlength="10" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-block">Submit review</button>
+                    </form>
                 </div>
-                <button type="submit" class="btn-primary">Submit Review</button>
-            </form>
-        </div>
-    </section>
-</section>
+            </div>
+        </section>
+    </div>
 </div>
-<?php
-require_once __DIR__ . '/../layouts/footer.php';
-?>
+<?php require_once __DIR__ . '/../layouts/footer.php'; ?>

@@ -12,6 +12,7 @@ require_once __DIR__ . '/../Services/TableAllocator.php';
 require_once __DIR__ . '/../Services/FeatureFlagService.php';
 require_once __DIR__ . '/../Services/DepositLedgerService.php';
 require_once __DIR__ . '/../Services/LoyaltyLedgerService.php';
+require_once __DIR__ . '/../Services/VenueAccess.php';
 require_once __DIR__ . '/WaitlistController.php';
 
 use App\Core\Audit;
@@ -25,6 +26,7 @@ use App\Services\DepositLedgerService;
 use App\Services\FeatureFlagService;
 use App\Services\LoyaltyLedgerService;
 use App\Services\TableAllocator;
+use App\Services\VenueAccess;
 
 /**
  * Reservation Controller: Booking lifecycle, 15-minute slot allocation, and cancellation.
@@ -66,7 +68,7 @@ class ReservationController
             $requestedOrgId = $sessionTenantId;
         }
 
-        if ($sessionTenantId !== '' && $requestedOrgId !== '' && $requestedOrgId !== $sessionTenantId) {
+        if ($requestedOrgId !== '' && !VenueAccess::canAccess($requestedOrgId)) {
             http_response_code(403);
             if ($this->isJsonRequest()) {
                 header('Content-Type: application/json');
@@ -112,8 +114,12 @@ class ReservationController
             $bindings['status'] = $status;
         }
         if ($q !== '') {
-            $where[] = "r.notes LIKE :q";
-            $bindings['q'] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+            $where[] = "(r.notes LIKE :q1 ESCAPE '!' OR r.id LIKE :q2 ESCAPE '!' OR r.customer_email LIKE :q3 ESCAPE '!' OR r.guest_email LIKE :q4 ESCAPE '!')";
+            $bindings['q1'] = $like;
+            $bindings['q2'] = $like;
+            $bindings['q3'] = $like;
+            $bindings['q4'] = $like;
         }
 
         $whereClause = implode(' AND ', $where);
@@ -232,6 +238,11 @@ class ReservationController
         $partySize = is_numeric($rawPartySize) ? (int) $rawPartySize : 0;
         $rawStart = (string) ($body['start_at_utc'] ?? $body['start_at'] ?? '');
         $rawEnd = (string) ($body['end_at_utc'] ?? $body['end_at'] ?? '');
+        $rawDate = trim((string) ($body['date'] ?? ''));
+        $rawTime = trim((string) ($body['time'] ?? ''));
+        if ($rawStart === '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawDate) && preg_match('/^\d{2}:\d{2}$/', $rawTime)) {
+            $rawStart = $rawDate . 'T' . $rawTime . ':00+08:00';
+        }
         $notes = (string) ($body['notes'] ?? '');
         $customerId = !empty($body['customer_id']) ? (string) $body['customer_id'] : null;
         $customerEmail = trim((string) ($body['customer_email'] ?? ''));
@@ -329,7 +340,8 @@ class ReservationController
                 $endAt,
                 $partySize,
                 $customerId,
-                $notes
+                $notes,
+                $customerEmail !== '' ? $customerEmail : null
             );
         } catch (\Throwable $e) {
             $response->json([
@@ -444,14 +456,35 @@ class ReservationController
             return;
         }
 
-        Database::executeQuery(
-            'UPDATE reservations SET notes = :notes, party_size = :party_size, status = :status, updated_at = CURRENT_TIMESTAMP
-             WHERE id = :id AND org_id = :org_id',
-            ['notes' => $notes, 'party_size' => $partySize, 'status' => $status, 'id' => $resId, 'org_id' => $orgId]
-        );
+        if ($partySize !== (int) $existing['party_size']) {
+            $capStmt = Database::executeQuery(
+                'SELECT COALESCE(SUM(t.capacity), 0) AS cap, COUNT(t.id) AS cnt FROM reservation_tables rt JOIN dining_tables t ON t.id = rt.table_id WHERE rt.reservation_id = :id',
+                ['id' => $resId]
+            );
+            $capRow = $capStmt->fetch() ?: [];
+            $linkedCount = (int) ($capRow['cnt'] ?? 0);
+            $linkedCap = (int) ($capRow['cap'] ?? 0);
+            if ($linkedCount === 1 && $partySize > $linkedCap) {
+                $response->json(['error' => 'Validation failed', 'fields' => ['party_size' => 'Party size exceeds the capacity of the assigned table']], 422);
+                return;
+            }
+            if ($linkedCount > 1 && $partySize > $linkedCap) {
+                $response->json(['error' => 'Validation failed', 'fields' => ['party_size' => 'Party size exceeds the combined capacity of assigned tables']], 422);
+                return;
+            }
+        }
 
         if ($status === 'cancelled' && $existing['status'] !== 'cancelled') {
             TableAllocator::cancelReservation($resId);
+        } else {
+            Database::executeQuery(
+                'UPDATE reservations SET notes = :notes, party_size = :party_size, status = :status, updated_at = CURRENT_TIMESTAMP
+                 WHERE id = :id AND org_id = :org_id',
+                ['notes' => $notes, 'party_size' => $partySize, 'status' => $status, 'id' => $resId, 'org_id' => $orgId]
+            );
+            if ($status === 'seated') {
+                $this->markTablesOccupied($resId, $orgId);
+            }
         }
 
         Audit::record($orgId, 'UPDATE', 'reservations', $resId, json_encode([
@@ -491,15 +524,11 @@ class ReservationController
             return;
         }
 
-        // Release slots and update status
-        TableAllocator::cancelReservation($resId);
+        // Capture linked tables before atomic release deletes them.
+        $freedTableIds = TableAllocator::tableIdsForReservation($resId);
 
-        // Fetch freed table IDs for waitlist backfill
-        $tablesStmt = Database::executeQuery(
-            'SELECT table_id FROM reservation_tables WHERE reservation_id = :id',
-            ['id' => $resId]
-        );
-        $freedTableIds = array_column($tablesStmt->fetchAll(), 'table_id');
+        // Release slots, links, and table status atomically.
+        TableAllocator::cancelReservation($resId);
 
         // Check waitlist for backfill candidate
         $backfilledEntry = WaitlistController::autoBackfill($orgId, (int) $res['party_size'], $freedTableIds);
@@ -553,6 +582,9 @@ class ReservationController
             'UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id AND org_id = :org_id',
             ['status' => $newStatus, 'id' => $resId, 'org_id' => $orgId]
         );
+        if ($newStatus === 'seated') {
+            $this->markTablesOccupied($resId, $orgId);
+        }
 
         Audit::record($orgId, 'CONFIRM', 'reservations', $resId, "Status updated to {$newStatus}");
 
@@ -683,6 +715,124 @@ class ReservationController
             'deposit_applied_centavos' => $depositApplied,
             'loyalty_points_awarded' => $pointsAwarded
         ], 200);
+    }
+
+    /**
+     * Explicit seat transition (pending/confirmed -> seated) + occupy assigned tables.
+     */
+    public function seat(Request $request, Response $response, array $params = []): void
+    {
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
+        $orgId = $this->getAuthorizedOrgId($request, $params);
+        $resId = (string) ($params['res_id'] ?? $params['id'] ?? $request->getParam('res_id') ?? '');
+        $res = Database::executeQuery('SELECT * FROM reservations WHERE id = :id AND org_id = :org_id', ['id' => $resId, 'org_id' => $orgId])->fetch();
+        if (!$res) {
+            $response->json(['error' => 'Reservation not found'], 404);
+            return;
+        }
+        if (!in_array($res['status'], ['pending', 'confirmed'], true)) {
+            $response->json(['error' => "Cannot seat a reservation in status '{$res['status']}'"], 422);
+            return;
+        }
+        Database::executeQuery(
+            'UPDATE reservations SET status = :status, updated_at = CURRENT_TIMESTAMP WHERE id = :id AND org_id = :org_id',
+            ['status' => 'seated', 'id' => $resId, 'org_id' => $orgId]
+        );
+        $this->markTablesOccupied($resId, $orgId);
+        Audit::record($orgId, 'SEAT', 'reservations', $resId, 'Status updated to seated');
+        if (!$this->isJsonRequest()) {
+            $response->redirect('/admin/reservations');
+            return;
+        }
+        $response->json(['id' => $resId, 'status' => 'seated'], 200);
+    }
+
+    /**
+     * Explicit complete transition (any active -> completed), releasing slots and tables.
+     */
+    public function complete(Request $request, Response $response, array $params = []): void
+    {
+        $this->checkout($request, $response, $params);
+    }
+
+    /**
+     * Export filtered reservations as CSV with spreadsheet formula neutralization.
+     * Route: GET /admin/reservations/export
+     */
+    public function export(Request $request, Response $response, array $params = []): void
+    {
+        RoleMiddleware::hasAnyRole([RoleMiddleware::ROLE_ADMIN, RoleMiddleware::ROLE_FRONTOFHOUSE]);
+        $orgId = $this->getAuthorizedOrgId($request, $params);
+        $date = (string) ($request->getParam('date') ?? '');
+        $status = (string) ($request->getParam('status') ?? '');
+        $where = ['r.org_id = :org_id'];
+        $bindings = ['org_id' => $orgId];
+        if ($date !== '') {
+            $where[] = 'DATE(r.start_at) = :res_date';
+            $bindings['res_date'] = $date;
+        }
+        if ($status !== '') {
+            $where[] = 'r.status = :status';
+            $bindings['status'] = $status;
+        }
+        $rows = Database::executeQuery(
+            'SELECT r.id, r.customer_email, r.guest_email, r.party_size, r.start_at, r.end_at, r.status, r.notes, r.created_at,
+                    GROUP_CONCAT(t.label, "; ") AS tables
+             FROM reservations r
+             LEFT JOIN reservation_tables rt ON r.id = rt.reservation_id
+             LEFT JOIN dining_tables t ON t.id = rt.table_id
+             WHERE ' . implode(' AND ', $where) . '
+             GROUP BY r.id ORDER BY r.start_at ASC',
+            $bindings
+        )->fetchAll();
+
+        $safeCell = static function ($value): string {
+            $text = (string) ($value ?? '');
+            if ($text !== '' && in_array($text[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                $text = "'" . $text;
+            }
+            return $text;
+        };
+
+        Audit::record($orgId, 'EXPORT_CSV', 'reservations', '', 'Reservations CSV export generated');
+        header('Content-Type: text/csv; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="reservations-' . preg_replace('/[^a-z0-9-]/i', '', $orgId) . '.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['Reference', 'Guest Email', 'Party Size', 'Start (UTC)', 'End (UTC)', 'Status', 'Tables', 'Notes', 'Created (UTC)']);
+        foreach ($rows as $row) {
+            fputcsv($out, array_map($safeCell, [
+                $row['id'],
+                $row['guest_email'] ?: $row['customer_email'],
+                $row['party_size'],
+                $row['start_at'],
+                $row['end_at'],
+                $row['status'],
+                $row['tables'] ?? '',
+                $row['notes'] ?? '',
+                $row['created_at'],
+            ]));
+        }
+        fclose($out);
+        exit;
+    }
+
+    private function markTablesOccupied(string $reservationId, string $orgId): void
+    {
+        if (!Database::columnExists('dining_tables', 'status')) {
+            return;
+        }
+        $now = gmdate('Y-m-d H:i:s');
+        $hasCurrent = Database::columnExists('dining_tables', 'current_reservation_id');
+        $hasChanged = Database::columnExists('dining_tables', 'status_changed_at');
+        $sets = ["status = 'occupied'"];
+        if ($hasChanged) { $sets[] = 'status_changed_at = :now'; }
+        if ($hasCurrent) { $sets[] = 'current_reservation_id = :res'; }
+        $sql = "UPDATE dining_tables SET " . implode(', ', $sets) . " WHERE org_id = :org_id AND id IN (SELECT table_id FROM reservation_tables WHERE reservation_id = :res2)";
+        $params = [':org_id' => $orgId, ':res2' => $reservationId];
+        if ($hasChanged) { $params[':now'] = $now; }
+        if ($hasCurrent) { $params[':res'] = $reservationId; }
+        Database::executeQuery($sql, $params);
     }
 
     /**

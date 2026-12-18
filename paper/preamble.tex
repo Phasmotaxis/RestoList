@@ -1,6 +1,6 @@
 % ============================================================================
 % Enterprise Information Management System (EIMS) — Academic Monograph Preamble
-% Course: DCIT 24 Information Management | Cavite State University (CvSU)
+% Course: DCIT 24 Information Management | Cavite State University
 % Engine: XeLaTeX + biber (backend=biber, style=apa)
 % Visual system adapted from the ITEC50 Practical benchmark monograph.
 % ============================================================================
@@ -56,9 +56,9 @@
 ]
 
 % --- Color palette ----------------------------------------------------------
-% CvSU institutional anchors + cool slate/indigo technical palette.
-\definecolor{cvsuGreen}{RGB}{0, 102, 51}
-\definecolor{cvsuGold}{RGB}{204, 153, 0}
+% Institutional anchors + cool slate/indigo technical palette.
+\definecolor{brandGreen}{RGB}{0, 102, 51}
+\definecolor{brandGold}{RGB}{204, 153, 0}
 \definecolor{primaryNavy}{RGB}{24, 43, 73}
 \definecolor{accentBlue}{RGB}{37, 99, 235}
 \definecolor{accentTeal}{RGB}{13, 148, 136}
@@ -86,11 +86,11 @@
 \tcbuselibrary{skins, breakable}
 
 \newtcolorbox{invariantbox}[1][]{%
-  enhanced, breakable, colback=cvsuGreen!6, colframe=cvsuGreen,
+  enhanced, breakable, colback=brandGreen!6, colframe=brandGreen,
   boxrule=0.8pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
   fonttitle=\bfseries\small, coltitle=white,
   attach boxed title to top left={yshift=-2mm, xshift=4mm},
-  boxed title style={colback=cvsuGreen, arc=1pt, boxrule=0pt},
+  boxed title style={colback=brandGreen, arc=1pt, boxrule=0pt},
   title={Engineering Invariant}, #1}
 
 \newtcolorbox{adrbox}[1][]{%
@@ -144,9 +144,9 @@
     urlcolor=accentBlue,
     filecolor=primaryNavy,
     pdftitle={Enterprise Information Management System (EIMS): Clean-Room Multi-Tenant Architecture, Dual-Driver Relational Persistence, and Formal Concurrency Engine},
-    pdfauthor={Phasmotaxis Team},
-    pdfsubject={CvSU DCIT 24 Final Capstone Monograph},
-    pdfkeywords={relational database, multi-tenancy, concurrency control, dual-driver persistence, native PHP 8.3, mutation guards, table allocation, information management, CvSU}
+    pdfauthor={Panlasang Pinoy Team},
+    pdfsubject={DCIT 24 Final Capstone Monograph},
+    pdfkeywords={relational database, multi-tenancy, concurrency control, dual-driver persistence, native PHP 8.3, mutation guards, table allocation, information management}
 }
 \crefname{chapter}{Chapter}{Chapters}
 \crefname{section}{Section}{Sections}
@@ -373,7 +373,7 @@
         {🔗}{{$\leftrightarrow$}}1 {🚀}{{$\Rightarrow$}}1 {🎯}{{$\boxdot$}}1
         {⏳}{{$\circlearrowright$}}1 {👉}{{$\rightarrow$}}1 {❯}{\textgreater}1
         {✋}{[hand]}1 {👍}{[like]}1 {₱}{{\texttt{PHP}\,}}1 {️}{{\ }}1
-        % Phasmotaxis UI glyphs absent from Fira Code: math-mode approximations
+        % UI glyphs absent from Fira Code: math-mode approximations
         % (the literal char cannot appear in a literate replacement because
         % \newunicodechar makes it active and would recurse).
         {≣}{$\equiv$}1 {◈}{$\diamond$}1 {★}{$\bigstar$}1

@@ -1,134 +1,124 @@
 <?php
 
 declare(strict_types=1);
+
+use App\Core\Request;
 use App\Core\Session;
 
-$title = 'Tenant Users - Admin';
+$title = $title ?? 'Users';
+require_once __DIR__ . '/../partials/restaurant_helpers.php';
 require_once __DIR__ . '/../layouts/erp-header.php';
-$errors = $errors ?? [];
-$old = $old ?? [];
-$e = static fn (string $field): string => htmlspecialchars((string) ($errors[$field] ?? ''), ENT_QUOTES, 'UTF-8');
+
+$users = is_array($users ?? null) ? $users : [];
+$errors = is_array($errors ?? null) ? $errors : [];
+$old = is_array($old ?? null) ? $old : [];
+$list = is_array($list ?? null) ? $list : [];
+$totalCount = (int) ($totalCount ?? count($users));
+$totalPages = (int) ($totalPages ?? 0);
+$page = (int) ($page ?? 0);
+$pagerQuery = is_array($pagerQuery ?? null) ? $pagerQuery : [];
+$roleLabels = [1 => 'Super Admin', 2 => 'Manager / Admin', 4 => 'User', 8 => 'Front of House', 16 => 'Kitchen'];
+$q = (string) ($list['q'] ?? '');
+$role = (string) ($list['role'] ?? '');
 ?>
-<div class="erp-page-head">
+<div class="panel-head">
     <div>
-            <h1>Tenant User Management</h1>
-            <p class="erp-page-sub">Scoped user provisioning and roster for your organization</p>
-        </div>
-    <div class="erp-page-actions"><a href="/admin/dashboard" class="btn-secondary">&larr; Back to Dashboard</a></div>
+        <h1>Users</h1>
+        <p class="muted"><?= $totalCount ?> accounts in this venue.</p>
+    </div>
+    <button type="button" class="btn" data-drawer-target="user-create">New user</button>
 </div>
 
-<section class="panel">
-    <h3>Provision User Within Tenant</h3>
-    <?php if (isset($errors['_form'])): ?>
-        <div class="alert-error" role="alert"><?= $e('_form') ?></div>
-    <?php endif; ?>
-    <form method="POST" action="/admin/users" class="form-grid-admin" novalidate>
-        <?= Session::csrfField() ?>
-        <div>
-            <label for="first_name" class="form-label">First Name</label>
-            <input type="text" id="first_name" name="first_name" class="form-input" required maxlength="128" value="<?= htmlspecialchars((string) ($old['first_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Juan" aria-describedby="first_name_error">
-            <?php if (isset($errors['first_name'])): ?><p id="first_name_error" class="field-error"><?= $e('first_name') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="last_name" class="form-label">Last Name</label>
-            <input type="text" id="last_name" name="last_name" class="form-input" required maxlength="128" value="<?= htmlspecialchars((string) ($old['last_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Dela Cruz" aria-describedby="last_name_error">
-            <?php if (isset($errors['last_name'])): ?><p id="last_name_error" class="field-error"><?= $e('last_name') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="email" class="form-label">Email Address</label>
-            <input type="email" id="email" name="email" class="form-input" required maxlength="255" value="<?= htmlspecialchars((string) ($old['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="user@cvsu.edu.ph" aria-describedby="email_error">
-            <?php if (isset($errors['email'])): ?><p id="email_error" class="field-error"><?= $e('email') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="password" class="form-label">Initial Password (12 characters minimum)</label>
-            <input type="password" id="password" name="password" class="form-input" required minlength="12" autocomplete="new-password" aria-describedby="password_error">
-            <?php if (isset($errors['password'])): ?><p id="password_error" class="field-error"><?= $e('password') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <label for="role_mask" class="form-label">Role</label>
-            <select id="role_mask" name="role_mask" class="form-input" aria-describedby="role_mask_error">
-                <option value="4" <?= (string) ($old['role_mask'] ?? '4') === '4' ? 'selected' : '' ?>>User</option>
-                <option value="2" <?= (string) ($old['role_mask'] ?? '') === '2' ? 'selected' : '' ?>>Admin</option>
-            </select>
-            <?php if (isset($errors['role_mask'])): ?><p id="role_mask_error" class="field-error"><?= $e('role_mask') ?></p><?php endif; ?>
-        </div>
-        <div>
-            <button type="submit" class="btn-primary">Provision User</button>
-        </div>
-    </form>
-</section>
+<?php if ($errors !== []): ?>
+    <div class="alert alert-error" role="alert">
+        <ul>
+            <?php foreach ($errors as $err): ?><li><?= htmlspecialchars((string) $err, ENT_QUOTES, 'UTF-8') ?></li><?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
 
-<section class="panel">
-    <h3>Tenant User Roster</h3>
-    <form method="GET" action="/admin/users" class="form-grid-admin" role="search">
-        <div>
-            <label for="q" class="form-label">Search email or name</label>
-            <input type="search" id="q" name="q" class="form-input" maxlength="100" value="<?= htmlspecialchars($list['q'], ENT_QUOTES, 'UTF-8') ?>">
-        </div>
-        <div>
-            <label for="role" class="form-label">Role</label>
-            <select id="role" name="role" class="form-input">
-                <option value="" <?= $list['role'] === '' ? 'selected' : '' ?>>All roles</option>
-                <option value="admin" <?= $list['role'] === 'admin' ? 'selected' : '' ?>>Admin</option>
-                <option value="user" <?= $list['role'] === 'user' ? 'selected' : '' ?>>User</option>
-            </select>
-        </div>
-        <div>
-            <label for="sort" class="form-label">Sort by</label>
-            <select id="sort" name="sort" class="form-input">
-                <?php foreach ($sortLabels as $key => $label): ?>
-                    <option value="<?= $key ?>" <?= $list['sort'] === $key ? 'selected' : '' ?>><?= $label ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div>
-            <label for="dir" class="form-label">Direction</label>
-            <select id="dir" name="dir" class="form-input">
-                <option value="ASC" <?= $list['dir'] === 'ASC' ? 'selected' : '' ?>>Ascending</option>
-                <option value="DESC" <?= $list['dir'] === 'DESC' ? 'selected' : '' ?>>Descending</option>
-            </select>
-        </div>
-        <div>
-            <button type="submit" class="btn-secondary">Apply</button>
-        </div>
-    </form>
+<form class="filter-bar" method="GET" action="<?= htmlspecialchars(Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>">
+    <div class="field grow">
+        <label for="uq">Search name or email</label>
+        <input id="uq" type="search" name="q" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>">
+    </div>
+    <div class="field">
+        <label for="urole">Role</label>
+        <select id="urole" name="role" data-auto-submit>
+            <option value="">All roles</option>
+            <option value="admin"<?= $role === 'admin' ? ' selected' : '' ?>>Manager / Admin</option>
+            <option value="user"<?= $role === 'user' ? ' selected' : '' ?>>User</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
 
-    <?php if (empty($users)): ?>
-        <p class="erp-page-sub">No users match the current search or filter.</p>
-    <?php else: ?>
-    <div class="tablewrap">
-        <table class="erp-table">
-            <thead>
-                <tr>
-                    <th>User ID</th>
-                    <th>Full Name</th>
-                    <th>Email</th>
-                    <th>Role Mask</th>
-                    <th>Registered</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+<?php if ($users === []): ?>
+    <div class="empty-state">No users match this view.</div>
+<?php else: ?>
+    <div class="table-wrap">
+        <table class="data">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Registered (PHT)</th><th>Actions</th></tr></thead>
             <tbody>
                 <?php foreach ($users as $u): ?>
-                    <?php
-                    $mask = (int) ($u['role_mask'] ?? 4);
-                    $roleLabel = ($mask & 2) ? 'Admin' : 'User';
-                    ?>
+                    <?php $mask = (int) ($u['role_mask'] ?? 0); ?>
                     <tr>
-                        <td><code><?= htmlspecialchars($u['id'], ENT_QUOTES, 'UTF-8') ?></code></td>
-                        <td class="text-bold"><?= htmlspecialchars($u['first_name'] . ' ' . $u['last_name'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><span class="pill-badge <?= ($mask & 2) ? 'status-pill--info' : 'status-pill--accent' ?>"><?= htmlspecialchars($roleLabel, ENT_QUOTES, 'UTF-8') ?> (<?= $mask ?>)</span></td>
-                        <td><?= htmlspecialchars($u['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?php if (!($mask & 1)): ?><a href="/admin/users/edit?id=<?= urlencode($u['id']) ?>" class="link-nav">Edit</a><?php else: ?><span class="text-muted">—</span><?php endif; ?></td>
+                        <td><?= htmlspecialchars(trim((string) ($u['first_name'] ?? '') . ' ' . (string) ($u['last_name'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="small"><?= htmlspecialchars((string) $u['email'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><span class="pill pill-neutral"><?= htmlspecialchars($roleLabels[$mask] ?? 'Custom', ENT_QUOTES, 'UTF-8') ?></span></td>
+                        <td class="mono small"><?= htmlspecialchars(eims_format_pht_utc((string) ($u['created_at'] ?? '')), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><a class="btn btn-sm btn-secondary" href="<?= htmlspecialchars(Request::url('/admin/users/edit?id=' . rawurlencode((string) $u['id'])), ENT_QUOTES, 'UTF-8') ?>">Edit</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </div>
-    <?php require __DIR__ . '/../partials/pagination.php'; ?>
+    <?php if ($totalPages > 1): ?>
+        <nav class="pagination" aria-label="Pagination">
+            <?php for ($p = 0; $p < $totalPages; $p++): ?>
+                <?php $qs = http_build_query(array_merge($pagerQuery, ['page' => $p])); ?>
+                <a href="<?= htmlspecialchars(Request::url('/admin/users') . '?' . $qs, ENT_QUOTES, 'UTF-8') ?>"<?= $p === $page ? ' class="current"' : '' ?>><?= $p + 1 ?></a>
+            <?php endfor; ?>
+        </nav>
     <?php endif; ?>
-</section>
-<?php
-require_once __DIR__ . '/../layouts/erp-footer.php';
-?>
+<?php endif; ?>
+
+<div class="drawer-backdrop" id="user-create" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="user-create-title">
+        <div class="drawer-head">
+            <h2 id="user-create-title">New user</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-drawer-close>Close</button>
+        </div>
+        <form method="POST" action="<?= htmlspecialchars(Request::url('/admin/users'), ENT_QUOTES, 'UTF-8') ?>">
+            <?= Session::csrfField() ?>
+            <div class="field-row">
+                <div class="field">
+                    <label for="nu-first">First name</label>
+                    <input id="nu-first" type="text" name="first_name" maxlength="80" value="<?= htmlspecialchars((string) ($old['first_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+                </div>
+                <div class="field">
+                    <label for="nu-last">Last name</label>
+                    <input id="nu-last" type="text" name="last_name" maxlength="80" value="<?= htmlspecialchars((string) ($old['last_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="nu-email">Email</label>
+                <input id="nu-email" type="email" name="email" value="<?= htmlspecialchars((string) ($old['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
+            </div>
+            <div class="field">
+                <label for="nu-password">Password</label>
+                <input id="nu-password" type="password" name="password" minlength="8" autocomplete="new-password" required>
+                <p class="small muted">At least 8 characters with upper, lower, and a number.</p>
+            </div>
+            <div class="field">
+                <label for="nu-role">Role</label>
+                <select id="nu-role" name="role_mask">
+                    <option value="4"<?= (string) ($old['role_mask'] ?? '4') === '4' ? ' selected' : '' ?>>User</option>
+                    <option value="2"<?= (string) ($old['role_mask'] ?? '4') === '2' ? ' selected' : '' ?>>Manager / Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-block">Create user</button>
+        </form>
+    </aside>
+</div>
+<?php require_once __DIR__ . '/../layouts/erp-footer.php'; ?>
