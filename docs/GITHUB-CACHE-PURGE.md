@@ -1,5 +1,7 @@
 # GitHub Cache Purge Runbook (DPA 2012 / RA 10173)
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 This repository's Git history was rewritten locally with `git filter-repo` to
 remove personal identifiers (legal/government names, personal email addresses,
 and legacy brand strings) from every commit, in compliance with Republic Act

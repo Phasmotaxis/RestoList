@@ -1,5 +1,7 @@
 # AI Tooling Guide — Orca + Devin CLI for the EIMS Team
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **Purpose**: Step-by-step instructions for the project maintainer on how to (1) get AI coding help via **Devin CLI**, and (2) optionally orchestrate multiple agents in parallel via **Orca**. Written so a first-time user can follow it top to bottom.
 >
 > **The 10-second version**: install Devin CLI → `devin auth login` → `cd` into the repo → type `devin` → paste the one-liner from [AI-BRIEFING.md](AI-BRIEFING.md) §9 ("Read AGENTS.md, then docs/AI-BRIEFING.md, docs/CODE-MAP.md, and docs/MODIFICATION-GUIDES.md…") followed by your task. The repo's `AGENTS.md` + `CLAUDE.md` + `docs/` teach the agent the project layout automatically — you don't need to explain the codebase.

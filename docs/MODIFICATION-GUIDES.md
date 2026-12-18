@@ -1,5 +1,7 @@
 # EIMS Modification Guides — "I Want to Change X, So I Edit Y"
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **Purpose**: Task-based recipes for common modifications. Each entry lists the exact files to open, in order, plus the invariants that will break if you skip them. If your task isn't listed, find the nearest entry and read [CODE-MAP.md](CODE-MAP.md) §3–§5 for the file inventory.
 >
 > **Before ANY edit**: `git checkout main && git pull origin main && git checkout -b feat/your-change` (see [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md)). Every PHP file must keep `declare(strict_types=1);`. Never `git add .`.

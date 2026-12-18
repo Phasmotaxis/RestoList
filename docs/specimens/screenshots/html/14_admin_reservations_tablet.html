@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a" />
+    <meta name="csrf-token" content="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -68,7 +68,7 @@
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -92,7 +92,7 @@
 <section class="panel">
     <h3>New Walk-in / Reservation</h3>
     <form method="POST" action="/admin/restaurants/tenant-hiraya-001/reservations" class="form-grid-admin" novalidate>
-        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">        <div>
+        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">        <div>
             <label for="party_size" class="form-label">Party Size (Guests)</label>
             <input type="number" id="party_size" name="party_size" class="form-input" required min="1" max="20" value="2">
         </div>
@@ -121,7 +121,7 @@
         </div>
         <div>
             <label for="start_at_utc" class="form-label">Start Time (UTC)</label>
-            <input type="datetime-local" id="start_at_utc" name="start_at_utc" class="form-input" required value="2026-12-12T04:36">
+            <input type="datetime-local" id="start_at_utc" name="start_at_utc" class="form-input" required value="2026-12-16T06:05">
         </div>
         <div>
             <label for="notes" class="form-label">Special Notes / Requests</label>
@@ -203,13 +203,13 @@
                             <td>Window seating requested; birthday dinner</td>
                             <td>
                                                                     <form method="POST" action="/admin/restaurants/tenant-hiraya-001/reservations/res-demo-001/confirm" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                        <button type="submit" class="btn-sm">Seat Guests</button>
+                                        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                                        <button type="submit" class="btn-sm">Seat Guests</button>
                                     </form>
                                     <form method="POST" action="/admin/restaurants/tenant-hiraya-001/reservations/res-demo-001/no-show" data-confirm="Mark this reservation as No-Show?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
+                                        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                                        <button type="submit" class="btn-danger-sm" >No-Show</button>
                                     </form>
                                     <form method="POST" action="/admin/restaurants/tenant-hiraya-001/reservations/res-demo-001/cancel" data-confirm="Cancel this reservation and release tables?" class="inline-form">
-                                        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
+                                        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                                        <button type="submit" class="btn-danger-sm" >Cancel</button>
                                     </form>
                                                             </td>
                         </tr>

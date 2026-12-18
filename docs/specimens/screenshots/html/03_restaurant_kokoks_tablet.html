@@ -18,10 +18,10 @@
     <link rel="canonical" href="http://localhost:8080/restaurants/kokoks" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="http://localhost:8080/assets/images/kokok.webp" />
+    <meta name="twitter:image" content="http://localhost:8080/assets/images/kokok.jpg" />
     <meta name="twitter:title" content="KOKOKS — Contemporary Dining in Main Campus Square, Cavite | Panlasang Pinoy" />
     <meta name="twitter:description" content="KOKOKS — Contemporary Dining in Main Campus Square, Cavite. Rated 4.8/5 from 4 reviews. Book a table on Panlasang Pinoy." />
-    <meta property="og:image" content="http://localhost:8080/assets/images/kokok.webp" />
+    <meta property="og:image" content="http://localhost:8080/assets/images/kokok.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="800" />
 
@@ -30,11 +30,11 @@
 
     <meta property="og:type" content="restaurant" />
 
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"KOKOKS","servesCuisine":"Contemporary Dining","url":"http://localhost:8080/restaurants/kokoks","image":"http://localhost:8080/assets/images/kokok.webp","address":{"@type":"PostalAddress","addressLocality":"Main Campus Square, Cavite","addressCountry":"PH"},"telephone":"+63 46 415 0010","priceRange":"₱55–₱280","hasMenu":{"@type":"Menu","hasMenuSection":[{"@type":"MenuSection","name":"Menu","hasMenuItem":[{"@type":"MenuItem","name":"Chicken Inasal Paa","offers":{"@type":"Offer","price":"220.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Chicken Inasal Pecho","offers":{"@type":"Offer","price":"250.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Chicken Isaw","offers":{"@type":"Offer","price":"90.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Inasal Liempo","offers":{"@type":"Offer","price":"280.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Java Rice","offers":{"@type":"Offer","price":"55.00","priceCurrency":"PHP"}}]}]},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":4,"bestRating":5,"worstRating":1}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"KOKOKS","servesCuisine":"Contemporary Dining","url":"http://localhost:8080/restaurants/kokoks","image":"http://localhost:8080/assets/images/kokok.jpg","address":{"@type":"PostalAddress","addressLocality":"Main Campus Square, Cavite","addressCountry":"PH"},"telephone":"+63 46 415 0010","priceRange":"₱55–₱280","hasMenu":{"@type":"Menu","hasMenuSection":[{"@type":"MenuSection","name":"Menu","hasMenuItem":[{"@type":"MenuItem","name":"Chicken Inasal Paa","offers":{"@type":"Offer","price":"220.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Chicken Inasal Pecho","offers":{"@type":"Offer","price":"250.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Chicken Isaw","offers":{"@type":"Offer","price":"90.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Inasal Liempo","offers":{"@type":"Offer","price":"280.00","priceCurrency":"PHP"}},{"@type":"MenuItem","name":"Java Rice","offers":{"@type":"Offer","price":"55.00","priceCurrency":"PHP"}}]}]},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":4,"bestRating":5,"worstRating":1}}</script>
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="58a73de4877c35d6d3f93153de6f3538ecf22b6e1853240e3860e5f18e34ef77" />
+    <meta name="csrf-token" content="5474e8bf218a11d41073156e46a9388e04750b20df1f249fa76e624a0c9e1af1" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -52,7 +52,7 @@
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                 <span>PANLASANG PINOY
                     <span class="brand-tag">The taste of Filipino hospitality.</span>
                 </span>
@@ -75,7 +75,7 @@
                                     <a href="/" class="nav-item">Home</a>
                     <a href="/restaurants" class="nav-item">Discover Restaurants</a>
                     <button type="button" class="nav-item" data-booking-lookup-open>Find My Booking</button>
-                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/restaurants" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="/login" class="nav-item">Sign In &rarr;</a>
                             </nav>
         </div>
@@ -100,7 +100,7 @@
 
     <div class="restaurant restaurant-hero-card">
         <div class="foodcover restaurant-hero-cover">
-            <img src="/assets/images/kokok.webp" alt="KOKOKS cover">
+            <img src="/assets/images/kokok.jpg" alt="KOKOKS cover">
         </div>
         <div class="restaurant-body">
             <div class="meta">
@@ -108,7 +108,8 @@
                 <span>&#128663; Dedicated customer parking lot and bicycle racks available</span>
                 <span>&#127860; 11:00 AM – 10:00 PM PHT</span>
             </div>
-        </div>
+                                        <p class="restaurant-bio">Late-night Filipino comfort food â€” crispy, hearty, and always sharing-sized.</p>
+                    </div>
     </div>
 
     <section class="card u-mt-15" id="menu">
@@ -182,72 +183,37 @@
         <form method="POST" action="/bookings" class="booking-form" data-booking-form
       data-restaurant-id="tenant-kokoks-003"
       data-availability-base="/discover/tenant-kokoks-003/availability">
-    <input type="hidden" name="_csrf" value="58a73de4877c35d6d3f93153de6f3538ecf22b6e1853240e3860e5f18e34ef77">        <input type="hidden" name="restaurant_id" value="tenant-kokoks-003">
-        <input type="hidden" name="start_at_utc" data-start-at value="2026-12-12T19:00">
+    <input type="hidden" name="_csrf" value="5474e8bf218a11d41073156e46a9388e04750b20df1f249fa76e624a0c9e1af1">        <input type="hidden" name="restaurant_id" value="tenant-kokoks-003">
+        <input type="hidden" name="start_at_utc" data-start-at value="2026-12-16T19:00">
 
     <fieldset class="booking-fieldset">
-        <legend>Schedule &amp; Party</legend>
+        <legend>Party &amp; Schedule</legend>
         <div class="formgrid booking-schedule-grid">
             <div class="formgroup">
-                <label for="book-date">Date (PHT)</label>
-                <input type="date" id="book-date" name="date" class="form-control" min="2026-12-12" value="2026-12-12" data-book-date required>
+                <label for="bookingPartyDisplay">Party size</label>
+                <button type="button" id="bookingPartyDisplay" class="booking-time-display booking-field-trigger" data-party-display data-party-picker-open title="Click to pick party size">2 guests</button>
+                <input type="hidden" id="book-party" name="party_size" value="2" data-party-size>
             </div>
             <div class="formgroup">
-                <label for="book-party">Party size</label>
-                <select id="book-party" name="party_size" class="form-control" data-party-size required>
-                                            <option value="1">1 guest</option>
-                                            <option value="2" selected>2 guests</option>
-                                            <option value="3">3 guests</option>
-                                            <option value="4">4 guests</option>
-                                            <option value="5">5 guests</option>
-                                            <option value="6">6 guests</option>
-                                            <option value="7">7 guests</option>
-                                            <option value="8">8 guests</option>
-                                            <option value="9">9 guests</option>
-                                            <option value="10">10 guests</option>
-                                            <option value="11">11 guests</option>
-                                            <option value="12">12 guests</option>
-                                            <option value="13">13 guests</option>
-                                            <option value="14">14 guests</option>
-                                            <option value="15">15 guests</option>
-                                            <option value="16">16 guests</option>
-                                            <option value="17">17 guests</option>
-                                            <option value="18">18 guests</option>
-                                            <option value="19">19 guests</option>
-                                            <option value="20">20 guests</option>
-                                    </select>
+                <label for="bookingDateDisplay">Date</label>
+                <button type="button" id="bookingDateDisplay" class="booking-time-display booking-field-trigger" data-date-display data-date-picker-open title="Click to pick a date">Wed, Dec 16, 2026</button>
+                <input type="hidden" id="book-date" name="date" value="2026-12-16" data-book-date data-min-date="2026-12-16">
             </div>
             <div class="formgroup booking-time-group">
-                <label for="bookingHour">Reservation time (PHT)</label>
-                <div class="time-split-group">
-                    <select id="bookingHour" name="hour" class="form-control" data-book-hour required>
-                                                    <option value="09">9:00 AM</option>
-                                                    <option value="10">10:00 AM</option>
-                                                    <option value="11">11:00 AM</option>
-                                                    <option value="12">12:00 PM</option>
-                                                    <option value="13">1:00 PM</option>
-                                                    <option value="14">2:00 PM</option>
-                                                    <option value="15">3:00 PM</option>
-                                                    <option value="16">4:00 PM</option>
-                                                    <option value="17">5:00 PM</option>
-                                                    <option value="18">6:00 PM</option>
-                                                    <option value="19" selected>7:00 PM</option>
-                                                    <option value="20">8:00 PM</option>
-                                                    <option value="21">9:00 PM</option>
-                                                    <option value="22">10:00 PM</option>
-                                            </select>
-                    <select id="bookingMinute" name="minute" class="form-control" data-book-minute required>
-                        <option value="00" selected>:00 (00&ndash;14 min)</option>
-                        <option value="15">:15 (15&ndash;29 min)</option>
-                        <option value="30">:30 (30&ndash;44 min)</option>
-                        <option value="45">:45 (45&ndash;59 min)</option>
-                    </select>
-                    <button type="button" class="btn-secondary btn-sm time-picker-trigger" id="time-picker-open" data-time-picker-open>Pick Time &#9662;</button>
-                </div>
-                <p class="availability-pill" id="slot-availability-pill" data-availability-pill hidden></p>
+                <label for="bookingTimeDisplay">Time</label>
+                <output id="bookingTimeDisplay" class="booking-time-display" data-time-display title="To change this, click the 'Pick Time' button next to me :3">7:00 - 7:14 PM</output>
+                <input type="hidden" name="hour" data-book-hour value="19">
+                <input type="hidden" name="minute" data-book-minute value="00">
+            </div>
+            <div class="formgroup booking-pick-group">
+                <label aria-hidden="true">&nbsp;</label>
+                <button type="button" class="btn-secondary time-picker-trigger" id="time-picker-open" data-time-picker-open>Pick Time &#9662;</button>
             </div>
         </div>
-        <p class="availability-note" id="availability-note" data-availability-note hidden></p>
+        <div class="booking-availability-grid">
+            <p class="availability-note" id="availability-note" data-availability-note hidden></p>
+            <p class="availability-pill" id="slot-availability-pill" data-availability-pill hidden></p>
+        </div>
     </fieldset>
 
     <fieldset class="booking-fieldset">
@@ -282,34 +248,34 @@
 
     <div class="action-group booking-action-group">
         <button type="submit" class="btn-primary booking-submit">Confirm Reservation</button>
-        <a href="/restaurants" class="btn-secondary">Cancel</a>
+        <a href="/restaurants" class="btn-secondary booking-cancel">Cancel</a>
     </div>
 </form>
 
 <div class="time-picker-modal hidden" data-modal data-time-picker-modal role="dialog" aria-modal="true" aria-labelledby="time-picker-title">
     <div class="time-picker-panel">
         <div class="time-picker-head">
-            <h3 id="time-picker-title">Pick a time (PHT)</h3>
-            <button type="button" class="btn-secondary btn-sm" data-modal-close aria-label="Close time picker">&times;</button>
+            <h3 id="time-picker-title">Pick a time</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close time picker">&times;</button>
         </div>
         <div class="time-picker-columns">
             <div class="time-picker-col">
                 <p class="time-picker-col-label">Hour</p>
                 <ul class="time-picker-list" data-picker-hours role="listbox" aria-label="Hour">
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="09">9:00 AM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="10">10:00 AM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="11">11:00 AM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="12">12:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="13">1:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="14">2:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="15">3:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="16">4:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="17">5:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="18">6:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="19">7:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="20">8:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="21">9:00 PM</button></li>
-                                            <li><button type="button" class="time-picker-item" data-picker-hour="22">10:00 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="09">9 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="10">10 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="11">11 AM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="12">12 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="13">1 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="14">2 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="15">3 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="16">4 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="17">5 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="18">6 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="19">7 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="20">8 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="21">9 PM</button></li>
+                                            <li><button type="button" class="time-picker-item" data-picker-hour="22">10 PM</button></li>
                                     </ul>
             </div>
             <div class="time-picker-col">
@@ -327,6 +293,53 @@
         </div>
     </div>
 </div>
+
+<div class="time-picker-modal date-picker-modal hidden" data-modal data-date-picker-modal role="dialog" aria-modal="true" aria-labelledby="date-picker-title">
+    <div class="time-picker-panel date-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="date-picker-title">Pick a date</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close date picker">&times;</button>
+        </div>
+        <div class="date-picker-nav">
+            <button type="button" class="date-picker-nav-btn" data-date-prev aria-label="Previous month">&#8249;</button>
+            <span class="date-picker-month" data-date-month-label></span>
+            <button type="button" class="date-picker-nav-btn" data-date-next aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="date-picker-weekdays" aria-hidden="true">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="date-picker-grid" data-date-grid role="grid" aria-label="Choose a date"></div>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-date-done>Done</button>
+        </div>
+    </div>
+</div>
+
+<div class="time-picker-modal party-picker-modal hidden" data-modal data-party-picker-modal role="dialog" aria-modal="true" aria-labelledby="party-picker-title">
+    <div class="time-picker-panel party-picker-panel">
+        <div class="time-picker-head">
+            <h3 id="party-picker-title">Party size</h3>
+            <button type="button" class="btn-secondary btn-sm time-picker-close" data-modal-close aria-label="Close party size picker">&times;</button>
+        </div>
+        <ul class="party-picker-list" data-party-list role="listbox" aria-label="Party size">
+                            <li><button type="button" class="party-picker-item" data-party-option="1" role="option" aria-selected="false">1 guest</button></li>
+                            <li><button type="button" class="party-picker-item is-active" data-party-option="2" role="option" aria-selected="true">2 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="3" role="option" aria-selected="false">3 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="4" role="option" aria-selected="false">4 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="5" role="option" aria-selected="false">5 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="6" role="option" aria-selected="false">6 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="7" role="option" aria-selected="false">7 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="8" role="option" aria-selected="false">8 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="9" role="option" aria-selected="false">9 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="10" role="option" aria-selected="false">10 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="11" role="option" aria-selected="false">11 guests</button></li>
+                            <li><button type="button" class="party-picker-item" data-party-option="12" role="option" aria-selected="false">12 guests</button></li>
+                    </ul>
+        <div class="time-picker-foot">
+            <button type="button" class="btn-primary btn-sm" data-party-done>Done</button>
+        </div>
+    </div>
+</div>
     </section>
 
     <section class="card u-mt-15" id="reviews">
@@ -340,7 +353,7 @@
                         <p class="ref-review-comment">&ldquo;Best Chicken Inasal paa in Indang! Smoky, juicy, and the java rice is perfect.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
+                            <span>Dec 9, 2026 · 2:52 PM</span>
                         </div>
                                                     <div class="restaurant-response">
                                 <strong>Response from Management:</strong>
@@ -352,7 +365,7 @@
                         <p class="ref-review-comment">&ldquo;The Inasal Liempo is huge and worth every peso. Great value for a big group.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
+                            <span>Dec 9, 2026 · 2:52 PM</span>
                         </div>
                                             </article>
                                     <article class="ref-review-card">
@@ -360,7 +373,7 @@
                         <p class="ref-review-comment">&ldquo;Cavite inasal done right. Fast service, generous portions, and affordable prices.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
+                            <span>Dec 9, 2026 · 2:52 PM</span>
                         </div>
                                             </article>
                                     <article class="ref-review-card">
@@ -368,7 +381,7 @@
                         <p class="ref-review-comment">&ldquo;Delicious food and friendly staff. Gets crowded on weekends so book ahead.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>Dec 9, 2026 · 2:52 PM PHT</span>
+                            <span>Dec 9, 2026 · 2:52 PM</span>
                         </div>
                                             </article>
                             </div>
@@ -378,7 +391,7 @@
         <div class="review-form-card">
             <h4>Write a review</h4>
             <form method="POST" action="/reviews" class="review-form">
-                <input type="hidden" name="_csrf" value="58a73de4877c35d6d3f93153de6f3538ecf22b6e1853240e3860e5f18e34ef77">                <input type="hidden" name="org_id" value="tenant-kokoks-003">
+                <input type="hidden" name="_csrf" value="5474e8bf218a11d41073156e46a9388e04750b20df1f249fa76e624a0c9e1af1">                <input type="hidden" name="org_id" value="tenant-kokoks-003">
                 <div class="formgrid">
                     <div class="formgroup">
                         <label for="rev-email">Your email (required)</label>
@@ -411,7 +424,7 @@
             <div class="ref-footer-top">
                 <div>
                     <a class="ref-mark footer-brand" href="/">
-                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span class="mark-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                         <span>PANLASANG PINOY</span>
                     </a>
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; Panlasang Pinoy</p>
@@ -419,7 +432,7 @@
                 <div class="ref-footer-links">
                     <a href="/restaurants">Explore restaurants</a>
                     <a href="/#about">About Panlasang Pinoy</a>
-                    <a href="/bookings/new">Book a table</a>
+                    <a href="/restaurants">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
                                                                 <!-- Mobile/tablet: rendered as a static footer link (see app.css

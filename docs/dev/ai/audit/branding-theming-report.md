@@ -1,5 +1,7 @@
 # Multi-Tenant Branding & Theming Engine Audit Report
 
+
+> **Repository hub:** [README.md](../../../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../../../README.md#1-documentation-map)).
 - **Date**: 2026-11-23
 - **Author**: Antigravity / EIMS Core Engineering
 - **Target Subsystem**: Multi-Tenant Branding & Presentation Layer (`src/public/assets/css/**`, `src/app/Views/**`)

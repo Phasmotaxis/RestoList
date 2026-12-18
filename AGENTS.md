@@ -41,6 +41,12 @@
    - **Lyra Phasma is the Project Manager and the ONLY identity permitted to write directly to `main`.** Recognized identifiers: `whinee`, `Lyra`, `Lyra Phasma`, `whinee@users.noreply.github.com`.
    - All other contributors and AI agents MUST work on branches (`feat/`, `fix/`, `docs/`, `test/`, `agent/`) and deliver via pull request. Agents must NEVER commit to, push to, or merge into `main` themselves — they prepare branches and PRs; Lyra Phasma approves and merges.
    - When operating under Lyra Phasma's explicit direction, an agent may prepare and execute main-targeted actions (merges, direct commits) ONLY on that operator's explicit instruction for that specific action.
+6. **Post-Edit FreeFileSync Push (Automatic Remote Sync)**:
+   - Every agent MUST run `just ffs-sync` after finishing any file modifications, before reporting completion. This is the automatic equivalent of pushing to the remote: it reads `FFS_BATCH_PATH` from `.env` and launches the configured `.ffs_batch` job once via FreeFileSync — the same mechanism RealTimeSync triggers on folder change, executed deterministically at end-of-task.
+   - **Never wait for the sync to finish.** GDrive uploads are slow; the script kills any still-running instance of the SAME batch file (matched by name, so unrelated FFS jobs are untouched), spawns a fresh push detached, and returns immediately. Agents must not block on, poll, or verify the upload.
+   - The batch is configured **push-only** (local → remote; the remote never writes back). Treat it as force-push semantics: local state always wins.
+   - The script is fail-safe: a missing `FFS_BATCH_PATH`, missing batch file, or missing FreeFileSync binary logs a warning and exits 0 — it must never fail the engineering task it follows. Set `FFS_STRICT=1` only when a failed spawn should abort the workflow.
+   - Do NOT run it mid-task or per-file; run it once, at the end, after all edits and verification gates for that unit of work are complete.
 
 ---
 

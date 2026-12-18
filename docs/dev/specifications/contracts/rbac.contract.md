@@ -1,5 +1,7 @@
 # Subsystem Contract: Role-Based Access Control (RBAC)
 
+
+> **Repository hub:** [README.md](../../../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../../../README.md#1-documentation-map)).
 - **Parent Specification**: [System Architecture](../architecture.md)
 - **Active Task Ledger**: [Subsystem Tasks](../../ai/tasks.md)
 - **Changelog Tracker**: [Project Changelog](../../../CHANGELOG.md)

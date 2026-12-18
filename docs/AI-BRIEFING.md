@@ -1,5 +1,7 @@
 # AI Agent Briefing — EIMS (Read This First, Then Everything Else)
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **What this is**: the single document you hand to an AI coding agent (Devin, Claude, or any agent that can read files) so it understands this repository completely — what it is, where everything lives, how requests flow, what the rules are, and how to verify its own work.
 >
 > **For humans**: the copy-paste prompt your agent needs is in §9 at the bottom. Do the setup in [AI-TOOLING.md](AI-TOOLING.md) first (install Devin CLI, `devin auth login`), then paste that one-liner.
@@ -42,7 +44,7 @@ Browser → Nginx (:8080) → src/public/index.php
 |---|---|---|
 | Entry point + routes | `src/public/index.php` | Front controller, route table, security headers |
 | Web assets | `src/public/assets/` | `css/base.css` (design tokens), `app.css`, `erp-panlasang.css` (ERP shell), `diagnostic.css`, `themes/{lyra,hiraya,katipunan,default}.css`, `theme-engine.js`, `js/app.js` (`window.eimsFetch` CSRF wrapper — use it for ALL fetch POSTs) |
-| Framework core | `src/app/Core/` | `Config` (YAML-ish reader), `Database` (MySQL→SQLite failover, `executeQuery()` is THE query API), `SafePDO`, `ErrorHandler`, `Request`, `Response`, `Router`, `Session` (CSRF + fixation defense), `Validator`, `ListQuery`, `Audit` (append-only log), `LoginThrottle` |
+| Framework core | `src/app/Core/` | `Config` (YAML-ish reader), `Database` (MySQL primary + SQLite write-through replica/failover, `executeQuery()` is THE query API, `getReplicaStats()` for mirror health), `SafePDO` (mirrors writes to replica), `ErrorHandler`, `Request`, `Response`, `Router`, `Session` (CSRF + fixation defense), `Validator`, `ListQuery`, `Audit` (append-only log), `LoginThrottle` |
 | Guards | `src/app/Middleware/` | `CsrfMiddleware` (global), `AuthMiddleware`, `RoleMiddleware` (bitmask RBAC: SUPERADMIN=1, ADMIN=2, USER=4, FRONTOFHOUSE=8, KITCHEN=16, CUSTOMER=32 — never renumber) |
 | Controllers | `src/app/Controllers/` (27 files) | One per feature area; signature `(Request $r, Response $res, array $params = [])`; each `require`s its view(s) |
 | Business logic | `src/app/Services/` (8 files) | `TableAllocator` (atomic 15-min slot booking, double-booking proof), `DepositLedgerService`, `LoyaltyLedgerService`, `StockLedgerService` (all append-only, integer centavos/points), `FeatureFlagService` (per-tenant module toggles), `NotificationService` (booking-intent logging), `MailerService` (Gmail SMTP STARTTLS/SSL + log fallback), `CustomerAccessService` (diner ledger authz: session membership or booking-token bound to guest email) |

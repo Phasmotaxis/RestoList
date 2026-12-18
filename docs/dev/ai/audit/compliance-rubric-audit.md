@@ -1,5 +1,7 @@
 # Adversarial Rubric Compliance Audit: Enterprise Information Management System (EIMS)
 
+
+> **Repository hub:** [README.md](../../../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../../../README.md#1-documentation-map)).
 **Auditor:** Independent Adversarial Rubric Compliance Auditor (dispatched worker terminal `term_30e6ab14-8349-4583-9971-383b1744143e`, task `task_a5774ebdb701`, dispatch `ctx_0b23c58fc506`)  
 **Evaluation Target:** Cavite State University (CvSU) — DCIT 24: Information Management Finals Project (AY 2026–2027)  
 **Input Specifications Audited:**

@@ -28,7 +28,7 @@ The Enterprise Information Management System (EIMS) provides a secure multi-tena
 ### ADR-002: Dual-Driver Relational Data Abstraction (MySQL + SQLite Fallback)
 - **Status**: Accepted
 - **Context**: Evaluation environments frequently suffer from external MySQL daemon crashes, port conflicts, or network misconfigurations.
-- **Decision**: Abstract database operations behind a unified PDO wrapper (`src/app/Core/Database.php`) supporting both MySQL 8.0 and SQLite3. In the event of primary database connection failure or air-gapped single-node testing, the runtime can seamlessly fall back to a local SQLite database file.
+- **Decision**: Abstract database operations behind a unified PDO wrapper (`src/app/Core/Database.php`) supporting both MySQL 8.0 and SQLite3. The SQLite file at `DB_SQLITE_PATH` is a **write-through replica** of the MySQL primary: every committed write is mirrored best-effort by `SafePDO`/`SafePDOStatement`, and first initialization bootstraps schema (master DDL + dual-driver migrations + seeds) followed by a one-time primary snapshot sync. In the event of primary database connection failure or air-gapped single-node testing, the runtime seamlessly fails over to the already-populated SQLite file.
 - **Contract Reference**: [Database Contract](contracts/database.contract.md)
 - **Consequences**:
   - Positive: Zero-downtime evaluation guarantees. The panel cannot break the demonstration by stopping the MySQL service.

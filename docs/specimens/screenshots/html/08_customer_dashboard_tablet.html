@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="41c26b01d27b8ffbe20f52bd97683fc91b105830f06437564397cba1f6f0c80a" />
+    <meta name="csrf-token" content="cabe025edce39cf1e31ddcb0b9585bf1091202bbe7c50ceb438a6333c70a7e0b" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -51,7 +51,7 @@
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                 <span>PANLASANG PINOY
                     <span class="brand-tag">The taste of Filipino hospitality.</span>
                 </span>
@@ -72,11 +72,11 @@
         <div class="container">
             <nav class="site-nav" id="site-nav" aria-label="Main Application Navigation">
                                     <a href="/restaurants" class="nav-item">Discover Restaurants</a>
-                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/restaurants" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="/user/dashboard" class="nav-item">My Account</a>
                     <a href="/user/export" class="nav-item">Export Data</a>
                     <form method="POST" action="/logout" class="nav-logout-form">
-                        <input type="hidden" name="_csrf" value="41c26b01d27b8ffbe20f52bd97683fc91b105830f06437564397cba1f6f0c80a">                        <button type="submit" class="nav-logout-btn">Logout</button>
+                        <input type="hidden" name="_csrf" value="cabe025edce39cf1e31ddcb0b9585bf1091202bbe7c50ceb438a6333c70a7e0b">                        <button type="submit" class="nav-logout-btn">Logout</button>
                     </form>
                             </nav>
         </div>
@@ -119,7 +119,7 @@
                         <th>Reference</th>
                         <th>Restaurant</th>
                         <th>Party Size</th>
-                        <th>Date &amp; Time (PHT)</th>
+                        <th>Date &amp; Time</th>
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
@@ -129,7 +129,7 @@
                             <td><code>res-demo-002</code></td>
                             <td><strong>Hiraya Bistro &amp; Farm-to-Table</strong></td>
                             <td>2 guests</td>
-                            <td>Nov 26, 2026 · 4:00 AM PHT</td>
+                            <td>Nov 26, 2026 · 4:00 AM</td>
                             <td><span class="pill-badge status-pill--neutral">Completed</span></td>
                             <td>
                                 <a href="/bookings/res-demo-002" class="btn-secondary btn-sm">View</a>
@@ -139,7 +139,7 @@
                             <td><code>res-demo-001</code></td>
                             <td><strong>Hiraya Bistro &amp; Farm-to-Table</strong></td>
                             <td>4 guests</td>
-                            <td>Nov 26, 2026 · 2:00 AM PHT</td>
+                            <td>Nov 26, 2026 · 2:00 AM</td>
                             <td><span class="pill-badge status-pill--success">Confirmed</span></td>
                             <td>
                                 <a href="/bookings/res-demo-001" class="btn-secondary btn-sm">View</a>
@@ -158,7 +158,7 @@
     <div class="specimen-actions">
         <a href="/user/export" class="specimen-link-button">Export My Data (CSV)</a>
         <form method="POST" action="/logout">
-            <input type="hidden" name="_csrf" value="41c26b01d27b8ffbe20f52bd97683fc91b105830f06437564397cba1f6f0c80a">            <button type="submit" class="specimen-button-outline-danger">Sign Out</button>
+            <input type="hidden" name="_csrf" value="cabe025edce39cf1e31ddcb0b9585bf1091202bbe7c50ceb438a6333c70a7e0b">            <button type="submit" class="specimen-button-outline-danger">Sign Out</button>
         </form>
     </div>
 </section>
@@ -169,7 +169,7 @@
             <div class="ref-footer-top">
                 <div>
                     <a class="ref-mark footer-brand" href="/">
-                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span class="mark-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                         <span>PANLASANG PINOY</span>
                     </a>
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; Panlasang Pinoy</p>
@@ -177,7 +177,7 @@
                 <div class="ref-footer-links">
                     <a href="/restaurants">Explore restaurants</a>
                     <a href="/#about">About Panlasang Pinoy</a>
-                    <a href="/bookings/new">Book a table</a>
+                    <a href="/restaurants">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
                                                                 <!-- Mobile/tablet: rendered as a static footer link (see app.css

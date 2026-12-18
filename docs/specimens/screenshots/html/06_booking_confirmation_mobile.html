@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="45b74dd8bc6f5f5e7ff5b197fbc630ede058054a4ed43beb60b97031c64fba2e" />
+    <meta name="csrf-token" content="1f5581df213200b9054c1e0081d5c0a8ee96aad3b0746e8e2cf938ae54c54cf8" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -51,7 +51,7 @@
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                 <span>PANLASANG PINOY
                     <span class="brand-tag">The taste of Filipino hospitality.</span>
                 </span>
@@ -74,7 +74,7 @@
                                     <a href="/" class="nav-item">Home</a>
                     <a href="/restaurants" class="nav-item">Discover Restaurants</a>
                     <button type="button" class="nav-item" data-booking-lookup-open>Find My Booking</button>
-                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/restaurants" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="/login" class="nav-item">Sign In &rarr;</a>
                             </nav>
         </div>
@@ -103,8 +103,8 @@
                 <span class="stat-number">4 Guests</span>
             </div>
             <div class="stat-card">
-                <span class="stat-label">Date &amp; Time (PHT)</span>
-                <span class="stat-number">Nov 26, 2026 · 2:00 AM PHT</span>
+                <span class="stat-label">Date &amp; Time</span>
+                <span class="stat-number">Nov 26, 2026 · 2:00 AM</span>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Booking Reference</span>
@@ -119,13 +119,13 @@
                     <p><strong>Notes / Requests:</strong> Window seating requested; birthday dinner</p>
         
                     <form method="POST" action="/bookings/res-demo-001/confirm" class="inline-form">
-                <input type="hidden" name="_csrf" value="45b74dd8bc6f5f5e7ff5b197fbc630ede058054a4ed43beb60b97031c64fba2e">                <button type="submit" class="btn secondary">Confirm via email link</button>
+                <input type="hidden" name="_csrf" value="1f5581df213200b9054c1e0081d5c0a8ee96aad3b0746e8e2cf938ae54c54cf8">                <button type="submit" class="btn secondary">Confirm via email link</button>
             </form>
         
         <div class="action-group">
             <a href="/restaurants" class="btn-primary">Browse Restaurants</a>
                         <form method="POST" action="/bookings/res-demo-001/cancel" class="cancel-form" data-confirm="Are you sure you want to cancel this reservation?">
-                <input type="hidden" name="_csrf" value="45b74dd8bc6f5f5e7ff5b197fbc630ede058054a4ed43beb60b97031c64fba2e">                <div class="formgroup">
+                <input type="hidden" name="_csrf" value="1f5581df213200b9054c1e0081d5c0a8ee96aad3b0746e8e2cf938ae54c54cf8">                <div class="formgroup">
                     <label for="cancel-email">Email used for this booking</label>
                     <input type="email" id="cancel-email" name="email" required class="form-control" autocomplete="email" placeholder="guest@example.com" value="customer@cvsu.edu.ph">
                 </div>
@@ -141,7 +141,7 @@
             <div class="ref-footer-top">
                 <div>
                     <a class="ref-mark footer-brand" href="/">
-                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span class="mark-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                         <span>PANLASANG PINOY</span>
                     </a>
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; Panlasang Pinoy</p>
@@ -149,7 +149,7 @@
                 <div class="ref-footer-links">
                     <a href="/restaurants">Explore restaurants</a>
                     <a href="/#about">About Panlasang Pinoy</a>
-                    <a href="/bookings/new">Book a table</a>
+                    <a href="/restaurants">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
                                                                 <!-- Mobile/tablet: rendered as a static footer link (see app.css

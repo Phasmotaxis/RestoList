@@ -1,5 +1,7 @@
 # DCIT 24 Restaurant ERP & Reservation Platform: Unified Specification
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 **University**: Cavite State University - Main Campus  
 **College**: College of Engineering and Information Technology (CEIT)  
 **Department**: Department of Information Technology (DIT)  

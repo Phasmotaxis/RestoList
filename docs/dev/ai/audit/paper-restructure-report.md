@@ -1,5 +1,7 @@
 # Academic Monograph Restructure Report: Cavite State University DCIT 24 Final Deliverable
 
+
+> **Repository hub:** [README.md](../../../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../../../README.md#1-documentation-map)).
 **Auditor/Worker:** Dispatched Worker Terminal (`term_b983c43c-a6f6-436d-b2ff-e17518a4df9e`)  
 **Task ID:** `task_202bd3bb0c48`  
 **Dispatch ID:** `ctx_e391f7dffed4`  

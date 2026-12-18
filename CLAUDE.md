@@ -1,5 +1,7 @@
 # Project Guidance for Claude Code
 
+
+> **Repository hub:** [README.md](README.md) — the true north for navigating this codebase and its documentation ([full documentation map](README.md#1-documentation-map)).
 Refer to [@AGENTS.md](AGENTS.md) for master architecture invariants, execution safety rules, and engineering standards.
 
 ## Mandatory Invariants Summary
@@ -9,3 +11,4 @@ Refer to [@AGENTS.md](AGENTS.md) for master architecture invariants, execution s
 - Documentation Triad: Maintain `docs/dev/specifications/architecture.md`, `docs/dev/ai/tasks.md`, and `docs/CHANGELOG.md` in lockstep.
 - Zero ticket pollution in code or commit messages.
 - Terminal circuit breaker: Halt and escalate after two consecutive command timeouts or hangs.
+- Post-edit sync: run `just ffs-sync` once after finishing file modifications (reads `FFS_BATCH_PATH` from `.env`; kills stale instance of same batch, launches push-only sync detached, returns immediately — never wait for it).

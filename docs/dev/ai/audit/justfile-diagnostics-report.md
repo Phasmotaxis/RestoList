@@ -1,5 +1,7 @@
 # Justfile Recipe Hardening & Pre-Flight Diagnostics Audit Report
 
+
+> **Repository hub:** [README.md](../../../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../../../README.md#1-documentation-map)).
 - **Date**: 2026-11-22
 - **Author**: Antigravity / EIMS Core Engineering
 - **Target Subsystem**: Operations & Task Orchestration (`justfile`, `dev/scripts/**`)

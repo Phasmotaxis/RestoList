@@ -1,5 +1,7 @@
 # EIMS Code Map — Where Every File Lives and What It Does
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 > **Purpose**: This is the single source of truth for "which file do I open?" Every file in this repository is listed below with its purpose, its role in the request lifecycle, and what depends on it. If you only read one document before touching code, read this one — then jump to [MODIFICATION-GUIDES.md](MODIFICATION-GUIDES.md) for task-specific recipes.
 >
 > **Golden rule for agents and humans alike**: never edit a file you haven't located in this map first. The map mirrors the real tree; if reality and this file disagree, reality wins — fix this file.

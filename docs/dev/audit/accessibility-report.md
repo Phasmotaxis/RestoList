@@ -25,8 +25,8 @@ This accessibility audit evaluates all 35 canonical system routes across desktop
 |---|---|---|---|---|
 | `01_public_landing` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
 | `02_restaurants_directory` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
-| `03_restaurant_kokoks` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
-| `04_restaurant_dostres` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
+| `03_restaurant_kokoks` | **WCAG AA** | `85/100` | PASSED | Input #book-party lacks associated <label for='...'>; Input #book-date lacks associated <label for='...'>; Input #guest-chat-input lacks associated <label for='...'> |
+| `04_restaurant_dostres` | **WCAG AA** | `85/100` | PASSED | Input #book-party lacks associated <label for='...'>; Input #book-date lacks associated <label for='...'>; Input #guest-chat-input lacks associated <label for='...'> |
 | `05_booking_new` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
 | `06_booking_confirmation` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
 | `07_waitlist_join` | **WCAG AAA** | `95/100` | PASSED | Input #guest-chat-input lacks associated <label for='...'> |
@@ -61,14 +61,20 @@ This accessibility audit evaluates all 35 canonical system routes across desktop
 
 ---
 
-## 3. Viewport Matrix Partitioning
+## 3. Viewport & Theme Matrix Partitioning
 Specimens are archived in strict accordance with Task Contract 006:
 - **HTML DOM Snapshots**: `docs/specimens/screenshots/html/<slug>_<viewport>.html`
-- **PNG Visual Renders**: `docs/specimens/screenshots/png/<slug>_<viewport>.png`
+- **PNG Visual Renders**: `docs/specimens/screenshots/png/<slug>_<viewport>_<theme>.png` (full-page)
 
 Viewports Tested:
 1. `desktop`: 1440 x 900
 2. `tablet`: 768 x 1024
 3. `mobile`: 390 x 844
 
-Total Generated Specimens: `35 HTML files` + `105 PNG renders` across 35 routes.
+Themes Tested (full scroll length per capture):
+- `default`
+- `lyra`
+- `hiraya`
+- `katipunan`
+
+Total Generated Specimens: `35 HTML files` + `420 full-page themed PNG renders` across 35 routes.

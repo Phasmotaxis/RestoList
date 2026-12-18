@@ -1,6 +1,10 @@
 # DCIT24 Multi-Tenant Restaurant ERP & Reservation Platform: Evaluator Demo Runbook
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 This guide provides instructors and defense evaluators with a structured, step-by-step procedure to inspect and test all platform capabilities across all 5 user roles, multi-tenant boundaries, and resilient dual-driver failover.
+
+> **Route access & user journeys**: for the per-route access matrix (how to reach every canonical path) and step-by-step role journeys, see [USER-GUIDE.md](USER-GUIDE.md).
 
 ---
 

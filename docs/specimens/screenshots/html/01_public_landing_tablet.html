@@ -35,7 +35,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="3ccb158007bcbeedd106907dccf15d89caed76292d0cc48cc631d75e9fbf28f6" />
+    <meta name="csrf-token" content="20877208a4cab74f88a948c0da356d07c8a9d0628cc83474721f41ebba885c5c" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -53,7 +53,7 @@
     <header class="site-header">
         <div class="container site-header-top">
             <a class="brand" href="/">
-                <span class="brand-mark" aria-hidden="true">&#10022;</span>
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                 <span>PANLASANG PINOY
                     <span class="brand-tag">The taste of Filipino hospitality.</span>
                 </span>
@@ -76,7 +76,7 @@
                                     <a href="/" class="nav-item">Home</a>
                     <a href="/restaurants" class="nav-item">Discover Restaurants</a>
                     <button type="button" class="nav-item" data-booking-lookup-open>Find My Booking</button>
-                    <a href="/bookings/new" class="nav-item nav-item-primary">Book a table &#8599;</a>
+                    <a href="/restaurants" class="nav-item nav-item-primary">Book a table &#8599;</a>
                     <a href="/login" class="nav-item">Sign In &rarr;</a>
                             </nav>
         </div>
@@ -100,7 +100,7 @@
             <div class="ref-photo"><img src="/assets/images/adobo.jpg" alt="Filipino chicken adobo" loading="lazy"></div>
             <div class="ref-photo"><img src="/assets/images/lechon.jpg" alt="Crispy lechon kawali" loading="lazy"></div>
             <div class="ref-photo"><img src="/assets/images/sisig.jpg" alt="Sizzling pork sisig" loading="lazy"></div>
-            <div class="ref-photo photo-d"><img src="/assets/images/halo-halo.svg" alt="Halo-halo Filipino dessert" loading="lazy"></div>
+            <div class="ref-photo photo-d"><img src="/assets/images/halo-halo.jpg" alt="Halo-halo Filipino dessert" loading="lazy"></div>
         </div>
 
         <form class="ref-booking" id="reservation-widget" method="GET" action="/restaurants">
@@ -122,7 +122,7 @@
                 </div>
                 <div class="ref-field">
                     <label for="hero-date">Date</label>
-                    <input id="hero-date" name="date" type="date" min="2026-12-12" value="2026-12-12">
+                    <input id="hero-date" name="date" type="date" min="2026-12-16" value="2026-12-16">
                 </div>
                 <div class="ref-field">
                     <label for="hero-time">Time</label>
@@ -154,10 +154,12 @@
     </section>
 
     <section class="ref-about" id="about">
-        <div class="ref-about-image">
-            <img src="/assets/images/filipino-dining.jpg" alt="Filipino family-style dining table" loading="lazy">
+        <div class="ref-about-media">
+            <div class="ref-about-image">
+                <img src="/assets/images/filipino-dining.jpg" alt="Filipino family-style dining table" loading="lazy">
+            </div>
                         <div class="ref-rating">
-                <strong>4.8 <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+                <strong>4.7 <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
                 <small>LOVED BY LOCAL DINERS</small>
             </div>
                     </div>
@@ -185,40 +187,100 @@
             </div>
             <div class="ref-filters">
                 <a class="ref-filter" href="/restaurants">View all restaurants</a>
-                <a class="ref-filter" href="/bookings/new">Book a table &#8599;</a>
+                <a class="ref-filter ref-filter-cta" href="/restaurants">Book a table &#8599;</a>
             </div>
         </div>
 
                 <div class="ref-restaurants">
-                                            <article class="restaurant" data-restaurant-id="tenant-hiraya-001" data-availability-url="/discover/tenant-hiraya-001/availability">
-                    <a class="foodcover" href="/restaurants/hiraya-bistro" aria-label="View Hiraya Bistro &amp; Farm-to-Table">
-                        <img src="/assets/images/filipino-dining.jpg" alt="Hiraya Bistro &amp; Farm-to-Table cover" loading="lazy">
-                        <span class="pill">Cafe &amp; Kape</span>
+                                                        <article class="restaurant" data-restaurant-id="rst-dd8f4c58e100" data-availability-url="/discover/rst-dd8f4c58e100/availability">
+                    <a class="foodcover" href="/restaurants/adobo-sa-kamagong" aria-label="View Adobo sa Kamagong">
+                        <img src="/assets/images/longganisa.jpg" alt="Adobo sa Kamagong cover" loading="lazy">
+                        <span class="pill">Filipino</span>
                     </a>
                     <div class="restaurant-body">
                         <div class="row">
-                            <h3><a href="/restaurants/hiraya-bistro" class="link-plain">Hiraya Bistro &amp; Farm-to-Table</a></h3>
+                            <h3><a href="/restaurants/adobo-sa-kamagong" class="link-plain">Adobo sa Kamagong</a></h3>
                             <b>&#9733; 5</b>
                         </div>
-                        <div class="muted small">Indang Cavite &middot; ₱₱₱</div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
                         <div class="meta">
-                            <span>&#9679; 1 verified review</span>
+                            <span>&#9679; 2 verified reviews</span>
                         </div>
                         <div class="row">
                             <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-hiraya-001">View &amp; book</a>
+                            <a class="btn smallbtn green-dark" href="/restaurants/adobo-sa-kamagong#reserve">View &amp; book</a>
                         </div>
                     </div>
                 </article>
-                                            <article class="restaurant" data-restaurant-id="tenant-dostres-004" data-availability-url="/discover/tenant-dostres-004/availability">
-                    <a class="foodcover" href="/restaurants/dos-tres" aria-label="View Dos Tres">
-                        <img src="/assets/images/adobo.jpg" alt="Dos Tres cover" loading="lazy">
+                                            <article class="restaurant" data-restaurant-id="rst-8115fcc1b0ac" data-availability-url="/discover/rst-8115fcc1b0ac/availability">
+                    <a class="foodcover" href="/restaurants/atis-chicken-wings-place" aria-label="View Atis Chicken Wings Place">
+                        <img src="/assets/images/wings.jpg" alt="Atis Chicken Wings Place cover" loading="lazy">
                         <span class="pill">Filipino</span>
                     </a>
                     <div class="restaurant-body">
                         <div class="row">
-                            <h3><a href="/restaurants/dos-tres" class="link-plain">Dos Tres</a></h3>
-                            <b>&#9733; 4.8</b>
+                            <h3><a href="/restaurants/atis-chicken-wings-place" class="link-plain">Atis Chicken Wings Place</a></h3>
+                            <b>&#9733; 5</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱</div>
+                        <div class="meta">
+                            <span>&#9679; 2 verified reviews</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/restaurants/atis-chicken-wings-place#reserve">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="rst-24dc860201e3" data-availability-url="/discover/rst-24dc860201e3/availability">
+                    <a class="foodcover" href="/restaurants/atis-halo-halo-stand" aria-label="View Atis Halo-Halo Stand">
+                        <img src="/assets/images/samgyup.jpg" alt="Atis Halo-Halo Stand cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/restaurants/atis-halo-halo-stand" class="link-plain">Atis Halo-Halo Stand</a></h3>
+                            <b>&#9733; 5</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; 4 verified reviews</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/restaurants/atis-halo-halo-stand#reserve">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="rst-fa9a1b4c70a2" data-availability-url="/discover/rst-fa9a1b4c70a2/availability">
+                    <a class="foodcover" href="/restaurants/bahay-kainans-silog-house" aria-label="View Bahay Kainan&#039;s Silog House">
+                        <img src="/assets/images/silog.jpg" alt="Bahay Kainan&#039;s Silog House cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/restaurants/bahay-kainans-silog-house" class="link-plain">Bahay Kainan&#039;s Silog House</a></h3>
+                            <b>&#9733; 5</b>
+                        </div>
+                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="meta">
+                            <span>&#9679; 2 verified reviews</span>
+                        </div>
+                        <div class="row">
+                            <span class="small muted avail-count">Checking live availability&hellip;</span>
+                            <a class="btn smallbtn green-dark" href="/restaurants/bahay-kainans-silog-house#reserve">View &amp; book</a>
+                        </div>
+                    </div>
+                </article>
+                                            <article class="restaurant" data-restaurant-id="rst-4736118a8e82" data-availability-url="/discover/rst-4736118a8e82/availability">
+                    <a class="foodcover" href="/restaurants/brewed-coffee-sa-buko" aria-label="View Brewed Coffee sa Buko">
+                        <img src="/assets/images/coffee.jpg" alt="Brewed Coffee sa Buko cover" loading="lazy">
+                        <span class="pill">Filipino</span>
+                    </a>
+                    <div class="restaurant-body">
+                        <div class="row">
+                            <h3><a href="/restaurants/brewed-coffee-sa-buko" class="link-plain">Brewed Coffee sa Buko</a></h3>
+                            <b>&#9733; 5</b>
                         </div>
                         <div class="muted small">Indang Cavite &middot; ₱₱</div>
                         <div class="meta">
@@ -226,87 +288,27 @@
                         </div>
                         <div class="row">
                             <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-dostres-004">View &amp; book</a>
+                            <a class="btn smallbtn green-dark" href="/restaurants/brewed-coffee-sa-buko#reserve">View &amp; book</a>
                         </div>
                     </div>
                 </article>
-                                            <article class="restaurant" data-restaurant-id="tenant-kape-006" data-availability-url="/discover/tenant-kape-006/availability">
-                    <a class="foodcover" href="/restaurants/kape-pandesal" aria-label="View Kape &amp; Pandesal">
-                        <img src="/assets/images/pandesal.jpg" alt="Kape &amp; Pandesal cover" loading="lazy">
-                        <span class="pill">Cafe &amp; Kape</span>
-                    </a>
-                    <div class="restaurant-body">
-                        <div class="row">
-                            <h3><a href="/restaurants/kape-pandesal" class="link-plain">Kape &amp; Pandesal</a></h3>
-                            <b>&#9733; 4.8</b>
-                        </div>
-                        <div class="muted small">Indang Cavite &middot; ₱₱₱</div>
-                        <div class="meta">
-                            <span>&#9679; 5 verified reviews</span>
-                        </div>
-                        <div class="row">
-                            <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-kape-006">View &amp; book</a>
-                        </div>
-                    </div>
-                </article>
-                                            <article class="restaurant" data-restaurant-id="tenant-kokoks-003" data-availability-url="/discover/tenant-kokoks-003/availability">
-                    <a class="foodcover" href="/restaurants/kokoks" aria-label="View KOKOKS">
-                        <img src="/assets/images/kokok.webp" alt="KOKOKS cover" loading="lazy">
+                                            <article class="restaurant" data-restaurant-id="rst-ba1792e91470" data-availability-url="/discover/rst-ba1792e91470/availability">
+                    <a class="foodcover" href="/restaurants/buko-chicken-wings-express" aria-label="View Buko Chicken Wings Express">
+                        <img src="/assets/images/puto.jpg" alt="Buko Chicken Wings Express cover" loading="lazy">
                         <span class="pill">Filipino</span>
                     </a>
                     <div class="restaurant-body">
                         <div class="row">
-                            <h3><a href="/restaurants/kokoks" class="link-plain">KOKOKS</a></h3>
-                            <b>&#9733; 4.8</b>
+                            <h3><a href="/restaurants/buko-chicken-wings-express" class="link-plain">Buko Chicken Wings Express</a></h3>
+                            <b>&#9733; 5</b>
                         </div>
-                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
+                        <div class="muted small">Indang Cavite &middot; ₱</div>
                         <div class="meta">
-                            <span>&#9679; 4 verified reviews</span>
+                            <span>&#9679; 2 verified reviews</span>
                         </div>
                         <div class="row">
                             <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-kokoks-003">View &amp; book</a>
-                        </div>
-                    </div>
-                </article>
-                                            <article class="restaurant" data-restaurant-id="tenant-kripy-005" data-availability-url="/discover/tenant-kripy-005/availability">
-                    <a class="foodcover" href="/restaurants/kripy-papi" aria-label="View KripyPapi">
-                        <img src="/assets/images/lechon.jpg" alt="KripyPapi cover" loading="lazy">
-                        <span class="pill">Filipino</span>
-                    </a>
-                    <div class="restaurant-body">
-                        <div class="row">
-                            <h3><a href="/restaurants/kripy-papi" class="link-plain">KripyPapi</a></h3>
-                            <b>&#9733; 4.8</b>
-                        </div>
-                        <div class="muted small">Indang Cavite &middot; ₱₱</div>
-                        <div class="meta">
-                            <span>&#9679; 4 verified reviews</span>
-                        </div>
-                        <div class="row">
-                            <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-kripy-005">View &amp; book</a>
-                        </div>
-                    </div>
-                </article>
-                                            <article class="restaurant" data-restaurant-id="tenant-samgyup-008" data-availability-url="/discover/tenant-samgyup-008/availability">
-                    <a class="foodcover" href="/restaurants/samgyup-farm" aria-label="View Samgyup sa Farm Fresca Indang">
-                        <img src="/assets/images/samgyup.jpg" alt="Samgyup sa Farm Fresca Indang cover" loading="lazy">
-                        <span class="pill">Korean Grill</span>
-                    </a>
-                    <div class="restaurant-body">
-                        <div class="row">
-                            <h3><a href="/restaurants/samgyup-farm" class="link-plain">Samgyup sa Farm Fresca Indang</a></h3>
-                            <b>&#9733; 4.8</b>
-                        </div>
-                        <div class="muted small">Indang Cavite &middot; ₱₱₱</div>
-                        <div class="meta">
-                            <span>&#9679; 4 verified reviews</span>
-                        </div>
-                        <div class="row">
-                            <span class="small muted avail-count">Checking live availability&hellip;</span>
-                            <a class="btn smallbtn green-dark" href="/bookings/new?restaurant_id=tenant-samgyup-008">View &amp; book</a>
+                            <a class="btn smallbtn green-dark" href="/restaurants/buko-chicken-wings-express#reserve">View &amp; book</a>
                         </div>
                     </div>
                 </article>
@@ -321,20 +323,19 @@
         <h2>Book a table.<br><em>Gather around.</em></h2>
         <div class="ref-steps">
             <article>
-                <span>01</span>
-                <div>&#8981;</div>
+                <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
                 <h3>Discover</h3>
                 <p>Explore restaurants and menus that suit your mood.</p>
             </article>
+            <span class="ref-step-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
             <article>
-                <span>02</span>
-                <div>&#9646;</div>
+                <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15.5 2 2 3.5-3.5"/></svg></div>
                 <h3>Reserve</h3>
                 <p>Choose your date, time, party size, and preferences.</p>
             </article>
+            <span class="ref-step-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
             <article>
-                <span>03</span>
-                <div>&#10022;</div>
+                <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></div>
                 <h3>Enjoy</h3>
                 <p>Arrive, settle in, and make the moment yours.</p>
             </article>
@@ -354,43 +355,36 @@
                                                 <article class="ref-review-card">
                         <div class="ref-review-stars" aria-label="5 out of 5 stars">
                             ★★★★★                        </div>
-                        <p class="ref-review-comment">&ldquo;Warm pandesal and Kapeng Barako at sunrise is peak Cavite life. Perfect coffee.&rdquo;</p>
+                        <p class="ref-review-comment">&ldquo;The food was amazing and the service was fast. Will definitely come back!&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>Kape &amp; Pandesal</span>
+                            <span>The Leche Flan Sarap</span>
                         </div>
-                        <small>Dec 9, 2026 · 2:52 PM PHT</small>
-                    </article>
-                                    <article class="ref-review-card">
-                        <div class="ref-review-stars" aria-label="4 out of 5 stars">
-                            ★★★★☆                        </div>
-                        <p class="ref-review-comment">&ldquo;Great Korean BBQ experience with a view of the farm. A bit pricey but worth it.&rdquo;</p>
-                        <div class="ref-review-meta">
-                            <strong>Verified Diner</strong>
-                            <span>Samgyup sa Farm Fresca Indang</span>
-                        </div>
-                        <small>Dec 9, 2026 · 2:52 PM PHT</small>
+                        <small>Dec 14, 2026 · 4:59 PM</small>
                     </article>
                                     <article class="ref-review-card">
                         <div class="ref-review-stars" aria-label="5 out of 5 stars">
                             ★★★★★                        </div>
-                        <p class="ref-review-comment">&ldquo;Fresh air, fresh food. Kimchi Fried Rice is the perfect ending.&rdquo;</p>
+                        <p class="ref-review-comment">&ldquo;Great spot for family dinners. Kids loved the chicken wings.&rdquo;</p>
                         <div class="ref-review-meta">
                             <strong>Verified Diner</strong>
-                            <span>Samgyup sa Farm Fresca Indang</span>
+                            <span>The Brewed Coffee Kanto</span>
                         </div>
-                        <small>Dec 9, 2026 · 2:52 PM PHT</small>
+                        <small>Dec 14, 2026 · 4:59 PM</small>
+                    </article>
+                                    <article class="ref-review-card">
+                        <div class="ref-review-stars" aria-label="5 out of 5 stars">
+                            ★★★★★                        </div>
+                        <p class="ref-review-comment">&ldquo;Wings were crispy and the honey BBQ glaze was addictive.&rdquo;</p>
+                        <div class="ref-review-meta">
+                            <strong>Verified Diner</strong>
+                            <span>The Kakanin Sampaguita</span>
+                        </div>
+                        <small>Dec 14, 2026 · 4:59 PM</small>
                     </article>
                                     </div>
     </section>
 
-    <section class="card examiner-note">
-        <p class="subtitle u-mb-0">
-            For panel examiners testing system defense resilience:
-            <a href="/diagnostics/sabotage">Trigger Panel Sabotage Test &rarr;</a>
-            <span class="subtitle">(Interception by ErrorHandler visual shield)</span>
-        </p>
-    </section>
 </div>
     </main>
         <footer class="site-footer">
@@ -398,7 +392,7 @@
             <div class="ref-footer-top">
                 <div>
                     <a class="ref-mark footer-brand" href="/">
-                        <span class="mark-icon" aria-hidden="true">&#10022;</span>
+                        <span class="mark-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8-7.8-2.7 7.8-2.7z"/></svg></span>
                         <span>PANLASANG PINOY</span>
                     </a>
                     <p class="footer-note">Lasang Pinoy. Sarap Pinoy. Sama-sama. &middot; Panlasang Pinoy</p>
@@ -406,7 +400,7 @@
                 <div class="ref-footer-links">
                     <a href="/restaurants">Explore restaurants</a>
                     <a href="/#about">About Panlasang Pinoy</a>
-                    <a href="/bookings/new">Book a table</a>
+                    <a href="/restaurants">Book a table</a>
                                             <button type="button" class="ref-footer-link-btn" data-concierge-open>Ask the dining assistant</button>
                         <button type="button" class="ref-footer-link-btn" data-booking-lookup-open>Find my booking</button>
                                                                 <!-- Mobile/tablet: rendered as a static footer link (see app.css

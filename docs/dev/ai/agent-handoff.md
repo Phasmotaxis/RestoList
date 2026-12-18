@@ -42,7 +42,7 @@ During this operational cycle, the Lead Systems Architect and Heavy AI Orchestra
 
 ## 4. Session Entry: 2026-11-22 Reservation Checkout Pipeline & Dual-Ledger Settlement
 - **What was done**:
-  - **Baseline Verification**: Verified git status, validated codified ITEC50 Practical philosophies in `AGENTS.md` and `docs/dev/ai/philosophies-itec50-extracted.md`.
+  - **Baseline Verification**: Verified git status, validated codified ITEC50 Practical philosophies in `AGENTS.md` (the extracted source document was later distilled into `AGENTS.md` §5 and removed in the docs cleanup).
   - **Loyalty Ledger Architecture**: Implemented `App\Services\LoyaltyLedgerService` (`src/app/Services/LoyaltyLedgerService.php`) providing atomic, append-only point accounting (`earnPoints`, `redeemPoints`, `getBalance`, `getLedger`) using dynamic `SUM(points_delta)` queries.
   - **Deposit Ledger Settlement**: Added `applyDeposit()` to `App\Services\DepositLedgerService` (`src/app/Services/DepositLedgerService.php`) allowing held diner reservation deposits to be applied against bill totals upon dining completion.
   - **Atomic Table Slot Release**: Implemented `TableAllocator::completeReservation()` (`src/app/Services/TableAllocator.php`) to transition reservations to `completed` and atomically free occupied 15-minute slot buckets from `reservation_slots`.

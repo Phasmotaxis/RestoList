@@ -1,5 +1,7 @@
 # PHASMOTAXIS — Phasmotaxis Restaurant Reservation: Design Document
 
+
+> **Repository hub:** [README.md](../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../README.md#1-documentation-map)).
 **Course**: DCIT 24 - Information Management, AY 2026-2027  
 **Version**: 2.0.0  
 **Companion docs**: [PRD](PRD.md) · [SPECIFICATION](SPECIFICATION.md) · [Architecture ADRs](dev/specifications/architecture.md) · [Code Map](CODE-MAP.md) · [AI Briefing](AI-BRIEFING.md)

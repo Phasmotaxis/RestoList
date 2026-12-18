@@ -33,7 +33,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
-    <meta name="csrf-token" content="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a" />
+    <meta name="csrf-token" content="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c" />
     <meta name="app-url-base" content="/" />
 
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -68,7 +68,7 @@
                     <span class="side-user-role">Admin</span>
                 </div>
                 <form method="POST" action="/logout">
-                    <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
+                    <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">                    <button type="submit" class="side-link side-logout"><span class="side-ico" aria-hidden="true">↪</span><span>Logout</span></button>
                 </form>
             </div>
         </aside>
@@ -90,12 +90,44 @@
 </div>
 
 <section class="panel">
+    <h3>Public Bio</h3>
+    <p class="subtitle">A short tagline (280 characters max) shown on your restaurant's booking page hero, like a Spotify artist bio. Leave empty to show the default description.</p>
+
+    
+    <form method="POST" action="/admin/settings/bio">
+        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">        <div class="formgroup">
+            <label for="tenant-bio">Bio for Hiraya Bistro &amp; Farm-to-Table</label>
+            <textarea id="tenant-bio" name="bio" class="form-control" rows="3" maxlength="280" placeholder="e.g. Farm-to-table Filipino dining with seasonal ingredients from our own backyard garden.">Farm-to-table Filipino dining with seasonal ingredients from our own backyard garden.</textarea>
+        </div>
+        <button type="submit" class="btn-primary">Save bio</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>Party Size Limits</h3>
+    <p class="subtitle">The minimum and maximum number of guests diners can book online. The booking form picker, live availability check, and reservation validation all enforce these bounds.</p>
+
+    
+    <form method="POST" action="/admin/settings/party-limits">
+        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">        <div class="formgroup">
+            <label for="tenant-min-party">Minimum party size</label>
+            <input type="number" id="tenant-min-party" name="min_party_size" class="form-control" min="1" max="50" required value="1">
+        </div>
+        <div class="formgroup">
+            <label for="tenant-max-party">Maximum party size</label>
+            <input type="number" id="tenant-max-party" name="max_party_size" class="form-control" min="1" max="50" required value="12">
+        </div>
+        <button type="submit" class="btn-primary">Save party limits</button>
+    </form>
+</section>
+
+<section class="panel">
     <h3>Email Delivery</h3>
     <p class="subtitle">Outbound mail is sent via the configured SMTP transport (Gmail App Password). When SMTP credentials are not configured, messages are recorded to the notification log instead of being delivered.</p>
 
     
     <form method="POST" action="/admin/settings/test-email">
-        <input type="hidden" name="_csrf" value="2fdabb232a226edcada6e198ff41f627999f0ec20ea88ec2ddf77e67e88be77a">        <p class="subtitle">A test message will be sent to your account email: <strong>manager@hirayabistro.ph</strong></p>
+        <input type="hidden" name="_csrf" value="6e0b57730c18ecb04353f4e459b069a0aa2cbed7fbcccf16940bfa805ef3b23c">        <p class="subtitle">A test message will be sent to your account email: <strong>manager@hirayabistro.ph</strong></p>
         <button type="submit" class="btn-primary">Send test email</button>
     </form>
 </section>

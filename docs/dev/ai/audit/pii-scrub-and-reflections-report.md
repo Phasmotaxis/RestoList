@@ -1,5 +1,7 @@
 # PII Scrub, .gitignore Hardening, Institutional Metadata Lock, and Individual Member Reflections Audit Report
 
+
+> **Repository hub:** [README.md](../../../../README.md) — the true north for navigating this codebase and its documentation ([full documentation map](../../../../README.md#1-documentation-map)).
 - **Date**: 2026-11-23
 - **Auditor**: Dispatched Worker (Task ID: `task_ec63040cc3ae`, Dispatch ID: `ctx_969dc5e3ea6f`)
 - **Institution**: Department of Information Technology (DIT), College of Engineering and Information Technology (CEIT), Cavite State University - Main Campus
