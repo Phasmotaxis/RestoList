@@ -19,7 +19,7 @@
     {\large College of Engineering and Information Technology (CEIT)\par}
     {\large Department of Information Technology (DIT)\par}
 
-    \vspace{1cm}
+    \vspace{0.8cm}
     \rule{0.8\textwidth}{1.5pt}
     \vspace{0.8cm}
 
@@ -31,7 +31,7 @@
 
     \vspace{0.8cm}
     \rule{0.8\textwidth}{1.5pt}
-    \vspace{1cm}
+    \vspace{0.8cm}
 
     {\large A Final Project Documentation Deliverable Submitted to the\\
     Department of Information Technology (DIT)\\
@@ -41,7 +41,7 @@
     {\Large\bfseries\color{primaryNavy} DCIT 24: Information Management\par}
     {\normalsize 1st Semester, Academic Year 2026--2027\par}
 
-    \vspace{1cm}
+    \vspace{0.8cm}
     {\large\textbf{Panlasang Pinoy (EIMS) --- Phasmotaxis Team}\par}
     {\normalsize Lyra Phasma \textemdash{} Sole Author, see Author Attribution\par}
     \vfill
@@ -168,11 +168,77 @@ published works.
 \renewcommand{\thechapter}{A\arabic{chapter}}
 \setcounter{chapter}{0}
 \input{appendix/00_index}
+\input{appendix/01_visual_gallery}
 
 % -----------------------------------------------------------------------------
 % Backmatter
 % -----------------------------------------------------------------------------
 \backmatter
+
+% -----------------------------------------------------------------------------
+% Third-Party Assets & License Credits
+% -----------------------------------------------------------------------------
+\chapter*{Third-Party Assets \& License Credits}
+\addcontentsline{toc}{chapter}{Third-Party Assets \& License Credits}
+
+This monograph and the system it documents reproduce or depict third-party
+assets. In keeping with open-licensing practice, every external asset is
+credited below with its source, author, and license terms. All photographic
+assets are hosted locally inside the repository; no runtime request ever
+leaves the deployment host for media.
+
+\section*{Food Photography (Wikimedia Commons)}
+
+The public storefront and restaurant cover imagery uses documentary food
+photography retrieved from Wikimedia Commons under Creative Commons licenses.
+Attribution metadata is also shipped in-repository at
+\srcpath{src/public/assets/images/ATTRIBUTION.txt}.
+
+\begin{longtable}{@{}p{0.22\linewidth}p{0.30\linewidth}p{0.20\linewidth}p{0.20\linewidth}@{}}
+\toprule
+\textbf{Asset} & \textbf{Source File (Commons)} & \textbf{License} & \textbf{Author} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cid{adobo.jpg} & Filipino chicken adobo with potatoes in lemon grass & CC0 & JFVelasquez Floro \\
+\cid{lechon.jpg} & Filipino (Visayan) lechon, with white rice & CC0 & Obsidian Soul \\
+\cid{wings.jpg} & Chicken wings, PERi-Salted chips, corn on the cob (Nando's) & CC0 & Andy Li \\
+\cid{halo-halo.jpg} & Halo-halo dessert & CC BY 4.0 & Lannaxsy \\
+\cid{filipino-dining.jpg} & Boodle Fight, Kasag Festival of Banate & CC BY-SA 3.0 & Dandy1022 \\
+\cid{pandesal.jpg} & Bag of pandesal & CC BY-SA 3.0 & BrokenSphere \\
+\cid{sisig.jpg} & Authentic Kapampangan sisig & CC BY-SA 4.0 & Joy L. Cruz \\
+\cid{inasal.jpg} & Chicken inasal with rice & CC BY-SA 4.0 & Roderick Suñaz Sumalinog \\
+\cid{kokok.jpg} & Chicken inasal (Philippines) & CC BY-SA 4.0 & Obsidian Soul \\
+\cid{samgyup.jpg} & Samgyeopsal (Korean grilled pork belly) & CC BY-SA 4.0 & Marsilar \\
+\end{longtable}
+
+\section*{Typography}
+
+The typesetting of this monograph and the runtime font stacks rely on typefaces
+released under the SIL Open Font License (OFL) 1.1:
+
+\begin{itemize}
+    \item \textbf{Manrope} --- prose and interface sans-serif (OFL 1.1).
+    \item \textbf{Fira Code} --- monospaced code listings (OFL 1.1).
+    \item \textbf{Comic Mono} --- supplementary monospaced glyphs (OFL 1.1).
+    \item \textbf{Symbola} --- symbol coverage for the data dictionary (OFL 1.1).
+\end{itemize}
+
+Binary font files bundled for air-gapped reproducibility are stored under
+\srcpath{paper/fonts/}; the web application itself uses system font stacks and
+ships no webfont binaries.
+
+\section*{Figures and Code}
+
+All figures in this monograph are original screen captures produced by the
+project's own specimen pipeline (\cid{screenshot\_routes.py}) against the live
+system, or diagrams authored for this work. The EIMS codebase, documentation,
+and monograph are original works released under the MIT License
+(see \cid{LICENSE} and \cid{docs/licenses/MIT.md}). No third-party runtime
+frameworks, CDN assets, or proprietary stock photography are used anywhere in
+the system.
+
 \printbibliography[heading=bibintoc, title={References}]
 
 \end{document}

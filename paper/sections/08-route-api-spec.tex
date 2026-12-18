@@ -137,3 +137,44 @@ Controllers converge on a small, auditable status vocabulary:
     \item \textbf{429 Too Many Requests} --- \cid{LoginThrottle} sliding-window exhaustion (5 failures per email and per IP within 15 minutes).
     \item \textbf{500 Internal Server Error} --- any uncaught fault, intercepted by \cid{ErrorHandler} and rendered through the diagnostic kernel with stack traces suppressed when \cid{APP\_DEBUG=false}.
 \end{itemize}
+
+\section{Canonical Access Paths and Role Journeys}
+\label{sec:route_journeys}
+
+The matrix above enumerates every registered route; this section answers the practical question of \emph{how an operator or diner actually reaches each surface}. All seeded accounts share the master password \texttt{Password123!} and authenticate at \texttt{/login} (email + password + CSRF token). Table~\ref{tab:demo_accounts} lists the evaluation accounts; role masks are SuperAdmin~1, Admin~2, Staff~4, FrontOfHouse~8, Kitchen~16, Customer~32.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Seeded evaluation accounts (uniform password \texttt{Password123!}).}
+    \label{tab:demo_accounts}
+    \begin{tabular}{llll}
+        \toprule
+        Role & Login (email) & Tenant & Landing surface \\
+        \midrule
+        SuperAdmin & \texttt{superadmin@cvsu.edu.ph} & CvSU Main Commissary & \texttt{/superadmin/dashboard} \\
+        Admin (Hiraya) & \texttt{manager@hirayabistro.ph} & Hiraya Bistro & \texttt{/admin/dashboard} \\
+        Admin (Katipunan) & \texttt{admin@katipunangrill.ph} & Katipunan Grill & \texttt{/admin/dashboard} \\
+        Admin (Kokoks) & \texttt{admin@kokoks.ph} & Kokoks & \texttt{/admin/dashboard} \\
+        Admin (CvSU) & \texttt{admin@cvsu.edu.ph} & CvSU Main & \texttt{/admin/dashboard} \\
+        Front of House & \texttt{foh@cvsu.edu.ph} & Hiraya Bistro & \texttt{/admin/tables} \\
+        Kitchen & \texttt{kitchen@cvsu.edu.ph} & Hiraya Bistro & \texttt{/admin/menu/86} \\
+        Staff / User & \texttt{user@cvsu.edu.ph} & CvSU Main & \texttt{/user/dashboard} \\
+        Customer & \texttt{customer@cvsu.edu.ph} & Hiraya Bistro (portal) & \texttt{/customer/dashboard} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Guest and Diner Journey (unauthenticated)}
+The public surface requires no session. From the landing page \texttt{/} the header exposes \textbf{Home}, \textbf{Discover Restaurants} (\texttt{/restaurants}; legacy \texttt{/discover} 301-redirects here), \textbf{Find My Booking}, \textbf{Book a table} (\texttt{/bookings/new}), and \textbf{Sign In}. A diner browses the directory, opens a restaurant detail page (\texttt{/restaurants/<slug>}), picks a 15-minute-snapped slot on the booking form, and receives a confirmation page keyed by an opaque booking token --- the same token later gates the manage/cancel URLs, so no account is ever required. Full restaurants expose the waitlist join surface (\texttt{/waitlist/<tenant>/join}). The header theme selector (Panlasang Pinoy, Midnight Salo-Salo, Manila Bistro, Katipunan Grill) persists via \texttt{localStorage} and cookie.
+
+\subsection*{Customer Journey}
+After login as \texttt{customer@cvsu.edu.ph} the header switches to \textbf{Discover Restaurants}, \textbf{Book a table}, \textbf{My Account} (\texttt{/user/dashboard} workspace plus the \texttt{/customer/dashboard} portal), and \textbf{Export Data} (RA~10173 portability). From the dashboard the customer books tables, joins or cancels waitlist entries, and accrues loyalty points and deposit holds through the portal controllers.
+
+\subsection*{Restaurant ERP Journeys}
+Logging in as an Admin lands on \texttt{/admin/dashboard} with the ERP sidebar: \textbf{Reservations} (approve, seat, complete --- each completion atomically releases the claimed \texttt{reservation\_slots} rows), \textbf{Waitlist}, \textbf{Tables \& Floor} and \textbf{Zones} (the 12$\times$8 status grid; both gated by \texttt{enable\_floor\_plan}), \textbf{Menu \& Availability} with the \texttt{/admin/menu/86} sold-out board, \textbf{Inventory} and \textbf{Purchase Orders} (\texttt{enable\_inventory\_erp}), \textbf{Staff RBAC}, \textbf{Analytics}, \textbf{Reviews}, \textbf{Users}, and \textbf{Settings}. Front-of-House sees only the floor-facing subset (floor plan, zones, reservations, waitlist queue, menu availability); Kitchen lands on the 86 board with menu catalog and upcoming reservations. Every query is tenant-scoped through \texttt{getAuthorizedOrgId()}, so cross-tenant identifiers return a uniform 403/404.
+
+\subsection*{Platform Staff and SuperAdmin Journeys}
+\texttt{user@cvsu.edu.ph} reaches the generic \texttt{/user/dashboard} workspace and data export only. \texttt{superadmin@cvsu.edu.ph} reaches the control plane: \textbf{Organizations} (tenant provisioning and per-tenant feature flags for floor plan, inventory ERP, deposits, and loyalty), \textbf{User Directory} (cross-tenant accounts), and \textbf{Audit Logs} (the append-only compliance ledger).
+
+\subsection*{Infrastructure and Diagnostic Paths}
+\texttt{/health} returns the JSON liveness probe (driver, fallback flag, timestamp); \texttt{/sitemap.xml} and \texttt{/robots.txt} serve the SEO surface; \texttt{/diagnostics/sabotage} is hidden behind \texttt{APP\_DEBUG} and returns 404 in production builds. The full per-route access table --- all 35 canonical specimen routes with their required role and navigation path --- is maintained in \texttt{docs/USER-GUIDE.md} alongside this document's repository copy.

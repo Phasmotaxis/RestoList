@@ -1,11 +1,10 @@
-\chapter{Engineering Governance: Contracts, Adversarial Audit, and Delivery Orchestration}
+\chapter{Engineering Governance: Contracts and Privacy Compliance}
 \label{chap:governance_audit}
 
 This chapter consolidates the repository's governance documentation---the
-architecture decision records, subsystem contracts, adversarial audit
-reports, and privacy runbooks---into the analytical narrative of how the
-system was specified, attacked, remediated, and delivered by a single
-author operating under a strict multi-agent orchestration discipline.
+architecture decision records, subsystem contracts, and privacy runbooks---into
+the analytical narrative of how the system's non-functional requirements were
+specified and pinned to falsifiable assertions.
 
 \section{Architectural Decision Records and Formal Contracts}
 \label{sec:adrs_contracts}
@@ -70,162 +69,10 @@ operational records within it.
 
 \begin{adrbox}
 Contracts convert architectural intent into falsifiable assertions. The
-Red Team did not need to re-derive the permission model before attacking
-it; the RBAC contract already stated the exact boolean identity the
-middleware must satisfy, so every probe reduced to checking one equation
+RBAC contract already states the exact boolean identity the middleware must
+satisfy, so every authorization probe reduces to checking one equation
 against observed HTTP status codes.
 \end{adrbox}
-
-\section{Adversarial Red-Team / Green-Team Audit Chronicle}
-\label{sec:audit_chronicle}
-
-The development cycle ran under an explicit adversarial protocol: an
-independent Red Team attempted to break the system while a Green Team
-remediated and locked each finding behind a regression assertion. The
-chronicle spans reconnaissance, five numbered red rounds, parallel green
-rounds, a phase-gate audit, and a final clearance audit; the load-bearing
-findings are summarized in Table~\ref{tab:audit_rounds}.
-
-\begin{table}[htbp]
-\centering
-\caption{Adversarial Audit Rounds and Their Load-Bearing Outcomes}
-\label{tab:audit_rounds}
-\footnotesize
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Round} & \textbf{Focus} & \textbf{Defects Found $\to$ Remediation Locked} \\
-\midrule
-Recon & Repository state, specification coverage & Baseline inventory; identified missing route contracts and seed gaps \\
-Red R1 & Static gates, schema parity, seed correctness & Nine findings: DDL/view parity drift, MySQL-only upserts, UTC offset bugs, unqualified sort columns $\to$ all remediated and regression-locked \\
-Green R1 & Remediation verification & Confirmed each R1 fix empirically; added tests 39--40 style guards \\
-Red R2 & Re-audit under 40+ hostile SQLi fuzz vectors & Zero broken gates; validated dining-table mutation guards and sort allowlists \\
-Red R3--R5 & Login throttling, CSRF, debug masking, credential hygiene & Per-email throttle parity, universal \cid{CsrfMiddleware}, \cid{APP\_DEBUG=false} trace suppression, plaintext-password purge $\to$ all HELD \\
-Green R2/R4/R5 & Iterative hardening & Extended hardening suite 22$\to$82 assertions; sabotage-panel resilience; dual-driver statement portability \\
-Phase~6 & ERP + portal surface audit & Controller/view suite verified; feature-flag isolation confirmed \\
-Final & Production gate & Zero critical/high broken items; 18/18 integration baseline PASS; XAMPP packaging deferred then delivered in Wave~3 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Signature Findings and Their Fixes}
-Five remediations define the audit's engineering value and are worth
-examining individually.
-
-\paragraph{Per-email login throttling.} Early probing showed that a naive
-per-IP throttle both under-protected targeted accounts and over-protected
-shared venue networks. \cid{App\\Core\\LoginThrottle} was rebuilt around two
-independent scopes in \cid{login\_attempts}: five failures per email per
-fifteen minutes returns HTTP~429 regardless of source IP, while ten per IP
-absorbs distributed attempts without collateral lockout. Successful login
-clears only the per-email counter, preserving the per-IP signal against
-credential stuffing. Anti-enumeration parity was verified by asserting
-identical response shapes for registered and unregistered addresses.
-
-\paragraph{Universal CSRF middleware.} CSRF enforcement originally lived as
-per-handler \cid{Session::verifyCsrf()} calls, which is exactly the kind of
-invariant that decays as new POST routes are added. The remediation
-introduced \cid{App\\Middleware\\CsrfMiddleware}, a dispatch-time gate that
-validates the \cid{\_csrf} field or \cid{X-CSRF-Token} header with
-constant-time comparison on every state-changing verb before any
-controller executes, logs rejections to the audit trail, and renders 403.
-A \cid{csrf-token} meta tag plus a header-injecting \cid{eimsFetch} wrapper
-keeps JSON/AJAX clients compliant without inline handlers.
-
-\paragraph{SQLite transaction-flag divergence.} The most subtle defect of
-the cycle surfaced only under the PHP~8.3 container image: services opened
-transactions with \cid{PDO::exec('BEGIN IMMEDIATE')}---the correct SQLite
-idiom---but finalized them through \cid{PDO::commit()}/\cid{rollBack()}.
-On PHP~8.3 the exec-started transaction does not flip PDO's internal
-active-transaction flag, so \cid{commit()} threw \cid{PDOException: There is
-no active transaction}, which the exception kernel masked as an HTTP~422.
-Both \cid{LoyaltyLedgerService} and \cid{DepositLedgerService} were fixed to
-track exec-started transactions and finish them via
-\cid{exec('COMMIT'|'ROLLBACK')} instead, restoring 41/41 integration
-assertions inside the pinned container while leaving the MySQL
-\cid{beginTransaction()} path untouched.
-
-\paragraph{Production error masking.} The sabotage probe demonstrated that
-with \cid{APP\_DEBUG=false} the diagnostics route and all fatal paths return
-plain HTTP~500/404 bodies with zero stack frames, file paths, or SQL text;
-the live sabotage panel itself is gated behind \cid{APP\_DEBUG === 'true'}
-and returns 404 in production builds. Panel-sabotage regression tests lock
-both directions: debug builds render the pinpointed diagnostic screen, and
-production builds render nothing exploitable.
-
-\paragraph{Sort-allowlist and mutation guards.} Red R2 confirmed that every
-primary list endpoint now routes \cid{\_GET['sort']} through a strict
-\cid{SORT\_ALLOWLIST} map to qualified column references with
-ASC/DESC sanitization and safe defaults, so hostile sort keys can never
-reach \cid{ORDER BY}. Symmetrically, dining-table delete/archive/capacity
-reduction now returns HTTP~422 whenever active future reservations
-(\cid{pending}/\cid{confirmed}/\cid{seated} with \cid{end\_at} in the
-future) reference the table, preventing dangling foreign keys at the
-application layer.
-
-\section{Solo Delivery and Multi-Agent Orchestration}
-\label{sec:team_execution}
-
-EIMS was scoped as a team capstone, but delivery consolidated to a single
-author---Lyra Phasma---who owned the specification, kernel, and every
-merge decision. To make solo authorship tractable at this scope, the work
-was decomposed across a strict multi-agent orchestration topology: a
-Layer-1 master orchestrator owned the specification and merge
-arbitration, Layer-2 workers built bounded subsystems on isolated git
-worktrees, and Layer-3 Devin subagents executed parallel fan-outs for UI
-construction, seed/test regeneration, and the adversarial E2E campaigns
-described below. Every agent operated under the Cartesian Zero-Trust
-Invariant---no self-reported completion claim was accepted without
-empirical reproduction---and all work landed through explicit-path,
-conventional commits on feature branches.
-
-\subsection{AI-Agent Accountability Model}
-Because delivery was solo, accountability is expressed through verifiable
-artifacts rather than a personnel roster: each agent's output is pinned to
-a branch, a commit series, and an empirically rerun test suite. Table~\ref{tab:agent_model}
-summarizes the delegation layers actually used.
-
-\begin{table}[htbp]
-\centering
-\caption{Multi-Agent Orchestration Layers (Solo Author + AI Workers)}
-\label{tab:agent_model}
-\footnotesize
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Layer} & \textbf{Scope} & \textbf{Guarantee Mechanism} \\
-\midrule
-L1 Orchestrator & Specification, kernel, merge arbitration, final gate & Direct commits on \texttt{main}; \texttt{just test} must exit 0 \\
-L2 Workers & Bounded subsystem builds in isolated worktrees & Branch-per-task, sequential merge, conflict resolution by orchestrator \\
-L3 Subagents & Parallel UI/seed/test fan-out and E2E red/green teams & Disjoint file ownership, artifact reports, empirical re-verification before merge \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Live End-to-End Adversarial Campaign}
-After the Phasmotaxis UI overhaul merged, two waves of Playwright-based
-green/red teams executed against the live Docker stack---roughly 1,400
-browser-level checks across twelve specialized agents. Green teams
-regressed every prior fix and swept untouched surface area; red teams
-attacked state machines, injection surfaces, ledger integrity, and
-cross-tenant boundaries. The campaign's durable output is recorded in
-\cid{docs/ADVERSARIAL-TESTING.md}: every MAJOR/BLOCKER finding was fixed,
-re-verified, and locked behind the hardening invariants summarized in
-\cref{sec:audit_chronicle}---terminal-state guards on every lifecycle
-transition, settlement re-verification under \texttt{SELECT ... FOR UPDATE},
-org-scoped customer identity on all ledger endpoints, scalar-only request
-parsing, mandatory \texttt{ESCAPE '!'} LIKE clauses, CSV formula-injection
-neutralization, and waitlist hygiene on successful booking. The full spec
-scripts, severity-ranked reports, and raw results are committed under
-\cid{dev/e2e/pw/} so every claim in this chapter is reproducible.
-
-\subsection{Demonstration Protocol}
-The evaluator demonstration follows the six-phase runbook in
-\cid{docs/DEMO-RUNBOOK.md}: storefront discovery and booking, ERP live
-table management, reservation lifecycle, inventory/menu operations,
-waitlist backfill, and the chaos failover drill. Because delivery is
-solo, the defense presentation is a single continuous walkthrough rather
-than a segmented multi-presenter format; the same empirical-verification
-discipline applies---every demonstrated behavior must reproduce from the
-committed tree.
 
 \section{Data-Privacy Governance (RA~10173)}
 \label{sec:dpa_governance}
